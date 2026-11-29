@@ -54,7 +54,7 @@ None of this is new security. AI raises the stakes on fundamentals you already k
 
 This deserves singling out, because it breaks an assumption built into most patch programmes.
 
-**The problem.** Patch cycles assume a gap between a vulnerability becoming public and attackers exploiting it — the 30-day window, the 90-day remediation target. AI is closing that gap, from days toward hours (C191). Worse, automated patch-diffing means that when a vendor ships a fix, the patch itself reveals the bug, so the release of a patch is now effectively the moment of public disclosure (C192).
+**The problem.** Patch cycles assume a gap between a vulnerability becoming public and attackers exploiting it — the 30-day window, the 90-day remediation target. AI is closing that gap, from days towards hours (C191). Worse, automated patch-diffing means that when a vendor ships a fix, the patch itself reveals the bug, so the release of a patch is now effectively the moment of public disclosure (C192).
 
 **The response.** Patching faster forever is not realistic, and it is not the point. The move is to change what you prioritise:
 

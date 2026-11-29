@@ -1092,7 +1092,7 @@ claims:
 
 - id: C191
   topic: framing
-  statement: AI is compressing the time between a vulnerability becoming public and its exploitation, from the days or weeks defenders have relied on toward hours.
+  statement: AI is compressing the time between a vulnerability becoming public and its exploitation, from the days or weeks defenders have relied on towards hours.
   status: secondary
   evidence:
     - {type: url, ref: S39}

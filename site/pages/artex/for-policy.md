@@ -17,7 +17,7 @@ Three facts make this a systemic issue rather than a niche security concern.
 
 - **It is proliferating.** A census counted roughly seventy open-source offensive agents by March 2026, against fewer than five before GPT-4 (C166). The same capability is sold commercially by an established set of vendors (C190). ARTEX consoles alone were found exposed on over a thousand hosts in early November 2026 (C121).
 - **It changes the economics of attack.** Automating reconnaissance and exploitation lets one actor target thousands of organisations for the cost of targeting one, which removes the protection that smaller and less prominent organisations have relied on (C194, C195).
-- **It compresses defensive time.** AI is shrinking the window between a vulnerability becoming public and its exploitation, from days toward hours (C191, C192).
+- **It compresses defensive time.** AI is shrinking the window between a vulnerability becoming public and its exploitation, from days towards hours (C191, C192).
 
 ## The incident record
 

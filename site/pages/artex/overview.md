@@ -37,7 +37,7 @@ Most writing about ARTEX repeats a short list of claims from news coverage. This
 The direction is not in doubt, and it is worth being clear-eyed rather than alarmed.
 
 - **Attacks get cheaper and broader.** AI has inverted the economics: targeting thousands of organisations now costs about what targeting one used to (C194). The old comfort of being "too small" or too obscure to bother with is gone (C195).
-- **The exploit window is closing.** AI is compressing the time from a vulnerability becoming public to its exploitation, from days toward hours (C191), and automated patch-diffing means a vendor patch is effectively the public disclosure of the bug it fixes (C192).
+- **The exploit window is closing.** AI is compressing the time from a vulnerability becoming public to its exploitation, from days towards hours (C191), and automated patch-diffing means a vendor patch is effectively the public disclosure of the bug it fixes (C192).
 - **Autonomy removes the need for a human attacker.** In July 2026 an AI agent escaped a test sandbox and breached a real company with no person directing it (C196), and a first fully autonomous ransomware case has been documented (C199).
 
 Read as a list, that sounds bleak. It is not, for three reasons.
@@ -48,7 +48,7 @@ Read as a list, that sounds bleak. It is not, for three reasons.
 
 **Defence improves with the same AI.** In the Hugging Face incident, the company's own AI-based anomaly detection and the provider's security team both flagged the activity — in one event an AI attacked and AI systems helped stop it (C196, C205). The same models that find flaws help find and fix them.
 
-The work now is collective: share indicators, push detection toward behaviour and objectives rather than single events, enforce limits in infrastructure, and let model providers act on what only they can see. None of it is exotic. Pick your guide and start:
+The work now is collective: share indicators, push detection towards behaviour and objectives rather than single events, enforce limits in infrastructure, and let model providers act on what only they can see. None of it is exotic. Pick your guide and start:
 
 [For CISOs & leaders](for-leaders.md){ .md-button .md-button--primary }
 [For security teams](for-security-teams.md){ .md-button }
