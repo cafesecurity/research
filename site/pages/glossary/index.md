@@ -12,7 +12,7 @@ Plain-English definitions of the AI terms you now hear every week. Each entry ha
 <label for="gloss-q">Find a term</label>
 <input id="gloss-q" type="search" placeholder="For example: injection, MCP, memory" autocomplete="off" spellcheck="false">
 </div>
-<div class="cs-gloss-row cs-needs-js" role="group" aria-label="Show terms for" hidden>
+<div class="cs-gloss-row cs-needs-js" role="group" aria-label="Show terms for, pick one or more" hidden>
 <span class="cs-gloss-label">Show terms for</span>
 <button type="button" class="cs-chip" data-aud="all" aria-pressed="true">Everyone</button>
 <button type="button" class="cs-chip" data-aud="start" aria-pressed="false">Start here</button>
@@ -46,7 +46,7 @@ Plain-English definitions of the AI terms you now hear every week. Each entry ha
 
 <p class="cs-reflinks" markdown="0"><strong>Reference:</strong> <a href="#who-makes-the-models">Who makes the models</a> · <a href="#same-idea-different-names">Same idea, different names</a> · <a href="#commonly-confused">Commonly confused</a> · <a href="#common-misconceptions">Common misconceptions</a> · <a href="#vendor-speak-decoder">Vendor-speak decoder</a> · <a href="#frameworks">Frameworks</a> · <a href="#sources">Sources</a></p>
 
-**Who the filters are for.** *Start here*: the two dozen terms to learn first. *Leaders*: CISOs, business and technology leaders deciding what to allow. *Security teams*: architects, engineers and analysts who secure and monitor AI. *Developers*: people building with models, agents and coding tools. *Researchers*: people studying how models are trained, tested and aligned. *Risk and compliance*: governance, legal, audit and procurement.
+**Who the filters are for.** *Start here*: the two dozen terms to learn first. *Leaders*: CISOs, business and technology leaders deciding what to allow. *Security teams*: architects, engineers and analysts who secure and monitor AI. *Developers*: people building with models, agents and coding tools. *Researchers*: people studying how models are trained, tested and aligned. *Risk and compliance*: governance, legal, audit and procurement. You can pick more than one reader to see their terms together; *Everyone* or *Clear filters* resets. If you are curious about how the other roles see AI, try one that isn't yours.
 
 !!! note "Current as of November 2026"
     Products, standards and vendor settings in this field change month to month. Each page change is dated in [Changes](#changes) at the foot of the page. If something here is out of date or wrong, [tell us](../about/contributing.md).
@@ -1475,7 +1475,7 @@ Checked on 27 November 2026.
 
 ## Changes
 
-- **29 November 2026:** reader tags reviewed (16 entries now appear under more filters); "Uplift" gains sources for cyber uplift.
+- **29 November 2026:** reader tags reviewed (16 entries now appear under more filters); more than one reader can be selected at once; "Uplift" gains sources for cyber uplift.
 - **27 November 2026:** added "AI used for attack" (offensive AI agent, autonomous penetration testing, ARTEX, dual use, uplift, AI-orchestrated attack), with two matching confused pairs.
 - **27 November 2026:** renamed "AI glossary, with a security lens"; new navigation with topic cards and filters by reader (start here, leaders, security teams, developers, researchers, risk and compliance); cross-references between entries with hover definitions.
 - **27 November 2026:** added "How models are trained" (pretraining, learning types, post-training, RL, RLHF, RLVR, constitutional AI, synthetic data, world models, JEPA, System 1 and 2) and "AI safety and alignment" (alignment, reward hacking, goal misgeneralisation, emergent misalignment, sycophancy, scheming, agentic misalignment, interpretability, chain-of-thought monitoring, AI control, corrigibility, recursive self-improvement), with three new confused pairs.

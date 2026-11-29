@@ -15,7 +15,8 @@
   var content = document.querySelector(".md-content") || document.body;
   var AUD = { all: "everyone", start: "Start here", leaders: "Leaders", security: "Security teams",
               developers: "Developers", researchers: "Researchers", risk: "Risk and compliance" };
-  var aud = "all";
+  var ORDER = ["start", "leaders", "security", "developers", "researchers", "risk"];
+  var sel = [];  // selected readers; empty means everyone. A term shows if it has any of them.
 
   Array.prototype.forEach.call(bar.querySelectorAll(".cs-needs-js"), function (el) { el.hidden = false; });
 
@@ -69,9 +70,9 @@
     return String(input.value || "").toLowerCase().split(/\s+/).filter(Boolean).slice(0, 10);
   }
   function apply() {
-    var w = words(), shown = 0, active = w.length > 0 || aud !== "all";
+    var w = words(), shown = 0, active = w.length > 0 || sel.length > 0;
     info.forEach(function (t) {
-      var ok = (aud === "all" || t.tags.indexOf(aud) !== -1) &&
+      var ok = (!sel.length || sel.some(function (a) { return t.tags.indexOf(a) !== -1; })) &&
                w.every(function (x) { return t.text.indexOf(x) !== -1; });
       t.el.hidden = !ok;
       if (ok) shown++;
@@ -82,23 +83,34 @@
       s.nodes.forEach(function (n) { if (!n.classList.contains("cs-term")) n.hidden = active && !any; });
     });
     topicCounts(active);
-    chips.forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-aud") === aud ? "true" : "false"); });
+    chips.forEach(function (c) {
+      var a = c.getAttribute("data-aud");
+      c.setAttribute("aria-pressed", (a === "all" ? !sel.length : sel.indexOf(a) !== -1) ? "true" : "false");
+    });
     reset.hidden = !active;
     if (!active) count.textContent = info.length + " terms.";
     else if (shown === 0) count.textContent = "No terms match. Try a shorter word or another reader.";
-    else count.textContent = shown + " of " + info.length + " terms" + (aud === "all" ? "" : aud === "start" ? " to start with" : " for " + AUD[aud].toLowerCase()) + ".";
+    else count.textContent = shown + " of " + info.length + " terms" + forWhom() + ".";
     try {
       var url = new URL(window.location.href);
-      if (aud === "all") url.searchParams.delete("for"); else url.searchParams.set("for", aud);
-      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+      if (!sel.length) url.searchParams.delete("for"); else url.searchParams.set("for", sel.join(","));
+      window.history.replaceState(null, "", url.pathname + url.search.replace(/%2C/gi, ",") + url.hash);
     } catch (e) { /* address bar not updated; filtering still works */ }
   }
-  function clear() { aud = "all"; input.value = ""; apply(); }
+  function forWhom() {
+    if (!sel.length) return "";
+    if (sel.length === 1) return sel[0] === "start" ? " to start with" : " for " + AUD[sel[0]].toLowerCase();
+    var names = sel.map(function (a) { return AUD[a]; });
+    return " for any of: " + names.join(", ");
+  }
+  function clear() { sel = []; input.value = ""; apply(); }
 
   chips.forEach(function (c) {
     c.addEventListener("click", function () {
-      var a = c.getAttribute("data-aud");
-      aud = AUD.hasOwnProperty(a) ? a : "all";
+      var a = c.getAttribute("data-aud"), i = sel.indexOf(a);
+      if (ORDER.indexOf(a) === -1) sel = [];          // "Everyone" clears the readers
+      else if (i !== -1) sel.splice(i, 1);            // click again to remove
+      else sel = ORDER.filter(function (x) { return x === a || sel.indexOf(x) !== -1; });
       apply();
     });
   });
@@ -122,10 +134,13 @@
   }
   window.addEventListener("hashchange", reveal);
 
-  // Reader from the address (?for=developers); only known values are used.
+  // Readers from the address (?for=developers or ?for=leaders,developers); only known values are used.
   try {
     var q = new URL(window.location.href).searchParams.get("for");
-    if (q && AUD.hasOwnProperty(q)) aud = q;
+    if (q) {
+      var asked = String(q).slice(0, 100).split(",");
+      sel = ORDER.filter(function (x) { return asked.indexOf(x) !== -1; });
+    }
   } catch (e) { /* ignore */ }
   apply();
   reveal();
