@@ -10,7 +10,7 @@ Plain-English definitions of the AI terms you now hear every week. Each entry ha
 <div class="cs-gloss-bar" id="gloss-bar" markdown="0">
 <div class="cs-gloss-row">
 <label for="gloss-q">Find a term</label>
-<input id="gloss-q" type="search" placeholder="For example: injection, MCP, memory" autocomplete="off" spellcheck="false">
+<input id="gloss-q" type="search" maxlength="80" placeholder="For example: injection, MCP, memory" autocomplete="off" spellcheck="false">
 </div>
 <div class="cs-gloss-row cs-needs-js" role="group" aria-label="Show terms for, pick one or more" hidden>
 <span class="cs-gloss-label">Show terms for</span>

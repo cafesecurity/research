@@ -65,9 +65,14 @@
     });
   }
 
+  // A malformed fragment such as "#%" must not stop the script.
+  function decode(text) {
+    try { return decodeURIComponent(text); } catch (e) { return ""; }
+  }
+
   // ----- filtering -----
   function words() {
-    return String(input.value || "").toLowerCase().split(/\s+/).filter(Boolean).slice(0, 10);
+    return String(input.value || "").slice(0, 200).toLowerCase().split(/\s+/).filter(Boolean).slice(0, 10);
   }
   function apply() {
     var w = words(), shown = 0, active = w.length > 0 || sel.length > 0;
@@ -125,7 +130,7 @@
 
   // A link to a term or section that the filters have hidden clears the filters first.
   function reveal() {
-    var id = decodeURIComponent((window.location.hash || "").slice(1));
+    var id = decode((window.location.hash || "").slice(1, 201));
     if (!id) return;
     var target = document.getElementById(id);
     if (!target) return;
@@ -182,7 +187,7 @@
     tip.hidden = true;
   }
   Array.prototype.forEach.call(content.querySelectorAll('a[href^="#"]'), function (link) {
-    var t = byId[decodeURIComponent(link.getAttribute("href").slice(1))];
+    var t = byId[decode(link.getAttribute("href").slice(1))];
     if (!t || !t.def || link.classList.contains("headerlink")) return;
     link.classList.add("cs-termlink");
     link.addEventListener("mouseenter", function () {
