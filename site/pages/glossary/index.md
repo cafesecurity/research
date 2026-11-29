@@ -171,7 +171,7 @@ See also: [Prompt injection](#prompt-injection) · [Guardrails](#guardrails)
 
 </div>
 
-<div class="cs-term" markdown="1" data-aud="security developers leaders">
+<div class="cs-term" markdown="1" data-aud="security developers leaders risk">
 
 ### Memory { #memory }
 
@@ -185,7 +185,7 @@ See also: [Context window](#context-window)
 
 ## How agents connect to things
 
-<div class="cs-term" markdown="1" data-aud="start security developers">
+<div class="cs-term" markdown="1" data-aud="start security developers leaders">
 
 ### MCP (Model Context Protocol) { #mcp }
 
@@ -265,7 +265,7 @@ See also: [Lethal trifecta](#lethal-trifecta) · [Jailbreak](#jailbreak)
 
 </div>
 
-<div class="cs-term" markdown="1" data-aud="start security researchers">
+<div class="cs-term" markdown="1" data-aud="start security researchers developers">
 
 ### Jailbreak { #jailbreak }
 
@@ -297,7 +297,7 @@ See also: [Prompt injection](#prompt-injection) · [Toxic agent flow](#toxic-age
 
 </div>
 
-<div class="cs-term" markdown="1" data-aud="security researchers">
+<div class="cs-term" markdown="1" data-aud="security researchers developers">
 
 ### Data poisoning { #data-poisoning }
 
@@ -371,12 +371,12 @@ See also: [Uplift](#uplift) · [Autonomous penetration testing](#autonomous-pent
 
 </div>
 
-<div class="cs-term" markdown="1" data-aud="researchers leaders risk">
+<div class="cs-term" markdown="1" data-aud="researchers leaders risk security">
 
 ### Uplift { #uplift }
 
-- **What it is:** How much an AI system adds to what a person could already do. In safety work it usually means added ability to cause harm: the gain a user gets from a frontier model beyond what conventional tools give them ([Vaccaro et al.](#src-uplift)). *Cyber uplift* is the same idea applied to attacks on computer systems.
-- **Why it matters:** It changes the question from "can the model produce something dangerous?" to "does the model make an attacker more capable than before?" ([Vaccaro et al.](#src-uplift)). Uplift runs both ways: defenders gain from the same models.
+- **What it is:** How much an AI system adds to what a person could already do. In safety work it usually means added ability to cause harm: the gain a user gets from a frontier model beyond what conventional tools give them ([Vaccaro et al.](#src-uplift)). *Cyber uplift* is the same idea applied to attacks on computer systems. A Google DeepMind paper splits it in two: *capability uplift*, where better skills let more people run sophisticated attacks, and *throughput uplift*, where attacks get larger and faster ([Rodriguez et al.](#src-cyber-uplift)).
+- **Why it matters:** It changes the question from "can the model produce something dangerous?" to "does the model make an attacker more capable than before?" ([Vaccaro et al.](#src-uplift)). Labs test for it before release: Google DeepMind's report on Gemini 2.5 lists two cybersecurity thresholds from its Frontier Safety Framework, one named for uplift and one for autonomy, and records that neither was reached ([Google DeepMind](#src-gemini25-fsf)). See [capability thresholds](#safety-frameworks). Uplift runs both ways: defenders gain from the same models.
 - **Ask your vendor:** What testing for cyber uplift did you do before release, and is it in the [model card](#model-card)?
 
 See also: [Evals](#evals) · [Dual use](#dual-use)
@@ -409,7 +409,7 @@ See also: [LLM-as-judge](#llm-as-judge) · [AI control](#ai-control)
 
 </div>
 
-<div class="cs-term" markdown="1" data-aud="start leaders security risk">
+<div class="cs-term" markdown="1" data-aud="start leaders security risk developers">
 
 ### Human-in-the-loop (approval gates) { #human-in-the-loop }
 
@@ -421,7 +421,7 @@ See also: [Auto-approve mode](#auto-approve) · [Kill switch](#kill-switch)
 
 </div>
 
-<div class="cs-term" markdown="1" data-aud="security leaders risk">
+<div class="cs-term" markdown="1" data-aud="security leaders risk developers">
 
 ### Non-human identity (agent identity) { #non-human-identity }
 
@@ -455,7 +455,7 @@ See also: [Auto-approve mode](#auto-approve) · [Agent gateway](#agent-gateway)
 
 </div>
 
-<div class="cs-term" markdown="1" data-aud="start leaders researchers developers">
+<div class="cs-term" markdown="1" data-aud="start leaders researchers developers security">
 
 ### Evals { #evals }
 
@@ -503,7 +503,7 @@ See also: [Always-on agent](#always-on-agent) · [Vibe coding](#vibe-coding)
 
 </div>
 
-<div class="cs-term" markdown="1" data-aud="risk security">
+<div class="cs-term" markdown="1" data-aud="risk security developers">
 
 ### AI BOM (AI bill of materials) { #ai-bom }
 
@@ -513,7 +513,7 @@ See also: [Always-on agent](#always-on-agent) · [Vibe coding](#vibe-coding)
 
 </div>
 
-<div class="cs-term" markdown="1" data-aud="developers researchers risk">
+<div class="cs-term" markdown="1" data-aud="developers researchers risk security">
 
 ### Fine-tuning { #fine-tuning }
 
@@ -525,7 +525,7 @@ See also: [Post-training](#sft) · [Data poisoning](#data-poisoning)
 
 </div>
 
-<div class="cs-term" markdown="1" data-aud="leaders risk developers">
+<div class="cs-term" markdown="1" data-aud="leaders risk developers security">
 
 ### Open weights { #open-weights }
 
@@ -549,7 +549,7 @@ See also: [Inference provider](#inference-provider)
 
 </div>
 
-<div class="cs-term" markdown="1" data-aud="risk leaders">
+<div class="cs-term" markdown="1" data-aud="risk leaders security">
 
 ### Data retention / zero data retention (ZDR) { #data-retention }
 
@@ -703,7 +703,7 @@ Other personal agents in the same category include Hermes Agent, Instinct, Manus
 
 ## Inside the AI stack
 
-<div class="cs-term" markdown="1" data-aud="leaders researchers">
+<div class="cs-term" markdown="1" data-aud="leaders researchers risk">
 
 ### Foundation model / frontier model { #frontier-model }
 
@@ -777,7 +777,7 @@ See also: [Agent framework](#agent-framework)
 
 </div>
 
-<div class="cs-term" markdown="1" data-aud="risk developers leaders">
+<div class="cs-term" markdown="1" data-aud="risk developers leaders security">
 
 ### Inference provider { #inference-provider }
 
@@ -899,7 +899,7 @@ See also: [Reinforcement learning](#reinforcement-learning)
 
 </div>
 
-<div class="cs-term" markdown="1" data-aud="researchers risk">
+<div class="cs-term" markdown="1" data-aud="researchers risk developers">
 
 ### Synthetic data { #synthetic-data }
 
@@ -943,7 +943,7 @@ See also: [JEPA](#jepa)
 
 ## Evaluating models
 
-<div class="cs-term" markdown="1" data-aud="risk leaders researchers">
+<div class="cs-term" markdown="1" data-aud="risk leaders researchers security">
 
 ### Model card / system card { #model-card }
 
@@ -1470,9 +1470,12 @@ Checked on 27 November 2026.
 106. <span id="src-apts"></span>OWASP, [Autonomous Penetration Testing Standard (APTS)](https://owasp.org/www-project-autonomous-penetration-testing-standard), incubator project, version 0.1.0 ([standard on GitHub](https://github.com/OWASP/APTS)).
 107. <span id="src-uplift"></span>Vaccaro, Song, Almaatouq and Bakker (MIT), [Evaluating human-AI safety: a framework for measuring harmful capability uplift](https://arxiv.org/abs/2603.26676), 2026.
 108. <span id="src-ai-espionage"></span>Anthropic, [Disrupting the first reported AI-orchestrated cyber espionage campaign](https://www.anthropic.com/news/disrupting-AI-espionage), November 2025.
+109. <span id="src-cyber-uplift"></span>Rodriguez et al. (Google DeepMind), [A framework for evaluating emerging cyberattack capabilities of AI](https://arxiv.org/abs/2503.11917), 2025. Checked 29 November 2026.
+110. <span id="src-gemini25-fsf"></span>Google DeepMind, [Gemini 2.5: pushing the frontier with advanced reasoning, multimodality, long context, and next generation agentic capabilities](https://arxiv.org/abs/2507.06261), 2025, table of Frontier Safety Framework evaluations. The framework has been revised since (version 3.1, April 2026). Checked 29 November 2026.
 
 ## Changes
 
+- **29 November 2026:** reader tags reviewed (16 entries now appear under more filters); "Uplift" gains sources for cyber uplift.
 - **27 November 2026:** added "AI used for attack" (offensive AI agent, autonomous penetration testing, ARTEX, dual use, uplift, AI-orchestrated attack), with two matching confused pairs.
 - **27 November 2026:** renamed "AI glossary, with a security lens"; new navigation with topic cards and filters by reader (start here, leaders, security teams, developers, researchers, risk and compliance); cross-references between entries with hover definitions.
 - **27 November 2026:** added "How models are trained" (pretraining, learning types, post-training, RL, RLHF, RLVR, constitutional AI, synthetic data, world models, JEPA, System 1 and 2) and "AI safety and alignment" (alignment, reward hacking, goal misgeneralisation, emergent misalignment, sycophancy, scheming, agentic misalignment, interpretability, chain-of-thought monitoring, AI control, corrigibility, recursive self-improvement), with three new confused pairs.
