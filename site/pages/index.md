@@ -20,6 +20,8 @@ Open, reproducible research and practical guides on AI and cybersecurity<!--if-n
 
 [**ARTEX: what the code says**<br>A study of the source code of the AI hacking tool the FBI warned about in November 2026: how it works, its safety features, and how to defend against tools like it. With guides for leaders, security teams, red teams and policy makers.<br><span class="track-meta">Study · version 1.3, 23 November 2026</span>](artex/index.md){ .track-card }
 
+[**Post-quantum migration**<br>What a quantum computer would break, how close it is, and an eight-step plan for moving your organisation. With a one-page plan builder, cheat sheets, a board brief, interactive demos and dated threat meters.<br><span class="track-meta">Guide and tools · 3 December 2026</span>](pqc/index.md){ .track-card }
+
 [**MCP Security Guide**<br>How to build a Model Context Protocol server that won't become someone's case study, from the decision to build one to the day you switch it off. Written for developers who work with coding agents, with one page for the security lead who approves the server.<br><span class="track-meta">Guide · {{MCP_GUIDE_DATE}}</span>](mcp/index.md){ .track-card }
 
 [**AI glossary, with a security lens**<br>Plain-English definitions of AI terms, from agents and prompt injection to benchmarks, training and alignment. Each says why it matters to security and what to ask. Filter by who you are: leaders, security teams, developers, researchers, risk and compliance.<br><span class="track-meta">Reference · 27 November 2026</span>](glossary/index.md){ .track-card }
