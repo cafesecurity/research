@@ -34,6 +34,8 @@ def load():
         cited += m.get("sources", [])
         if not 0 <= m["zone"] <= 3:
             problems.append(f"meter {m['id']}: zone must be 0 to 3")
+        if not 0 <= m.get("needle", 0.5) <= 1:
+            problems.append(f"meter {m['id']}: needle must be 0 to 1")
     for d in data["deadlines"]:
         cited += d.get("sources", [])
     for s in cited:
@@ -61,8 +63,8 @@ def cites(ids, prefix=""):
     return f'<span class="cs-pqc-cite">Sources: {links}</span>'
 
 
-def gauge(zone, unverified=None, label=""):
-    """A half-dial with four fixed zones. zone 0..3; the needle sits mid-zone."""
+def gauge(zone, unverified=None, label="", within=0.5):
+    """A half-dial with four fixed zones. zone 0..3; within (0..1) places the needle inside its zone."""
     cx, cy, r, w = 110, 108, 84, 22
 
     def pt(a, rad):
@@ -76,15 +78,15 @@ def gauge(zone, unverified=None, label=""):
         parts.append(f'<path d="M{x0:.1f} {y0:.1f} A{r} {r} 0 0 1 {x1:.1f} {y1:.1f}" fill="none" '
                      f'stroke="{col}" stroke-width="{w}" opacity="{1 if i == zone else 0.32}"/>')
 
-    def needle(z, dashed):
-        a = 180 - (z + 0.5) * 45
+    def needle(z, dashed, frac=0.5):
+        a = 180 - (z + frac) * 45
         x, y = pt(a, r - 6)
         style = ' stroke-dasharray="5 5" opacity="0.75"' if dashed else ""
         return f'<line x1="{cx}" y1="{cy}" x2="{x:.1f}" y2="{y:.1f}" stroke="currentColor" stroke-width="4" stroke-linecap="round"{style}/>'
 
     if unverified is not None:
         parts.append(needle(unverified, True))
-    parts.append(needle(zone, False))
+    parts.append(needle(zone, False, min(0.95, max(0.05, within))))
     parts.append(f'<circle cx="{cx}" cy="{cy}" r="7" fill="currentColor"/>')
     return (f'<svg class="cs-pqc-gauge" viewBox="0 0 220 124" role="img" aria-label="{esc(label)}">'
             + "".join(parts) + "</svg>")
@@ -96,10 +98,10 @@ def meters(data, brief=False, prefix=""):
     for m in data["meters"]:
         if brief and m["id"] in ("mceliece", "sike"):
             continue
-        z = zones[m["zone"]]
+        z = m.get("label") or zones[m["zone"]]
         label = f"{m['name']}: {z}"
         out.append(f'<div class="cs-pqc-meter" id="meter-{esc(m["id"])}">')
-        out.append(gauge(m["zone"], m.get("unverified"), label))
+        out.append(gauge(m["zone"], m.get("unverified"), label, m.get("needle", 0.5)))
         out.append(f'<p class="cs-pqc-zone" style="color:{ZONE_COLOURS[m["zone"]]}">{esc(z)}</p>')
         out.append(f'<p class="cs-pqc-meter-name"><strong>{esc(m["name"])}</strong><br><span>{esc(m["detail"])}</span></p>')
         if not brief:

@@ -16,7 +16,7 @@ Each meter places a family of algorithms on one fixed scale. The needle is Café
 | **WEAKENED** | Published results reduce the security margin enough that authorities advise against new use, or move to larger parameters. |
 | **PRACTICAL BREAK** | Broken with equipment that exists. |
 
-A dashed needle marks a reading that is unverified: reported or inferred, but not confirmed by a public source.
+A dashed needle marks a reading that is unverified: reported or inferred, but not confirmed by a public source. Where the evidence sits near the edge of a zone, the needle does too.
 
 ## The meters
 

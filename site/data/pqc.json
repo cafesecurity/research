@@ -1,5 +1,5 @@
 {
-  "_about": "Single source for the dated facts on the /pqc/ pages: threat meters, deadlines, key figures and the change log. scripts/pqc_site.py renders it into the pages at build time and writes assets/javascripts/pqc-data.js for the plan builder. Edit this file, not the generated output. Review monthly.",
+  "_about": "Meters: zone is 0 to 3; the optional needle (0 to 1, default 0.5) places the needle within its zone and label overrides the zone name shown. Single source for the dated facts on the /pqc/ pages: threat meters, deadlines, key figures and the change log. scripts/pqc_site.py renders it into the pages at build time and writes assets/javascripts/pqc-data.js for the plan builder. Edit this file, not the generated output. Review monthly.",
   "reviewed": "2026-12-03",
   "zones": ["NO ATTACK", "ON PAPER", "WEAKENED", "PRACTICAL BREAK"],
   "meters": [
@@ -54,8 +54,10 @@
       "name": "Classic McEliece",
       "detail": "code-based key exchange",
       "zone": 1,
+      "needle": 0.9,
+      "label": "ON PAPER, close to WEAKENED",
       "reviewed": "2026-12-03",
-      "summary": "Germany's BSI said on 1 October 2026 that it should no longer be used for new developments, 55 days after the first paper against it, while stating that the results do not allow a practical attack.",
+      "summary": "Germany's BSI said on 1 October 2026 that it should no longer be used for new developments, 55 days after the first paper against it, while stating that the results do not allow a practical attack. We place it high in ON PAPER, a touch below WEAKENED: an authority advises against new use, and the same authority says no practical attack exists.",
       "sources": ["bsi-tr-02102", "eprint-2026-1630"]
     },
     {
