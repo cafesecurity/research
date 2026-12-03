@@ -60,6 +60,9 @@ extra_javascript:
   - assets/javascripts/claims.js
   - assets/javascripts/readiness.js
   - assets/javascripts/glossary.js
+  - assets/javascripts/pqc-data.js
+  - assets/javascripts/pqc-plan.js
+  - assets/javascripts/pqc-demos.js
 
 plugins:
   - search
@@ -139,6 +142,14 @@ nav:
           - For security leads: mcp/reference/for-security-leads.md
           - Sources: mcp/reference/sources.md
           - Changelog: mcp/changelog.md
+  - Post-quantum:
+      - pqc/index.md
+      - Build your plan: pqc/plan.md
+      - Cheat sheets: pqc/cheatsheets.md
+      - For your board: pqc/board.md
+      - How it works: pqc/how-it-works.md
+      - Where things stand: pqc/status.md
+      - Sources: pqc/sources.md
   - Glossary: glossary/index.md
   - About:
       - about/index.md

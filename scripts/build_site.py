@@ -32,6 +32,8 @@ import sys
 
 import yaml
 
+import pqc_site
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "_site_src")
 SITE = os.path.join(ROOT, "site")
@@ -624,8 +626,15 @@ def main():
             text = personalise(open(src, encoding="utf-8").read(), f"site/pages/{rel}")
             for k, d in guide_dates.items():
                 text = text.replace("{{" + f"{k.upper()}_GUIDE_DATE" + "}}", f"as of {d}" if d else "")
+            if rel.startswith("pqc/") and name.endswith(".md"):
+                text, problems = pqc_site.expand(text, rel)
+                for msg in problems:
+                    fail(msg)
             write(rel, convert_markdown(text, f"site/pages/{rel}", rel, None) if name.endswith(".md") else text)
     shutil.copytree(os.path.join(SITE, "assets"), os.path.join(OUT, "assets"))
+    # Dated facts for the post-quantum pages, as a script for the plan builder.
+    for msg in pqc_site.write_data(OUT):
+        fail(msg)
 
     # Repository pages.
     for src_rel, dst_rel in pages.items():

@@ -1,0 +1,350 @@
+{
+  "_about": "Sources for the /pqc/ pages and the companion video. 'how' says how we know: primary (read in the original), secondary (a report of it), textbook, or reasoning (ours). A url is given only where we hold the address; otherwise search by title.",
+  "groups": [
+    {
+      "title": "This week's notices (30 November to 2 December 2026)",
+      "items": [
+        {
+          "id": "anthropic-lattice",
+          "cite": "Anthropic, four papers describing a quantum attack on lattice problems found by an AI model, 30 November 2026.",
+          "how": "primary"
+        },
+        {
+          "id": "ncsc-cto",
+          "cite": "UK National Cyber Security Centre, statement on recent post-quantum cryptography research (Chief Technology Officer), 1 December 2026.",
+          "url": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research",
+          "how": "primary"
+        },
+        {
+          "id": "ncsc-statement",
+          "cite": "UK National Cyber Security Centre, statement of 2 December 2026: a measured approach for most users and systems; highest-priority migrations by 2031.",
+          "how": "primary"
+        },
+        {
+          "id": "nsa-press",
+          "cite": "US National Security Agency, press release, 2 December 2026: national security system owners, operators and vendors to accelerate the move to post-quantum cryptography immediately.",
+          "how": "primary"
+        },
+        {
+          "id": "nsa-advisory",
+          "cite": "US National Security Agency, Cybersecurity Advisory PP-26-4956, Immediate Actions to Push Toward Post-Quantum, version 1.0, December 2026.",
+          "url": "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+          "how": "primary"
+        },
+        {
+          "id": "us-joint",
+          "cite": "Office of the National Cyber Director, NSA and CISA, joint statement, 2 December 2026: recent advances 'do not present an immediate and widespread threat to that cryptography'.",
+          "how": "primary"
+        },
+        {
+          "id": "industry-joint",
+          "cite": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle, joint statement on post-quantum cryptography, 2 December 2026.",
+          "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+          "how": "primary"
+        },
+        {
+          "id": "valsorda-nsa",
+          "cite": "Filippo Valsorda, reading of the NSA's wording, 2 December 2026. His stated inference, not a confirmed fact.",
+          "how": "primary"
+        }
+      ]
+    },
+    {
+      "title": "Deadlines and official guidance",
+      "items": [
+        {
+          "id": "cnsa-faq",
+          "cite": "US National Security Agency, Commercial National Security Algorithm Suite 2.0 FAQ, version 2.2, October 2026.",
+          "how": "primary"
+        },
+        {
+          "id": "nist-ir-8547",
+          "cite": "NIST IR 8547, Transition to Post-Quantum Cryptography Standards, October 2026.",
+          "url": "https://doi.org/10.6028/NIST.IR.8547",
+          "how": "primary"
+        },
+        {
+          "id": "eu-roadmap",
+          "cite": "NIS Cooperation Group, A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography, Part 1, version 1.1, 11 June 2025.",
+          "how": "primary"
+        },
+        {
+          "id": "ncsc-timelines",
+          "cite": "UK National Cyber Security Centre, Timelines for migration to post-quantum cryptography.",
+          "how": "primary"
+        },
+        {
+          "id": "asd-planning",
+          "cite": "Australian Signals Directorate, planning for post-quantum cryptography: 'ASD recommends ceasing the use of traditional asymmetric cryptography by the end of 2030'.",
+          "how": "primary"
+        },
+        {
+          "id": "asd-vendors",
+          "cite": "Australian Signals Directorate with CISA and the NSA, Post-quantum questions to ask your vendors.",
+          "url": "https://www.cyber.gov.au/business-government/secure-design/quantum/post-quantum-questions-to-ask-your-vendors",
+          "how": "primary"
+        },
+        {
+          "id": "reuters-anssi",
+          "cite": "Reuters, report of remarks by ANSSI's chief of staff at France Quantum, 16 June 2026.",
+          "how": "secondary"
+        },
+        {
+          "id": "bsi-tr-02102",
+          "cite": "German Federal Office for Information Security (BSI), TR-02102 page: note of 29 September 2026 on Classic McEliece, announced 1 October 2026; post-quantum schemes in combination with classical ones where possible.",
+          "how": "primary"
+        },
+        {
+          "id": "anssi-hybrid",
+          "cite": "ANSSI, position paper on post-quantum cryptography, 2023: hybrid solutions encouraged.",
+          "how": "primary"
+        },
+        {
+          "id": "mas-consultation",
+          "cite": "Monetary Authority of Singapore, consultation on a circular on quantum-safe migration, 6 to 23 November 2026.",
+          "how": "primary, dates not yet read"
+        },
+        {
+          "id": "omb-cost",
+          "cite": "US Office of Management and Budget, Report on Post-Quantum Cryptography, July 2024: about $7.1 billion for civilian systems, 2025 to 2035, a rough order of magnitude.",
+          "how": "primary"
+        }
+      ]
+    },
+    {
+      "title": "Standards",
+      "items": [
+        {
+          "id": "fips-203",
+          "cite": "NIST FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM), August 2024.",
+          "url": "https://doi.org/10.6028/NIST.FIPS.203",
+          "how": "primary"
+        },
+        {
+          "id": "fips-204",
+          "cite": "NIST FIPS 204, Module-Lattice-Based Digital Signature Standard (ML-DSA), August 2024.",
+          "url": "https://doi.org/10.6028/NIST.FIPS.204",
+          "how": "primary"
+        },
+        {
+          "id": "fips-205",
+          "cite": "NIST FIPS 205, Stateless Hash-Based Digital Signature Standard (SLH-DSA), August 2024.",
+          "url": "https://doi.org/10.6028/NIST.FIPS.205",
+          "how": "primary"
+        },
+        {
+          "id": "nist-hqc",
+          "cite": "NIST, selection of HQC as a backup to ML-KEM, March 2025.",
+          "how": "primary"
+        },
+        {
+          "id": "rfc-8446",
+          "cite": "RFC 8446, The Transport Layer Security (TLS) Protocol Version 1.3.",
+          "url": "https://www.rfc-editor.org/rfc/rfc8446",
+          "how": "primary"
+        },
+        {
+          "id": "cloudflare-defaults",
+          "cite": "Cloudflare developer documentation: X25519MLKEM768 on by default in Chrome 131+, Edge 131+, Firefox 132+ (desktop) and Safari 26+.",
+          "how": "primary"
+        },
+        {
+          "id": "chromium-clienthello",
+          "cite": "David Adrian, Chromium blink-dev list, 8 September 2023: the post-quantum key share makes the first message larger than one packet.",
+          "how": "primary"
+        },
+        {
+          "id": "nginx-pqc",
+          "cite": "NGINX documentation and blog on post-quantum key exchange with OpenSSL 3.5.",
+          "how": "primary"
+        },
+        {
+          "id": "kyber-spec",
+          "cite": "Core-SVP hardness estimates for Kyber (the basis of ML-KEM): 118, 183 and 256 bits against classical attacks and 107, 166 and 232 against quantum ones, from NIST's status report on the third round of its process; see also the Kyber round 3 specification.",
+          "how": "secondary: the figures as quoted in NIST correspondence about its report's table",
+          "url": "https://www.pq-crystals.org/kyber/data/kyber-specification-round3-20210131.pdf"
+        }
+      ]
+    },
+    {
+      "title": "How close is the machine",
+      "items": [
+        {
+          "id": "google-rsa-2025",
+          "cite": "Google Quantum AI, 23 May 2025: RSA-2048 in under a week with about one million noisy qubits, down from about 20 million in 2019 (Gidney, arXiv 2505.15917).",
+          "url": "https://arxiv.org/abs/2505.15917",
+          "how": "primary"
+        },
+        {
+          "id": "arxiv-2602-11457",
+          "cite": "arXiv 2602.11457, February 2026: fewer than 100,000 physical qubits with LDPC codes. Scott Aaronson calls it plausible but unverified.",
+          "url": "https://arxiv.org/abs/2602.11457",
+          "how": "primary"
+        },
+        {
+          "id": "google-ecc-2026",
+          "cite": "Google Research, 31 March 2026: a 256-bit elliptic curve with under 1,200 logical qubits, under 500,000 physical qubits.",
+          "how": "primary"
+        },
+        {
+          "id": "quera-nature",
+          "cite": "A fault-tolerant neutral-atom architecture for universal quantum computation, Nature 649. The figure of 96 logical qubits is from QuEra's press release.",
+          "url": "https://doi.org/10.1038/s41586-025-09848-5",
+          "how": "primary and press release"
+        },
+        {
+          "id": "gutmann",
+          "cite": "Peter Gutmann and Stephan Neuhaus, Replication of Quantum Factorisation Records with an 8-bit Home Computer, an Abacus, and a Dog, ePrint 2025/1237.",
+          "url": "https://eprint.iacr.org/2025/1237",
+          "how": "primary"
+        },
+        {
+          "id": "green",
+          "cite": "Matthew Green, quoted in The Register, 9 April 2026.",
+          "how": "secondary"
+        },
+        {
+          "id": "schneier",
+          "cite": "Bruce Schneier, Schneier on Security, 10 August 2026.",
+          "how": "primary"
+        },
+        {
+          "id": "valsorda-timeline",
+          "cite": "Filippo Valsorda, 6 April 2026, on the timeline for a cryptographically relevant quantum computer.",
+          "url": "https://words.filippo.io/crqc-timeline/",
+          "how": "primary"
+        },
+        {
+          "id": "aaronson",
+          "cite": "Scott Aaronson, Shtetl-Optimized, 15 February and 29 April 2026.",
+          "how": "primary"
+        }
+      ]
+    },
+    {
+      "title": "Artificial intelligence and cryptography",
+      "items": [
+        {
+          "id": "eprint-2026-2266",
+          "cite": "Markku-Juhani O. Saarinen, ePrint 2026/2266, 29 September 2026: 191 findings on 89 of China's 119 candidate algorithms within seven days.",
+          "url": "https://eprint.iacr.org/2026/2266",
+          "how": "primary"
+        },
+        {
+          "id": "eprint-2026-1630",
+          "cite": "ePrint 2026/1630, 7 August 2026: the first paper against Classic McEliece cited by the BSI.",
+          "url": "https://eprint.iacr.org/2026/1630",
+          "how": "primary, read through the BSI's note"
+        },
+        {
+          "id": "cso-online",
+          "cite": "John Leyden, Do AI's mathematical advances put PKI under threat?, CSO Online, 20 November 2026 (Saarinen and Woodward).",
+          "how": "secondary"
+        },
+        {
+          "id": "alphaqubit-2",
+          "cite": "AlphaQubit 2, arXiv 2512.07737: real-time decoding of quantum errors.",
+          "url": "https://arxiv.org/abs/2512.07737",
+          "how": "primary"
+        },
+        {
+          "id": "arxiv-2606-07341",
+          "cite": "arXiv 2606.07341: language models rewriting 800 Python fragments to post-quantum cryptography; the best reached 92.5% functional correctness.",
+          "url": "https://arxiv.org/abs/2606.07341",
+          "how": "primary"
+        },
+        {
+          "id": "bernstein",
+          "cite": "Daniel J. Bernstein, blog.cr.yp.to, 2 January 2024 and 4 October 2025: deploy post-quantum encryption on top of elliptic curves.",
+          "url": "https://blog.cr.yp.to/",
+          "how": "primary"
+        }
+      ]
+    },
+    {
+      "title": "Case studies",
+      "items": [
+        {
+          "id": "bis-leap",
+          "cite": "Bank for International Settlements, Project Leap phase 2, 11 December 2025: post-quantum signatures in a test environment of the Eurosystem's settlement system.",
+          "url": "https://www.bis.org/publ/othp107.htm",
+          "how": "primary"
+        },
+        {
+          "id": "europol",
+          "cite": "Europol Quantum Safe Financial Forum, Prioritising Post-Quantum Cryptography Migration Activities in Financial Services, 2026.",
+          "url": "https://www.europol.europa.eu/cms/sites/default/files/documents/Post-quantum-cryptography-report.pdf",
+          "how": "primary"
+        },
+        {
+          "id": "lgt",
+          "cite": "Christian Pfister of LGT, speaking at a DigiCert event, reported by SiliconANGLE, 17 September and 26 October 2026.",
+          "url": "https://siliconangle.com/2026/09/17/lgt-grounds-post-quantum-migration-live-banking-pilot-digicertworldquantumreadinessday/",
+          "how": "secondary, from a vendor-hosted event"
+        },
+        {
+          "id": "cloudflare-radar",
+          "cite": "Cloudflare Radar, share of human HTTPS requests using post-quantum key exchange (about 71% in October 2026).",
+          "how": "secondary reports of Radar's figure"
+        },
+        {
+          "id": "castryck-decru",
+          "cite": "Wouter Castryck and Thomas Decru, An efficient key recovery attack on SIDH, ePrint 2022/975.",
+          "url": "https://eprint.iacr.org/2022/975",
+          "how": "primary"
+        }
+      ]
+    },
+    {
+      "title": "The mathematics and physics",
+      "items": [
+        {
+          "id": "shor",
+          "cite": "Peter Shor, Algorithms for quantum computation: discrete logarithms and factoring, FOCS 1994.",
+          "how": "textbook"
+        },
+        {
+          "id": "grover",
+          "cite": "Lov Grover, A fast quantum mechanical algorithm for database search, STOC 1996.",
+          "how": "textbook"
+        },
+        {
+          "id": "zalka",
+          "cite": "Christof Zalka, Grover's quantum searching algorithm is optimal, 1999.",
+          "how": "textbook"
+        },
+        {
+          "id": "regev",
+          "cite": "Oded Regev, On lattices, learning with errors, random linear codes, and cryptography, STOC 2005.",
+          "how": "textbook"
+        },
+        {
+          "id": "babai",
+          "cite": "László Babai, On Lovász' lattice reduction and the nearest lattice point problem, 1986.",
+          "how": "textbook"
+        },
+        {
+          "id": "lamport",
+          "cite": "Leslie Lamport, Constructing digital signatures from a one way function, 1979.",
+          "how": "textbook"
+        },
+        {
+          "id": "mosca",
+          "cite": "Michele Mosca, Cybersecurity in an era with quantum computers: will we be ready?, ePrint 2015/1075.",
+          "url": "https://eprint.iacr.org/2015/1075",
+          "how": "primary"
+        },
+        {
+          "id": "nielsen-chuang",
+          "cite": "Michael Nielsen and Isaac Chuang, Quantum Computation and Quantum Information.",
+          "how": "textbook"
+        },
+        {
+          "id": "lattice-sieving",
+          "cite": "Becker, Ducas, Gama and Laarhoven (2016) for classical lattice sieving and Laarhoven (2015) for its quantum speed-up: exponents of about 0.292 and 0.265 per dimension.",
+          "how": "textbook"
+        }
+      ]
+    }
+  ]
+}

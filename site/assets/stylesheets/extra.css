@@ -261,7 +261,8 @@
 .pl-remove { background: none; border: 0; color: var(--cs-red); font-size: .7rem; cursor: pointer; margin: .4rem 0 0 9.6rem; padding: 0; }
 #planner-print { display: none; }
 @media print {
-  body > :not(#planner-print) { display: none !important; }
+  /* Only when the planner has built its print report; otherwise every page on the site printed blank. */
+  body:has(> #planner-print) > :not(#planner-print) { display: none !important; }
   #planner-print { display: block; font: 10pt/1.4 "IBM Plex Sans", sans-serif; color: #000; }
   #planner-print h1 { font-size: 16pt; margin: 0 0 4pt; }
   #planner-print h2 { font-size: 12pt; margin: 12pt 0 4pt; break-after: avoid; }
@@ -336,3 +337,128 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
    Below 76.25em the primary sidebar is the menu drawer, so it is left alone there. */
 @media screen and (min-width: 76.25em) { body:has(#gloss-bar) .md-sidebar--primary { display: none; } }
 @media screen and (min-width: 60em) { body:has(#gloss-bar) .md-sidebar--secondary { order: 0; margin-left: 0; } body:has(#gloss-bar) .md-content { order: 1; } }
+
+/* Post-quantum pages (pqc/): meters, deadlines, plan builder, demos. */
+.cs-pqc-meters { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin: 1rem 0 1.5rem; }
+.cs-pqc-meter { padding: .9rem 1rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: .4rem; }
+.cs-pqc-gauge { display: block; width: 100%; max-width: 13rem; margin: 0 auto; color: var(--md-default-fg-color); }
+.md-typeset .cs-pqc-zone { margin: .2rem 0 .3rem; text-align: center; font-weight: 700; letter-spacing: .06em; font-size: .8rem; }
+.md-typeset .cs-pqc-meter-name { margin: 0 0 .4rem; text-align: center; line-height: 1.4; }
+.md-typeset .cs-pqc-meter-name span { font-size: .75rem; color: var(--md-default-fg-color--light); }
+.md-typeset .cs-pqc-meter-text { font-size: .78rem; margin: .4rem 0; }
+.md-typeset .cs-pqc-meter-foot, .cs-pqc-cite { font-size: .7rem; color: var(--md-default-fg-color--light); }
+.md-typeset .cs-pqc-meter-foot { margin: .3rem 0 0; }
+.md-typeset table.cs-pqc-deadlines { display: table; width: 100%; font-size: .78rem; line-height: 1.5; }
+.md-typeset table.cs-pqc-deadlines th { background: var(--cs-navy); color: #fff; }
+.md-typeset table.cs-pqc-deadlines th, .md-typeset table.cs-pqc-deadlines td { padding: .6rem .75rem; vertical-align: top; }
+.md-typeset table.cs-pqc-deadlines td:nth-child(2) { white-space: nowrap; }
+.md-typeset ul.cs-pqc-sources { list-style: none; margin-left: 0; padding: 0; }
+.md-typeset ul.cs-pqc-sources li { margin: 0 0 .6rem; padding-left: .8rem; border-left: 3px solid var(--md-default-fg-color--lightest); }
+.md-typeset ul.cs-pqc-sources li:target { border-left-color: var(--cs-amber); background: var(--md-code-bg-color); }
+.cs-pqc-how { display: inline-block; margin-left: .3rem; padding: 0 .45rem; border-radius: 1rem; font-size: .68rem; background: var(--md-code-bg-color); color: var(--md-default-fg-color--light); }
+.md-typeset .cs-pqc-talk { margin: 1.5rem 0; padding: .8rem 1rem; border-left: .25rem solid var(--cs-teal); background: var(--md-code-bg-color); border-radius: .25rem; }
+
+.cs-pqc-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1rem; margin: 1rem 0; }
+.cs-pqc-group { margin: 0; padding: .8rem 1rem 1rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: .4rem; min-width: 0; }
+.cs-pqc-group legend { font-weight: 600; padding: 0 .4rem; }
+.md-typeset .cs-pqc-hint { font-size: .75rem; color: var(--md-default-fg-color--light); margin: .1rem 0 .6rem; }
+.cs-pqc-check { display: flex; gap: .55rem; align-items: flex-start; margin: .45rem 0; cursor: pointer; line-height: 1.4; }
+.cs-pqc-check input { margin-top: .25rem; flex: none; width: 1rem; height: 1rem; accent-color: var(--cs-teal); }
+.cs-pqc-check strong { font-weight: 500; }
+.cs-pqc-check small { display: block; font-size: .72rem; color: var(--md-default-fg-color--light); }
+.cs-pqc-field { display: block; margin: .5rem 0; }
+.cs-pqc-field span { display: block; font-size: .72rem; font-weight: 600; color: var(--md-default-fg-color--light); margin-bottom: .2rem; }
+.cs-pqc-field input, .cs-pqc-select select {
+  width: 100%; box-sizing: border-box; font: inherit; font-size: .8rem; padding: .35rem .5rem; color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color); border: 1px solid var(--md-default-fg-color--lighter); border-radius: .25rem; }
+.cs-pqc-tools { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: 1rem 0; }
+.cs-pqc-tools .md-button, .cs-pqc-demo .md-button { font-size: .75rem; padding: .4em 1em; }
+.md-typeset .cs-pqc-status { margin: 0 0 0 .4rem; font-size: .75rem; color: var(--cs-teal); }
+.cs-pqc-out { padding: 1.2rem 1.4rem; border: 2px solid var(--cs-navy); border-radius: .5rem; }
+[data-md-color-scheme="slate"] .cs-pqc-out { border-color: var(--cs-teal); }
+.md-typeset .cs-pqc-plan-title { margin: 0 0 .2rem; font-size: 1.3rem; }
+.md-typeset .cs-pqc-plan-meta { margin: 0 0 .7rem; font-size: .75rem; color: var(--md-default-fg-color--light); }
+.md-typeset .cs-pqc-one { margin: 0 0 .8rem; padding: .5rem .8rem; border-left: .25rem solid var(--cs-amber); background: var(--md-code-bg-color); }
+.cs-pqc-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .4rem 1.6rem; }
+.md-typeset .cs-pqc-out h3 { margin: .6rem 0 .3rem; font-size: .9rem; }
+.md-typeset .cs-pqc-out p { margin: .3rem 0; }
+.md-typeset .cs-pqc-note { font-size: .8rem; color: var(--md-default-fg-color--light); }
+.md-typeset table.cs-pqc-dates { display: table; width: 100%; font-size: .76rem; line-height: 1.45; border: 0; }
+.md-typeset table.cs-pqc-dates th { text-align: left; white-space: nowrap; padding: .25rem .8rem .25rem 0; vertical-align: top; font-weight: 600; background: none; color: inherit; }
+.md-typeset table.cs-pqc-dates td { padding: .25rem 0; border: 0; }
+.md-typeset ol.cs-pqc-steps { margin: 0; padding-left: 1.6rem; }
+.md-typeset ol.cs-pqc-steps > li { margin: 0 0 .5rem; padding-left: .3rem; }
+.md-typeset ol.cs-pqc-steps > li::marker { font-weight: 700; color: var(--cs-teal); }
+.md-typeset .cs-pqc-step-title { margin: 0; }
+.md-typeset .cs-pqc-step ul { margin: .15rem 0 0; }
+.md-typeset .cs-pqc-step ul li { margin: 0 0 .1rem; font-size: .8rem; }
+.md-typeset .cs-pqc-why { margin: .1rem 0; font-size: .78rem; color: var(--cs-red); }
+.cs-pqc-step.is-off { opacity: .55; }
+.cs-pqc-tag { display: inline-block; margin-left: .5rem; padding: 0 .5rem; border-radius: 1rem; font-size: .66rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: var(--md-code-bg-color); color: var(--md-default-fg-color--light); vertical-align: .08em; }
+.cs-pqc-tag.is-urgent { background: var(--cs-red); color: #fff; }
+.cs-pqc-tag.is-monday { background: var(--cs-amber); color: #fff; }
+.md-typeset .cs-pqc-lower ol { margin: .2rem 0 0; padding-left: 1.2rem; }
+.md-typeset .cs-pqc-lower li { margin: 0 0 .2rem; font-size: .78rem; }
+
+.cs-pqc-demo { margin: 1rem 0 2rem; padding: 1rem 1.2rem; border: 1px solid var(--md-default-fg-color--lightest); border-top: 4px solid var(--cs-teal); border-radius: .4rem; }
+.cs-pqc-svg { display: block; width: 100%; height: auto; color: var(--md-default-fg-color); }
+.cs-pqc-svgtext { fill: currentColor; font-family: var(--md-text-font), sans-serif; font-size: 13px; }
+.cs-pqc-small { font-size: 11px; }
+.cs-pqc-slider { display: grid; grid-template-columns: minmax(12rem, 1.2fr) 2fr 5.5rem; gap: .8rem; align-items: center; margin: .4rem 0; font-size: .8rem; }
+.cs-pqc-slider input { width: 100%; accent-color: var(--cs-teal); }
+.cs-pqc-slider output { font-family: var(--md-code-font), monospace; font-weight: 600; }
+@media (max-width: 45em) { .cs-pqc-slider { grid-template-columns: 1fr 5.5rem; } .cs-pqc-slider span { grid-column: 1 / -1; } }
+.cs-pqc-controls { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: end; margin-bottom: .8rem; }
+.cs-pqc-select span { display: block; font-size: .72rem; font-weight: 600; color: var(--md-default-fg-color--light); margin-bottom: .2rem; }
+.cs-pqc-select select { min-width: 9rem; }
+.md-typeset .cs-pqc-verdict { margin: .5rem 0; padding: .5rem .8rem; border-left: .25rem solid var(--cs-teal); background: var(--md-code-bg-color); font-weight: 600; }
+.md-typeset .cs-pqc-verdict.is-bad { border-left-color: var(--cs-red); }
+.cs-pqc-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+.md-typeset figure.cs-pqc-fig { margin: 0; }
+.cs-pqc-lattice { border: 1px solid var(--md-default-fg-color--lightest); border-radius: .3rem; cursor: crosshair; touch-action: none; }
+.cs-pqc-lattice:focus-visible { outline: 3px solid var(--cs-blue); }
+.md-typeset figure.cs-pqc-fig figcaption { margin: .3rem 0 0; font-size: .78rem; font-style: normal; font-weight: 600; max-width: none; }
+.md-typeset details.cs-pqc-curious { margin-top: .8rem; border: 1px dashed var(--cs-blue); border-radius: .3rem; box-shadow: none; }
+.md-typeset details.cs-pqc-curious > summary { background: none; color: var(--cs-blue); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; font-size: .72rem; }
+.md-typeset details.cs-pqc-curious p { font-size: .8rem; margin: .5rem 0; }
+.cs-pqc-hybrid { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: .6rem 0; }
+.cs-pqc-stack { display: grid; gap: .5rem; }
+.cs-pqc-box { padding: .5rem .8rem; border: 2px solid var(--cs-blue); border-radius: .4rem; min-width: 10rem; }
+.cs-pqc-box strong, .cs-pqc-box span { display: block; }
+.cs-pqc-box span { font-size: .75rem; color: var(--md-default-fg-color--light); }
+.cs-pqc-box.is-broken { border-color: var(--cs-red); border-style: dashed; }
+.cs-pqc-box.is-broken span { color: var(--cs-red); font-weight: 700; }
+.cs-pqc-box.is-safe { border-color: var(--cs-teal); background: var(--cs-teal); color: #fff; }
+.cs-pqc-box.is-safe span { color: #fff; }
+.cs-pqc-box.is-combine { border-color: var(--md-default-fg-color--lighter); min-width: 0; }
+.cs-pqc-arrow { font-size: 1.4rem; color: var(--md-default-fg-color--light); }
+.md-typeset .cs-pqc-table-wide table { font-size: .78rem; }
+
+/* The one-page plan, printed from the builder's own button. */
+@media print {
+  html.cs-pqc-printing .md-header, html.cs-pqc-printing .md-tabs, html.cs-pqc-printing .md-sidebar, html.cs-pqc-printing .md-footer,
+  html.cs-pqc-printing .cs-pqc-noprint, html.cs-pqc-printing .md-content__inner > :not(#pqc-plan) { display: none !important; }
+  html.cs-pqc-printing .md-content__inner { margin: 0; padding: 0; }
+  html.cs-pqc-printing, html.cs-pqc-printing body, html.cs-pqc-printing .md-container, html.cs-pqc-printing .md-main,
+  html.cs-pqc-printing .md-main__inner, html.cs-pqc-printing .md-content { height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }
+  html.cs-pqc-printing .md-content__inner::before, html.cs-pqc-printing .md-top, html.cs-pqc-printing .md-dialog, html.cs-pqc-printing .md-skip { display: none !important; }
+  html.cs-pqc-printing .cs-pqc-out { border: 0; padding: 0; font-size: 7.8pt; line-height: 1.3; }
+  html.cs-pqc-printing .cs-pqc-out p, html.cs-pqc-printing .cs-pqc-out li, html.cs-pqc-printing .cs-pqc-out td,
+  html.cs-pqc-printing .cs-pqc-out th, html.cs-pqc-printing .cs-pqc-out table { font-size: 1em; line-height: 1.3; }
+  html.cs-pqc-printing .cs-pqc-out h2 { font-size: 14pt; margin: 0 0 1pt; }
+  html.cs-pqc-printing .cs-pqc-out h3 { font-size: 9pt; margin: 4pt 0 1pt; }
+  html.cs-pqc-printing .cs-pqc-out p { margin: 1.5pt 0; }
+  html.cs-pqc-printing .cs-pqc-plan-meta { margin-bottom: 4pt; }
+  html.cs-pqc-printing .cs-pqc-one { margin-bottom: 4pt; padding: 3pt 6pt; }
+  html.cs-pqc-printing .cs-pqc-tag { font-size: 6.5pt; }
+  html.cs-pqc-printing ol.cs-pqc-steps > li { margin-bottom: 3pt; }
+  html.cs-pqc-printing .cs-pqc-step ul { margin: 0; }
+  html.cs-pqc-printing .cs-pqc-step ul li, html.cs-pqc-printing .cs-pqc-lower li { margin: 0; }
+  html.cs-pqc-printing table.cs-pqc-dates th, html.cs-pqc-printing table.cs-pqc-dates td { padding: 1pt 6pt 1pt 0; }
+  html.cs-pqc-printing .cs-pqc-step.is-off { display: none; }
+  html.cs-pqc-printing .cs-pqc-cols { grid-template-columns: 1fr 2.6fr; }
+  html.cs-pqc-printing .cs-pqc-lower { grid-template-columns: 1fr 1.4fr 1fr; }
+  html.cs-pqc-printing ol.cs-pqc-steps { columns: 2; column-gap: 18pt; }
+  html.cs-pqc-printing ol.cs-pqc-steps > li { break-inside: avoid; }
+  @page { size: A4; margin: 10mm 11mm; }
+}

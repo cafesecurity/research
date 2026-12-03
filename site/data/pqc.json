@@ -1,0 +1,97 @@
+{
+  "_about": "Single source for the dated facts on the /pqc/ pages: threat meters, deadlines, key figures and the change log. scripts/pqc_site.py renders it into the pages at build time and writes assets/javascripts/pqc-data.js for the plan builder. Edit this file, not the generated output. Review monthly.",
+  "reviewed": "2026-12-03",
+  "zones": ["NO ATTACK", "ON PAPER", "WEAKENED", "PRACTICAL BREAK"],
+  "meters": [
+    {
+      "id": "lattices",
+      "name": "Lattice-based standards",
+      "detail": "ML-KEM (FIPS 203), ML-DSA (FIPS 204)",
+      "zone": 1,
+      "reviewed": "2026-12-03",
+      "summary": "A new quantum attack on lattice problems was published on 30 November 2026, found by an AI model. The UK's NCSC says it would need resources far beyond the capabilities of any realistic future computer and that its advice is unchanged.",
+      "sources": ["anthropic-lattice", "ncsc-cto"]
+    },
+    {
+      "id": "ecc-classical",
+      "name": "Elliptic curves, on classical computers",
+      "detail": "ECDH, ECDSA, X25519, Ed25519",
+      "zone": 0,
+      "unverified": 2,
+      "reviewed": "2026-12-03",
+      "summary": "No public attack. On 2 December 2026 the NSA said AI companies had disclosed discoveries affecting some cryptography in use, without naming an algorithm. One cryptographer reads the wording as a hint about 256-bit curves; the same wording matches NSA policy since 2016. The dashed needle marks that unverified reading.",
+      "sources": ["nsa-press", "valsorda-nsa", "cnsa-faq"]
+    },
+    {
+      "id": "pk-quantum",
+      "name": "RSA, Diffie-Hellman and elliptic curves, against a quantum computer",
+      "detail": "Shor's algorithm",
+      "zone": 1,
+      "reviewed": "2026-12-03",
+      "summary": "The attack has been known since 1994 and needs a machine nobody has built. Estimates for RSA-2048 have fallen from about 20 million physical qubits (2019) to about one million (2025); the largest error-corrected machines reported have fewer than 100 logical qubits.",
+      "sources": ["shor", "google-rsa-2025", "google-ecc-2026", "quera-nature"]
+    },
+    {
+      "id": "symmetric",
+      "name": "Symmetric encryption and hash functions",
+      "detail": "AES, SHA-2, SHA-3",
+      "zone": 0,
+      "reviewed": "2026-12-03",
+      "summary": "Grover's algorithm gives a square-root speed-up to key search, which parallelises poorly. NIST does not expect to move away from its symmetric standards during this migration. Some rules require AES-256 regardless, including the NSA's for national security systems.",
+      "sources": ["grover", "zalka", "nist-ir-8547", "cnsa-faq"]
+    },
+    {
+      "id": "hash-sigs",
+      "name": "Hash-based signatures",
+      "detail": "SLH-DSA (FIPS 205), LMS, XMSS",
+      "zone": 0,
+      "reviewed": "2026-12-03",
+      "summary": "Security rests only on the hash function. No attack beyond the generic ones.",
+      "sources": ["fips-205"]
+    },
+    {
+      "id": "mceliece",
+      "name": "Classic McEliece",
+      "detail": "code-based key exchange",
+      "zone": 1,
+      "reviewed": "2026-12-03",
+      "summary": "Germany's BSI said on 1 October 2026 that it should no longer be used for new developments, 55 days after the first paper against it, while stating that the results do not allow a practical attack.",
+      "sources": ["bsi-tr-02102", "eprint-2026-1630"]
+    },
+    {
+      "id": "sike",
+      "name": "SIKE",
+      "detail": "isogeny-based key exchange (withdrawn)",
+      "zone": 3,
+      "reviewed": "2026-12-03",
+      "summary": "Shown for scale. It had reached the fourth round of NIST's process when it was broken in July 2022, in about an hour on a single core of a classical computer.",
+      "sources": ["castryck-decru"]
+    }
+  ],
+  "deadlines": [
+    {"id": "us-nss", "who": "United States: national security systems", "date": "1 January 2027", "sort": "2027-01-01", "what": "Post-quantum algorithms required in all new acquisitions (CNSA 2.0). Applies to national security systems and their suppliers only.", "kind": "requirement", "sources": ["cnsa-faq"]},
+    {"id": "us-fed", "who": "United States: federal systems", "date": "End of 2030 and end of 2031", "sort": "2030-12-31", "what": "Key exchange on the most important systems by 31 December 2030, signatures by 31 December 2031 (dates restated in the NSA's CNSA 2.0 FAQ).", "kind": "requirement", "sources": ["cnsa-faq"]},
+    {"id": "nist", "who": "United States: NIST standards", "date": "After 2030, after 2035", "sort": "2030-12-31", "what": "RSA, Diffie-Hellman and elliptic curve algorithms deprecated after 2030 and disallowed after 2035.", "kind": "standard", "sources": ["nist-ir-8547"]},
+    {"id": "eu", "who": "European Union", "date": "End of 2026, 2030 and 2035", "sort": "2026-12-31", "what": "Member states to have started by 31 December 2026; high-risk use cases migrated by 31 December 2030; medium-risk by 31 December 2035. Recommendations to member states in the coordinated roadmap.", "kind": "recommendation", "sources": ["eu-roadmap"]},
+    {"id": "uk", "who": "United Kingdom", "date": "2028, 2031 and 2035", "sort": "2028-12-31", "what": "Discovery and a plan by 2028; highest-priority migrations by 2031; migration complete by 2035 (NCSC timelines).", "kind": "guidance", "sources": ["ncsc-timelines", "ncsc-statement"]},
+    {"id": "au", "who": "Australia", "date": "End of 2030", "sort": "2030-12-31", "what": "ASD recommends ceasing the use of traditional asymmetric cryptography altogether. The strictest target of those listed.", "kind": "guidance", "sources": ["asd-planning"]},
+    {"id": "fr", "who": "France", "date": "From 2027", "sort": "2027-01-01", "what": "ANSSI has said it will stop certifying security products that lack post-quantum protection. Reported by Reuters from a conference remark in June 2026; there is no ANSSI notice yet.", "kind": "reported", "sources": ["reuters-anssi"]},
+    {"id": "sg", "who": "Singapore: financial institutions", "date": "To be set", "sort": "2027-12-31", "what": "MAS consulted in November 2026 on a circular setting supervisory expectations with indicative milestones. We have not yet read the dates.", "kind": "consultation", "sources": ["mas-consultation"]}
+  ],
+  "figures": {
+    "cloudflare_share": {"value": "about 7 in 10", "as_of": "October 2026", "note": "Share of human HTTPS requests to Cloudflare using post-quantum key exchange (Cloudflare Radar, seen through secondary reports).", "sources": ["cloudflare-radar"]},
+    "rsa_estimates": [
+      {"year": 2019, "qubits": 20000000, "label": "about 20 million", "sources": ["google-rsa-2025"]},
+      {"year": 2025, "qubits": 1000000, "label": "about 1 million", "sources": ["google-rsa-2025"]},
+      {"year": 2026, "qubits": 100000, "label": "under 100,000, for a design that is harder to build", "sources": ["arxiv-2602-11457"]}
+    ],
+    "logical_qubits": {"value": "fewer than 100", "note": "Largest error-corrected machines reported so far.", "sources": ["quera-nature"]},
+    "standards_in_progress": [
+      {"name": "FN-DSA (FIPS 206)", "status": "Draft; not final when last reviewed."},
+      {"name": "HQC", "status": "Selected by NIST in March 2025 as a backup to ML-KEM; final standard expected in 2027."}
+    ]
+  },
+  "changes": [
+    {"date": "2026-12-03", "text": "First version, published with the video. Meters set after the notices of 30 November to 2 December 2026."}
+  ]
+}
