@@ -168,3 +168,27 @@ test("the data files are consistent", () => {
   for (const d of data.deadlines) assert.ok(reachable.has(d.id), `${d.id} is offered by the plan builder`);
   for (const g of sources.groups) for (const i of g.items) if (i.url) assert.match(i.url, /^https:\/\//);
 });
+
+test("guidance crosswalk: sources known, regimes real, steps 1 to 8, text ends in a full stop", () => {
+  const known = new Set(sources.groups.flatMap((g) => g.items.map((s) => s.id)));
+  const regimes = new Set(plan.REGIMES.map((r) => r.id));
+  assert.ok(data.guidance.length >= 4);
+  for (const g of data.guidance) {
+    assert.ok(known.has(g.source), `${g.id} cites ${g.source}`);
+    for (const r of g.regimes) assert.ok(regimes.has(r), `${g.id} names regime ${r}`);
+    for (const [n, text] of Object.entries(g.steps)) {
+      assert.ok(Number(n) >= 1 && Number(n) <= 8, `${g.id} step ${n}`);
+      assert.match(text, /\.$/);
+    }
+  }
+});
+
+test("plan lists the guidance for the chosen places, or all of it when none is chosen", () => {
+  const slim = { deadlines: data.deadlines, guidance: data.guidance.map((g) => ({ id: g.id, name: g.name, regimes: g.regimes, steps: Object.keys(g.steps).map(Number).sort((a, b) => a - b) })) };
+  assert.deepEqual(plan.buildPlan({ regimes: ["uk"], roles: ["run"] }, slim).follows.map((g) => g.id), ["ncsc"]);
+  assert.deepEqual(plan.buildPlan({ regimes: ["us-fed", "au"], roles: ["run"] }, slim).follows.map((g) => g.id), ["nsa", "asd"]);
+  assert.equal(plan.buildPlan({ regimes: [], roles: ["rent"] }, slim).follows.length, data.guidance.length);
+  assert.equal(plan.buildPlan({ regimes: ["sg"], roles: ["run"] }, slim).follows.length, data.guidance.length);
+  assert.match(plan.toMarkdown(plan.buildPlan({ regimes: ["uk"], roles: ["run"] }, slim), "3 December 2026"), /NCSC timelines \(steps 1, 3 to 8\)/);
+  assert.equal(plan.stepList([1, 2, 4, 5, 6, 8]), "1, 2, 4 to 6, 8");
+});

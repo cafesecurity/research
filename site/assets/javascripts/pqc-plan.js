@@ -107,6 +107,20 @@
     return p;
   }
 
+  // [1,3,4,5] -> "1, 3 to 5"
+  function stepList(ns) {
+    var out = [], i = 0;
+    while (i < ns.length) {
+      var j = i; while (j + 1 < ns.length && ns[j + 1] === ns[j] + 1) j++;
+      out.push(j - i >= 2 ? ns[i] + " to " + ns[j] : ns.slice(i, j + 1).join(", "));
+      i = j + 1;
+    }
+    return out.join(", ");
+  }
+  function followsText(plan) {
+    return plan.follows.map(function (g) { return g.name + " (steps " + stepList(g.steps) + ")"; }).join("; ") + ".";
+  }
+
   // ---------- the plan ----------
   function buildPlan(rawProfile, data) {
     var p = cleanProfile(rawProfile);
@@ -128,6 +142,13 @@
     if (want.indexOf("nist") === -1) want.push("nist");     // the backstop for everyone who buys products
     var dates = want.map(function (id) { return byId[id]; }).filter(Boolean)
       .sort(function (a, b) { return a.sort < b.sort ? -1 : a.sort > b.sort ? 1 : 0; });
+
+    // which official guidance the plan lines up with
+    var guidance = ((data && data.guidance) || []);
+    var chosen = guidance.filter(function (g) { return g.regimes.some(function (r) { return p.regimes.indexOf(r) !== -1; }); });
+    var follows = (chosen.length ? chosen : guidance).map(function (g) { 
+      var ns = Array.isArray(g.steps) ? g.steps.slice() : Object.keys(g.steps).map(Number);   // built data file, or pqc.json as it is
+      return { id: g.id, name: g.name, steps: ns.sort(function (a, b) { return a - b; }) }; });
 
     // steps
     var needed = {};
@@ -159,7 +180,7 @@
     if (roles.length === 1 && roles[0] === "rent") notes.push("For rented services the rest of the plan arrives in your providers' updates. Use step 6 to confirm that it does.");
     if (!p.roles.length) notes.push("No role chosen, so this is the full plan for systems you run or build yourself.");
 
-    return { profile: p, roles: roles, making: making, dates: dates, steps: steps, notes: notes, brief: brief,
+    return { profile: p, roles: roles, making: making, dates: dates, steps: steps, follows: follows, notes: notes, brief: brief,
              monday: steps.filter(function (s) { return s.monday; }).map(function (s) { return s.n; }),
              vendorQuestions: needed[6] ? VENDOR_QUESTIONS.slice() : [], fiveNumbers: FIVE_NUMBERS.slice(), oneSentence: ONE_SENTENCE };
   }
@@ -183,6 +204,7 @@
     out.push("");
     if (plan.monday.length) { out.push("**Start on Monday:** steps " + plan.monday.join(", ") + "."); out.push(""); }
     plan.notes.forEach(function (n) { out.push("> " + n); out.push(""); });
+    if (plan.follows.length) { out.push("**Guidance this lines up with:** " + followsText(plan) + " The step-by-step mapping is at https://research.cafesecurity.com/pqc/plan/#which-guidance-this-follows"); out.push(""); }
     out.push("## The steps");
     plan.steps.forEach(function (s) {
       if (!s.needed) return;
@@ -221,7 +243,7 @@
     } catch (e) { return null; }
   }
 
-  var api = { buildPlan: buildPlan, toMarkdown: toMarkdown, cleanProfile: cleanProfile, encodeProfile: encodeProfile,
+  var api = { stepList: stepList, buildPlan: buildPlan, toMarkdown: toMarkdown, cleanProfile: cleanProfile, encodeProfile: encodeProfile,
               decodeProfile: decodeProfile, REGIMES: REGIMES, ROLES: ROLES, STEPS: STEPS, CONTENT_VERSION: CONTENT_VERSION };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
   root.CSR_PQC_PLAN = api;
@@ -302,7 +324,8 @@
         ].concat(plan.notes.map(function (n) { return h("p", { class: "cs-pqc-note", text: n }); }))),
         h("div", {}, [h("h3", { text: "Our dates" }), h("table", { class: "cs-pqc-dates" }, [h("tbody", {}, plan.dates.map(function (d) {
           return h("tr", {}, [h("th", { scope: "row", text: d.date }), h("td", {}, [h("strong", { text: d.who + ". " }), d.what])]);
-        }))])])
+        }))]),
+          plan.follows.length ? h("p", { class: "cs-pqc-follows" }, [h("strong", { text: "Guidance this lines up with: " }), followsText(plan)]) : null])
       ]));
       kids.push(h("h3", { text: "The steps" }));
       kids.push(h("ol", { class: "cs-pqc-steps" }, plan.steps.map(function (s) {

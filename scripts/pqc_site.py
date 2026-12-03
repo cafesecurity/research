@@ -151,6 +151,32 @@ def sources_html(sources):
     return "\n".join(out)
 
 
+def crosswalk(data, prefix=""):
+    """The eight steps against the official guidance. An empty cell is rendered as a dash."""
+    gs = data.get("guidance", [])
+    out = ['<div class="cs-pqc-crosswalk-wrap"><table class="cs-pqc-crosswalk">', "<thead><tr><th scope=\"col\">Step</th>"]
+    for g in gs:
+        out.append(f'<th scope="col"><a href="{prefix}sources/#{esc(g["source"])}">{esc(g["name"])}</a></th>')
+    out.append("</tr></thead><tbody>")
+    for n, title in STEP_TITLES:
+        out.append(f'<tr><th scope="row">{n}. {esc(title)}</th>')
+        for g in gs:
+            cell = g["steps"].get(str(n))
+            out.append(f"<td>{esc(cell)}</td>" if cell else '<td class="is-none"><span aria-label="Not addressed directly">&ndash;</span></td>')
+        out.append("</tr>")
+    out.append("</tbody></table></div>")
+    out.append('<ul class="cs-pqc-crosswalk-notes">')
+    for g in gs:
+        out.append(f"<li><strong>{esc(g['full'])}.</strong> {esc(g['note'])}</li>")
+    out.append("</ul>")
+    return "\n".join(out)
+
+
+STEP_TITLES = [(1, "Own it"), (2, "Stop creating new exposure"), (3, "Find where your cryptography is"),
+               (4, "Rank what you've found"), (5, "Take the quick wins"), (6, "Bring your vendors with you"),
+               (7, "Plan the slow part: signatures"), (8, "Make it swappable, and measure")]
+
+
 def expand(text, rel):
     """Replace <!--pqc:NAME--> markers in a page under pqc/. rel is the page's site path."""
     if "<!--pqc:" not in text:
@@ -162,6 +188,7 @@ def expand(text, rel):
         "meters-brief": lambda: meters(data, True, prefix),
         "deadlines": lambda: deadlines(data, prefix),
         "changes": lambda: changes(data),
+        "crosswalk": lambda: crosswalk(data, prefix),
         "figures": lambda: figures(data),
         "reviewed": lambda: long_date(data["reviewed"]),
         "sources": lambda: sources_html(sources),
@@ -181,7 +208,9 @@ def write_data(out_dir):
     """Write the data the plan builder needs as a script the page loads."""
     data, _, _, problems = load()
     slim = {"reviewed": data["reviewed"],
-            "deadlines": [{k: d[k] for k in ("id", "who", "date", "sort", "what", "kind")} for d in data["deadlines"]]}
+            "deadlines": [{k: d[k] for k in ("id", "who", "date", "sort", "what", "kind")} for d in data["deadlines"]],
+            "guidance": [{"id": g["id"], "name": g["name"], "regimes": g["regimes"],
+                          "steps": sorted(int(k) for k in g["steps"])} for g in data.get("guidance", [])]}
     path = os.path.join(out_dir, "assets", "javascripts", "pqc-data.js")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:

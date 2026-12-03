@@ -58,6 +58,14 @@ If the answer has no dates in it, treat that as a red flag. Where a supplier isn
 
 **8. Make it swappable, and measure.** The standards will change again: Germany advised against one algorithm for new systems within months of it becoming an international standard ([source](sources.md#bsi-tr-02102)). So put your cryptography in shared libraries, automate key rotation, and make changing an algorithm a setting and not a project. Then report [five numbers](board.md#five-numbers-every-quarter) to your board every quarter.
 
+### Which guidance this follows
+
+The eight steps are our own arrangement, built from the official guidance, and they don't replace it. If an auditor, a customer or a regulator asks which framework you are following, this table shows where each step sits in the four documents most organisations will be measured against. The builder above lists the ones that match the places you ticked.
+
+<!--pqc:crosswalk-->
+
+A dash means the document doesn't address that step directly, in our reading. The mapping is ours and none of these bodies has endorsed it, so quote the original document, and not this page, when you need to show compliance. For ranking in step 4, Europol's Quantum Safe Financial Forum has published a scoring method ([source](sources.md#europol)). Singapore's financial regulator is not in the table because we have not yet read its dates in the original.
+
 ### If you keep one sentence
 
 Start with what has to stay secret longest, stop creating new exposure, and make changing algorithms a setting.

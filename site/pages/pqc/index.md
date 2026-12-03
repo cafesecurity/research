@@ -9,7 +9,7 @@ hide:
 
 In the first week of December 2026 two governments told organisations to move to post-quantum cryptography, in very different words. The NSA told the people who run America's most sensitive systems to move immediately. Britain's NCSC told most organisations to take a measured approach. Both are right, because they were written for different readers ([sources](sources.md)).
 
-This guide is the companion to our video on the subject (link to follow when the video is published). It holds everything the video promises: the whole plan, the migration table, the questions for vendors, the brief for your board, and every source.
+This guide is the companion to [our video on the subject](https://youtu.be/AueWCHQIm6o). It holds everything the video promises: the whole plan, the migration table, the questions for vendors, the brief for your board, and every source.
 
 !!! tip "If you only have five minutes"
     **Start with what has to stay secret longest, stop creating new exposure, and make changing algorithms a setting.** Then [build your one-page plan](plan.md).
