@@ -269,6 +269,10 @@
  "changes": [
   {
    "date": "2026-12-04",
+   "text": "Read in the original: the Ethereum Foundation's two November posts, the SHRINCS drafts, and Glassnode's November figure. Added what European and Hong Kong supervisors have said."
+  },
+  {
+   "date": "2026-12-04",
    "text": "Added where each chain stands, beyond the signature, and what to do by role. Hardware-wallet section now rests on Ledger's own benchmarks."
   },
   {
@@ -299,7 +303,7 @@
    "family": "evm",
    "accounts": "Gradual, opt-in move through smart accounts, with no cut-off day. The account signature has not been chosen.",
    "consensus": "Validators move from BLS to a hash-based signature (leanXMSS), with proofs to keep them compact. Data commitments move to hash-based ones.",
-   "dates": "The roadmap lists its forks in order without calendar dates. The Foundation says the base layer could be done by 2029, with accounts taking years longer.",
+   "dates": "The roadmap lists its forks in order without calendar dates. The Foundation's internal deadline is 2029, a researcher has proposed December 2028, and a review of the timetable is planned for January 2027. Accounts will take years longer.",
    "standing": "Targets",
    "read": "primary",
    "sources": [
@@ -338,13 +342,14 @@
    "id": "others",
    "name": "Avalanche, Polygon, Zcash, Starknet",
    "family": "evm",
-   "accounts": "Each announced work on 3 December 2026: Polygon has signature checking on a development network; Zcash developers proposed hash-based signatures; Avalanche's working group gave no dates; StarkWare proposed a new base chain for Starknet, subject to a vote.",
+   "accounts": "Each announced work on 3 December 2026: Polygon has signature checking on a development network; Zcash developers proposed hash-based signatures; Avalanche's working group gave no dates; StarkWare proposed a hash-based base chain for Starknet, aiming for early 2027 and subject to a vote.",
    "consensus": "Not yet read.",
    "dates": "See each project.",
    "standing": "Announced",
    "read": "secondary",
    "sources": [
-    "chains-3dec"
+    "chains-3dec",
+    "starknet-l1"
    ]
   }
  ]

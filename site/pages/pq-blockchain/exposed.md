@@ -39,7 +39,7 @@ Glassnode, an analytics firm, counted in May 2026 ([source](sources.md#glassnode
 | of which through reuse and custody habits | 4.12 million | 20.6% |
 | Public key not visible | 13.99 million | 69.8% |
 
-About 1.66 million of the reused coins were on exchanges; the same report gives 1.63 million in another place. Glassnode's update of 10 November put the total at 7.12 million, or 35.4%, which we have read only in press reports ([source](sources.md#glassnode-nov)). BIP 361 says more than 34% had a revealed key on 1 March 2026 ([source](sources.md#bip-361)). The counts differ because the definitions do, so we give the range with its dates.
+About 1.66 million of the reused coins were on exchanges; the same report gives 1.63 million in another place. Glassnode's update of 10 November put the total at 7.12 million, or 35.4%, with reuse accounting for 25.8% of supply ([source](sources.md#glassnode-nov)). BIP 361 says more than 34% had a revealed key on 1 March 2026 ([source](sources.md#bip-361)). The counts differ because the definitions do, so we give the range with its dates.
 
 Two cautions come from Glassnode itself. "Not visible" means only that, and is no promise against every future attack. And the count covers coins at rest, so it says nothing about the minutes after a spend.
 

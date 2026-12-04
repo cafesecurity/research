@@ -39,6 +39,15 @@ Two cautions apply. Encrypted data published to a chain is recorded for good, so
 
 A token inherits the weaknesses of every chain it lives on, and adds its own. A stablecoin concentrates value behind a handful of keys: those that mint, freeze, upgrade the contract, feed it prices and bridge it between chains ([source](sources.md#sok-stablecoins)). The same study points to a gap worth remembering: whoever is able to migrate a component is often not whoever bears the loss if it fails.
 
+## What supervisors have said
+
+Financial supervisors have begun to name the risk, and have not yet set rules for digital assets.
+
+- **Europe's three financial supervisors** warned in September 2026 that quantum computing could undermine the cryptography that secures communications, transactions, databases and blockchains, and that the risks could arrive before any commercial use does ([source](sources.md#esas-2026)).
+- **Hong Kong's banking supervisor** surveyed its banks in 2026 and scored their readiness at 2.3 out of 10. Two thirds had not assessed their exposure, and six in ten had no way to assess a vendor's readiness. It told boards to treat this as an enterprise risk with a named owner ([source](sources.md#hkma-2026)).
+
+Neither document sets requirements for custodians or exchanges. We have found no supervisor that has, and will add any that does.
+
 ## The ordinary systems around a chain
 
 A signature scheme is one of several things between an attacker and the funds. Wallet websites, signing services, staff laptops and cloud accounts are others, and they use the same public-key cryptography as any other business. Our [post-quantum migration guide](../pqc/plan.md) covers them step by step. This table says where to look.

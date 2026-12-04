@@ -85,9 +85,18 @@
     },
     {
      "id": "ef-pqai",
-     "cite": "Ethereum Foundation blog, 'PQAI' series, 23 and 24 November 2026: hash-based cryptography as the priority, and Keccak-256 recommended as its hash function. Read in The Block's report.",
-     "how": "secondary",
-     "url": "https://theblock.co/news/ecosystems/2026-11-24-ethereum-foundation-doubles-protocol-security-team-calls-ai-a-more-urgent-risk-than-quantum-445497"
+     "cite": "Ethereum Foundation blog, Kev Wedderburn: 'PQAI #0: Preparing Ethereum for a post-quantum, post-AI world', 23 November 2026, and 'PQAI #1: One hash to rule them all', 24 November 2026.",
+     "how": "primary",
+     "links": [
+      {
+       "text": "PQAI #0",
+       "url": "https://blog.ethereum.org/2026/11/23/pqai-0"
+      },
+      {
+       "text": "PQAI #1",
+       "url": "https://blog.ethereum.org/2026/11/24/pqai-1"
+      }
+     ]
     },
     {
      "id": "bnb-report",
@@ -106,6 +115,12 @@
      "cite": "Chatzigiannis, Alamati, Chakraborty and Le, 'SoK: Stablecoins in the Quantum Era', arXiv 2610.02435, 1 October 2026. Abstract and extracts read.",
      "how": "primary",
      "url": "https://arxiv.org/abs/2610.02435"
+    },
+    {
+     "id": "starknet-l1",
+     "cite": "StarkWare's proposal of 3 December 2026 for a hash-based base chain under Starknet, targeting early 2027 and subject to a vote of token holders. Read in The Block's report.",
+     "how": "secondary",
+     "url": "https://www.theblock.co/news/ecosystems/2026-12-03-starkware-pitches-quantum-resistant-vault-replace-ethereum-starknets-settlement-layer-449655"
     }
    ]
   },
@@ -120,9 +135,18 @@
     },
     {
      "id": "glassnode-nov",
-     "cite": "Glassnode's update of 10 November 2026 (7.12 million BTC, 35.4% of issued supply). Read in Crypto Briefing's report, not in the original.",
-     "how": "secondary",
-     "url": "https://cryptobriefing.com/bitcoin-public-key-exposure-record-high/"
+     "cite": "Glassnode, post on X, 10 November 2026: 7.12 million BTC (35.4% of supply) with a visible public key; 25.8% of supply through address reuse, of which 11.6% on exchanges. Read as the post's indexed text, with Crypto Briefing's report.",
+     "how": "primary",
+     "links": [
+      {
+       "text": "The post",
+       "url": "https://x.com/glassnode/status/2120148394287280471"
+      },
+      {
+       "text": "Crypto Briefing's report",
+       "url": "https://cryptobriefing.com/bitcoin-public-key-exposure-record-high/"
+      }
+     ]
     },
     {
      "id": "trezor-ready",
@@ -132,9 +156,22 @@
     },
     {
      "id": "shrincs",
-     "cite": "Blockstream Research's SHRINCS, a hash-based signature proposed for Bitcoin, with a compact path that must remember which one-time keys it has used and a larger fallback that need not. Security analysis and draft proposal, November 2026. Read in Bitcoin Magazine's report.",
-     "how": "secondary",
-     "url": "https://bitcoinmagazine.com/news/blockstream-shrincs-security-shrincs"
+     "cite": "SHRINCS, a hash-based signature proposed for Bitcoin by Blockstream Research: the security analysis (Mikhail Kudinov, November 2026) and the draft specification. Both describe themselves as research drafts, not yet peer reviewed. Signature sizes are from Blockstream's own blog, read as a search extract.",
+     "how": "primary",
+     "links": [
+      {
+       "text": "Security analysis",
+       "url": "https://github.com/SHRINCS/Security-Analysis"
+      },
+      {
+       "text": "Draft specification",
+       "url": "https://github.com/SHRINCS/shrincs-bip"
+      },
+      {
+       "text": "Blockstream on sizes",
+       "url": "https://blog.blockstream.com/searching-for-shrincs-parameters"
+      }
+     ]
     },
     {
      "id": "coinbase-oct",
@@ -209,6 +246,23 @@
        "url": "https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki"
       }
      ]
+    }
+   ]
+  },
+  {
+   "title": "Supervisors and regulators",
+   "items": [
+    {
+     "id": "esas-2026",
+     "cite": "European Supervisory Authorities (EBA, EIOPA, ESMA), 'ESAs call for vigilance over external dependencies, cyber threats and private credit risks', 23 September 2026, on the Joint Committee's autumn 2026 risk update (JC 2026 29).",
+     "how": "primary",
+     "url": "https://www.esma.europa.eu/press-news/esma-news/esas-call-vigilance-over-external-dependencies-cyber-threats-and-private"
+    },
+    {
+     "id": "hkma-2026",
+     "cite": "Hong Kong Monetary Authority, 'Quantum Preparedness of Hong Kong's Banking Sector', July 2026. First half of the document read.",
+     "how": "primary",
+     "url": "https://www.hkma.gov.hk/media/eng/doc/key-information/press-release/2026/20260727e3a1.pdf"
     }
    ]
   }
