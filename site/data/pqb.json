@@ -45,7 +45,7 @@
    "needle": 0.8,
    "unverified": 2,
    "reviewed": "2026-12-04",
-   "summary": "Nothing better than the long-known attacks has been published. Since 2 December three cryptographers have inferred from the NSA's wording that a faster attack on 256-bit curves may exist; none has seen one, and the NSA's own earlier guidance offers a plainer reading. The dashed needle shows that unverified claim.",
+   "summary": "Nothing better than the long-known attacks has been published. Since 2 December three cryptographers have said that a faster attack on 256-bit curves exists or may exist: two infer it from the NSA's wording and one states it without giving evidence. None has shown one, and the NSA's own earlier guidance offers a plainer reading. The dashed needle shows that unverified claim.",
    "sources": [
     "valsorda-nsa",
     "drake-3dec",
@@ -267,6 +267,10 @@
   }
  ],
  "changes": [
+  {
+   "date": "2026-12-04",
+   "text": "Justin Drake's post of 3 December read in full. Corrected our account of it: he states that an attack exists and labels only its speed as his guess."
+  },
   {
    "date": "2026-12-04",
    "text": "Read in the original: the Ethereum Foundation's two November posts, the SHRINCS drafts, and Glassnode's November figure. Added what European and Hong Kong supervisors have said."

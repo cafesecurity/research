@@ -6,8 +6,8 @@
    "items": [
     {
      "id": "drake-3dec",
-     "cite": "Justin Drake (Ethereum Foundation researcher), post on X, 3 December 2026: his 'speculative best guess' that an improved classical attack on elliptic curves has been found, and advice for custodians and operators. We could not open the post itself and rely on The Block's report of it.",
-     "how": "secondary",
+     "cite": "Justin Drake (Ethereum Foundation researcher), post on X, 3 December 2026. States that an improved classical attack on elliptic curves has been found, without evidence; labels its guesses about the attack's speed as speculative; advises custodians, bridge operators and developers, and tells holders of under $10 million that no action is needed. Read in full.",
+     "how": "primary",
      "links": [
       {
        "text": "The post",

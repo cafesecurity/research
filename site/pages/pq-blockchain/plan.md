@@ -11,7 +11,7 @@ The reasoning behind every item is the same. An attack needs a public key, so ke
 
 ## A holder with your own wallet { #self }
 
-- **Do nothing in a hurry.** No chain has asked holders to move coins to a new kind of address.
+- **Do nothing in a hurry.** No chain has asked holders to move coins to a new kind of address, and the starkest warning of the week said that holders of under $10 million need take no action and should watch for scams ([source](sources.md#drake-3dec)).
 - **On Bitcoin, use a fresh address for each receipt,** and prefer one whose key stays hidden until you spend. [Check which kind yours is](exposed.md#check-an-address).
 - **Keep your seed phrase offline.** It may become your proof of ownership later. See [wallets and backups](wallets.md).
 - **Keep your wallet software and device up to date,** from the maker's own site.
@@ -32,7 +32,7 @@ The reasoning behind every item is the same. An attack needs a public key, so ke
 
 ## A custodian or exchange { #custodian }
 
-- **Find every balance behind a visible key,** largest first, and move it to a fresh address. This is what "bunker mode" means.
+- **Find every balance behind a visible key,** largest first, and move it to a fresh address. This is what "bunker mode" means: a new address with every spend, so the key is never on view while funds sit behind it. The researcher who gave that advice on 3 December suggested doing it within eight to twelve weeks, carefully and without rushing ([source](sources.md#drake-3dec)).
 - **Stop reusing addresses** for deposits, withdrawals and cold storage.
 - **Treat public keys and extended public keys as sensitive data.**
 - **Work out now how you will sign with each scheme your chains may choose,** including what you do if it does not work with multi-party signing ([why](beyond.md#multi-party-custody)).
@@ -41,7 +41,7 @@ The reasoning behind every item is the same. An attack needs a public key, so ke
 
 ## A bridge, rollup or oracle operator { #operator }
 
-- **Rotate signer and upgrade keys now,** and keep rotating, since each use shows a key.
+- **Rotate signer and upgrade keys now,** and keep rotating, since each use shows a key. The same advice of 3 December named this as the short-term measure for bridges and security councils ([source](sources.md#drake-3dec)).
 - **Add delay and a way to cancel** on large withdrawals and upgrades, so a forged signature is not final at once.
 - **Know which parts of your proof system rest on elliptic curves** ([why](beyond.md#rollups-and-zero-knowledge-proofs)), and publish your plan for them.
 - **Plan for the chain at each end** changing its signatures on a different timetable from yours.
