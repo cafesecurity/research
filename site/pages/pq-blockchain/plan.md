@@ -20,7 +20,7 @@ The reasoning behind every item is the same. An attack needs a public key, so ke
 
 ## A holder with your own wallet { #self }
 
-- **Do nothing in a hurry.** No chain has asked holders to move coins to a new kind of address, and the starkest warning of the week said that holders of under $10 million need take no action and should watch for scams ([source](sources.md#drake-3dec)).
+- **Do nothing in a hurry.** No chain has asked holders to move coins to a new kind of address, and the starkest warning of the week said that holders of under $10 million need take no action and should watch for scams ([source](sources.md#drake-3dec)). Coinbase's head of cryptography put it as a time to work, not to panic ([source](sources.md#lindell-3dec)).
 - **On Bitcoin, use a fresh address for each receipt,** and prefer one whose key stays hidden until you spend. [Check which kind yours is](exposed.md#check-an-address).
 - **Keep your seed phrase offline.** It may become your proof of ownership later. See [wallets and backups](wallets.md).
 - **Keep your wallet software and device up to date,** from the maker's own site.

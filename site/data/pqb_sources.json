@@ -170,6 +170,17 @@
      ]
     },
     {
+     "id": "lindell-3dec",
+     "cite": "Yehuda Lindell (head of cryptography at Coinbase), post on X, 3 December 2026. Reads the announcements' wording as describing classical weaknesses that cannot be run today; guesses, and says he needs more information, that the advice to move to post-quantum means 'if you are moving anyway, move to post-quantum' rather than that all classical cryptography is in danger; urges work to migrate now, without panic. Read in full.",
+     "how": "primary",
+     "links": [
+      {
+       "text": "The post",
+       "url": "https://x.com/LindellYehuda/status/2128466105882624504"
+      }
+     ]
+    },
+    {
      "id": "menezes-4dec",
      "cite": "Alfred Menezes (University of Waterloo), post on LinkedIn, 4 December 2026: the guidance is consistent with a cube-root attack on 256-bit curves; described by him as speculation. Seen as a screenshot of the post.",
      "how": "secondary",

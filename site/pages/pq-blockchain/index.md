@@ -69,7 +69,7 @@ This guide is about the last row. It deserves a guide of its own because it is d
 ## The two threats to the cryptography
 
 - **A large quantum computer.** The method has been known since 1994. No machine of the size it needs is publicly known ([sources](sources.md#google-ecc-2026)).
-- **A faster attack on ordinary computers.** Since 2 December three cryptographers have said that one exists or may exist for 256-bit curves. None has shown one ([what we can and can't verify](threats.md#what-we-cant-verify-yet)).
+- **A faster attack on ordinary computers.** Since 2 December four cryptographers have said that one exists or may exist for 256-bit curves. None has shown one ([what we can and can't verify](threats.md#what-we-cant-verify-yet)).
 
 <!--pqb:meters-->
 

@@ -47,10 +47,11 @@
    "needle": 0.8,
    "unverified": 2,
    "reviewed": "2026-12-04",
-   "summary": "Nothing better than the long-known attacks has been published. Since 2 December three cryptographers have said that a faster attack on 256-bit curves exists or may exist: two infer it from the NSA's wording and one states it without giving evidence. None has shown one, and the NSA's own earlier guidance offers a plainer reading. The dashed needle shows that unverified claim.",
+   "summary": "Nothing better than the long-known attacks has been published. Since 2 December four cryptographers have said that a faster attack on 256-bit curves exists or may exist: three infer it from the official wording and one states it without giving evidence. None has shown one, and the NSA's own earlier guidance offers a plainer reading. The dashed needle shows that unverified claim.",
    "sources": [
     "valsorda-nsa",
     "drake-3dec",
+    "lindell-3dec",
     "menezes-4dec",
     "cnsa-faq"
    ]
