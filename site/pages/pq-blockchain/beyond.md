@@ -1,9 +1,9 @@
 ---
-title: "Beyond the signature"
+title: "Around the chain"
 description: "Where else elliptic curves and public-key cryptography sit in a blockchain system: rollups and zero-knowledge proofs, multi-party custody, encrypted computation, stablecoins, and the ordinary web and cloud systems around a chain."
 ---
 
-# Beyond the signature
+# 7. Around the chain
 
 !!! abstract "Key takeaways"
     - The signature on a transaction is only one place the vulnerable mathematics sits.
@@ -14,6 +14,10 @@ description: "Where else elliptic curves and public-key cryptography sit in a bl
     - Regulators have named the risk and have not yet set rules for digital assets.
 
 Replacing the signature on a transaction is the visible part of the job. The same mathematics sits in several other places, and each fails in its own way.
+
+<!--pqb:cards-around-->
+
+These are the parts between a person and a chain. Each has keys or proofs of its own, and the sections below take them in turn.
 
 ## Rollups and zero-knowledge proofs
 
@@ -71,3 +75,5 @@ A signature scheme is one of several things between an attacker and the funds. W
 | Encrypted backups and exports | Keys and customer data at rest | Step 2: stop creating new exposure |
 
 One risk needs no new mathematics at all. The migration is itself a lure. Every "move your coins to a quantum-safe address" page is suspect until the chain's own developers have shipped the thing it claims to offer.
+
+**Previous:** [6. Wallets and backups](wallets.md) · **Next:** [8. What to do, by role](plan.md)

@@ -64,6 +64,7 @@ extra_javascript:
   - assets/javascripts/pqc-plan.js
   - assets/javascripts/pqc-demos.js
   - assets/javascripts/pqb-classify.js
+  - assets/javascripts/pqb-guide.js
 
 plugins:
   - search
@@ -153,11 +154,15 @@ nav:
       - Sources: pqc/sources.md
   - Blockchains:
       - pq-blockchain/index.md
-      - How coins get exposed: pq-blockchain/exposed.md
-      - Where each chain stands: pq-blockchain/status.md
-      - Wallets and backups: pq-blockchain/wallets.md
-      - Beyond the signature: pq-blockchain/beyond.md
-      - What to do, by role: pq-blockchain/plan.md
+      - 1. How a blockchain works: pq-blockchain/basics.md
+      - 2. Keys, addresses and transactions: pq-blockchain/keys.md
+      - 3. The two threats: pq-blockchain/threats.md
+      - 4. What is exposed, and when: pq-blockchain/exposed.md
+      - 5. The fixes, and each chain: pq-blockchain/status.md
+      - 6. Wallets and backups: pq-blockchain/wallets.md
+      - 7. Around the chain: pq-blockchain/beyond.md
+      - 8. What to do, by role: pq-blockchain/plan.md
+      - Terms: pq-blockchain/terms.md
       - Sources: pq-blockchain/sources.md
   - Glossary: glossary/index.md
   - About:

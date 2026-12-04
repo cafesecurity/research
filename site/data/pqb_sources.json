@@ -2,6 +2,156 @@
  "_about": "Sources for the /pq-blockchain/ pages. Same conventions as pqc_sources.json. Sources that guide already holds are not repeated here: they are named under \"shared\" in pqb.json.",
  "groups": [
   {
+   "title": "How blockchains work",
+   "items": [
+    {
+     "id": "bitcoin-paper",
+     "cite": "Satoshi Nakamoto, 'Bitcoin: A Peer-to-Peer Electronic Cash System', 31 October 2008.",
+     "how": "textbook",
+     "url": "https://bitcoin.org/bitcoin.pdf"
+    },
+    {
+     "id": "btc-devguide",
+     "cite": "Bitcoin developer guide: transactions, and the block chain.",
+     "how": "textbook",
+     "links": [
+      {
+       "text": "Transactions",
+       "url": "https://developer.bitcoin.org/devguide/transactions.html"
+      },
+      {
+       "text": "Block chain",
+       "url": "https://developer.bitcoin.org/devguide/block_chain.html"
+      }
+     ]
+    },
+    {
+     "id": "btc-bips",
+     "cite": "Bitcoin Improvement Proposals 141 (SegWit), 340 (Schnorr signatures) and 341 (Taproot).",
+     "how": "textbook",
+     "links": [
+      {
+       "text": "BIP 141",
+       "url": "https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki"
+      },
+      {
+       "text": "BIP 340",
+       "url": "https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki"
+      },
+      {
+       "text": "BIP 341",
+       "url": "https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki"
+      }
+     ]
+    },
+    {
+     "id": "eth-history",
+     "cite": "ethereum.org, 'The history of Ethereum': dates of each network upgrade.",
+     "how": "primary",
+     "url": "https://ethereum.org/history/"
+    },
+    {
+     "id": "eth-tx",
+     "cite": "ethereum.org developer documentation: transactions, and proof of stake.",
+     "how": "textbook",
+     "links": [
+      {
+       "text": "Transactions",
+       "url": "https://ethereum.org/developers/docs/transactions/"
+      },
+      {
+       "text": "Proof of stake",
+       "url": "https://ethereum.org/developers/docs/consensus-mechanisms/pos/"
+      }
+     ]
+    },
+    {
+     "id": "eth-eips",
+     "cite": "Ethereum standards: ERC-20 (tokens), ERC-721 (non-fungible tokens), ERC-2612 (permits), ERC-4337 (smart accounts), EIP-4844 (blob data) and EIP-7702 (accounts that delegate to code).",
+     "how": "textbook",
+     "links": [
+      {
+       "text": "ERC-20",
+       "url": "https://eips.ethereum.org/EIPS/eip-20"
+      },
+      {
+       "text": "ERC-721",
+       "url": "https://eips.ethereum.org/EIPS/eip-721"
+      },
+      {
+       "text": "ERC-2612",
+       "url": "https://eips.ethereum.org/EIPS/eip-2612"
+      },
+      {
+       "text": "ERC-4337",
+       "url": "https://eips.ethereum.org/EIPS/eip-4337"
+      },
+      {
+       "text": "EIP-4844",
+       "url": "https://eips.ethereum.org/EIPS/eip-4844"
+      },
+      {
+       "text": "EIP-7702",
+       "url": "https://eips.ethereum.org/EIPS/eip-7702"
+      }
+     ]
+    },
+    {
+     "id": "tron-accounts",
+     "cite": "TRON developer documentation, 'Accounts': ECDSA on secp256k1, with addresses built as Ethereum's are and written in a different form.",
+     "how": "primary",
+     "url": "https://developers.tron.network/docs/account"
+    }
+   ]
+  },
+  {
+   "title": "Size of the market, and how funds are lost today",
+   "items": [
+    {
+     "id": "market-dec",
+     "cite": "Market trackers in the first days of December 2026: total value of all crypto-assets between about $1.8 and $2.1 trillion, Bitcoin about 56% and ether about 10%. Trackers differ and prices moved sharply that week.",
+     "how": "secondary",
+     "links": [
+      {
+       "text": "Coinlib, 4 December",
+       "url": "https://coinlib.io/bitcoin-dominance"
+      },
+      {
+       "text": "Analytics Insight, 3 December",
+       "url": "https://www.analyticsinsight.net/price-analysis/crypto-prices-today-which-cryptocurrency-is-leading-the-december-market-recovery"
+      }
+     ]
+    },
+    {
+     "id": "defillama-dec",
+     "cite": "DefiLlama, chain rankings, 4 December 2026: value held in applications and stablecoin supply for each chain. Read as the page's own summary and first rows.",
+     "how": "primary",
+     "url": "https://defillama.com/chains"
+    },
+    {
+     "id": "stablecoins-dec",
+     "cite": "Total stablecoin supply of $277.7 billion on 1 December 2026, with TRON at about a third, from DefiLlama's figures as reported by Coinmonks.",
+     "how": "secondary",
+     "url": "https://medium.com/coinmonks/ninety-three-billion-dollars-sit-on-one-chain-should-that-worry-anyone-7b4e6b7a69b3"
+    },
+    {
+     "id": "thefts",
+     "cite": "Theft totals: more than $3.4 billion in 2025 (Chainalysis, as reported by CoinLaw), and trackers' running totals and categories for 2026 (as collected by StealthEX).",
+     "how": "secondary",
+     "links": [
+      {
+       "text": "2025",
+       "url": "https://coinlaw.io/crypto-exchange-hacks-and-security-statistics/"
+      },
+      {
+       "text": "2026 so far",
+       "url": "https://stealthex.io/blog/2026-crypto-hacks-report/"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "title": "This week's statements (2 to 4 December 2026)",
    "items": [
     {
@@ -20,10 +170,25 @@
      ]
     },
     {
-     "id": "menezes-4dec",
-     "cite": "Alfred Menezes (University of Waterloo), post on LinkedIn, 4 December 2026: the guidance is consistent with a cube-root attack on 256-bit curves; described by him as speculation. Seen as a screenshot of the post.",
-     "how": "secondary",
+     "id": "lindell-3dec",
+     "cite": "Yehuda Lindell (head of cryptography at Coinbase), post on X, 3 December 2026. Reads the announcements' wording as describing classical weaknesses that cannot be run today; guesses, and says he needs more information, that the advice to move to post-quantum means 'if you are moving anyway, move to post-quantum' rather than that all classical cryptography is in danger; urges work to migrate now, without panic. Read in full.",
+     "how": "primary",
      "links": [
+      {
+       "text": "The post",
+       "url": "https://x.com/LindellYehuda/status/2128466105882624504"
+      }
+     ]
+    },
+    {
+     "id": "menezes-4dec",
+     "cite": "Alfred Menezes (University of Waterloo), post on LinkedIn, 4 December 2026: the guidance is consistent with a cube-root attack on 256-bit curves; described by him as speculation. Read in full from a screenshot of the post.",
+     "how": "primary",
+     "links": [
+      {
+       "text": "The post",
+       "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534562438206275584/"
+      },
       {
        "text": "The 2015 paper it cites",
        "url": "https://eprint.iacr.org/2015/1018"
@@ -38,15 +203,33 @@
     },
     {
      "id": "btc-devs-3dec",
-     "cite": "Statement by nine Bitcoin developers, signing as individuals, posted by Matt Corallo on X, 3 December 2026: draft proposals by the end of January 2027; no concrete attack known to them. Read in ForkLog's report.",
-     "how": "secondary",
-     "url": "https://forklog.com/en/bitcoin-developers-to-draft-post-quantum-security-proposals-by-january-2027"
+     "cite": "Statement by nine Bitcoin developers (Antoine Poinsot, Cory Fields, Greg Sanders, Jonas Nick, Matt Corallo, Michael Ford, Murch, Pieter Wuille, Tim Ruffing), signing as individuals and not for any organisation, posted by Matt Corallo on X, 3 December 2026. Makes post-quantum signatures their top priority; knows of no concrete attack and has no non-public information; intends to draft proposals by the end of January 2027 covering a post-quantum signature scheme, its integration into Bitcoin Script and at least one new output type, to be reviewed in public, with adoption up to Bitcoin's users. Read in full.",
+     "how": "primary",
+     "links": [
+      {
+       "text": "The post",
+       "url": "https://x.com/TheBlueMatt/status/2128598941738709310"
+      },
+      {
+       "text": "ForkLog's report",
+       "url": "https://forklog.com/en/bitcoin-developers-to-draft-post-quantum-security-proposals-by-january-2027"
+      }
+     ]
     },
     {
      "id": "coinbase-3dec",
-     "cite": "Brian Armstrong, note to Coinbase staff posted on X, 3 December 2026 ('Code Red'). Read in Bitcoin Magazine's report.",
-     "how": "secondary",
-     "url": "https://bitcoinmagazine.com/news/coinbase-armstrong-code-red-quantum"
+     "cite": "Brian Armstrong (chief executive, Coinbase), note to Coinbase staff posted on X, 3 December 2026: calls a 'Code Red' to speed up post-quantum protections; says there is no immediate threat; says most of the bitcoin Coinbase holds for customers is at addresses whose public keys have not been disclosed, and that work to protect customers' assets further runs to the end of 2026. Read in full from a screenshot of the post.",
+     "how": "primary",
+     "links": [
+      {
+       "text": "The post",
+       "url": "https://x.com/brian_armstrong/status/2128548577576104301"
+      },
+      {
+       "text": "Bitcoin Magazine's report",
+       "url": "https://bitcoinmagazine.com/news/coinbase-armstrong-code-red-quantum"
+      }
+     ]
     },
     {
      "id": "chains-3dec",

@@ -46,6 +46,8 @@
     }
     if (/^0x[0-9a-fA-F]{40}$/.test(s)) return { kind: "address", family: "Ethereum and EVM chains", name: "Account", atRest: "no",
       text: "The address is a hash of the key, but any transaction the account signs lets anyone recover the key, and the account keeps that key for life. If this account has ever sent a transaction, its key is exposed. A smart-contract address has no key of its own: look at the keys that control the contract." };
+    if (/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(s)) return { kind: "address", family: "TRON", name: "Account", atRest: "no",
+      text: "A TRON account is built the same way as an Ethereum one, so the same rule applies: the key is hidden until the account first sends a transaction, and visible for good after that." };
     if (B58.test(s)) {
       if (s.length >= 26 && s.length <= 35 && s.charAt(0) === "1") return { kind: "address", family: "Bitcoin", name: "Legacy (P2PKH)", atRest: "no",
         text: "The address is a hash of the key, so the key stays hidden until you spend. If you have ever spent from this address and coins remain on it or return to it, the key is exposed." };
@@ -81,7 +83,7 @@
         out.appendChild(el("p", null, "We have cleared the box and nothing was sent. Never type a seed phrase or private key into a web page, this one included. If you have pasted it anywhere else today, treat it as compromised and move your funds to a new wallet."));
         return;
       }
-      if (r.kind === "unknown") { out.appendChild(el("p", null, "We don't recognise that as a Bitcoin, Ethereum-style or Solana-style address.")); return; }
+      if (r.kind === "unknown") { out.appendChild(el("p", null, "We don't recognise that as a Bitcoin, Ethereum-style, TRON or Solana-style address.")); return; }
       out.appendChild(el("p", "cs-pqb-flag is-" + r.atRest, LABEL[r.atRest]));
       out.appendChild(el("p", "cs-pqb-kind", r.family + ": " + r.name));
       out.appendChild(el("p", null, r.text));

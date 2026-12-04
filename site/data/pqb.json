@@ -8,20 +8,22 @@
   "PRACTICAL BREAK"
  ],
  "shared": [
-  "us-joint",
-  "nsa-advisory",
-  "valsorda-nsa",
-  "cnsa-faq",
-  "google-ecc-2026",
   "anthropic-lattice",
-  "shor",
+  "cloudflare-defaults",
+  "cnsa-faq",
+  "fips-203",
   "fips-204",
   "fips-205",
-  "yubikey-pqc",
-  "fips-203",
-  "cloudflare-defaults",
+  "fips-206",
+  "google-ecc-2026",
+  "grover",
+  "nsa-advisory",
   "openssh-10",
-  "sigstore-agility"
+  "shor",
+  "sigstore-agility",
+  "us-joint",
+  "valsorda-nsa",
+  "yubikey-pqc"
  ],
  "meters": [
   {
@@ -45,10 +47,11 @@
    "needle": 0.8,
    "unverified": 2,
    "reviewed": "2026-12-04",
-   "summary": "Nothing better than the long-known attacks has been published. Since 2 December three cryptographers have said that a faster attack on 256-bit curves exists or may exist: two infer it from the NSA's wording and one states it without giving evidence. None has shown one, and the NSA's own earlier guidance offers a plainer reading. The dashed needle shows that unverified claim.",
+   "summary": "Nothing better than the long-known attacks has been published. Since 2 December four cryptographers have said that a faster attack on 256-bit curves exists or may exist: three infer it from the official wording and one states it without giving evidence. None has shown one, and the NSA's own earlier guidance offers a plainer reading. The dashed needle shows that unverified claim.",
    "sources": [
     "valsorda-nsa",
     "drake-3dec",
+    "lindell-3dec",
     "menezes-4dec",
     "cnsa-faq"
    ]
@@ -134,6 +137,18 @@
    ]
   },
   {
+   "prefix": "T…",
+   "name": "Account",
+   "family": "TRON",
+   "at_rest": "no",
+   "at_rest_label": "No, until the account first sends",
+   "note": "Built the same way as an Ethereum account and written differently, so the same rule applies. About a third of all stablecoins sit on TRON.",
+   "sources": [
+    "tron-accounts",
+    "stablecoins-dec"
+   ]
+  },
+  {
    "prefix": "32 to 44 letters and digits",
    "name": "Account",
    "family": "Solana and other Ed25519 chains",
@@ -162,9 +177,10 @@
    "name": "Ethereum and the EVM family",
    "signs": "secp256k1 (ECDSA) for accounts",
    "exposure": "From an account's first transaction, for good.",
-   "chains": "Ethereum; BNB Chain, Avalanche C-Chain and other EVM chains; rollups such as Arbitrum, OP Mainnet, Base and zkSync.",
+   "chains": "Ethereum; BNB Chain, Avalanche C-Chain and other EVM chains; rollups such as Arbitrum, OP Mainnet, Base and zkSync; TRON, which uses the same account design.",
    "sources": [
-    "eth-accounts"
+    "eth-accounts",
+    "tron-accounts"
    ]
   },
   {
@@ -271,6 +287,10 @@
  "changes": [
   {
    "date": "2026-12-04",
+   "text": "Reworked as one reading path from first principles: how blockchains work, keys and transactions on Bitcoin, Ethereum and tokens, the two threats, then exposure, fixes and actions. Added TRON."
+  },
+  {
+   "date": "2026-12-04",
    "text": "Added key takeaways to the top of each page; tables now stack into cards on phones."
   },
   {
@@ -305,7 +325,7 @@
    "family": "bitcoin",
    "accounts": "BIP 360 would add an address type that hides the key at rest. It adds no new signature. A hash-based signature, SHRINCS, has a draft proposal and a published security analysis.",
    "consensus": "Proof of work uses hashing, which is not at risk in the same way.",
-   "dates": "Nine developers intend to publish draft proposals by the end of January 2027. No activation date exists.",
+   "dates": "Nine developers, signing as individuals, intend to draft proposals by the end of January 2027: a post-quantum signature, its use in Bitcoin Script and at least one new output type, to be reviewed in public. Adoption is up to Bitcoin's users, and no activation date exists.",
    "standing": "Draft proposals",
    "read": "primary",
    "sources": [
@@ -372,5 +392,752 @@
     "chains-3dec"
    ]
   }
- ]
+ ],
+ "flows": {
+  "tx": {
+   "stepper": true,
+   "steps": [
+    {
+     "t": "1. Create",
+     "d": "Your wallet writes the instruction.",
+     "detail": "Your wallet writes an instruction: which funds, to which address, how much, and what fee. Nothing secret is involved yet."
+    },
+    {
+     "t": "2. Sign",
+     "d": "Your private key signs it.",
+     "tag": [
+      "yes",
+      "signature"
+     ],
+     "detail": "The wallet signs the instruction with your private key. The signature proves that the holder of the key approved exactly this instruction. Checking it needs your public key, so from here on the public key is no longer secret."
+    },
+    {
+     "t": "3. Broadcast",
+     "d": "Nodes check it and pass it on.",
+     "detail": "The wallet sends the signed transaction to the network. Each node checks the signature and that the funds exist, then holds the transaction in a waiting area and passes it to its neighbours. Anyone watching the network can see it."
+    },
+    {
+     "t": "4. Include",
+     "d": "A miner or validator puts it in a block.",
+     "tag": [
+      "no",
+      "hash"
+     ],
+     "detail": "A miner (Bitcoin) or validator (Ethereum) picks waiting transactions and builds a block. The block carries the hash of the block before it, which is what chains them together."
+    },
+    {
+     "t": "5. Confirm",
+     "d": "Later blocks build on top.",
+     "detail": "Every later block makes the transaction harder to reverse, because changing it would mean redoing all the work or votes since. On Bitcoin a block arrives about every ten minutes. On Ethereum a block arrives every twelve seconds and becomes final after about a quarter of an hour."
+    }
+   ]
+  },
+  "seed": {
+   "steps": [
+    {
+     "t": "Seed phrase",
+     "d": "12 or 24 words you write down."
+    },
+    {
+     "t": "Master secret",
+     "d": "The words are stretched into one long secret number.",
+     "tag": [
+      "no",
+      "hash step"
+     ]
+    },
+    {
+     "t": "Private key",
+     "d": "One key for each address, each a 256-bit number.",
+     "tag": [
+      "no",
+      "hash step"
+     ]
+    },
+    {
+     "t": "Public key",
+     "d": "A point on the curve, worked out from the private key.",
+     "tag": [
+      "yes",
+      "elliptic-curve step"
+     ]
+    },
+    {
+     "t": "Address",
+     "d": "A short fingerprint of the public key.",
+     "tag": [
+      "no",
+      "hash step"
+     ]
+    }
+   ]
+  },
+  "window": {
+   "steps": [
+    {
+     "t": "Receive",
+     "d": "The chain shows only the address, a hash of your key.",
+     "tag": [
+      "no",
+      "key hidden"
+     ]
+    },
+    {
+     "t": "Spend",
+     "d": "Your signature and public key travel with the transaction.",
+     "tag": [
+      "yes",
+      "key visible"
+     ]
+    },
+    {
+     "t": "Confirmed",
+     "d": "Minutes later the funds have moved, and the old key guards nothing.",
+     "tag": [
+      "no",
+      "window closed"
+     ]
+    },
+    {
+     "t": "Reuse",
+     "d": "Anything left at, or sent again to, that address sits behind a visible key.",
+     "tag": [
+      "yes",
+      "visible at rest"
+     ]
+    }
+   ]
+  }
+ },
+ "cards": {
+  "token": [
+   {
+    "t": "Your account key",
+    "d": "Signs every transfer and every approval. If it is forged, your tokens can be moved.",
+    "tag": [
+     "yes",
+     "elliptic curve"
+    ]
+   },
+   {
+    "t": "The token contract",
+    "d": "A program that holds the table of who owns what. It follows its code, and has no key of its own."
+   },
+   {
+    "t": "The issuer's keys",
+    "d": "Many tokens, stablecoins above all, can be minted, frozen or upgraded by keys the issuer holds.",
+    "tag": [
+     "yes",
+     "elliptic curve"
+    ]
+   },
+   {
+    "t": "Bridge keys",
+    "d": "A token that is a copy of an asset on another chain is only as safe as the keys guarding the original.",
+    "tag": [
+     "yes",
+     "elliptic curve"
+    ]
+   }
+  ],
+  "around": [
+   {
+    "t": "Wallet app or device",
+    "d": "Holds your keys and shows you what you are signing."
+   },
+   {
+    "t": "Node provider",
+    "d": "The service your wallet asks about balances and sends transactions through."
+   },
+   {
+    "t": "Website front end",
+    "d": "The page that builds the transaction you are asked to sign."
+   },
+   {
+    "t": "Exchange or custodian",
+    "d": "Holds keys for many customers, with staff, cloud systems and signing services behind it."
+   },
+   {
+    "t": "Bridge",
+    "d": "Locks assets on one chain and issues copies on another, under a small set of keys."
+   },
+   {
+    "t": "Rollup",
+    "d": "Processes transactions off the main chain and posts proofs back, with its own operator and upgrade keys."
+   },
+   {
+    "t": "The chain itself",
+    "d": "Nodes, miners or validators, and the rules they agree on."
+   }
+  ]
+ },
+ "panels": {
+  "anatomy": [
+   {
+    "title": "A Bitcoin transaction",
+    "rows": [
+     [
+      "Inputs",
+      "Which earlier outputs (coins) are being spent.",
+      null
+     ],
+     [
+      "Signature and public key",
+      "For each input, proof that the owner approved. This is where the public key first appears.",
+      [
+       "yes",
+       "elliptic curve"
+      ]
+     ],
+     [
+      "Outputs",
+      "New coins: an amount, and a lock saying who may spend it next. The lock usually holds a hash of the next owner's key.",
+      [
+       "no",
+       "hash"
+      ]
+     ],
+     [
+      "Transaction ID",
+      "A hash of the whole transaction, used to refer to it later.",
+      [
+       "no",
+       "hash"
+      ]
+     ]
+    ]
+   },
+   {
+    "title": "An Ethereum transaction",
+    "rows": [
+     [
+      "Nonce",
+      "A counter, so each transaction from an account can be used only once.",
+      null
+     ],
+     [
+      "To, value, data",
+      "The receiving account, the amount of ether, and any instruction for a contract, such as a token transfer.",
+      null
+     ],
+     [
+      "Fee limits",
+      "The most the sender will pay for the work.",
+      null
+     ],
+     [
+      "Signature",
+      "Proof that the account's owner approved. The sender's public key is not written out, because anyone can work it out from the signature.",
+      [
+       "yes",
+       "elliptic curve"
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "tables": {
+  "history": {
+   "cols": [
+    "When",
+    "What happened",
+    "Why it matters here"
+   ],
+   "rows": [
+    {
+     "c": [
+      "2008 to 2009",
+      "The Bitcoin paper is published on 31 October 2008, and the network starts in January 2009.",
+      "Ownership is proved by an elliptic-curve signature, and has been ever since."
+     ],
+     "sources": [
+      "bitcoin-paper"
+     ]
+    },
+    {
+     "c": [
+      "2015",
+      "Ethereum launches on 30 July, adding programs that run on the chain, called smart contracts. A standard for tokens, ERC-20, follows.",
+      "Most tokens and stablecoins are balances inside such contracts."
+     ],
+     "sources": [
+      "eth-history",
+      "eth-eips"
+     ]
+    },
+    {
+     "c": [
+      "2020 to 2022",
+      "Ethereum starts a proof-of-stake chain on 1 December 2020 and moves to it fully on 15 September 2022.",
+      "Its blocks are now agreed by validators' signatures, a second place elliptic curves are used."
+     ],
+     "sources": [
+      "eth-history"
+     ]
+    },
+    {
+     "c": [
+      "2021",
+      "Bitcoin's Taproot upgrade adds a second signature scheme, Schnorr, and a new address type.",
+      "Taproot addresses show their public key, which matters later in this guide."
+     ],
+     "sources": [
+      "btc-bips"
+     ]
+    },
+    {
+     "c": [
+      "2024 to 2025",
+      "Ethereum adds cheap data space for rollups on 13 March 2024, and on 7 May 2025 lets ordinary accounts hand control to contract code.",
+      "Rollups and programmable accounts are both part of how a move to new signatures could happen."
+     ],
+     "sources": [
+      "eth-history",
+      "eth-eips"
+     ]
+    }
+   ]
+  },
+  "assets": {
+   "cols": [
+    "Measure",
+    "Roughly",
+    "As of"
+   ],
+   "rows": [
+    {
+     "c": [
+      "Market value of all crypto-assets",
+      "$1.8 to $2.1 trillion, depending on the tracker",
+      "1 to 4 December 2026"
+     ],
+     "sources": [
+      "market-dec"
+     ]
+    },
+    {
+     "c": [
+      "Bitcoin's share of that",
+      "About 56%",
+      "4 December 2026"
+     ],
+     "sources": [
+      "market-dec"
+     ]
+    },
+    {
+     "c": [
+      "Ether's share",
+      "About 10%",
+      "4 December 2026"
+     ],
+     "sources": [
+      "market-dec"
+     ]
+    },
+    {
+     "c": [
+      "Stablecoins, all chains",
+      "About $278 billion",
+      "1 December 2026"
+     ],
+     "sources": [
+      "stablecoins-dec"
+     ]
+    },
+    {
+     "c": [
+      "Stablecoins on Ethereum",
+      "$127.8 billion",
+      "4 December 2026"
+     ],
+     "sources": [
+      "defillama-dec"
+     ]
+    },
+    {
+     "c": [
+      "Stablecoins on TRON",
+      "About $93 billion",
+      "4 December 2026"
+     ],
+     "sources": [
+      "defillama-dec"
+     ]
+    },
+    {
+     "c": [
+      "Stablecoins on Solana",
+      "$12.0 billion",
+      "4 December 2026"
+     ],
+     "sources": [
+      "defillama-dec"
+     ]
+    },
+    {
+     "c": [
+      "Value held in lending, trading and similar applications",
+      "$62.5 billion across all chains, $34.3 billion of it on Ethereum",
+      "4 December 2026"
+     ],
+     "sources": [
+      "defillama-dec"
+     ]
+    }
+   ]
+  },
+  "landscape": {
+   "cols": [
+    "How funds are lost",
+    "What it looks like",
+    "Covered here?"
+   ],
+   "rows": [
+    {
+     "c": [
+      "Stolen or tricked-away keys",
+      "Phishing, fake support, malware, a bribed or careless insider.",
+      "In passing. The scam warnings in this guide are about this."
+     ],
+     "sources": [
+      "thefts"
+     ]
+    },
+    {
+     "c": [
+      "Flawed contract code",
+      "A bug in a lending, trading or bridge contract lets someone drain it.",
+      "No."
+     ],
+     "sources": [
+      "thefts"
+     ]
+    },
+    {
+     "c": [
+      "Compromised systems around the chain",
+      "A tampered website, a breached signing service or cloud account.",
+      "Briefly, in step 8."
+     ],
+     "sources": [
+      "thefts"
+     ]
+    },
+    {
+     "c": [
+      "Attacks on consensus",
+      "Controlling enough mining power or stake to rewrite recent history.",
+      "No."
+     ]
+    },
+    {
+     "c": [
+      "Market and price-feed manipulation",
+      "Pushing a price a contract relies on, then trading against it.",
+      "No."
+     ]
+    },
+    {
+     "c": [
+      "Broken cryptography",
+      "Working out a private key from a public one, or forging a proof.",
+      "Yes. This is the subject of the guide."
+     ]
+    }
+   ]
+  },
+  "algos": {
+   "cols": [
+    "Job",
+    "Bitcoin",
+    "Ethereum",
+    "Solana"
+   ],
+   "rows": [
+    {
+     "c": [
+      "Signing transactions",
+      "ECDSA and, since 2021, Schnorr, both on the secp256k1 curve",
+      "ECDSA on secp256k1",
+      "Ed25519"
+     ],
+     "sources": [
+      "btc-bips",
+      "eth-tx",
+      "solana-accounts"
+     ]
+    },
+    {
+     "c": [
+      "Turning a public key into an address",
+      "SHA-256 then RIPEMD-160 (Taproot uses the key itself)",
+      "Keccak-256, keeping the last 20 bytes",
+      "None: the address is the public key"
+     ],
+     "sources": [
+      "btc-devguide",
+      "eth-accounts",
+      "solana-accounts"
+     ]
+    },
+    {
+     "c": [
+      "Linking blocks",
+      "SHA-256, applied twice",
+      "Keccak-256",
+      "SHA-256"
+     ],
+     "sources": [
+      "btc-devguide",
+      "eth-tx"
+     ]
+    },
+    {
+     "c": [
+      "Agreeing the next block",
+      "Proof of work: a race to find a SHA-256 hash below a target",
+      "Proof of stake: validators vote with BLS signatures on the BLS12-381 curve",
+      "Proof of stake: validators vote with elliptic-curve signatures"
+     ],
+     "sources": [
+      "btc-devguide",
+      "eth-accounts",
+      "solana-pq"
+     ]
+    },
+    {
+     "c": [
+      "Proving things about data",
+      "Not used",
+      "KZG commitments, built on the same pairing curve, for rollup data",
+      "Not used at this layer"
+     ],
+     "sources": [
+      "eth-eips"
+     ]
+    }
+   ]
+  },
+  "clocks": {
+   "cols": [
+    "",
+    "A quantum computer",
+    "A faster classical attack"
+   ],
+   "rows": [
+    {
+     "c": [
+      "The method",
+      "Known since 1994",
+      "Unknown until someone finds it"
+     ],
+     "sources": [
+      "shor"
+     ]
+    },
+    {
+     "c": [
+      "What it needs",
+      "A machine far larger than any publicly known",
+      "Ordinary computers"
+     ]
+    },
+    {
+     "c": [
+      "What it can hit",
+      "Elliptic curves and RSA; hash functions only slightly",
+      "Anything, including the replacements"
+     ]
+    },
+    {
+     "c": [
+      "Warning you get",
+      "Years of visible progress in hardware",
+      "Possibly none: a paper, or a rumour"
+     ]
+    },
+    {
+     "c": [
+      "State today",
+      "Estimates falling, no machine",
+      "Reduced versions of hash functions broken; a claim against elliptic curves that nobody has shown"
+     ]
+    }
+   ]
+  },
+  "matrix": {
+   "cols": [
+    "Tool",
+    "Where blockchains use it",
+    "Against a quantum computer",
+    "Against classical attacks today"
+   ],
+   "rows": [
+    {
+     "c": [
+      "Elliptic-curve signatures (ECDSA, Schnorr, Ed25519)",
+      "Every transaction; Solana's consensus",
+      "Broken once a large enough machine exists",
+      "No published attack. A faster one has been claimed and not shown."
+     ],
+     "sources": [
+      "shor",
+      "google-ecc-2026"
+     ]
+    },
+    {
+     "c": [
+      "Pairing-based signatures and commitments (BLS, KZG)",
+      "Ethereum's validators, rollup data, many zero-knowledge proofs",
+      "Broken in the same way",
+      "As above, with less margin to begin with"
+     ],
+     "sources": [
+      "ef-pq-hub"
+     ]
+    },
+    {
+     "c": [
+      "Hash functions (SHA-256, Keccak-256, RIPEMD-160)",
+      "Addresses, block links, proof of work, seed phrases",
+      "Weakened a little; still far out of reach",
+      "Reduced-round versions broken in 2026; the full functions stand"
+     ],
+     "sources": [
+      "grover",
+      "ef-pqai"
+     ]
+    },
+    {
+     "c": [
+      "Hash-based signatures (the planned replacement)",
+      "Not yet in use on the large chains",
+      "Rest only on hash functions, so as above",
+      "As above"
+     ],
+     "sources": [
+      "fips-205"
+     ]
+    },
+    {
+     "c": [
+      "Lattice-based signatures (the other replacement)",
+      "Offered in Solana's plan; tested on BNB Chain",
+      "A new quantum attack was published in November 2026; reviewers say the standards are not affected in practice",
+      "No improvement published"
+     ],
+     "sources": [
+      "anthropic-lattice",
+      "tob-lattice"
+     ]
+    }
+   ]
+  },
+  "wallets": {
+   "cols": [
+    "How you hold it",
+    "Who holds the key",
+    "What an attack on the signature would need"
+   ],
+   "rows": [
+    {
+     "c": [
+      "Software or hardware wallet, one key",
+      "You",
+      "Your public key, which is visible or hidden according to the address type above"
+     ]
+    },
+    {
+     "c": [
+      "Multi-signature wallet",
+      "Several people or devices",
+      "Enough of the public keys. On Bitcoin they appear when the wallet first spends; on Ethereum each signer is an ordinary account."
+     ]
+    },
+    {
+     "c": [
+      "Smart account (contract wallet)",
+      "Whatever the contract's rules say",
+      "The keys the contract trusts today. Its advantage is that the rule can be changed to a new kind of signature."
+     ],
+     "sources": [
+      "eth-eips"
+     ]
+    },
+    {
+     "c": [
+      "Account at an exchange or broker",
+      "The exchange",
+      "Nothing of yours: you hold a claim on the exchange, and its keys are what matter"
+     ]
+    },
+    {
+     "c": [
+      "Tokens and stablecoins",
+      "You, plus the issuer and any bridge",
+      "Your account key, or the issuer's or bridge's keys"
+     ],
+     "sources": [
+      "eth-eips"
+     ]
+    }
+   ]
+  },
+  "sizes": {
+   "cols": [
+    "Signature",
+    "Family",
+    "Size of one signature",
+    "Standing"
+   ],
+   "rows": [
+    {
+     "c": [
+      "ECDSA or Schnorr (today)",
+      "Elliptic curve",
+      "64 to 72 bytes",
+      "In use everywhere"
+     ],
+     "sources": [
+      "btc-bips"
+     ]
+    },
+    {
+     "c": [
+      "FN-DSA-512 (Falcon)",
+      "Lattice",
+      "666 bytes",
+      "Draft standard"
+     ],
+     "sources": [
+      "fips-206"
+     ]
+    },
+    {
+     "c": [
+      "ML-DSA-44",
+      "Lattice",
+      "2,420 bytes",
+      "Standard since 2024"
+     ],
+     "sources": [
+      "fips-204"
+     ]
+    },
+    {
+     "c": [
+      "SLH-DSA-128s",
+      "Hash-based",
+      "7,856 bytes",
+      "Standard since 2024"
+     ],
+     "sources": [
+      "fips-205"
+     ]
+    }
+   ]
+  }
+ }
 }

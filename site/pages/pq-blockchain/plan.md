@@ -3,7 +3,7 @@ title: "What to do, by role"
 description: "Practical steps on quantum and elliptic-curve risk for holders, institutional investors, custodians and exchanges, bridge and rollup operators, DeFi teams, issuers, chain developers, wallet builders and those in oversight. With questions to put to a custodian."
 ---
 
-# What to do, by role
+# 8. What to do, by role
 
 !!! abstract "Key takeaways"
     - Holders: do nothing in a hurry, keep your seed offline, and treat every migration message as a scam.
@@ -12,13 +12,15 @@ description: "Practical steps on quantum and elliptic-curve risk for holders, in
     - Everyone who relies on a custodian: put the eight questions at the foot of this page to them in writing.
     - What you can do depends on whether you hold keys and whether you can change the rules.
 
-Find the heading that fits you. Many organisations fit several. Nothing here asks an ordinary holder to move funds today, and nothing here is financial advice.
+<div id="pqb-roles" class="cs-pqb-tool" data-roles="self account institution custodian operator project issuer chain builder oversight"></div>
+
+Find the heading that fits you, or pick from the list above. Many organisations fit several. Nothing here asks an ordinary holder to move funds today, and nothing here is financial advice.
 
 The reasoning behind every item is the same. An attack needs a public key, so keep keys out of sight where the chain allows. The fix needs a new signature, so be ready to adopt it when your chain ships it. And the change itself will be imitated by thieves, so trust only the chain's own channels.
 
 ## A holder with your own wallet { #self }
 
-- **Do nothing in a hurry.** No chain has asked holders to move coins to a new kind of address, and the starkest warning of the week said that holders of under $10 million need take no action and should watch for scams ([source](sources.md#drake-3dec)).
+- **Do nothing in a hurry.** No chain has asked holders to move coins to a new kind of address, and the starkest warning of the week said that holders of under $10 million need take no action and should watch for scams ([source](sources.md#drake-3dec)). Coinbase's head of cryptography put it as a time to work, not to panic ([source](sources.md#lindell-3dec)).
 - **On Bitcoin, use a fresh address for each receipt,** and prefer one whose key stays hidden until you spend. [Check which kind yours is](exposed.md#check-an-address).
 - **Keep your seed phrase offline.** It may become your proof of ownership later. See [wallets and backups](wallets.md).
 - **Keep your wallet software and device up to date,** from the maker's own site.
@@ -27,7 +29,7 @@ The reasoning behind every item is the same. An attack needs a public key, so ke
 ## A holder through an exchange, broker or fund { #account }
 
 - **You have no keys to manage,** so your part is choosing a provider and asking questions.
-- **Ask whether they reuse addresses for customer funds,** and whether they have published a plan. Several large custodians have.
+- **Ask whether they reuse addresses for customer funds,** and whether they have published a plan. Several large custodians have: Coinbase, for one, says most of the bitcoin it holds for customers is at addresses whose public keys have not been disclosed ([source](sources.md#coinbase-3dec)).
 - **Read what a fund says about this risk** in its own documents.
 
 ## An institutional investor or corporate treasury { #institution }
@@ -102,3 +104,5 @@ Any custodian or exchange holding your assets should be able to answer these in 
 6. Who can see our public keys and extended public keys, inside and outside your firm?
 7. What protects the systems around the keys: logins, update channels, cloud accounts?
 8. How will you tell us that a migration is genuine, so that we can tell it from a fraud?
+
+**Previous:** [7. Around the chain](beyond.md) · **Reference:** [Terms](terms.md) and [sources](sources.md)
