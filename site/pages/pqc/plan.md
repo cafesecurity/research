@@ -64,7 +64,7 @@ The eight steps are our own arrangement, built from the official guidance, and t
 
 <!--pqc:crosswalk-->
 
-A dash means the document doesn't address that step directly, in our reading. The mapping is ours and none of these bodies has endorsed it, so quote the original document, and not this page, when you need to show compliance. For ranking in step 4, Europol's Quantum Safe Financial Forum has published a scoring method ([source](sources.md#europol)). Singapore's financial regulator is not in the table because we have not yet read its dates in the original.
+A dash means the document doesn't address that step directly, in our reading. The mapping is ours and none of these bodies has endorsed it, so quote the original document, and not this page, when you need to show compliance. For ranking in step 4, Europol's Quantum Safe Financial Forum has published a scoring method ([source](sources.md#europol)). Singapore's financial regulator is not in the table because its circular is still a proposal; its milestones are on the [status page](status.md).
 
 ### If you keep one sentence
 

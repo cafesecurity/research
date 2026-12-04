@@ -192,3 +192,13 @@ test("plan lists the guidance for the chosen places, or all of it when none is c
   assert.match(plan.toMarkdown(plan.buildPlan({ regimes: ["uk"], roles: ["run"] }, slim), "3 December 2026"), /NCSC timelines \(steps 1, 3 to 8\)/);
   assert.equal(plan.stepList([1, 2, 4, 5, 6, 8]), "1, 2, 4 to 6, 8");
 });
+
+test("every source has a link: one https url, or a list of labelled https links", () => {
+  for (const g of sources.groups) {
+    for (const s of g.items) {
+      const links = s.links ? s.links.map((l) => l.url) : [s.url];
+      assert.ok(links.length > 0 && links.every((u) => typeof u === "string" && u.startsWith("https://")), `${s.id} needs a link`);
+      if (s.links) for (const l of s.links) assert.ok(l.text && l.text.length > 0, `${s.id} link needs text`);
+    }
+  }
+});

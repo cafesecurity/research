@@ -145,7 +145,10 @@ def sources_html(sources):
         out.append(f"<h2>{esc(g['title'])}</h2>\n<ul class=\"cs-pqc-sources\">")
         for it in g["items"]:
             cite = esc(it["cite"])
-            link = f' <a href="{esc(it["url"])}" rel="noopener">Link</a>.' if it.get("url") else ""
+            if it.get("links"):
+                link = " " + ", ".join(f'<a href="{esc(l["url"])}" rel="noopener">{esc(l["text"])}</a>' for l in it["links"]) + "."
+            else:
+                link = f' <a href="{esc(it["url"])}" rel="noopener">Link</a>.' if it.get("url") else ""
             out.append(f'<li id="{esc(it["id"])}">{cite}{link} <span class="cs-pqc-how">{esc(it["how"])}</span></li>')
         out.append("</ul>")
     return "\n".join(out)

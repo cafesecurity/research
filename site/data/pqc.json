@@ -172,7 +172,7 @@
    "who": "France",
    "date": "From 2027",
    "sort": "2027-01-01",
-   "what": "ANSSI has said it will stop certifying security products that lack post-quantum protection. Reported by Reuters from a conference remark in June 2026; there is no ANSSI notice yet.",
+   "what": "ANSSI has said it will stop certifying security products that lack post-quantum protection from 2027, and that businesses should buy only quantum-safe products by 2030. Reported by Reuters from a conference remark in June 2026; there is no ANSSI notice yet.",
    "kind": "reported",
    "sources": [
     "reuters-anssi"
@@ -181,9 +181,9 @@
   {
    "id": "sg",
    "who": "Singapore: financial institutions",
-   "date": "To be set",
+   "date": "2027 to 2034 (proposed)",
    "sort": "2027-12-31",
-   "what": "MAS consulted in November 2026 on a circular setting supervisory expectations with indicative milestones. We have not yet read the dates.",
+   "what": "MAS has proposed a circular, not legally binding, with indicative milestones: a migration plan by the end of 2027, critical systems migrated by the end of 2030 and all remaining systems by the end of 2034. Critical information infrastructure has until the end of 2029. The consultation closed on 23 November 2026.",
    "kind": "consultation",
    "sources": [
     "mas-consultation"
@@ -192,9 +192,9 @@
  ],
  "figures": {
   "cloudflare_share": {
-   "value": "about 7 in 10",
-   "as_of": "October 2026",
-   "note": "Share of human HTTPS requests to Cloudflare using post-quantum key exchange (Cloudflare Radar, seen through secondary reports).",
+   "value": "about 7 in 10 (72.8%)",
+   "as_of": "27 November to 4 December 2026",
+   "note": "Share of human HTTPS requests to Cloudflare using post-quantum key exchange, worldwide, averaged over seven days (read on Cloudflare Radar on 4 December 2026). Daily values ranged from about 70% to 75%.",
    "sources": [
     "cloudflare-radar"
    ]
@@ -244,6 +244,10 @@
   ]
  },
  "changes": [
+  {
+   "date": "2026-12-04",
+   "text": "Singapore: the proposed MAS milestones filled in from the consultation paper. Cloudflare's post-quantum share read on Radar itself (72.8% of human HTTPS requests over the last seven days). Every source now has a link."
+  },
   {
    "date": "2026-12-03",
    "text": "First version, published with the video. Meters set after the notices of 30 November to 2 December 2026."
