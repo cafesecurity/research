@@ -13,7 +13,7 @@ Cryptography does four jobs. A quantum computer would leave two of them alone an
 
 | Job | Uses in | Today | Migrate to | Priority |
 | --- | --- | --- | --- | --- |
-| **Encrypting data** | Files, disks, and a connection once its key is agreed | AES | **Nothing; AES-128 stays secure.** AES-256 where a rule requires it (the NSA's; ANSSI encourages it in France), and a sensible default for new systems. | None, unless a rule applies |
+| **Encrypting data** | Files, disks, and a connection once its key is agreed, usually in an AEAD mode that encrypts and checks integrity in one step | AES, including in AEAD modes such as AES-GCM and AES-CCM; ChaCha20-Poly1305 | **Nothing; AES-128 stays secure.** AES-256 where a rule requires it (the NSA's; ANSSI encourages it in France), and a sensible default for new systems. | None, unless a rule applies |
 | **Hashing** | Integrity checks, message authentication with a shared key (HMAC), turning an agreed secret into session keys (key derivation, such as HKDF), and inside signatures and certificates | SHA-2, SHA-3, and HMAC and HKDF built on them | **Nothing; SHA-256 stays secure.** SHA-384 or longer where a rule requires it (the NSA's; ANSSI encourages it in France). | None, unless a rule applies |
 | **Key exchange** (agreeing a secret key) | Every connection: web traffic, VPNs, remote access | Diffie-Hellman, ECDH, X25519, RSA key transport | **ML-KEM**, normally in a hybrid with X25519 | **First.** Exposed today: traffic recorded now can be decrypted later. |
 | **Signatures** (proving who sent something) | Certificates, software updates, logins, firmware | RSA, ECDSA, Ed25519 | **ML-DSA** for most uses; [see which signature](#which-signature) | **Second, but plan now.** The lead times are years. |
@@ -102,6 +102,7 @@ From the list published by Australia's ASD with CISA and the NSA ([source](sourc
 | **Harvest now, decrypt later** | Recording encrypted traffic today to decrypt once a suitable machine exists. |
 | **Hybrid** | An old algorithm and a new one used together, so an attacker has to break both. |
 | **KEM** | Key encapsulation mechanism: how the new standards do key exchange. |
+| **AEAD** | Authenticated encryption with associated data: a mode that encrypts data and proves it hasn't been altered in one step, such as AES-GCM or ChaCha20-Poly1305. TLS 1.3 uses only AEAD modes. |
 | **Cryptographic agility** | Being able to change an algorithm as a setting and not as a project. |
 | **Logical qubit** | One reliable qubit built from many fragile physical ones. Code-breaking designs need hundreds of physical qubits for each. |
 | **CRQC** | A cryptographically relevant quantum computer: one large and reliable enough to break today's public-key cryptography. |
