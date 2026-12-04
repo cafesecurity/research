@@ -3,13 +3,14 @@ message: "If you use this research, please cite it as below."
 type: dataset
 title: "Café Security Research"
 abstract: >-
-  Open, reproducible research on AI and cybersecurity. Each study publishes its
-  findings as numbered claims with their evidence, its method and its corrections.
+  Open, reproducible research and practical guides on AI and cybersecurity. Each
+  study publishes its findings as numbered claims with their evidence, its method
+  and its corrections; each guide dates and sources its facts.
 authors:
   - name: "Café Security Research"
     website: "https://research.cafesecurity.com/"
-version: "1.5"
-date-released: "2026-11-26"
+version: "1.6"
+date-released: "2026-12-03"
 license: CC-BY-4.0
 repository: "https://github.com/cafesecurity/research"
 keywords:
@@ -18,6 +19,7 @@ keywords:
   - agentic AI
   - ARTEX
   - threat research
+  - post-quantum cryptography
   - reproducible research
 preferred-citation:
   type: report
