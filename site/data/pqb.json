@@ -325,7 +325,7 @@
    "family": "bitcoin",
    "accounts": "BIP 360 would add an address type that hides the key at rest. It adds no new signature. A hash-based signature, SHRINCS, has a draft proposal and a published security analysis.",
    "consensus": "Proof of work uses hashing, which is not at risk in the same way.",
-   "dates": "Nine developers intend to publish draft proposals by the end of January 2027. No activation date exists.",
+   "dates": "Nine developers, signing as individuals, intend to draft proposals by the end of January 2027: a post-quantum signature, its use in Bitcoin Script and at least one new output type, to be reviewed in public. Adoption is up to Bitcoin's users, and no activation date exists.",
    "standing": "Draft proposals",
    "read": "primary",
    "sources": [

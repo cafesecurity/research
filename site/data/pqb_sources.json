@@ -203,9 +203,18 @@
     },
     {
      "id": "btc-devs-3dec",
-     "cite": "Statement by nine Bitcoin developers, signing as individuals, posted by Matt Corallo on X, 3 December 2026: draft proposals by the end of January 2027; no concrete attack known to them. Read in ForkLog's report.",
-     "how": "secondary",
-     "url": "https://forklog.com/en/bitcoin-developers-to-draft-post-quantum-security-proposals-by-january-2027"
+     "cite": "Statement by nine Bitcoin developers (Antoine Poinsot, Cory Fields, Greg Sanders, Jonas Nick, Matt Corallo, Michael Ford, Murch, Pieter Wuille, Tim Ruffing), signing as individuals and not for any organisation, posted by Matt Corallo on X, 3 December 2026. Makes post-quantum signatures their top priority; knows of no concrete attack and has no non-public information; intends to draft proposals by the end of January 2027 covering a post-quantum signature scheme, its integration into Bitcoin Script and at least one new output type, to be reviewed in public, with adoption up to Bitcoin's users. Read in full.",
+     "how": "primary",
+     "links": [
+      {
+       "text": "The post",
+       "url": "https://x.com/TheBlueMatt/status/2128598941738709310"
+      },
+      {
+       "text": "ForkLog's report",
+       "url": "https://forklog.com/en/bitcoin-developers-to-draft-post-quantum-security-proposals-by-january-2027"
+      }
+     ]
     },
     {
      "id": "coinbase-3dec",
