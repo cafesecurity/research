@@ -50,7 +50,7 @@
     },
     {
      "id": "chains-3dec",
-     "cite": "The Block, 3 December 2026: announcements that day from BNB Chain (BEP-713), Zcash developers, Polygon, Avalanche and StarkWare. We have not yet read each project's own notice.",
+     "cite": "The Block, 3 December 2026: a round-up of that day's announcements, used here for Avalanche's working group.",
      "how": "secondary",
      "url": "https://www.theblock.co/news/ecosystems/2026-12-03-solana-ethereum-major-blockchains-advance-post-quantum-roadmaps-fresh-cryptography-scares-449707"
     }
@@ -121,6 +121,24 @@
      "cite": "StarkWare's proposal of 3 December 2026 for a hash-based base chain under Starknet, targeting early 2027 and subject to a vote of token holders. Read in The Block's report.",
      "how": "secondary",
      "url": "https://www.theblock.co/news/ecosystems/2026-12-03-starkware-pitches-quantum-resistant-vault-replace-ethereum-starknets-settlement-layer-449655"
+    },
+    {
+     "id": "bnb-next",
+     "cite": "BNB Chain, 'BNB Chain's Next Steps in Post-Quantum Security', 3 December 2026: the proposed four-phase roadmap (BEP-713).",
+     "how": "primary",
+     "url": "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security"
+    },
+    {
+     "id": "polygon-3dec",
+     "cite": "Polygon's announcement of 3 December 2026 that post-quantum signature checking is live on its development network. Read in Coin Insider's report.",
+     "how": "secondary",
+     "url": "https://www.coininsider.org/news/polygon-post-quantum-signature-verification-devnet/"
+    },
+    {
+     "id": "zcash-bonsai",
+     "cite": "Zakura's 'Bonsai' proposal of 3 December 2026 for hash-based signatures on Zcash's transparent addresses. Read in ForkLog's report.",
+     "how": "secondary",
+     "url": "https://forklog.com/en/solana-and-zcash-accelerate-move-to-post-quantum-cryptography-after-nsa-warning/"
     }
    ]
   },
@@ -150,9 +168,9 @@
     },
     {
      "id": "trezor-ready",
-     "cite": "CryptoSlate on what Trezor's 'quantum-ready' Safe 7 covers: firmware verification and device attestation, not on-chain signatures. March 2026.",
-     "how": "secondary",
-     "url": "https://cryptoslate.com/what-trezors-new-quantum-ready-hardware-wallet-really-means-for-bitcoin/"
+     "cite": "Trezor, 'Going quantum: our choices for Trezor Safe 7's quantum readiness': what the device's post-quantum checks cover, and what they do not.",
+     "how": "primary",
+     "url": "https://trezor.io/guides/trezor-devices/trezor-safe-7/going-quantum-our-choices-for-trezor-safe-7-s-quantum-readiness"
     },
     {
      "id": "shrincs",
@@ -175,9 +193,9 @@
     },
     {
      "id": "coinbase-oct",
-     "cite": "Coinbase, technical priorities for Bitcoin's post-quantum transition, 13 October 2026. Read in The Block's report.",
-     "how": "secondary",
-     "url": "https://www.theblock.co/post/418509/coinbase-bitcoin-post-quantum-migration"
+     "cite": "Coinbase (Shashank Agrawal), 'Working Together on Bitcoin's Post-Quantum Readiness', October 2026. Describes itself as an input to discussion, not a final position.",
+     "how": "primary",
+     "url": "https://www.coinbase.com/blog/working-together-on-btc-post-quantum-readiness"
     },
     {
      "id": "fireblocks-near",
@@ -214,6 +232,18 @@
      "cite": "Duality Technologies, assessment of the lattice results for OpenFHE and applied homomorphic encryption, December 2026. Read as a search extract only.",
      "how": "secondary",
      "url": "https://dualitytech.com/blog/welcoming-the-ai-stress-test-assessing-anthropics-quantum-lattice-findings-for-openfhe-and-applied-fhe/"
+    },
+    {
+     "id": "eth-accounts",
+     "cite": "ethereum.org developer documentation, 'Ethereum accounts': an address is the last 20 bytes of the hash of the public key, and a signature lets others derive the public key.",
+     "how": "primary",
+     "url": "https://ethereum.org/developers/docs/accounts/"
+    },
+    {
+     "id": "solana-accounts",
+     "cite": "Solana documentation, 'Solana Account Model': most accounts use an Ed25519 public key as their address; program-derived addresses have no private key.",
+     "how": "primary",
+     "url": "https://solana.com/docs/core/accounts"
     }
    ]
   },

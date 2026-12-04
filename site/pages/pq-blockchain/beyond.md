@@ -24,7 +24,7 @@ There is a second question for systems that use these proofs for privacy. A forg
 Custodians and exchanges rarely keep a key in one place. They split it among several parties who sign together without ever assembling it, which is called multi-party computation, or MPC. It depends on the algebra of elliptic-curve signatures.
 
 - **The new signatures split badly.** Hash-based signatures resist efficient threshold signing, and lattice-based threshold schemes are still at the research stage ([source](sources.md#threshold-auth)).
-- **Custodians have said so.** Coinbase asked Bitcoin's developers in October 2026 to make sure at least one post-quantum option works with MPC, and to pair any signature that keeps count with one that does not ([source](sources.md#coinbase-oct)).
+- **Custodians have said so.** Coinbase, which says it holds about 12% of all bitcoin, asked Bitcoin's developers in October 2026 to make sure at least one post-quantum option works with MPC, and to pair any signature that keeps count with one that does not. It called this an input to discussion and not a final position ([source](sources.md#coinbase-oct)).
 - **The chain side can be ready first.** Fireblocks moved a live NEAR account from an elliptic-curve key to ML-DSA-65 without changing its address, using a single signer. It said plainly that doing the same under MPC waits on a threshold signer that has been independently reviewed ([source](sources.md#fireblocks-near)).
 - **There are designs that avoid the problem.** One is to let each party sign normally and enforce the threshold separately; another is to hold keys in hardware modules under a quorum policy ([source](sources.md#threshold-auth)).
 

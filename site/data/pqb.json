@@ -129,6 +129,7 @@
    "at_rest_label": "No, until the account first sends",
    "note": "The address is a hash of the key, but every signed transaction lets anyone recover the key, and the account keeps the same key for life. Any account that has ever sent a transaction is exposed.",
    "sources": [
+    "eth-accounts",
     "ef-pq-hub"
    ]
   },
@@ -140,6 +141,7 @@
    "at_rest_label": "Yes",
    "note": "The address is the public key itself, so it is visible from the moment it is used.",
    "sources": [
+    "solana-accounts",
     "solana-pq"
    ]
   }
@@ -162,7 +164,7 @@
    "exposure": "From an account's first transaction, for good.",
    "chains": "Ethereum; BNB Chain, Avalanche C-Chain and other EVM chains; rollups such as Arbitrum, OP Mainnet, Base and zkSync.",
    "sources": [
-    "ef-pq-hub"
+    "eth-accounts"
    ]
   },
   {
@@ -172,7 +174,7 @@
    "exposure": "From the moment the address exists: the address is the key.",
    "chains": "Solana; also Cardano, Stellar and NEAR.",
    "sources": [
-    "solana-pq"
+    "solana-accounts"
    ]
   },
   {
@@ -269,6 +271,10 @@
  "changes": [
   {
    "date": "2026-12-04",
+   "text": "Read in the original: Coinbase's October post, Trezor's own account of its device, BNB Chain's roadmap, and the Ethereum and Solana documentation behind the address table."
+  },
+  {
+   "date": "2026-12-04",
    "text": "Said where \"bunker mode\" works and where it doesn't: Bitcoin-style addresses that have never spent, and Ethereum-style accounts that have never sent."
   },
   {
@@ -336,28 +342,30 @@
    "id": "bnb",
    "name": "BNB Chain",
    "family": "evm",
-   "accounts": "A tested switch to ML-DSA-44 that keeps addresses unchanged, at a cost: signatures grow from 65 to 2,420 bytes and cross-region throughput fell by about 40%.",
+   "accounts": "A tested switch to ML-DSA-44 that keeps addresses unchanged, at a cost: signatures grow from 65 to 2,420 bytes and cross-region throughput fell by about 40%. The roadmap has holders opt in to a post-quantum key while keeping their address.",
    "consensus": "Tested replacement of BLS votes with a hash-based proof.",
-   "dates": "A four-phase roadmap (BEP-713) was announced on 3 December 2026, with test-network tools in four to eight weeks. No main-network date.",
-   "standing": "Tested; roadmap announced",
-   "read": "mixed",
+   "dates": "A proposed four-phase roadmap (BEP-713), published 3 December 2026. The first phase, signature-checking tools for smart accounts, is aimed at the test network around January 2027. No main-network date. Users are told they need do nothing now.",
+   "standing": "Tested; roadmap proposed",
+   "read": "primary",
    "sources": [
     "bnb-report",
-    "chains-3dec"
+    "bnb-next"
    ]
   },
   {
    "id": "others",
    "name": "Avalanche, Polygon, Zcash, Starknet",
    "family": "evm",
-   "accounts": "Each announced work on 3 December 2026: Polygon has signature checking on a development network; Zcash developers proposed hash-based signatures; Avalanche's working group gave no dates; StarkWare proposed a hash-based base chain for Starknet, aiming for early 2027 and subject to a vote.",
+   "accounts": "Polygon has checking for two standard signatures, ML-DSA-65 and SLH-DSA, on a development network, with no dates for its main network. Zcash developers proposed a hash-based signature for its transparent addresses and aim to ship within weeks, with no formal proposal or activation date yet. StarkWare proposed a hash-based base chain for Starknet, aiming for early 2027 and subject to a vote. Avalanche's working group gave no dates.",
    "consensus": "Not yet read.",
    "dates": "See each project.",
    "standing": "Announced",
    "read": "secondary",
    "sources": [
-    "chains-3dec",
-    "starknet-l1"
+    "polygon-3dec",
+    "zcash-bonsai",
+    "starknet-l1",
+    "chains-3dec"
    ]
   }
  ]
