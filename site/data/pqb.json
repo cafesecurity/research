@@ -394,44 +394,6 @@
   }
  ],
  "flows": {
-  "tx": {
-   "stepper": true,
-   "steps": [
-    {
-     "t": "1. Create",
-     "d": "Your wallet writes the instruction.",
-     "detail": "Your wallet writes an instruction: which funds, to which address, how much, and what fee. Nothing secret is involved yet."
-    },
-    {
-     "t": "2. Sign",
-     "d": "Your private key signs it.",
-     "tag": [
-      "yes",
-      "signature"
-     ],
-     "detail": "The wallet signs the instruction with your private key. The signature proves that the holder of the key approved exactly this instruction. Checking it needs your public key, so from here on the public key is no longer secret."
-    },
-    {
-     "t": "3. Broadcast",
-     "d": "Nodes check it and pass it on.",
-     "detail": "The wallet sends the signed transaction to the network. Each node checks the signature and that the funds exist, then holds the transaction in a waiting area and passes it to its neighbours. Anyone watching the network can see it."
-    },
-    {
-     "t": "4. Include",
-     "d": "A miner or validator puts it in a block.",
-     "tag": [
-      "no",
-      "hash"
-     ],
-     "detail": "A miner (Bitcoin) or validator (Ethereum) picks waiting transactions and builds a block. The block carries the hash of the block before it, which is what chains them together."
-    },
-    {
-     "t": "5. Confirm",
-     "d": "Later blocks build on top.",
-     "detail": "Every later block makes the transaction harder to reverse, because changing it would mean redoing all the work or votes since. On Bitcoin a block arrives about every ten minutes. On Ethereum a block arrives every twelve seconds and becomes final after about a quarter of an hour."
-    }
-   ]
-  },
   "seed": {
    "steps": [
     {
@@ -571,72 +533,7 @@
    }
   ]
  },
- "panels": {
-  "anatomy": [
-   {
-    "title": "A Bitcoin transaction",
-    "rows": [
-     [
-      "Inputs",
-      "Which earlier outputs (coins) are being spent.",
-      null
-     ],
-     [
-      "Signature and public key",
-      "For each input, proof that the owner approved. This is where the public key first appears.",
-      [
-       "yes",
-       "elliptic curve"
-      ]
-     ],
-     [
-      "Outputs",
-      "New coins: an amount, and a lock saying who may spend it next. The lock usually holds a hash of the next owner's key.",
-      [
-       "no",
-       "hash"
-      ]
-     ],
-     [
-      "Transaction ID",
-      "A hash of the whole transaction, used to refer to it later.",
-      [
-       "no",
-       "hash"
-      ]
-     ]
-    ]
-   },
-   {
-    "title": "An Ethereum transaction",
-    "rows": [
-     [
-      "Nonce",
-      "A counter, so each transaction from an account can be used only once.",
-      null
-     ],
-     [
-      "To, value, data",
-      "The receiving account, the amount of ether, and any instruction for a contract, such as a token transfer.",
-      null
-     ],
-     [
-      "Fee limits",
-      "The most the sender will pay for the work.",
-      null
-     ],
-     [
-      "Signature",
-      "Proof that the account's owner approved. The sender's public key is not written out, because anyone can work it out from the signature.",
-      [
-       "yes",
-       "elliptic curve"
-      ]
-     ]
-    ]
-   }
-  ]
- },
+ "panels": {},
  "tables": {
   "history": {
    "cols": [
@@ -1137,6 +1034,671 @@
       "fips-205"
      ]
     }
+   ]
+  }
+ },
+ "visuals": {
+  "chain": {
+   "target": "000",
+   "blocks": [
+    {
+     "txs": "Reward: 50 new coins to Alice",
+     "nonce": 6992
+    },
+    {
+     "txs": "Alice pays Bob 10\nAlice pays Carol 5",
+     "nonce": 22250
+    },
+    {
+     "txs": "Bob pays Dave 4\nCarol pays Erin 2",
+     "nonce": 7639
+    },
+    {
+     "txs": "Dave pays Frank 1",
+     "nonce": 4614
+    }
+   ]
+  },
+  "merkle": [
+   "Alice pays Bob 10",
+   "Alice pays Carol 5",
+   "Bob pays Dave 4",
+   "Carol pays Erin 2"
+  ],
+  "sign": [
+   {
+    "title": "Signing: done once, by the owner",
+    "items": [
+     [
+      "data",
+      "The transaction",
+      "Pay 0.1 to this address, from that coin"
+     ],
+     [
+      "op",
+      "+"
+     ],
+     [
+      "secret",
+      "Private key",
+      "Known only to the owner"
+     ],
+     [
+      "fn",
+      "Sign",
+      "elliptic curve"
+     ],
+     [
+      "out",
+      "Signature",
+      "About 64 bytes, valid for this transaction only"
+     ]
+    ]
+   },
+   {
+    "title": "Checking: done by every node",
+    "items": [
+     [
+      "data",
+      "The transaction",
+      "Exactly as signed"
+     ],
+     [
+      "op",
+      "+"
+     ],
+     [
+      "out",
+      "Signature",
+      ""
+     ],
+     [
+      "op",
+      "+"
+     ],
+     [
+      "public",
+      "Public key",
+      "Must be known to the checker"
+     ],
+     [
+      "fn",
+      "Verify",
+      "elliptic curve"
+     ],
+     [
+      "out",
+      "Yes or no",
+      "Change one character and the answer is no"
+     ]
+    ]
+   }
+  ],
+  "blocks": {
+   "bitcoin": {
+    "label": "Bitcoin",
+    "outer": "Block",
+    "header": "Block header: 80 bytes",
+    "fields": [
+     [
+      "Version",
+      "4 bytes",
+      "Which set of rules the block follows.",
+      null
+     ],
+     [
+      "Previous block hash",
+      "32 bytes",
+      "The fingerprint of the block before. This is the link in the chain.",
+      [
+       "no",
+       "hash link"
+      ]
+     ],
+     [
+      "Merkle root",
+      "32 bytes",
+      "One fingerprint of every transaction in the block.",
+      [
+       "no",
+       "hash of the transactions"
+      ]
+     ],
+     [
+      "Time",
+      "4 bytes",
+      "When the miner started work, in seconds.",
+      null
+     ],
+     [
+      "Target (nBits)",
+      "4 bytes",
+      "How small the block's hash must be. Sets the difficulty.",
+      [
+       "amber",
+       "proof of work"
+      ]
+     ],
+     [
+      "Nonce",
+      "4 bytes",
+      "A number the miner changes until the hash comes out small enough.",
+      [
+       "amber",
+       "proof of work"
+      ]
+     ]
+    ],
+    "body": "Transactions",
+    "body_items": [
+     [
+      "First transaction: the miner's reward and fees",
+      null
+     ],
+     [
+      "Then usually a few thousand payments, each signed",
+      [
+       "yes",
+       "elliptic-curve signatures"
+      ]
+     ]
+    ],
+    "notes": [
+     "The block's own hash is the double SHA-256 of the 80-byte header. It is not written inside the block: the next block stores it as its 'previous block hash'.",
+     "The transactions are not hashed into the block hash directly. They get in through the Merkle root, which is why the header can stay at 80 bytes."
+    ],
+    "sources": [
+     "btc-reference"
+    ]
+   },
+   "ethereum": {
+    "label": "Ethereum",
+    "outer": "Signed beacon block",
+    "header": "Beacon block (consensus)",
+    "fields": [
+     [
+      "Slot",
+      "",
+      "Which 12-second slot the block belongs to.",
+      null
+     ],
+     [
+      "Proposer index",
+      "",
+      "Which validator built it.",
+      null
+     ],
+     [
+      "Parent root",
+      "",
+      "The fingerprint of the block before. This is the link in the chain.",
+      [
+       "no",
+       "hash link"
+      ]
+     ],
+     [
+      "State root",
+      "",
+      "A fingerprint of the consensus layer's state.",
+      [
+       "no",
+       "hash"
+      ]
+     ],
+     [
+      "Attestations",
+      "",
+      "Other validators' votes on earlier blocks, each a BLS signature, combined.",
+      [
+       "yes",
+       "BLS signatures"
+      ]
+     ]
+    ],
+    "inner": "Execution block: its header and transactions",
+    "inner_fields": [
+     [
+      "Parent hash",
+      "",
+      "Link to the previous execution block.",
+      [
+       "no",
+       "hash link"
+      ]
+     ],
+     [
+      "Fee recipient",
+      "",
+      "The address that collects the tips.",
+      null
+     ],
+     [
+      "State root",
+      "",
+      "A fingerprint of every account and balance after this block.",
+      [
+       "no",
+       "hash"
+      ]
+     ],
+     [
+      "Transactions root",
+      "",
+      "One fingerprint of the block's transactions.",
+      [
+       "no",
+       "hash of the transactions"
+      ]
+     ],
+     [
+      "Receipts root, gas used and limit, base fee, timestamp, block number",
+      "",
+      "Bookkeeping that every node recomputes.",
+      null
+     ],
+     [
+      "Transactions",
+      "",
+      "Each signed by its sender's account key.",
+      [
+       "yes",
+       "elliptic-curve signatures"
+      ]
+     ],
+     [
+      "Withdrawals",
+      "",
+      "Staked ether being paid out to validators.",
+      null
+     ]
+    ],
+    "signature": [
+     "Proposer's signature",
+     "The validator signs the whole block with BLS, a different curve from the one accounts use.",
+     [
+      "yes",
+      "BLS signature"
+     ]
+    ],
+    "notes": [
+     "Since 2022 an Ethereum block has two layers. The consensus layer decides which block counts, using validators' BLS signatures. The execution layer runs the transactions, which accounts sign with ECDSA.",
+     "Ethereum fingerprints its transactions with a different kind of tree from Bitcoin's (and Keccak-256 or SHA-256 depending on the layer), but the job is the same: one value in the header that changes if any transaction changes."
+    ],
+    "sources": [
+     "eth-blocks",
+     "eth-consensus-specs"
+    ]
+   }
+  },
+  "addr": {
+   "example": {
+    "private_key": "f14e67b388733b5854a06dfc99098e2fbd045f037796060ef7bc8295f4d4a8ff",
+    "pub_uncompressed": "0494c0ad0b29f3cb21a4a463a9d47bfdc4b21da2c57e7fbf0f67fbb06847ea37102ab360e3938dfd52df9a8b0e4da3efec28dc00f8cd1134a06c9ff4d9330c110d",
+    "pub_compressed": "0394c0ad0b29f3cb21a4a463a9d47bfdc4b21da2c57e7fbf0f67fbb06847ea3710",
+    "sha256_of_pub": "a76b3cbf5dea6da59a084f22d905215b7082ca6a7421e5bb5df080812024ffd7",
+    "hash160": "6ac9d6b0a002ca0ff2cd2ef4322cf82039edc70d",
+    "p2pkh_checksum": "cfd1308e",
+    "p2pkh": "1AjeRL2e6DCbSvbLGbpDtJnh3EEGQXVCr9",
+    "p2wpkh": "bc1qdtyadv9qqt9qlukd9m6ryt8cyqu7m3cdkn6faw",
+    "pub_xonly": "94c0ad0b29f3cb21a4a463a9d47bfdc4b21da2c57e7fbf0f67fbb06847ea3710",
+    "taptweak": "7d004e286d4b4d3732c7726e12a93bf4d8c13181f438d0bcbe26aa0bc3fe21a7",
+    "p2tr_output_key": "ad8fb9f5d2b6cba25ac6a519faa1c4312a6447c3f67b342c2b7d78e423d2809e",
+    "p2tr": "bc1p4k8mnawjkm96ykkx55vl4gwyxy4xg37r7eangtpt04uwgg7jsz0q7fyf68",
+    "keccak_of_pub": "97dd533e9c6c42778092642b461e32677ebcde761c2cb5c24c78551f6b14890b",
+    "eth_lower": "0x461e32677ebcde761c2cb5c24c78551f6b14890b",
+    "eth": "0x461e32677EBcDE761C2Cb5C24c78551f6b14890B",
+    "seed_text": "Cafe Security Research worked example. This key is public: never send funds to it."
+   },
+   "routes": [
+    {
+     "id": "segwit",
+     "label": "Bitcoin SegWit (bc1q…)",
+     "steps": [
+      [
+       "Private key",
+       "secret",
+       "A 256-bit number. Here it is the hash of a public sentence, which is exactly what you must never do.",
+       "private_key"
+      ],
+      [
+       "Public key",
+       "curve",
+       "The private key times the curve's starting point G on secp256k1. Written compressed: 03 says the y-coordinate is odd, then the 32-byte x-coordinate.",
+       "pub_compressed"
+      ],
+      [
+       "SHA-256",
+       "hash",
+       "Hash the 33-byte public key.",
+       "sha256_of_pub"
+      ],
+      [
+       "RIPEMD-160",
+       "hash",
+       "Hash again, down to 20 bytes. These two hashes together are called HASH160.",
+       "hash160"
+      ],
+      [
+       "Address",
+       "encoding",
+       "Write the 20 bytes in bech32 with the prefix bc and version 0. The coin's lock on the chain holds only these 20 bytes.",
+       "p2wpkh"
+      ]
+     ]
+    },
+    {
+     "id": "taproot",
+     "label": "Bitcoin Taproot (bc1p…)",
+     "steps": [
+      [
+       "Private key",
+       "secret",
+       "The same 256-bit number.",
+       "private_key"
+      ],
+      [
+       "Public key",
+       "curve",
+       "The same point, but Taproot writes only its 32-byte x-coordinate and always treats y as even.",
+       "pub_xonly"
+      ],
+      [
+       "Tweak",
+       "hash",
+       "A tagged SHA-256 ('TapTweak') of the x-coordinate. With no spending scripts, that is all it covers.",
+       "taptweak"
+      ],
+      [
+       "Output key",
+       "curve",
+       "The public key plus the tweak times G: a second point. This key goes on the chain as it is.",
+       "p2tr_output_key"
+      ],
+      [
+       "Address",
+       "encoding",
+       "Write the output key's x-coordinate in bech32m with the prefix bc and version 1. No hash hides it: anyone can read the key from the address.",
+       "p2tr"
+      ]
+     ]
+    },
+    {
+     "id": "legacy",
+     "label": "Bitcoin legacy (1…)",
+     "steps": [
+      [
+       "Private key",
+       "secret",
+       "The same 256-bit number.",
+       "private_key"
+      ],
+      [
+       "Public key",
+       "curve",
+       "The same compressed public key.",
+       "pub_compressed"
+      ],
+      [
+       "HASH160",
+       "hash",
+       "SHA-256 then RIPEMD-160, as for SegWit.",
+       "hash160"
+      ],
+      [
+       "Checksum",
+       "hash",
+       "Put a version byte 00 in front, hash that twice with SHA-256 and keep the first 4 bytes, to catch typing errors.",
+       "p2pkh_checksum"
+      ],
+      [
+       "Address",
+       "encoding",
+       "Version byte, 20 bytes and checksum, written in Base58: no 0, O, I or l to misread.",
+       "p2pkh"
+      ]
+     ]
+    },
+    {
+     "id": "ethereum",
+     "label": "Ethereum",
+     "steps": [
+      [
+       "Private key",
+       "secret",
+       "The same 256-bit number. One key can sit behind both a Bitcoin and an Ethereum address.",
+       "private_key"
+      ],
+      [
+       "Public key",
+       "curve",
+       "The same point on the same curve, written in full: 04, then x and y, 32 bytes each. The 04 is dropped before hashing.",
+       "pub_uncompressed"
+      ],
+      [
+       "Keccak-256",
+       "hash",
+       "Hash the 64 bytes of x and y.",
+       "keccak_of_pub"
+      ],
+      [
+       "Last 20 bytes",
+       "encoding",
+       "Keep the final 20 bytes and write them in hexadecimal after 0x.",
+       "eth_lower"
+      ],
+      [
+       "Checksum capitals",
+       "hash",
+       "Hash the lower-case address with Keccak-256 and capitalise each letter where the hash has a high digit. A typo then usually fails the check.",
+       "eth"
+      ]
+     ]
+    }
+   ],
+   "sources": [
+    "addr-formats",
+    "btc-bips",
+    "eth-accounts"
+   ]
+  },
+  "txs": {
+   "bitcoin": {
+    "label": "Bitcoin (SegWit spend)",
+    "id_name": "Transaction ID",
+    "id_how": "Double SHA-256 of everything except the witness.",
+    "fields": [
+     [
+      "Version",
+      "Which rules apply.",
+      true,
+      true,
+      false
+     ],
+     [
+      "Inputs: which coins",
+      "For each coin being spent, the ID of the transaction that made it and its position there.",
+      true,
+      true,
+      false
+     ],
+     [
+      "Inputs: sequence",
+      "A number used for time locks and replacement.",
+      true,
+      true,
+      false
+     ],
+     [
+      "Outputs: amount and lock",
+      "For each new coin, the amount and the lock that the next owner must open. The lock holds a hash of their key.",
+      true,
+      true,
+      false
+     ],
+     [
+      "Lock time",
+      "The earliest time or block the transaction may be included.",
+      true,
+      true,
+      false
+     ],
+     [
+      "Witness: signature",
+      "The signature on this input.",
+      false,
+      false,
+      true
+     ],
+     [
+      "Witness: public key",
+      "Needed to check the signature. Here the key first appears on the chain.",
+      false,
+      false,
+      true
+     ]
+    ],
+    "outside": [
+     [
+      "Amount of the coin being spent",
+      "Not written in this transaction, but covered by the signature, so a wallet cannot be tricked into signing away more fees than it meant."
+     ]
+    ],
+    "notes": [
+     "Before SegWit (2017) the signature sat inside the part the ID covers, so others could alter its form and change the ID without invalidating it. Moving it to the witness fixed that.",
+     "A Taproot spend is similar, with two differences: the witness holds only a 64-byte Schnorr signature, because the key is already in the coin's lock, and the signature also covers the amounts and locks of every coin being spent."
+    ],
+    "sources": [
+     "btc-reference",
+     "btc-sighash"
+    ]
+   },
+   "ethereum": {
+    "label": "Ethereum (standard transaction)",
+    "id_name": "Transaction hash",
+    "id_how": "Keccak-256 of the whole encoded transaction, signature included.",
+    "fields": [
+     [
+      "Chain ID",
+      "Which network. Stops a transaction for one chain being replayed on another.",
+      true,
+      true,
+      false
+     ],
+     [
+      "Nonce",
+      "The account's counter. Each value can be used once, which stops replays.",
+      true,
+      true,
+      false
+     ],
+     [
+      "Fee caps and gas limit",
+      "The most the sender will pay per unit of work, and how much work at most.",
+      true,
+      true,
+      false
+     ],
+     [
+      "To",
+      "The receiving account or contract.",
+      true,
+      true,
+      false
+     ],
+     [
+      "Value",
+      "How much ether to send.",
+      true,
+      true,
+      false
+     ],
+     [
+      "Data",
+      "Instructions for a contract, such as 'transfer 500 tokens to this address'.",
+      true,
+      true,
+      false
+     ],
+     [
+      "Access list",
+      "A list, often empty, of storage the transaction will touch, which makes those reads cheaper.",
+      true,
+      true,
+      false
+     ],
+     [
+      "Signature (y-parity, r, s)",
+      "The ECDSA signature over all of the above.",
+      false,
+      true,
+      true
+     ]
+    ],
+    "outside": [
+     [
+      "From",
+      "Not in the transaction at all. Every node works out the sender's public key, and so the address, from the signature and the signed fields."
+     ]
+    ],
+    "notes": [
+     "The signature covers a Keccak-256 hash of the type byte and the nine fields above it. The transaction hash then covers those fields and the signature together.",
+     "There is no public-key field, but the effect is the same as Bitcoin's: once an account has sent one transaction, anyone can compute its public key."
+    ],
+    "sources": [
+     "eip-1559",
+     "eth-tx"
+    ]
+   }
+  },
+  "life": {
+   "bitcoin": [
+    [
+     "Create",
+     "The wallet picks which of your coins to spend, adds an output to the recipient and one back to you as change. The fee is whatever the inputs leave over."
+    ],
+    [
+     "Sign",
+     "Each input is signed, with ECDSA for older coins or Schnorr for Taproot. For a SegWit coin the signature and public key go in the witness. From now on the key is not secret."
+    ],
+    [
+     "Broadcast",
+     "Nodes check every signature and that each coin is still unspent, then pass the transaction on. It waits in each node's pool of unconfirmed transactions, visible to anyone."
+    ],
+    [
+     "Include",
+     "A miner puts it in a block and changes the nonce until the header's double SHA-256 falls below the target. A block arrives about every ten minutes."
+    ],
+    [
+     "Confirm",
+     "Each later block is one more confirmation. To reverse the payment an attacker would have to redo the work for every block since, faster than everyone else. Many services wait for several, often six."
+    ]
+   ],
+   "ethereum": [
+    [
+     "Create",
+     "The wallet fills in the account's next nonce, the recipient, the value, any contract data, fee caps and the chain ID."
+    ],
+    [
+     "Sign",
+     "The wallet signs a Keccak-256 hash of those fields with ECDSA. No public key is attached; anyone can compute it from the signature."
+    ],
+    [
+     "Broadcast",
+     "Nodes recover the sender from the signature, check the nonce and the balance, and pass it on. It waits in a public pool."
+    ],
+    [
+     "Include",
+     "In each 12-second slot one validator, chosen at random, builds a block, runs the transactions in order, and signs the block with BLS."
+    ],
+    [
+     "Finalise",
+     "Other validators vote with BLS signatures. When two-thirds of all staked ether has voted for a pair of checkpoints, about two epochs or roughly 13 minutes later, the block is final: reversing it would destroy at least a third of all staked ether."
+    ]
+   ],
+   "sources": [
+    "btc-devguide",
+    "eth-blocks"
    ]
   }
  }
