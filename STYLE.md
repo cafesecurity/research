@@ -29,6 +29,18 @@ These read as filler or as machine-written text. Cut them or replace with the pl
 - Em dashes are fine in moderation; don't let them become a tic.
 - Numbers: spell out one to nine, figures for 10 and above, except where a unit or comparison makes figures clearer.
 
+## Light and dark mode
+
+The site follows the reader's system setting, so every page is read in both schemes. Everything must be readable in both.
+
+- **Text:** at least 4.5:1 contrast with what is behind it (3:1 for large text), in light and in dark.
+- **Coloured text:** use the "ink" colours (`--cs-ink-teal`, `--cs-ink-blue`, `--cs-ink-amber`, `--cs-ink-red`), which change with the scheme. The brand colours are for shapes: gauges, bars, borders and fills.
+- **White text on a coloured fill:** use the darker fills (`--cs-fill-teal`, `--cs-fill-amber`) or navy.
+- **Buttons, chips and inputs:** their outline or fill must stand out from the page by 3:1, in both schemes. Material's outline buttons are navy and vanish on the dark page, so they are restyled for dark mode.
+- **Tables:** every table has a visible outline. Tables the site renders itself get the same outline and row rules as Markdown tables.
+- **Dimming:** dim with `--cs-muted`, never with opacity.
+- **Check:** `python3 scripts/check_contrast.py _site` after `mkdocs build`. It tests every page in both schemes and fails the build if anything is unreadable. It also runs on every pull request. Look at new pages in dark mode as well; the check finds unreadable text, not ugly layouts.
+
 ## Checklist before publishing a page
 
 - Read it aloud. Anything you wouldn't say to a colleague, rewrite.
@@ -36,3 +48,4 @@ These read as filler or as machine-written text. Cut them or replace with the pl
 - No word from the "don't use" list survived.
 - British English throughout.
 - The bad news is paired with what to do about it.
+- The page passes the light and dark check, and you have looked at it in dark mode.
