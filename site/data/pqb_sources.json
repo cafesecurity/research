@@ -1,0 +1,300 @@
+{
+ "_about": "Sources for the /pq-blockchain/ pages. Same conventions as pqc_sources.json. Sources that guide already holds are not repeated here: they are named under \"shared\" in pqb.json.",
+ "groups": [
+  {
+   "title": "This week's statements (2 to 4 December 2026)",
+   "items": [
+    {
+     "id": "drake-3dec",
+     "cite": "Justin Drake (Ethereum Foundation researcher), post on X, 3 December 2026. States that an improved classical attack on elliptic curves has been found, without evidence; labels its guesses about the attack's speed as speculative; advises custodians, bridge operators and developers, and tells holders of under $10 million that no action is needed. Read in full.",
+     "how": "primary",
+     "links": [
+      {
+       "text": "The post",
+       "url": "https://x.com/drakefjustin/status/2128545577956782355"
+      },
+      {
+       "text": "The Block's report",
+       "url": "https://www.theblock.co/news/ecosystems/2026-12-03-solana-ethereum-major-blockchains-advance-post-quantum-roadmaps-fresh-cryptography-scares-449707"
+      }
+     ]
+    },
+    {
+     "id": "menezes-4dec",
+     "cite": "Alfred Menezes (University of Waterloo), post on LinkedIn, 4 December 2026: the guidance is consistent with a cube-root attack on 256-bit curves; described by him as speculation. Seen as a screenshot of the post.",
+     "how": "secondary",
+     "links": [
+      {
+       "text": "The 2015 paper it cites",
+       "url": "https://eprint.iacr.org/2015/1018"
+      }
+     ]
+    },
+    {
+     "id": "koblitz-menezes-2015",
+     "cite": "Neal Koblitz and Alfred Menezes, 'A Riddle Wrapped in an Enigma', IACR ePrint 2015/1018. Section 3.2 asks whether the NSA had a cube-root algorithm for elliptic-curve discrete logarithms; footnote 11 gives a mundane alternative.",
+     "how": "primary",
+     "url": "https://eprint.iacr.org/2015/1018"
+    },
+    {
+     "id": "btc-devs-3dec",
+     "cite": "Statement by nine Bitcoin developers, signing as individuals, posted by Matt Corallo on X, 3 December 2026: draft proposals by the end of January 2027; no concrete attack known to them. Read in ForkLog's report.",
+     "how": "secondary",
+     "url": "https://forklog.com/en/bitcoin-developers-to-draft-post-quantum-security-proposals-by-january-2027"
+    },
+    {
+     "id": "coinbase-3dec",
+     "cite": "Brian Armstrong, note to Coinbase staff posted on X, 3 December 2026 ('Code Red'). Read in Bitcoin Magazine's report.",
+     "how": "secondary",
+     "url": "https://bitcoinmagazine.com/news/coinbase-armstrong-code-red-quantum"
+    },
+    {
+     "id": "chains-3dec",
+     "cite": "The Block, 3 December 2026: a round-up of that day's announcements, used here for Avalanche's working group.",
+     "how": "secondary",
+     "url": "https://www.theblock.co/news/ecosystems/2026-12-03-solana-ethereum-major-blockchains-advance-post-quantum-roadmaps-fresh-cryptography-scares-449707"
+    }
+   ]
+  },
+  {
+   "title": "Blockchains: proposals and roadmaps",
+   "items": [
+    {
+     "id": "bip-360",
+     "cite": "BIP 360, Pay-to-Merkle-Root (P2MR). Hunter Beast, Ethan Heilman, Isabel Foxen Duke. Draft; version 0.12.1, 24 July 2026. Read 4 December 2026.",
+     "how": "primary",
+     "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki"
+    },
+    {
+     "id": "bip-361",
+     "cite": "BIP 361, Post Quantum Migration and Legacy Signature Sunset. Jameson Lopp and five co-authors. Draft. Read 4 December 2026.",
+     "how": "primary",
+     "url": "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki"
+    },
+    {
+     "id": "ef-pq-hub",
+     "cite": "Ethereum Foundation Post-Quantum team, pq.ethereum.org: roadmap, protocol layers and questions and answers. Read 4 December 2026.",
+     "how": "primary",
+     "url": "https://pq.ethereum.org/"
+    },
+    {
+     "id": "solana-pq",
+     "cite": "Solana Foundation, 'Solana Is Going Post-Quantum: Lands on Mainnet by March 2027', 3 December 2026.",
+     "how": "primary",
+     "url": "https://solana.com/news/solana-is-going-post-quantum"
+    },
+    {
+     "id": "ef-pqai",
+     "cite": "Ethereum Foundation blog, Kev Wedderburn: 'PQAI #0: Preparing Ethereum for a post-quantum, post-AI world', 23 November 2026, and 'PQAI #1: One hash to rule them all', 24 November 2026.",
+     "how": "primary",
+     "links": [
+      {
+       "text": "PQAI #0",
+       "url": "https://blog.ethereum.org/2026/11/23/pqai-0"
+      },
+      {
+       "text": "PQAI #1",
+       "url": "https://blog.ethereum.org/2026/11/24/pqai-1"
+      }
+     ]
+    },
+    {
+     "id": "bnb-report",
+     "cite": "BNB Chain, 'BSC Post-Quantum Cryptography Migration Report', 14 May 2026: a tested replacement of transaction and consensus signatures, with its costs.",
+     "how": "primary",
+     "url": "https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report"
+    },
+    {
+     "id": "quip-rollups",
+     "cite": "A November 2026 survey of Ethereum rollups led by Northeastern University researchers with Quip, finding none fully post-quantum. Read in Quantum Zeitgeist's report, not the paper.",
+     "how": "secondary",
+     "url": "https://quantumzeitgeist.com/starknet-post-quantum-ethereum-rollup-quip/"
+    },
+    {
+     "id": "sok-stablecoins",
+     "cite": "Chatzigiannis, Alamati, Chakraborty and Le, 'SoK: Stablecoins in the Quantum Era', arXiv 2610.02435, 1 October 2026. Abstract and extracts read.",
+     "how": "primary",
+     "url": "https://arxiv.org/abs/2610.02435"
+    },
+    {
+     "id": "starknet-l1",
+     "cite": "StarkWare's proposal of 3 December 2026 for a hash-based base chain under Starknet, targeting early 2027 and subject to a vote of token holders. Read in The Block's report.",
+     "how": "secondary",
+     "url": "https://www.theblock.co/news/ecosystems/2026-12-03-starkware-pitches-quantum-resistant-vault-replace-ethereum-starknets-settlement-layer-449655"
+    },
+    {
+     "id": "bnb-next",
+     "cite": "BNB Chain, 'BNB Chain's Next Steps in Post-Quantum Security', 3 December 2026: the proposed four-phase roadmap (BEP-713).",
+     "how": "primary",
+     "url": "https://www.bnbchain.org/en/blog/bnb-chains-next-steps-in-post-quantum-security"
+    },
+    {
+     "id": "polygon-3dec",
+     "cite": "Polygon's announcement of 3 December 2026 that post-quantum signature checking is live on its development network. Read in Coin Insider's report.",
+     "how": "secondary",
+     "url": "https://www.coininsider.org/news/polygon-post-quantum-signature-verification-devnet/"
+    },
+    {
+     "id": "zcash-bonsai",
+     "cite": "Zakura's 'Bonsai' proposal of 3 December 2026 for hash-based signatures on Zcash's transparent addresses. Read in ForkLog's report.",
+     "how": "secondary",
+     "url": "https://forklog.com/en/solana-and-zcash-accelerate-move-to-post-quantum-cryptography-after-nsa-warning/"
+    }
+   ]
+  },
+  {
+   "title": "Blockchains: exposure and custody",
+   "items": [
+    {
+     "id": "glassnode-may",
+     "cite": "Glassnode, 'Measuring Bitcoin's Quantum-Exposed Supply', 20 May 2026 (page updated 6 October 2026).",
+     "how": "primary",
+     "url": "https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/"
+    },
+    {
+     "id": "glassnode-nov",
+     "cite": "Glassnode, post on X, 10 November 2026: 7.12 million BTC (35.4% of supply) with a visible public key; 25.8% of supply through address reuse, of which 11.6% on exchanges. Read as the post's indexed text, with Crypto Briefing's report.",
+     "how": "primary",
+     "links": [
+      {
+       "text": "The post",
+       "url": "https://x.com/glassnode/status/2120148394287280471"
+      },
+      {
+       "text": "Crypto Briefing's report",
+       "url": "https://cryptobriefing.com/bitcoin-public-key-exposure-record-high/"
+      }
+     ]
+    },
+    {
+     "id": "trezor-ready",
+     "cite": "Trezor, 'Going quantum: our choices for Trezor Safe 7's quantum readiness': what the device's post-quantum checks cover, and what they do not.",
+     "how": "primary",
+     "url": "https://trezor.io/guides/trezor-devices/trezor-safe-7/going-quantum-our-choices-for-trezor-safe-7-s-quantum-readiness"
+    },
+    {
+     "id": "shrincs",
+     "cite": "SHRINCS, a hash-based signature proposed for Bitcoin by Blockstream Research: the security analysis (Mikhail Kudinov, November 2026) and the draft specification. Both describe themselves as research drafts, not yet peer reviewed. Signature sizes are from Blockstream's own blog, read as a search extract.",
+     "how": "primary",
+     "links": [
+      {
+       "text": "Security analysis",
+       "url": "https://github.com/SHRINCS/Security-Analysis"
+      },
+      {
+       "text": "Draft specification",
+       "url": "https://github.com/SHRINCS/shrincs-bip"
+      },
+      {
+       "text": "Blockstream on sizes",
+       "url": "https://blog.blockstream.com/searching-for-shrincs-parameters"
+      }
+     ]
+    },
+    {
+     "id": "coinbase-oct",
+     "cite": "Coinbase (Shashank Agrawal), 'Working Together on Bitcoin's Post-Quantum Readiness', October 2026. Describes itself as an input to discussion, not a final position.",
+     "how": "primary",
+     "url": "https://www.coinbase.com/blog/working-together-on-btc-post-quantum-readiness"
+    },
+    {
+     "id": "fireblocks-near",
+     "cite": "Fireblocks, 'Keys, Post-Quantum and Everything: Rotating a Live NEAR Account to ML-DSA-65', 1 October 2026.",
+     "how": "primary",
+     "url": "https://www.fireblocks.com/blog/post-quantum-key-rotation-ml-dsa-near"
+    },
+    {
+     "id": "threshold-auth",
+     "cite": "'Threshold Authorization Without Threshold Signatures: Signature-Agnostic MPC Custody', arXiv 2607.08226, July 2026. Abstract read.",
+     "how": "primary",
+     "url": "https://arxiv.org/abs/2607.08226v1"
+    },
+    {
+     "id": "ledger-donjon",
+     "cite": "Ledger Donjon (Yannick Seurin, Alain Magazin), 'Quantum Computing's Threat to Blockchain: The Enduring Need for Secure Keys', 26 February 2026, with benchmarks on a secure element.",
+     "how": "primary",
+     "url": "https://www.ledger.com/blog-quantum-computing-threat-to-blockchain"
+    },
+    {
+     "id": "p11-hardware",
+     "cite": "Project Eleven, 'Hardware wallets: the post-quantum upgrade problem', 27 February 2026. Project Eleven sells post-quantum products, so read it as an interested party's analysis.",
+     "how": "primary",
+     "url": "https://www.projecteleven.com/blog/hardware-wallets-the-post-quantum-upgrade-problem"
+    },
+    {
+     "id": "tob-lattice",
+     "cite": "Trail of Bits, 'Answering your questions about Anthropic's lattice cryptography results', 1 December 2026.",
+     "how": "primary",
+     "url": "https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/"
+    },
+    {
+     "id": "duality-fhe",
+     "cite": "Duality Technologies, assessment of the lattice results for OpenFHE and applied homomorphic encryption, December 2026. Read as a search extract only.",
+     "how": "secondary",
+     "url": "https://dualitytech.com/blog/welcoming-the-ai-stress-test-assessing-anthropics-quantum-lattice-findings-for-openfhe-and-applied-fhe/"
+    },
+    {
+     "id": "eth-accounts",
+     "cite": "ethereum.org developer documentation, 'Ethereum accounts': an address is the last 20 bytes of the hash of the public key, and a signature lets others derive the public key.",
+     "how": "primary",
+     "url": "https://ethereum.org/developers/docs/accounts/"
+    },
+    {
+     "id": "solana-accounts",
+     "cite": "Solana documentation, 'Solana Account Model': most accounts use an Ed25519 public key as their address; program-derived addresses have no private key.",
+     "how": "primary",
+     "url": "https://solana.com/docs/core/accounts"
+    }
+   ]
+  },
+  {
+   "title": "Keys and backups",
+   "items": [
+    {
+     "id": "shamir-1979",
+     "cite": "Adi Shamir, 'How to Share a Secret', Communications of the ACM, 1979.",
+     "how": "textbook",
+     "url": "https://dl.acm.org/doi/10.1145/359168.359176"
+    },
+    {
+     "id": "slip-39",
+     "cite": "SLIP-0039, Shamir's Secret-Sharing for Mnemonic Codes (SatoshiLabs).",
+     "how": "textbook",
+     "url": "https://github.com/satoshilabs/slips/blob/master/slip-0039.md"
+    },
+    {
+     "id": "bip-32",
+     "cite": "BIP 32, Hierarchical Deterministic Wallets, and BIP 39, mnemonic seed phrases.",
+     "how": "textbook",
+     "links": [
+      {
+       "text": "BIP 32",
+       "url": "https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki"
+      },
+      {
+       "text": "BIP 39",
+       "url": "https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Regulators",
+   "items": [
+    {
+     "id": "esas-2026",
+     "cite": "European Supervisory Authorities (EBA, EIOPA, ESMA), 'ESAs call for vigilance over external dependencies, cyber threats and private credit risks', 23 September 2026, on the Joint Committee's autumn 2026 risk update (JC 2026 29).",
+     "how": "primary",
+     "url": "https://www.esma.europa.eu/press-news/esma-news/esas-call-vigilance-over-external-dependencies-cyber-threats-and-private"
+    },
+    {
+     "id": "hkma-2026",
+     "cite": "Hong Kong Monetary Authority, 'Quantum Preparedness of Hong Kong's Banking Sector', July 2026. First half of the document read.",
+     "how": "primary",
+     "url": "https://www.hkma.gov.hk/media/eng/doc/key-information/press-release/2026/20260727e3a1.pdf"
+    }
+   ]
+  }
+ ]
+}

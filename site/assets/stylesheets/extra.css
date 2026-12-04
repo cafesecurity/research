@@ -526,3 +526,35 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
 .md-typeset details.cs-pqc-curious > summary { color: var(--cs-ink-blue); }
 [data-md-color-scheme="slate"] .cs-chip[aria-pressed="true"] { background: #5FC4C4; border-color: #5FC4C4; color: #06202b; }
 .cs-pqc-step.is-off, .pl-task[data-status="na"], .md-typeset .cs-topic.cs-topic-empty { opacity: 1; color: var(--cs-muted); }
+
+/* Blockchain guide (/pq-blockchain/). Flags use the ink colours so they read in light and dark. */
+.cs-pqb-flag { display: inline-block; padding: .1rem .55rem; border: 2px solid currentColor; border-radius: 1rem; font-size: .72rem; font-weight: 700; white-space: nowrap; }
+.cs-pqb-flag.is-yes { color: var(--cs-ink-red); }
+.cs-pqb-flag.is-no { color: var(--cs-ink-teal); }
+.cs-pqb-flag.is-proposed, .cs-pqb-flag.is-unknown { color: var(--cs-muted); }
+.cs-pqb-classify { margin: 1rem 0; padding: 1rem; border: 1px solid var(--cs-edge); border-radius: .4rem; }
+.cs-pqb-label { display: block; font-weight: 700; margin-bottom: .4rem; }
+.md-typeset .cs-pqb-input { width: 100%; padding: .55rem .7rem; font: inherit; font-family: var(--md-code-font-family, monospace); font-size: .8rem; color: var(--md-default-fg-color); background: var(--md-default-bg-color); border: 2px solid var(--cs-edge); border-radius: .3rem; }
+.md-typeset .cs-pqb-input:focus { outline: 2px solid var(--cs-ink-blue); outline-offset: 1px; }
+.cs-pqb-result { min-height: 1rem; margin-top: .6rem; }
+.cs-pqb-result p { margin: .35rem 0; }
+.cs-pqb-kind { font-weight: 700; }
+.cs-pqb-small { margin: .6rem 0 0; font-size: .72rem; color: var(--cs-muted); }
+.md-typeset table.cs-pqb-outputs td:nth-child(2), .md-typeset table.cs-pqb-audiences td:nth-child(2) { white-space: normal; }
+.md-typeset table.cs-pqb-chains td:nth-child(2), .md-typeset table.cs-pqb-families td:nth-child(2) { white-space: normal; }
+.md-typeset table.cs-pqb-chains { table-layout: fixed; }
+.md-typeset table.cs-pqb-chains th:nth-child(1) { width: 16%; } .md-typeset table.cs-pqb-chains th:nth-child(2) { width: 27%; }
+.md-typeset table.cs-pqb-chains th:nth-child(3) { width: 21%; } .md-typeset table.cs-pqb-chains th:nth-child(4) { width: 20%; }
+.md-typeset table.cs-pqb-chains .cs-pqc-how { margin: .2rem 0 0; }
+
+/* Blockchain guide tables on a phone: each row becomes a card, each cell carries its column name. */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset table.cs-pqb-outputs, .md-typeset table.cs-pqb-families, .md-typeset table.cs-pqb-audiences, .md-typeset table.cs-pqb-chains { display: block; table-layout: auto; border: 0; box-shadow: none; }
+  .md-typeset table.cs-pqb-outputs thead, .md-typeset table.cs-pqb-families thead, .md-typeset table.cs-pqb-audiences thead, .md-typeset table.cs-pqb-chains thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .md-typeset table[class*="cs-pqb-"] tbody, .md-typeset table[class*="cs-pqb-"] tr, .md-typeset table[class*="cs-pqb-"] td { display: block; width: auto; }
+  .md-typeset table[class*="cs-pqb-"] tr { margin: 0 0 .8rem; padding: .3rem 0; border: 1px solid var(--cs-edge); border-radius: .4rem; }
+  .md-typeset table[class*="cs-pqb-"] td { padding: .35rem .75rem; border: 0; white-space: normal; }
+  .md-typeset table[class*="cs-pqb-"] td::before { content: attr(data-label); display: block; font-size: .68rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--cs-muted); }
+  .md-typeset table[class*="cs-pqb-"] td:first-child::before { content: none; }
+  .md-typeset table[class*="cs-pqb-"] td:first-child { font-size: .85rem; }
+}

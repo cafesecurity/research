@@ -63,6 +63,7 @@ extra_javascript:
   - assets/javascripts/pqc-data.js
   - assets/javascripts/pqc-plan.js
   - assets/javascripts/pqc-demos.js
+  - assets/javascripts/pqb-classify.js
 
 plugins:
   - search
@@ -150,6 +151,14 @@ nav:
       - How it works: pqc/how-it-works.md
       - Where things stand: pqc/status.md
       - Sources: pqc/sources.md
+  - Blockchains:
+      - pq-blockchain/index.md
+      - How coins get exposed: pq-blockchain/exposed.md
+      - Where each chain stands: pq-blockchain/status.md
+      - Wallets and backups: pq-blockchain/wallets.md
+      - Beyond the signature: pq-blockchain/beyond.md
+      - What to do, by role: pq-blockchain/plan.md
+      - Sources: pq-blockchain/sources.md
   - Glossary: glossary/index.md
   - About:
       - about/index.md
