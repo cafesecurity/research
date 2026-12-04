@@ -583,7 +583,28 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
 .md-typeset .cs-panel dt, .md-typeset dl.cs-pqb-toy dt { margin: .55rem 0 0; font-weight: 700; font-size: .74rem; }
 .md-typeset .cs-panel dd, .md-typeset dl.cs-pqb-toy dd { margin: .1rem 0 0; font-size: .74rem; }
 .cs-pqb-tool { margin: 1rem 0; padding: 1rem; border: 1px solid var(--cs-edge); border-radius: .4rem; }
-.cs-pqb-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0; }
+/* Role picker on the plan page: large buttons, one role at a time */
+.md-typeset [hidden] { display: none !important; }
+.cs-roles { margin: 1.2rem 0 1.5rem; scroll-margin-top: 4.5rem; }
+.md-typeset .cs-roles-again { margin: 2rem 0 1rem; }
+.md-typeset .cs-roles-label { margin: 0 0 .6rem; font-weight: 700; font-size: .9rem; }
+.cs-roles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .6rem; }
+.md-typeset a.cs-role { display: flex; flex-direction: column; justify-content: center; gap: .25rem; min-height: 4.2rem; padding: .75rem .95rem;
+  border: 1.5px solid var(--cs-edge); border-radius: .5rem; color: var(--md-typeset-color); text-decoration: none; line-height: 1.3;
+  transition: border-color .15s, box-shadow .15s, background-color .15s; }
+.md-typeset a.cs-role:hover, .md-typeset a.cs-role:focus-visible { border-color: var(--cs-ink-blue); box-shadow: 0 0 0 2px var(--cs-ink-blue); color: var(--md-typeset-color); }
+.md-typeset a.cs-role[aria-current="true"] { border-color: var(--cs-ink-blue); box-shadow: 0 0 0 2px var(--cs-ink-blue); }
+.cs-role-name { font-weight: 700; font-size: .82rem; }
+.cs-role-who { font-size: .7rem; color: var(--cs-muted); }
+.cs-roles-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; padding: .7rem .9rem; border: 1.5px solid var(--cs-ink-blue); border-radius: .5rem; }
+.md-typeset .cs-roles-now { margin: 0; flex: 1 1 14rem; font-size: .8rem; }
+.cs-glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .5rem .9rem; margin: .4rem 0 1rem; padding: .6rem .8rem; border-left: 3px solid var(--cs-edge); }
+.md-typeset .cs-glance dt { margin: 0; font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--cs-muted); }
+.md-typeset .cs-glance dd { margin: .1rem 0 0; font-size: .74rem; }
+@media screen and (max-width: 44.9375em) {
+  .cs-roles-grid { grid-template-columns: 1fr; }
+  .md-typeset a.cs-role { min-height: 3.6rem; }
+}
 .md-typeset select.cs-pqb-input { font-family: inherit; }
 .md-typeset table.cs-pqb-gen td { white-space: normal; }
 .cs-path { counter-reset: step; }

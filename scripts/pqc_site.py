@@ -196,6 +196,25 @@ def gen_table(data, name, prefix=""):
     return label_cells("\n".join(out), t["cols"])
 
 
+def role_picker(data):
+    """Large buttons, one per role. Without a script each is a link to its section."""
+    out = ['<nav id="pqb-roles" class="cs-roles" aria-label="Pick your role">',
+           '<p class="cs-roles-label">Which describes you best? Pick one to see only your advice.</p>', '<div class="cs-roles-grid">']
+    for a in data["audiences"]:
+        out.append(f'<a class="cs-role" href="#{esc(a["id"])}" data-role="{esc(a["id"])}">'
+                   f'<span class="cs-role-name">{esc(a["name"])}</span>'
+                   f'<span class="cs-role-who">{esc(a["who"])}</span></a>')
+    out.append("</div></nav>")
+    return "\n".join(out)
+
+
+def glance(data, role):
+    """A short profile under a role's heading, from the same data as the start page's table."""
+    a = next(x for x in data["audiences"] if x["id"] == role)
+    rows = [("Keys you hold", a["keys"]), ("Can you change the rules?", a["rules"]), ("What exposes you", a["exposure"])]
+    return ('<dl class="cs-glance">' + "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in rows) + "</dl>")
+
+
 def expand_pqb(text, rel):
     """Replace <!--pqb:NAME--> markers in a page under pq-blockchain/."""
     if "<!--pqb:" not in text:
@@ -211,6 +230,7 @@ def expand_pqb(text, rel):
         "changes": lambda: changes(data),
         "reviewed": lambda: long_date(data["reviewed"]),
         "sources": lambda: sources_html(sources),
+        "role-picker": lambda: role_picker(data),
     }
 
     def sub(m):
@@ -227,7 +247,9 @@ def expand_pqb(text, rel):
                 return panels(data, key)
             if kind == "table":
                 return gen_table(data, key, prefix)
-        except KeyError:
+            if kind == "glance":
+                return glance(data, key)
+        except (KeyError, StopIteration):
             pass
         problems.append(f"{rel}: unknown marker pqb:{name}")
         return m.group(0)

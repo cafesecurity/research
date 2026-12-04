@@ -113,27 +113,60 @@
 
   function roles(host) {
     if (host.getAttribute("data-ready")) return; host.setAttribute("data-ready", "1");
-    var ids = (host.getAttribute("data-roles") || "").split(" "), groups = {}, chosen = {};
-    ids.forEach(function (id) {
-      var h = document.getElementById(id); if (!h) return;
+    function section(h) {
       var nodes = [h], n = h.nextElementSibling;
-      while (n && n.tagName !== "H2") { nodes.push(n); n = n.nextElementSibling; }
-      groups[id] = { title: h.textContent.replace(/¶\s*$/, "").trim(), nodes: nodes };
+      while (n && n.tagName !== "H2" && !n.classList.contains("cs-page-nav")) { nodes.push(n); n = n.nextElementSibling; }
+      return nodes;
+    }
+    var links = host.querySelectorAll("a.cs-role"), groups = {}, extras = [], current = null;
+    Array.prototype.forEach.call(links, function (a) {
+      var id = a.getAttribute("data-role"), h = document.getElementById(id);
+      if (h) groups[id] = { link: a, title: a.querySelector(".cs-role-name").textContent, nodes: section(h) };
     });
-    var bar = el("div", "cs-pqb-chips");
-    function show() {
-      var any = Object.keys(chosen).some(function (k) { return chosen[k]; });
-      Object.keys(groups).forEach(function (id) { groups[id].nodes.forEach(function (n) { n.hidden = any && !chosen[id]; }); });
-      note.textContent = any ? "Showing only what you picked. Pick again to remove it." : "Pick one or more to see only what applies to you.";
+    Array.prototype.forEach.call(document.querySelectorAll("h2[data-for]"), function (h) {
+      extras.push({ roles: h.getAttribute("data-for").split(" "), nodes: section(h) });
+    });
+    var summary = document.querySelector(".md-content .admonition.abstract");
+    var grid = host.querySelector(".cs-roles-grid"), label = host.querySelector(".cs-roles-label");
+    var bar = el("div", "cs-roles-bar"); bar.setAttribute("aria-live", "polite"); bar.hidden = true;
+    var said = el("p", "cs-roles-now"), change = el("button", "md-button cs-pqb-btn", "Change role"), all = el("button", "md-button cs-pqb-btn", "Show every role");
+    change.type = all.type = "button";
+    bar.appendChild(said); bar.appendChild(change); bar.appendChild(all); host.appendChild(bar);
+    var again = el("p", "cs-roles-again"), againBtn = el("button", "md-button cs-pqb-btn", "Pick another role");
+    againBtn.type = "button"; again.appendChild(againBtn); again.hidden = true;
+    var foot = document.querySelector(".md-content .cs-page-nav");
+    if (foot) foot.parentNode.insertBefore(again, foot);
+
+    function setHash(id) {
+      try { history.replaceState(null, "", id ? "#" + id : location.pathname + location.search); } catch (err) { /* ignore */ }
+    }
+    function show(id, scroll) {
+      current = id && groups[id] ? id : null;
+      Object.keys(groups).forEach(function (k) {
+        groups[k].nodes.forEach(function (n) { n.hidden = !!current && k !== current; });
+        groups[k].link.setAttribute("aria-current", k === current ? "true" : "false");
+      });
+      extras.forEach(function (x) { x.nodes.forEach(function (n) { n.hidden = !!current && x.roles.indexOf(current) < 0; }); });
+      if (summary) summary.hidden = !!current;
+      grid.hidden = label.hidden = !!current; bar.hidden = again.hidden = !current;
+      said.innerHTML = "";
+      if (current) { said.appendChild(document.createTextNode("Showing advice for ")); said.appendChild(el("strong", "", groups[current].title)); }
+      if (scroll && current) host.scrollIntoView({ block: "start" });
     }
     Object.keys(groups).forEach(function (id) {
-      var b = el("button", "cs-pqc-chip", groups[id].title); b.type = "button"; b.setAttribute("aria-pressed", "false");
-      b.addEventListener("click", function () { chosen[id] = !chosen[id]; b.setAttribute("aria-pressed", chosen[id] ? "true" : "false"); show(); });
-      bar.appendChild(b);
+      groups[id].link.addEventListener("click", function (ev) { ev.preventDefault(); show(id, true); setHash(id); });
     });
-    var note = el("p", "cs-pqb-small");
-    host.appendChild(el("p", "cs-pqb-label", "I am…")); host.appendChild(bar); host.appendChild(note);
-    show();
+    change.addEventListener("click", function () { grid.hidden = label.hidden = false; bar.hidden = true; var a = groups[current] && groups[current].link; if (a) a.focus(); });
+    againBtn.addEventListener("click", function () { grid.hidden = label.hidden = false; bar.hidden = true; host.scrollIntoView({ block: "start" }); });
+    all.addEventListener("click", function () { show(null); setHash(null); host.scrollIntoView({ block: "start" }); });
+    function fromHash() {
+      var id = decodeURIComponent((location.hash || "").slice(1));
+      if (groups[id]) { show(id, true); return; }
+      var target = id && document.getElementById(id);
+      if (target && current) { var n = target; while (n && n !== document.body) { if (n.hidden) { show(null); target.scrollIntoView(); return; } n = n.parentElement; } }
+    }
+    window.addEventListener("hashchange", fromHash);
+    show(null); fromHash();
   }
 
   var api = { add: add, mul: mul, onCurve: onCurve, bits: bits, ORDER: ORDER, G: G, CURVES: CURVES };
