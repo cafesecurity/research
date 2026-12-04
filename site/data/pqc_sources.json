@@ -147,6 +147,18 @@
           "how": "primary"
         },
         {
+          "id": "fips-206",
+          "cite": "NIST, FIPS 206, FN-DSA (based on Falcon): draft. Status update presented by Ray Perlner at NIST's sixth post-quantum standardisation conference, September 2025. Sizes from the Falcon specification as carried in the IETF FN-DSA drafts: 666-byte signature and 897-byte public key for FN-DSA-512.",
+          "url": "https://csrc.nist.gov/presentations/2025/fips-206-fn-dsa-falcon",
+          "how": "primary; draft, not final"
+        },
+        {
+          "id": "sp-800-208",
+          "cite": "NIST SP 800-208, Recommendation for Stateful Hash-Based Signature Schemes (LMS and XMSS), October 2020.",
+          "url": "https://csrc.nist.gov/pubs/sp/800/208/final",
+          "how": "primary"
+        },
+        {
           "id": "nist-hqc",
           "cite": "NIST, selection of HQC as a backup to ML-KEM, March 2025.",
           "how": "primary",

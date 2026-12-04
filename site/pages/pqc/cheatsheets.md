@@ -9,12 +9,14 @@ Short references to keep open in a meeting. Everything here is sourced on the [s
 
 ## What stays and what goes
 
-| | Algorithms | Where you meet them | What to do |
-| --- | --- | --- | --- |
-| **Stays** | AES, SHA-2, SHA-3 | Encrypting data, checking integrity | Nothing. Some rules require AES-256 regardless, including the NSA's for national security systems; if they apply to you, follow them. |
-| **Goes** | RSA, Diffie-Hellman, elliptic curves (ECDH, ECDSA, X25519, Ed25519) | Web traffic, VPNs, remote access, certificates, code signing | Replace, in the order below. |
-| **Key exchange →** | ML-KEM, normally in a hybrid with an elliptic curve | Every connection | First. It is exposed today: traffic recorded now can be decrypted later. |
-| **Signatures →** | ML-DSA, or SLH-DSA as the conservative alternative | Certificates, software updates, logins, firmware | Second, but plan now: the lead times are years. |
+Cryptography does four jobs. A quantum computer would leave two of them alone and break the other two.
+
+| Job | Where you meet it | Today | After the migration | When |
+| --- | --- | --- | --- | --- |
+| **Encrypting data** | Files, disks, and a connection once its key is agreed | AES | **Stays.** AES-256 where a rule requires it, including the NSA's for national security systems. | Nothing to do |
+| **Hashing** | Integrity checks, inside signatures and certificates | SHA-2, SHA-3 | **Stays.** | Nothing to do |
+| **Key exchange** (agreeing a secret key) | Every connection: web traffic, VPNs, remote access | Diffie-Hellman, ECDH, X25519, RSA key transport | **Goes.** ML-KEM, normally in a hybrid with X25519 | **First.** Exposed today: traffic recorded now can be decrypted later. |
+| **Signatures** (proving who sent something) | Certificates, software updates, logins, firmware | RSA, ECDSA, Ed25519 | **Goes.** ML-DSA for most uses; [see which signature](#which-signature) | **Second, but plan now.** The lead times are years. |
 
 Key exchange is also called key agreement. In the new standards the mechanism is a KEM, a key encapsulation mechanism, which does the same job.
 
@@ -29,6 +31,27 @@ Key exchange is also called key agreement. In the new standards the mechanism is
 | **HQC** | In development; expected 2027 | A backup for ML-KEM | Error-correcting codes | To be set |
 
 Three families on purpose: lattices, hash functions and codes. New mathematics has had less time to be attacked than the old, so nobody sensible wants to depend on one idea alone. SIKE, a candidate from a fourth family, reached the fourth round of NIST's process and was then broken in about an hour on a single core ([source](sources.md#castryck-decru)).
+
+## Which signature? { #which-signature }
+
+There are three new signature standards, and most organisations will use more than one.
+
+| | ML-DSA | SLH-DSA | FN-DSA |
+| --- | --- | --- | --- |
+| **Standard** | FIPS 204, final | FIPS 205, final | FIPS 206, draft |
+| **Built on** | Lattices | Hash functions only | Lattices (it is Falcon) |
+| **Signature, smallest version** | 2,420 bytes | 7,856 bytes | 666 bytes |
+| **Public key, smallest version** | 1,312 bytes | 32 bytes | 897 bytes |
+| **Speed** | Fast to sign and verify | Slow to sign; verifying is fine | Fast, but signing is intricate |
+| **Main drawback** | Rests on newer mathematics | Size and signing speed | Hard to implement safely |
+| **Use it for** | Most things: certificates, code signing, logins | Things signed rarely and trusted for decades, such as root certificates and firmware roots of trust | Where size matters most, such as certificate chains, once the standard is final |
+
+- **ML-DSA is the default.** It is the one most products will ship first, and the NSA's suite for national security systems uses it (ML-DSA-87) ([source](sources.md#cnsa-faq)).
+- **SLH-DSA is the hedge.** It relies only on the hash function, about as safe an assumption as exists, so it still stands if lattices turn out weaker than thought. The NSA has not approved it for national security systems ([source](sources.md#cnsa-faq)).
+- **FN-DSA is the compact one.** Its signatures are under a third the size of ML-DSA's. Signing uses floating-point arithmetic, which is hard to make constant-time and so exposed to side-channel attacks; verifying carries no such risk. Wait for the final standard before using it in production ([source](sources.md#fips-206)).
+- **For firmware, consider LMS or XMSS.** These stateful hash-based signatures are smaller and faster than SLH-DSA and are what the NSA prefers for firmware. The catch is that the signer must never reuse a one-time key, so they suit a tightly controlled build system and nothing else ([sources](sources.md#sp-800-208): NIST SP 800-208 and the [NSA's FAQ](sources.md#cnsa-faq)).
+
+Sizes are for the smallest version of each, from FIPS 204, FIPS 205 and the Falcon specification ([sources](sources.md#fips-204)).
 
 ## Deadlines
 
