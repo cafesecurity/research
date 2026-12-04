@@ -269,6 +269,10 @@
  "changes": [
   {
    "date": "2026-12-04",
+   "text": "Said where \"bunker mode\" works and where it doesn't: Bitcoin-style addresses that have never spent, and Ethereum-style accounts that have never sent."
+  },
+  {
+   "date": "2026-12-04",
    "text": "Justin Drake's post of 3 December read in full. Corrected our account of it: he states that an attack exists and labels only its speed as his guess."
   },
   {

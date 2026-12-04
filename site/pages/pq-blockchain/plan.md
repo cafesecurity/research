@@ -33,6 +33,7 @@ The reasoning behind every item is the same. An attack needs a public key, so ke
 ## A custodian or exchange { #custodian }
 
 - **Find every balance behind a visible key,** largest first, and move it to a fresh address. This is what "bunker mode" means: a new address with every spend, so the key is never on view while funds sit behind it. The researcher who gave that advice on 3 December suggested doing it within eight to twelve weeks, carefully and without rushing ([source](sources.md#drake-3dec)).
+- **Know where that works and where it doesn't.** Hiding the key works only for Bitcoin-style addresses that have never been spent from. An Ethereum-style account that has ever sent a transaction has already shown its key, and keeps that key for life, so the only way to hide again is to move the funds to a new account that never sends until it is emptied. On Solana the address is the key, so there is nothing to hide; the protection there is the backup keys the chain plans to offer ([how each kind is exposed](exposed.md#which-addresses-show-their-key)).
 - **Stop reusing addresses** for deposits, withdrawals and cold storage.
 - **Treat public keys and extended public keys as sensitive data.**
 - **Work out now how you will sign with each scheme your chains may choose,** including what you do if it does not work with multi-party signing ([why](beyond.md#multi-party-custody)).
