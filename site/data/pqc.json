@@ -172,7 +172,7 @@
    "who": "France",
    "date": "From 2027",
    "sort": "2027-01-01",
-   "what": "ANSSI has said it will stop certifying security products that lack post-quantum protection. Reported by Reuters from a conference remark in June 2026; there is no ANSSI notice yet.",
+   "what": "ANSSI has said it will stop certifying security products that lack post-quantum protection from 2027, and that businesses should buy only quantum-safe products by 2030. Reported by Reuters from a conference remark in June 2026; there is no ANSSI notice yet.",
    "kind": "reported",
    "sources": [
     "reuters-anssi"
