@@ -5,6 +5,13 @@ description: "Which kinds of Bitcoin, Ethereum and Solana address show their pub
 
 # How coins get exposed
 
+!!! abstract "Key takeaways"
+    - A coin is exposed when its public key can be seen. Keys that sit on the chain for years matter far more than keys seen for the minutes a transaction takes.
+    - On Bitcoin, most address types hide the key until you spend. Taproot and the earliest outputs do not.
+    - On Ethereum an account's key is visible from its first transaction, for good. On Solana the address is the key.
+    - About a third of all bitcoin sits behind visible keys, and most of that is through address reuse, which is fixable.
+    - The checker on this page tells you which kind an address is. It never asks for a seed phrase, and nor should anything else.
+
 Every attack on a blockchain signature, quantum or otherwise, starts from a public key. So the first question about any coin is whether its public key can be seen, and for how long.
 
 ## At rest and in flight

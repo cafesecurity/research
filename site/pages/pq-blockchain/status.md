@@ -5,6 +5,13 @@ description: "What Bitcoin, Ethereum, Solana, BNB Chain and others have proposed
 
 # Where each chain stands
 
+!!! abstract "Key takeaways"
+    - No large chain yet runs post-quantum signatures for ordinary users. What exists is drafts, targets and tests.
+    - Bitcoin has draft proposals and no activation date. Developers aim to publish more by the end of January 2027.
+    - Ethereum plans hash-based signatures for validators, with 2029 as its internal deadline, and has not chosen a scheme for accounts.
+    - Solana has the firmest dates: backup keys for holders by 31 March 2027 and consensus by the end of 2027. Both are targets.
+    - The new signatures are far larger, which is why this takes years: one measured switch cut throughput by about 40%.
+
 Last reviewed: **<!--pqb:reviewed-->**. This week moved fast, so check the date before relying on a row.
 
 Every chain has to answer the same three questions. How do ordinary accounts get a new kind of signature? How do the validators or miners who run the chain replace theirs? And what happens to coins whose owners never move them? The table keeps the first two apart, because a chain can be well ahead on one and nowhere on the other.

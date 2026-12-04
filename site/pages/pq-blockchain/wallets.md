@@ -5,6 +5,13 @@ description: "What a hardware wallet does and does not change about quantum and 
 
 # Wallets and backups
 
+!!! abstract "Key takeaways"
+    - A wallet protects the private key. The risks in this guide come from the public key, which is on the chain.
+    - A hardware wallet cannot sign with a new scheme until its chain accepts one, and some older devices will need replacing.
+    - A seed phrase kept offline is as safe as it was, and may later be your proof of ownership.
+    - A Shamir backup holds up against any computer, but it protects the secret, which was never the weak point here.
+    - An extended public key reveals every address in a wallet. Share it sparingly.
+
 A wallet looks after a private key. The risks on these pages come from the public key, which the wallet has to show the world in order to be paid or to spend. That one distinction explains most of what follows.
 
 ## Hardware wallets
@@ -43,7 +50,7 @@ An extended public key lets its holder work out every public key and address in 
 
 Some of the hash-based signatures proposed for blockchains are built from one-time keys, and the wallet has to remember which it has used. Signing twice with the same one can give the key away. Restoring an old backup is the easy way to do that by accident. The scheme proposed for Bitcoin by Blockstream's researchers pairs its compact path with a larger fallback that needs no memory, for that reason ([source](sources.md#shrincs)). When wallets start to offer such keys, how they back up and restore will matter more than it does today.
 
-## In short
+## A short checklist
 
 - Keep the seed offline, on paper or steel.
 - Use a fresh address for each receipt on Bitcoin.

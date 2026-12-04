@@ -271,6 +271,10 @@
  "changes": [
   {
    "date": "2026-12-04",
+   "text": "Added key takeaways to the top of each page; tables now stack into cards on phones."
+  },
+  {
+   "date": "2026-12-04",
    "text": "Read in the original: Coinbase's October post, Trezor's own account of its device, BNB Chain's roadmap, and the Ethereum and Solana documentation behind the address table."
   },
   {

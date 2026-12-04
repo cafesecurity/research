@@ -5,6 +5,13 @@ description: "Practical steps on quantum and elliptic-curve risk for holders, in
 
 # What to do, by role
 
+!!! abstract "Key takeaways"
+    - Holders: do nothing in a hurry, keep your seed offline, and treat every migration message as a scam.
+    - Custodians and exchanges: find balances behind visible keys, stop reusing addresses, and work out how you will sign with the new schemes.
+    - Operators of bridges and rollups: rotate signer and upgrade keys, and add delays to large actions.
+    - Everyone who relies on a custodian: put the eight questions at the foot of this page to them in writing.
+    - What you can do depends on whether you hold keys and whether you can change the rules.
+
 Find the heading that fits you. Many organisations fit several. Nothing here asks an ordinary holder to move funds today, and nothing here is financial advice.
 
 The reasoning behind every item is the same. An attack needs a public key, so keep keys out of sight where the chain allows. The fix needs a new signature, so be ready to adopt it when your chain ships it. And the change itself will be imitated by thieves, so trust only the chain's own channels.

@@ -7,6 +7,13 @@ hide:
 
 # Blockchains after elliptic curves
 
+!!! abstract "Key takeaways"
+    - Almost every blockchain proves ownership with elliptic-curve signatures, and an attack on them starts from a public key.
+    - A large quantum computer would break them. None is publicly known, though the estimates of what it would take fell sharply in 2026.
+    - A faster attack on ordinary computers has been claimed since 2 December. Nobody has published one, so we treat it as unverified.
+    - The defence is the same either way: keep public keys out of sight where the chain allows, and move to new signatures when your chain ships them.
+    - Ordinary holders are not being asked to move anything. The likeliest attack this month is a fake migration.
+
 !!! warning "Draft"
     This guide is new and this week is moving fast. Check the review date on each page.
 
