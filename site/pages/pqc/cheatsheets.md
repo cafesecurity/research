@@ -13,10 +13,10 @@ Cryptography does four jobs. A quantum computer would leave two of them alone an
 
 | Job | Uses in | Today | Migrate to | Priority |
 | --- | --- | --- | --- | --- |
-| **Encrypting data** | Files, disks, and a connection once its key is agreed, usually in an AEAD mode that encrypts and checks integrity in one step | AES-128, AES-192 and AES-256, including in AEAD modes such as AES-GCM and AES-CCM; ChaCha20-Poly1305 | **Nothing; AES-128 stays secure.** AES-256 where a rule requires it (the NSA's; ANSSI encourages it in France), and a sensible default for new systems. | None, unless a rule applies |
-| **Hashing** | Integrity checks, message authentication with a shared key (HMAC), turning an agreed secret into session keys (key derivation, such as HKDF), and inside signatures and certificates | SHA-2, SHA-3, and HMAC and HKDF built on them | **Nothing; SHA-256 stays secure.** SHA-384 or longer where a rule requires it (the NSA's; ANSSI encourages it in France). | None, unless a rule applies |
-| **Key exchange** (agreeing a secret key) | Every connection: web traffic, VPNs, remote access | Diffie-Hellman, ECDH, X25519, RSA key transport | **ML-KEM**, normally in a hybrid with X25519 | **First.** Exposed today: traffic recorded now can be decrypted later. |
-| **Signatures** (proving who sent something) | Certificates, software updates, logins, firmware | RSA, ECDSA, Ed25519 | **ML-DSA** for most uses; [see which signature](#which-signature) | **Second, but plan now.** The lead times are years. |
+| **Encrypting data** | The data in every secure connection once its key is agreed: TLS (HTTPS, QUIC), IPsec, SSH, WireGuard. Disk and file encryption, and cloud key management. Usually in an AEAD mode, which encrypts and checks integrity in one step | AES-128, AES-192 and AES-256, including in AEAD modes such as AES-GCM and AES-CCM; ChaCha20-Poly1305 | **Nothing; AES-128 stays secure.** AES-256 where a rule requires it (the NSA's; ANSSI encourages it in France), and a sensible default for new systems. | None, unless a rule applies |
+| **Hashing** | Message authentication with a shared key (HMAC) in IPsec, SSH and JSON Web Tokens; turning an agreed secret into session keys (key derivation, such as HKDF in TLS 1.3); file and software checksums; and inside every signature and X.509 certificate | SHA-2, SHA-3, and HMAC and HKDF built on them | **Nothing; SHA-256 stays secure.** SHA-384 or longer where a rule requires it (the NSA's; ANSSI encourages it in France). | None, unless a rule applies |
+| **Key exchange** (agreeing a secret key) | TLS (HTTPS, QUIC), IPsec and IKEv2 VPNs, SSH, WireGuard, and encrypted email (S/MIME, OpenPGP) | Diffie-Hellman, ECDH, X25519, RSA key transport | **ML-KEM**, normally in a hybrid with X25519 | **First.** Exposed today: traffic recorded now can be decrypted later. |
+| **Signatures** (proving who sent something) | X.509 certificates and the PKI behind them, code and firmware signing (including secure boot), Git commit and tag signing, SSH keys, passkeys (FIDO2), JSON Web Tokens, DNSSEC, and signed email and documents | RSA, ECDSA, Ed25519 | **ML-DSA** for most uses; [see which signature](#which-signature) | **Second, but plan now.** The lead times are years. |
 
 **Why symmetric cryptography is safe.** The quantum search algorithm (Grover's) is often said to halve a key's strength, so that 128-bit keys need doubling. In practice its speed-up mostly disappears when the work is shared across many machines, and breaking AES-128 that way would cost vastly more than breaking an elliptic curve with Shor's algorithm. NIST, the NCSC and the BSI all keep AES-128 ([sources](sources.md#valsorda-128)); France's ANSSI is a little more conservative ([source](sources.md#anssi-hybrid)).
 
@@ -56,6 +56,20 @@ There are three new signature standards, and most organisations will use more th
 - **For firmware, consider LMS or XMSS.** These stateful hash-based signatures are smaller and faster than SLH-DSA and are what the NSA prefers for firmware. The catch is that the signer must never reuse a one-time key, so they suit a tightly controlled build system and nothing else ([sources](sources.md#sp-800-208): NIST SP 800-208 and the [NSA's FAQ](sources.md#cnsa-faq)).
 
 Sizes are for the smallest version of each, from FIPS 204, FIPS 205 and the Falcon specification ([sources](sources.md#fips-204)).
+
+### Where the protocols stand { #protocol-status }
+
+The algorithms are standardised; the protocols that use them are at different stages. As at December 2026:
+
+| Protocol | Key exchange | Signatures |
+| --- | --- | --- |
+| **TLS and HTTPS** | Hybrid ML-KEM on by default in the main browsers ([source](sources.md#cloudflare-defaults)) | ML-DSA in X.509 certificates is standardised (RFC 9881), but publicly trusted certificates with it don't exist yet. Chrome plans to use Merkle Tree Certificates instead, and has said it expects to accept ML-DSA certificates in private PKIs from late 2026 ([source](sources.md#chrome-mtc)). |
+| **SSH** | Hybrid ML-KEM is the default in OpenSSH since version 10.0, April 2025 ([source](sources.md#openssh-10)) | ML-DSA and hybrid signatures are still drafts ([source](sources.md#ssh-composite)) |
+| **Email and Git with OpenPGP** | Standardised: ML-KEM in a hybrid with elliptic curves (RFC 9980, May 2026) ([source](sources.md#rfc-9980)). Proton's libraries and Sequoia follow it. GnuPG 2.5 encrypts with ML-KEM under its own specification, LibrePGP, which may not interoperate ([sources](sources.md#gnupg-pqc)). | Standardised: ML-DSA in a hybrid, or SLH-DSA alone (RFC 9980). GnuPG, Git's default tool for OpenPGP signing, can't sign with post-quantum algorithms yet. |
+| **Git with SSH or Sigstore keys** | Not applicable | Waits on SSH signatures, or on Sigstore, which has made room for ML-DSA and LMS but not yet switched ([source](sources.md#sigstore-agility)) |
+| **Passkeys (WebAuthn, FIDO2)** | Not applicable | The format is standardised (ML-DSA in COSE, RFC 9964, May 2026), and the first ML-DSA passkeys shipped in October 2026 ([source](sources.md#passkeys-mldsa)). Hardware keys such as YubiKeys will need replacing: their firmware can't be updated after manufacture, and Yubico's first post-quantum key went into beta in November 2026 ([sources](sources.md#yubikey-pqc)). |
+
+**What this means in practice.** Passkeys and Git signatures carry nothing secret, so there is nothing to harvest today. The risk arrives with the machine: anyone holding your public key could then forge a login or a signed commit. A passkey's public key sits in the website's user database, so a stolen database is the way in; signed Git history stays trustworthy only if it is also timestamped somewhere independent, such as a transparency log. Plan both with the rest of your signatures, in step 7.
 
 ## Deadlines
 

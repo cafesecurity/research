@@ -195,6 +195,81 @@
           "url": "https://blog.nginx.org/blog/pqc-nginx"
         },
         {
+          "id": "chrome-mtc",
+          "cite": "Google Security Blog, Cultivating a robust and efficient quantum-safe HTTPS, 27 February 2026: no immediate plan to add X.509 certificates with post-quantum cryptography to the Chrome Root Store; Merkle Tree Certificates instead; traditional X.509 certificates with quantum-resistant algorithms expected to be supported for private PKIs later in 2026.",
+          "url": "https://security.googleblog.com/2026/02/cultivating-robust-and-efficient.html",
+          "how": "primary"
+        },
+        {
+          "id": "openssh-10",
+          "cite": "OpenSSH 10.0 release notes, 9 April 2025: the hybrid post-quantum algorithm mlkem768x25519-sha256 is used by default for key agreement.",
+          "url": "https://www.openssh.org/txt/release-10.0",
+          "how": "primary"
+        },
+        {
+          "id": "ssh-composite",
+          "cite": "Damien Miller (OpenSSH), Post-Quantum Composite Signatures in SSH, IETF working-group draft, August 2026; and Fluhrer and others, SSH Support of ML-DSA, draft, August 2026.",
+          "links": [
+            {
+              "text": "composite draft",
+              "url": "https://datatracker.ietf.org/doc/draft-ietf-sshm-composite-sigs/"
+            },
+            {
+              "text": "ML-DSA draft",
+              "url": "https://datatracker.ietf.org/doc/draft-sfluhrer-ssh-mldsa/"
+            }
+          ],
+          "how": "primary; drafts"
+        },
+        {
+          "id": "rfc-9980",
+          "cite": "RFC 9980, Post-Quantum Cryptography in OpenPGP, May 2026: ML-KEM and ML-DSA in combination with elliptic curves, and SLH-DSA on its own.",
+          "url": "https://www.rfc-editor.org/info/rfc9980/",
+          "how": "primary"
+        },
+        {
+          "id": "gnupg-pqc",
+          "cite": "GnuPG 2.5.22 release announcement, 31 August 2026: the 2.5 series introduces Kyber (ML-KEM) as a post-quantum encryption algorithm; and PostQuantum.com, Post-Quantum OpenPGP Arrives: RFC 9980, the GnuPG Split, and the Signature Gap, 30 June 2026: GnuPG follows LibrePGP rather than RFC 9980, has no post-quantum signatures, and Proton's libraries and Sequoia implement RFC 9980.",
+          "links": [
+            {
+              "text": "GnuPG announcement",
+              "url": "https://lists.gnupg.org/pipermail/gnupg-announce/2026q3/000509.html"
+            },
+            {
+              "text": "PostQuantum.com",
+              "url": "https://postquantum.com/security-pqc/post-quantum-openpgp-rfc-9980/"
+            }
+          ],
+          "how": "primary for GnuPG's encryption; reported for the rest"
+        },
+        {
+          "id": "sigstore-agility",
+          "cite": "Trail of Bits, Building cryptographic agility into Sigstore, 29 January 2026: an algorithm-agile architecture, with Go implementations of LMS and ML-DSA to show it can take post-quantum algorithms.",
+          "url": "https://blog.trailofbits.com/2026/01/29/building-cryptographic-agility-into-sigstore/",
+          "how": "primary"
+        },
+        {
+          "id": "yubikey-pqc",
+          "cite": "Yubico, YubiKey 5 technical manual: once programmed, YubiKeys cannot be updated to another firmware version; and Yubico's post-quantum beta programme, open from 3 November 2026: a new secure element with ML-DSA and ML-KEM.",
+          "links": [
+            {
+              "text": "firmware",
+              "url": "https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-overview.html"
+            },
+            {
+              "text": "beta",
+              "url": "https://www.yubico.com/pqc-beta-program"
+            }
+          ],
+          "how": "primary; vendor"
+        },
+        {
+          "id": "passkeys-mldsa",
+          "cite": "1Password, Launching post-quantum safe passkeys, 20 October 2026: ML-DSA passkeys, and RFC 9964 (May 2026) standardising ML-DSA's encoding in COSE, the format WebAuthn and CTAP2 use.",
+          "url": "https://1password.com/blog/post-quantum-passkeys",
+          "how": "primary; vendor announcement"
+        },
+        {
           "id": "kyber-spec",
           "cite": "Core-SVP hardness estimates for Kyber (the basis of ML-KEM): 118, 183 and 256 bits against classical attacks and 107, 166 and 232 against quantum ones, from NIST's status report on the third round of its process; see also the Kyber round 3 specification.",
           "how": "secondary: the figures as quoted in NIST correspondence about its report's table",
