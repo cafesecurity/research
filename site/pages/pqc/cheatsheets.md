@@ -13,10 +13,14 @@ Cryptography does four jobs. A quantum computer would leave two of them alone an
 
 | Job | Uses in | Today | Migrate to | Priority |
 | --- | --- | --- | --- | --- |
-| **Encrypting data** | Files, disks, and a connection once its key is agreed | AES | **Nothing; it stays.** AES-256 where a rule, such as the NSA's, requires it. | None |
-| **Hashing** | Integrity checks, message authentication with a shared key (HMAC), turning an agreed secret into session keys (key derivation, such as HKDF), and inside signatures and certificates | SHA-2, SHA-3, and HMAC and HKDF built on them | **Nothing; it stays.** | None |
+| **Encrypting data** | Files, disks, and a connection once its key is agreed | AES | **Nothing; AES-128 stays secure.** AES-256 where a rule requires it (the NSA's; ANSSI encourages it in France), and a sensible default for new systems. | None, unless a rule applies |
+| **Hashing** | Integrity checks, message authentication with a shared key (HMAC), turning an agreed secret into session keys (key derivation, such as HKDF), and inside signatures and certificates | SHA-2, SHA-3, and HMAC and HKDF built on them | **Nothing; SHA-256 stays secure.** SHA-384 or longer where a rule requires it (the NSA's; ANSSI encourages it in France). | None, unless a rule applies |
 | **Key exchange** (agreeing a secret key) | Every connection: web traffic, VPNs, remote access | Diffie-Hellman, ECDH, X25519, RSA key transport | **ML-KEM**, normally in a hybrid with X25519 | **First.** Exposed today: traffic recorded now can be decrypted later. |
 | **Signatures** (proving who sent something) | Certificates, software updates, logins, firmware | RSA, ECDSA, Ed25519 | **ML-DSA** for most uses; [see which signature](#which-signature) | **Second, but plan now.** The lead times are years. |
+
+**Why symmetric cryptography is safe.** The quantum search algorithm (Grover's) is often said to halve a key's strength, so that 128-bit keys need doubling. In practice its speed-up mostly disappears when the work is shared across many machines, and breaking AES-128 that way would cost vastly more than breaking an elliptic curve with Shor's algorithm. NIST, the NCSC and the BSI all keep AES-128 ([sources](sources.md#valsorda-128)); France's ANSSI is a little more conservative ([source](sources.md#anssi-hybrid)).
+
+**Other symmetric algorithms follow the same rule.** Any modern cipher with a key of at least 128 bits, any MAC built on one, and any hash with an output of at least 256 bits stays. That covers ChaCha20 and Salsa20, Poly1305, BLAKE2 and BLAKE3, SHA-3 and SHAKE, KMAC and CMAC, Camellia, national ciphers such as ARIA and SM4, and password hashing such as Argon2, scrypt and bcrypt. What should go has nothing to do with quantum computers: 3DES and other 64-bit block ciphers, RC4, MD5 and SHA-1 are weak against ordinary computers, and if your inventory finds them, retire them as part of the same work.
 
 Key exchange is also called key agreement. In the new standards the mechanism is a KEM, a key encapsulation mechanism, which does the same job.
 

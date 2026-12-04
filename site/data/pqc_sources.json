@@ -70,6 +70,12 @@
           "how": "primary"
         },
         {
+          "id": "valsorda-128",
+          "cite": "Filippo Valsorda, on why 128-bit symmetric keys are safe against quantum computers, April 2026: Grover's speed-up is diluted when the attack is parallelised, and NIST, the NCSC and the BSI keep AES-128.",
+          "url": "https://words.filippo.io/128-bits/",
+          "how": "primary; expert analysis"
+        },
+        {
           "id": "eu-roadmap",
           "cite": "NIS Cooperation Group, A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography, Part 1, version 1.1, 11 June 2025.",
           "how": "primary",
@@ -107,7 +113,7 @@
         },
         {
           "id": "anssi-hybrid",
-          "cite": "ANSSI, position paper on post-quantum cryptography, 2023: hybrid solutions encouraged.",
+          "cite": "ANSSI, Views on the post-quantum cryptography transition (2023 follow-up), 21 December 2023: hybrid solutions recommended, and at least the security of AES-256 for block ciphers and SHA2-384 for hashes encouraged, which ANSSI notes is slightly more conservative than NIST and the BSI.",
           "how": "primary",
           "url": "https://cyber.gouv.fr/sites/default/files/document/follow_up_position_paper_on_post_quantum_cryptography.pdf"
         },
