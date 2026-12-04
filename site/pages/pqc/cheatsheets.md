@@ -11,12 +11,12 @@ Short references to keep open in a meeting. Everything here is sourced on the [s
 
 Cryptography does four jobs. A quantum computer would leave two of them alone and break the other two.
 
-| Job | Where you meet it | Today | After the migration | When |
+| Job | Uses in | Today | Migrate to | Priority |
 | --- | --- | --- | --- | --- |
-| **Encrypting data** | Files, disks, and a connection once its key is agreed | AES | **Stays.** AES-256 where a rule requires it, including the NSA's for national security systems. | Nothing to do |
-| **Hashing** | Integrity checks, inside signatures and certificates | SHA-2, SHA-3 | **Stays.** | Nothing to do |
-| **Key exchange** (agreeing a secret key) | Every connection: web traffic, VPNs, remote access | Diffie-Hellman, ECDH, X25519, RSA key transport | **Goes.** ML-KEM, normally in a hybrid with X25519 | **First.** Exposed today: traffic recorded now can be decrypted later. |
-| **Signatures** (proving who sent something) | Certificates, software updates, logins, firmware | RSA, ECDSA, Ed25519 | **Goes.** ML-DSA for most uses; [see which signature](#which-signature) | **Second, but plan now.** The lead times are years. |
+| **Encrypting data** | Files, disks, and a connection once its key is agreed | AES | **Nothing; it stays.** AES-256 where a rule, such as the NSA's, requires it. | None |
+| **Hashing** | Integrity checks, message authentication with a shared key (HMAC), turning an agreed secret into session keys (key derivation, such as HKDF), and inside signatures and certificates | SHA-2, SHA-3, and HMAC and HKDF built on them | **Nothing; it stays.** | None |
+| **Key exchange** (agreeing a secret key) | Every connection: web traffic, VPNs, remote access | Diffie-Hellman, ECDH, X25519, RSA key transport | **ML-KEM**, normally in a hybrid with X25519 | **First.** Exposed today: traffic recorded now can be decrypted later. |
+| **Signatures** (proving who sent something) | Certificates, software updates, logins, firmware | RSA, ECDSA, Ed25519 | **ML-DSA** for most uses; [see which signature](#which-signature) | **Second, but plan now.** The lead times are years. |
 
 Key exchange is also called key agreement. In the new standards the mechanism is a KEM, a key encapsulation mechanism, which does the same job.
 
