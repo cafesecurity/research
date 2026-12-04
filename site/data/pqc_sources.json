@@ -196,7 +196,7 @@
         },
         {
           "id": "chrome-mtc",
-          "cite": "Google Security Blog, Cultivating a robust and efficient quantum-safe HTTPS, 27 February 2026: Chrome has no immediate plan to add X.509 certificates with post-quantum cryptography to its root store and is developing Merkle Tree Certificates instead.",
+          "cite": "Google Security Blog, Cultivating a robust and efficient quantum-safe HTTPS, 27 February 2026: no immediate plan to add X.509 certificates with post-quantum cryptography to the Chrome Root Store; Merkle Tree Certificates instead; traditional X.509 certificates with quantum-resistant algorithms expected to be supported for private PKIs later in 2026.",
           "url": "https://security.googleblog.com/2026/02/cultivating-robust-and-efficient.html",
           "how": "primary"
         },
@@ -228,10 +228,40 @@
           "how": "primary"
         },
         {
+          "id": "gnupg-pqc",
+          "cite": "GnuPG 2.5.22 release announcement, 31 August 2026: the 2.5 series introduces Kyber (ML-KEM) as a post-quantum encryption algorithm; and PostQuantum.com, Post-Quantum OpenPGP Arrives: RFC 9980, the GnuPG Split, and the Signature Gap, 30 June 2026: GnuPG follows LibrePGP rather than RFC 9980, has no post-quantum signatures, and Proton's libraries and Sequoia implement RFC 9980.",
+          "links": [
+            {
+              "text": "GnuPG announcement",
+              "url": "https://lists.gnupg.org/pipermail/gnupg-announce/2026q3/000509.html"
+            },
+            {
+              "text": "PostQuantum.com",
+              "url": "https://postquantum.com/security-pqc/post-quantum-openpgp-rfc-9980/"
+            }
+          ],
+          "how": "primary for GnuPG's encryption; reported for the rest"
+        },
+        {
           "id": "sigstore-agility",
           "cite": "Trail of Bits, Building cryptographic agility into Sigstore, 29 January 2026: an algorithm-agile architecture, with Go implementations of LMS and ML-DSA to show it can take post-quantum algorithms.",
           "url": "https://blog.trailofbits.com/2026/01/29/building-cryptographic-agility-into-sigstore/",
           "how": "primary"
+        },
+        {
+          "id": "yubikey-pqc",
+          "cite": "Yubico, YubiKey 5 technical manual: once programmed, YubiKeys cannot be updated to another firmware version; and Yubico's post-quantum beta programme, open from 3 November 2026: a new secure element with ML-DSA and ML-KEM.",
+          "links": [
+            {
+              "text": "firmware",
+              "url": "https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-overview.html"
+            },
+            {
+              "text": "beta",
+              "url": "https://www.yubico.com/pqc-beta-program"
+            }
+          ],
+          "how": "primary; vendor"
         },
         {
           "id": "passkeys-mldsa",
