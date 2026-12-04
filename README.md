@@ -11,7 +11,7 @@ Everything is published at [research.cafesecurity.com](https://research.cafesecu
 | Topic | What it is | On the site | Status |
 | --- | --- | --- | --- |
 | [ARTEX: what the code says](studies/artex-2026-11/) | A study of the source code of ARTEX, the AI hacking tool the FBI warned about in November 2026: how it works, its safety features, and how to spot it. With guides for four audiences, a readiness planner, and Sigma, YARA and query detections. | [/artex/](https://research.cafesecurity.com/artex/) | Study, v1.3, 23 Nov 2026 |
-| [Post-quantum migration](site/pages/pqc/) | What a quantum computer would break, how close it is, and an eight-step migration plan mapped to NSA, NCSC, EU and ASD guidance. With a one-page plan builder, cheat sheets, a board brief, six interactive demos, and threat meters reviewed monthly. | [/pqc/](https://research.cafesecurity.com/pqc/) | Guide, 3 Dec 2026 |
+| [Post-quantum migration](site/pages/pqc/) | What a quantum computer would break, how close it is, and an eight-step migration plan mapped to NSA, NCSC, EU and ASD guidance. With a one-page plan builder, cheat sheets, a board brief, six interactive demos, and dated threat meters. | [/pqc/](https://research.cafesecurity.com/pqc/) | Guide, 3 Dec 2026 |
 | [MCP Security Guide](https://github.com/cafesecurity/mcp-security-guide) | How to build a Model Context Protocol server safely, from the decision to build one to switching it off. Kept in its own repository and published here at a pinned commit. | [/mcp/](https://research.cafesecurity.com/mcp/) | Guide, v1.0.1 |
 | [AI glossary, with a security lens](site/pages/glossary/) | Plain-English definitions of AI terms, each with why it matters to security and the question to ask, filtered by audience. | [/glossary/](https://research.cafesecurity.com/glossary/) | Reference, 27 Nov 2026 |
 
@@ -57,7 +57,7 @@ pip install -r site/requirements.txt
 python3 scripts/build_site.py && mkdocs build --strict   # output in _site/
 ```
 
-`scripts/pqc_site.py` renders the post-quantum guide's data into its pages at build time (the threat meters, deadlines, figures, change log, sources and the guidance mapping, each from an HTML comment marker such as `<!--pqc:meters-->`) and writes the same data to `assets/javascripts/pqc-data.js` for the plan builder. The build fails if a marker or a source ID is unknown. To run the guide's tests:
+`scripts/pqc_site.py` renders the post-quantum guide's data into its pages at build time (the threat meters, deadlines, figures, change log, sources and the guidance mapping, each from an HTML comment marker such as `<!--pqc:meters-->`) and writes the same data to `assets/javascripts/pqc-data.js` for the plan builder. The build fails if a marker or a source ID is unknown. The guide has its own tests, which the GitHub check also runs:
 
 ```sh
 node --test tests/pqc.test.mjs   # tested with Node 22
