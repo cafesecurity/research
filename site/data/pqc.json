@@ -192,9 +192,9 @@
  ],
  "figures": {
   "cloudflare_share": {
-   "value": "about 7 in 10",
-   "as_of": "October 2026",
-   "note": "Share of human HTTPS requests to Cloudflare using post-quantum key exchange (Cloudflare Radar, seen through secondary reports).",
+   "value": "about 7 in 10 (72.8%)",
+   "as_of": "27 November to 4 December 2026",
+   "note": "Share of human HTTPS requests to Cloudflare using post-quantum key exchange, worldwide, averaged over seven days (read on Cloudflare Radar on 4 December 2026). Daily values ranged from about 70% to 75%.",
    "sources": [
     "cloudflare-radar"
    ]
@@ -246,7 +246,7 @@
  "changes": [
   {
    "date": "2026-12-04",
-   "text": "Singapore: the proposed MAS milestones filled in from the consultation paper. Every source now has a link."
+   "text": "Singapore: the proposed MAS milestones filled in from the consultation paper. Cloudflare's post-quantum share read on Radar itself (72.8% of human HTTPS requests over the last seven days). Every source now has a link."
   },
   {
    "date": "2026-12-03",

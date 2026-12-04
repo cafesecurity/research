@@ -325,8 +325,8 @@
         },
         {
           "id": "cloudflare-radar",
-          "cite": "Cloudflare Radar, share of human HTTPS requests using post-quantum key exchange (about 71% in October 2026).",
-          "how": "secondary reports of Radar's figure",
+          "cite": "Cloudflare Radar, Post-Quantum Encryption, worldwide, human traffic: 72.8% of HTTPS requests used post-quantum key exchange over the seven days to 4 December 2026.",
+          "how": "primary, read on 4 December 2026",
           "url": "https://radar.cloudflare.com/post-quantum"
         },
         {
