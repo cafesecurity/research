@@ -6,8 +6,9 @@
       "items": [
         {
           "id": "anthropic-lattice",
-          "cite": "Anthropic, four papers describing a quantum attack on lattice problems found by an AI model, 30 November 2026.",
-          "how": "primary"
+          "cite": "Anthropic, four papers describing a quantum attack on lattice problems found by an AI model, with a Lean formalisation, 30 November 2026.",
+          "how": "primary",
+          "url": "https://github.com/anthropics/formal-math/tree/main/lattices"
         },
         {
           "id": "ncsc-cto",
@@ -18,12 +19,14 @@
         {
           "id": "ncsc-statement",
           "cite": "UK National Cyber Security Centre, statement of 2 December 2026: a measured approach for most users and systems; highest-priority migrations by 2031.",
-          "how": "primary"
+          "how": "primary",
+          "url": "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography"
         },
         {
           "id": "nsa-press",
           "cite": "US National Security Agency, press release, 2 December 2026: national security system owners, operators and vendors to accelerate the move to post-quantum cryptography immediately.",
-          "how": "primary"
+          "how": "primary",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
         },
         {
           "id": "nsa-advisory",
@@ -34,18 +37,20 @@
         {
           "id": "us-joint",
           "cite": "Office of the National Cyber Director, NSA and CISA, joint statement, 2 December 2026: recent advances 'do not present an immediate and widespread threat to that cryptography'.",
-          "how": "primary"
+          "how": "primary",
+          "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"
         },
         {
           "id": "industry-joint",
-          "cite": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle, joint statement on post-quantum cryptography, 2 December 2026.",
+          "cite": "Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle, joint statement on the transition to post-quantum cryptography, 2 December 2026 (the page was modified on 3 December; the video, recorded earlier, names eight).",
           "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
           "how": "primary"
         },
         {
           "id": "valsorda-nsa",
           "cite": "Filippo Valsorda, reading of the NSA's wording, 2 December 2026. His stated inference, not a confirmed fact.",
-          "how": "primary"
+          "how": "primary",
+          "url": "https://words.filippo.io/nsa-advisory/"
         }
       ]
     },
@@ -55,7 +60,8 @@
         {
           "id": "cnsa-faq",
           "cite": "US National Security Agency, Commercial National Security Algorithm Suite 2.0 FAQ, version 2.2, October 2026.",
-          "how": "primary"
+          "how": "primary",
+          "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF"
         },
         {
           "id": "nist-ir-8547",
@@ -66,17 +72,20 @@
         {
           "id": "eu-roadmap",
           "cite": "NIS Cooperation Group, A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography, Part 1, version 1.1, 11 June 2025.",
-          "how": "primary"
+          "how": "primary",
+          "url": "https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography"
         },
         {
           "id": "ncsc-timelines",
           "cite": "UK National Cyber Security Centre, Timelines for migration to post-quantum cryptography.",
-          "how": "primary"
+          "how": "primary",
+          "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
         },
         {
           "id": "asd-planning",
           "cite": "Australian Signals Directorate, planning for post-quantum cryptography: 'ASD recommends ceasing the use of traditional asymmetric cryptography by the end of 2030'.",
-          "how": "primary"
+          "how": "primary",
+          "url": "https://www.cyber.gov.au/business-government/secure-design/quantum/planning-for-post-quantum-cryptography"
         },
         {
           "id": "asd-vendors",
@@ -86,28 +95,33 @@
         },
         {
           "id": "reuters-anssi",
-          "cite": "Reuters, report of remarks by ANSSI's chief of staff at France Quantum, 16 June 2026.",
-          "how": "secondary"
+          "cite": "Reuters, report of remarks by ANSSI's chief of staff at France Quantum, 16 June 2026 (as carried by Euronext).",
+          "how": "secondary",
+          "url": "https://live.euronext.com/en/financial-news/france-stop-certifying-products-without-quantum-safe-encryption"
         },
         {
           "id": "bsi-tr-02102",
           "cite": "German Federal Office for Information Security (BSI), TR-02102 page: note of 29 September 2026 on Classic McEliece, announced 1 October 2026; post-quantum schemes in combination with classical ones where possible.",
-          "how": "primary"
+          "how": "primary",
+          "url": "https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr02102/tr02102_node.html"
         },
         {
           "id": "anssi-hybrid",
           "cite": "ANSSI, position paper on post-quantum cryptography, 2023: hybrid solutions encouraged.",
-          "how": "primary"
+          "how": "primary",
+          "url": "https://cyber.gouv.fr/sites/default/files/document/follow_up_position_paper_on_post_quantum_cryptography.pdf"
         },
         {
           "id": "mas-consultation",
-          "cite": "Monetary Authority of Singapore, consultation on a circular on quantum-safe migration, 6 to 23 November 2026.",
-          "how": "primary, dates not yet read"
+          "cite": "Monetary Authority of Singapore, consultation paper P019-2026 on a circular on quantum-safe migration guidance and timelines for the financial sector, 6 to 23 November 2026.",
+          "how": "primary; proposed, not final",
+          "url": "https://www.mas.gov.sg/publications/consultations/2026/consultation-paper-on-quantum-safe-migration-guidance-and-timelines-for-the-financial-sector"
         },
         {
           "id": "omb-cost",
           "cite": "US Office of Management and Budget, Report on Post-Quantum Cryptography, July 2024: about $7.1 billion for civilian systems, 2025 to 2035, a rough order of magnitude.",
-          "how": "primary"
+          "how": "primary",
+          "url": "https://bidenwhitehouse.archives.gov/wp-content/uploads/2024/07/REF_PQC-Report_FINAL_Send.pdf"
         }
       ]
     },
@@ -135,7 +149,8 @@
         {
           "id": "nist-hqc",
           "cite": "NIST, selection of HQC as a backup to ML-KEM, March 2025.",
-          "how": "primary"
+          "how": "primary",
+          "url": "https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption"
         },
         {
           "id": "rfc-8446",
@@ -146,17 +161,20 @@
         {
           "id": "cloudflare-defaults",
           "cite": "Cloudflare developer documentation: X25519MLKEM768 on by default in Chrome 131+, Edge 131+, Firefox 132+ (desktop) and Safari 26+.",
-          "how": "primary"
+          "how": "primary",
+          "url": "https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/"
         },
         {
           "id": "chromium-clienthello",
           "cite": "David Adrian, Chromium blink-dev list, 8 September 2023: the post-quantum key share makes the first message larger than one packet.",
-          "how": "primary"
+          "how": "primary",
+          "url": "https://groups.google.com/a/chromium.org/g/blink-dev/c/xb4JCKhED3k"
         },
         {
           "id": "nginx-pqc",
           "cite": "NGINX documentation and blog on post-quantum key exchange with OpenSSL 3.5.",
-          "how": "primary"
+          "how": "primary",
+          "url": "https://blog.nginx.org/blog/pqc-nginx"
         },
         {
           "id": "kyber-spec",
@@ -184,7 +202,8 @@
         {
           "id": "google-ecc-2026",
           "cite": "Google Research, 31 March 2026: a 256-bit elliptic curve with under 1,200 logical qubits, under 500,000 physical qubits.",
-          "how": "primary"
+          "how": "primary",
+          "url": "https://research.google/blog/safeguarding-cryptocurrency-by-disclosing-quantum-vulnerabilities-responsibly/"
         },
         {
           "id": "quera-nature",
@@ -201,12 +220,14 @@
         {
           "id": "green",
           "cite": "Matthew Green, quoted in The Register, 9 April 2026.",
-          "how": "secondary"
+          "how": "secondary",
+          "url": "https://www.theregister.com/2026/04/09/cryptograhpers_quantum_bet/"
         },
         {
           "id": "schneier",
           "cite": "Bruce Schneier, Schneier on Security, 10 August 2026.",
-          "how": "primary"
+          "how": "primary",
+          "url": "https://www.schneier.com/blog/archives/2026/08/python-now-has-a-post-quantum-encryption-library.html"
         },
         {
           "id": "valsorda-timeline",
@@ -217,7 +238,17 @@
         {
           "id": "aaronson",
           "cite": "Scott Aaronson, Shtetl-Optimized, 15 February and 29 April 2026.",
-          "how": "primary"
+          "how": "primary",
+          "links": [
+            {
+              "text": "15 February",
+              "url": "https://scottaaronson.blog/?p=9564"
+            },
+            {
+              "text": "29 April",
+              "url": "https://scottaaronson.blog/?p=9718"
+            }
+          ]
         }
       ]
     },
@@ -239,7 +270,8 @@
         {
           "id": "cso-online",
           "cite": "John Leyden, Do AI's mathematical advances put PKI under threat?, CSO Online, 20 November 2026 (Saarinen and Woodward).",
-          "how": "secondary"
+          "how": "secondary",
+          "url": "https://www.csoonline.com/article/4248694/do-ais-mathematical-advances-put-pki-under-threat.html"
         },
         {
           "id": "alphaqubit-2",
@@ -256,8 +288,17 @@
         {
           "id": "bernstein",
           "cite": "Daniel J. Bernstein, blog.cr.yp.to, 2 January 2024 and 4 October 2025: deploy post-quantum encryption on top of elliptic curves.",
-          "url": "https://blog.cr.yp.to/",
-          "how": "primary"
+          "how": "primary",
+          "links": [
+            {
+              "text": "2 January 2024",
+              "url": "https://blog.cr.yp.to/20240102-hybrid.html"
+            },
+            {
+              "text": "4 October 2025",
+              "url": "https://blog.cr.yp.to/20251004-weakened.html"
+            }
+          ]
         }
       ]
     },
@@ -285,7 +326,8 @@
         {
           "id": "cloudflare-radar",
           "cite": "Cloudflare Radar, share of human HTTPS requests using post-quantum key exchange (about 71% in October 2026).",
-          "how": "secondary reports of Radar's figure"
+          "how": "secondary reports of Radar's figure",
+          "url": "https://radar.cloudflare.com/post-quantum"
         },
         {
           "id": "castryck-decru",
@@ -300,33 +342,39 @@
       "items": [
         {
           "id": "shor",
-          "cite": "Peter Shor, Algorithms for quantum computation: discrete logarithms and factoring, FOCS 1994.",
-          "how": "textbook"
+          "cite": "Peter Shor, Algorithms for quantum computation: discrete logarithms and factoring, FOCS 1994 (link: the expanded version on arXiv).",
+          "how": "textbook",
+          "url": "https://arxiv.org/abs/quant-ph/9508027"
         },
         {
           "id": "grover",
           "cite": "Lov Grover, A fast quantum mechanical algorithm for database search, STOC 1996.",
-          "how": "textbook"
+          "how": "textbook",
+          "url": "https://arxiv.org/abs/quant-ph/9605043"
         },
         {
           "id": "zalka",
           "cite": "Christof Zalka, Grover's quantum searching algorithm is optimal, 1999.",
-          "how": "textbook"
+          "how": "textbook",
+          "url": "https://arxiv.org/abs/quant-ph/9711070"
         },
         {
           "id": "regev",
           "cite": "Oded Regev, On lattices, learning with errors, random linear codes, and cryptography, STOC 2005.",
-          "how": "textbook"
+          "how": "textbook",
+          "url": "https://doi.org/10.1145/1060590.1060603"
         },
         {
           "id": "babai",
           "cite": "László Babai, On Lovász' lattice reduction and the nearest lattice point problem, 1986.",
-          "how": "textbook"
+          "how": "textbook",
+          "url": "https://doi.org/10.1007/BF02579403"
         },
         {
           "id": "lamport",
           "cite": "Leslie Lamport, Constructing digital signatures from a one way function, 1979.",
-          "how": "textbook"
+          "how": "textbook",
+          "url": "https://www.microsoft.com/en-us/research/publication/constructing-digital-signatures-one-way-function/"
         },
         {
           "id": "mosca",
@@ -337,12 +385,23 @@
         {
           "id": "nielsen-chuang",
           "cite": "Michael Nielsen and Isaac Chuang, Quantum Computation and Quantum Information.",
-          "how": "textbook"
+          "how": "textbook",
+          "url": "https://doi.org/10.1017/CBO9780511976667"
         },
         {
           "id": "lattice-sieving",
-          "cite": "Becker, Ducas, Gama and Laarhoven (2016) for classical lattice sieving and Laarhoven (2015) for its quantum speed-up: exponents of about 0.292 and 0.265 per dimension.",
-          "how": "textbook"
+          "cite": "Becker, Ducas, Gama and Laarhoven (2016) for classical lattice sieving and Laarhoven's doctoral thesis (2016) for its quantum speed-up: exponents of about 0.292 and 0.265 per dimension.",
+          "how": "textbook",
+          "links": [
+            {
+              "text": "Becker and others",
+              "url": "https://eprint.iacr.org/2015/1128"
+            },
+            {
+              "text": "Laarhoven",
+              "url": "https://research.tue.nl/en/publications/b0cf4f60-d1cf-454c-a5c2-94f2b4608119"
+            }
+          ]
         }
       ]
     }
