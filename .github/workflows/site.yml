@@ -35,7 +35,7 @@ jobs:
         with:
           node-version: 22
       - name: Test the post-quantum guide's scripts and data
-        run: node --test tests/pqc.test.mjs
+        run: node --test tests/pqc.test.mjs tests/pqb.test.mjs
       - name: Install the readability checker
         run: |
           python -m pip install -r site/requirements-check.txt

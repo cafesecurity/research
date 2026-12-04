@@ -1,0 +1,271 @@
+{
+ "_about": "Dated facts for the /pq-blockchain/ pages. Rendered by scripts/pqc_site.py (markers <!--pqb:NAME-->). 'shared' names sources held in pqc_sources.json.",
+ "reviewed": "2026-12-04",
+ "zones": [
+  "NO ATTACK",
+  "ON PAPER",
+  "WEAKENED",
+  "PRACTICAL BREAK"
+ ],
+ "shared": [
+  "us-joint",
+  "nsa-advisory",
+  "valsorda-nsa",
+  "cnsa-faq",
+  "google-ecc-2026",
+  "anthropic-lattice",
+  "shor",
+  "fips-204",
+  "fips-205",
+  "yubikey-pqc"
+ ],
+ "meters": [
+  {
+   "id": "ec-quantum",
+   "name": "Elliptic-curve signatures, against a quantum computer",
+   "detail": "secp256k1 (Bitcoin, Ethereum accounts), Ed25519 (Solana)",
+   "zone": 1,
+   "needle": 0.6,
+   "reviewed": "2026-12-04",
+   "summary": "Shor's algorithm recovers a private key from a public key. Published estimates for secp256k1 fell in 2026 to about 1,200 logical qubits and under 500,000 physical qubits. No machine of that size is publicly known.",
+   "sources": [
+    "shor",
+    "google-ecc-2026"
+   ]
+  },
+  {
+   "id": "ec-classical",
+   "name": "Elliptic-curve signatures, against ordinary computers",
+   "detail": "256-bit curves: secp256k1, Ed25519, P-256",
+   "zone": 0,
+   "needle": 0.8,
+   "unverified": 2,
+   "reviewed": "2026-12-04",
+   "summary": "Nothing better than the long-known attacks has been published. Since 2 December three cryptographers have inferred from the NSA's wording that a faster attack on 256-bit curves may exist; none has seen one, and the NSA's own earlier guidance offers a plainer reading. The dashed needle shows that unverified claim.",
+   "sources": [
+    "valsorda-nsa",
+    "drake-3dec",
+    "menezes-4dec",
+    "cnsa-faq"
+   ]
+  }
+ ],
+ "outputs": [
+  {
+   "prefix": "1…",
+   "name": "P2PKH",
+   "family": "Bitcoin, legacy",
+   "at_rest": "no",
+   "at_rest_label": "No, until you spend",
+   "note": "The address is a hash of the key. Spending reveals the key, so coins left at an address you have already spent from are exposed.",
+   "sources": [
+    "bip-360"
+   ]
+  },
+  {
+   "prefix": "3…",
+   "name": "P2SH",
+   "family": "Bitcoin, script hash",
+   "at_rest": "no",
+   "at_rest_label": "No, until you spend",
+   "note": "As above: the script and its keys appear when you spend.",
+   "sources": [
+    "bip-360"
+   ]
+  },
+  {
+   "prefix": "bc1q…",
+   "name": "P2WPKH and P2WSH",
+   "family": "Bitcoin, SegWit",
+   "at_rest": "no",
+   "at_rest_label": "No, until you spend",
+   "note": "As above. Reuse is what exposes these.",
+   "sources": [
+    "bip-360"
+   ]
+  },
+  {
+   "prefix": "bc1p…",
+   "name": "P2TR",
+   "family": "Bitcoin, Taproot",
+   "at_rest": "yes",
+   "at_rest_label": "Yes",
+   "note": "The output itself carries a public key, whether or not you have spent.",
+   "sources": [
+    "bip-360"
+   ]
+  },
+  {
+   "prefix": "(none)",
+   "name": "P2PK and bare multisig",
+   "family": "Bitcoin, earliest outputs",
+   "at_rest": "yes",
+   "at_rest_label": "Yes",
+   "note": "The key is written in the output. Most coins of this kind date from Bitcoin's first years.",
+   "sources": [
+    "bip-360"
+   ]
+  },
+  {
+   "prefix": "bc1z…",
+   "name": "P2MR",
+   "family": "Bitcoin, proposed in BIP 360",
+   "at_rest": "proposed",
+   "at_rest_label": "No (not yet in use)",
+   "note": "A draft proposal. Like Taproot with the visible key removed. It hides keys at rest and adds no new signature scheme by itself.",
+   "sources": [
+    "bip-360"
+   ]
+  },
+  {
+   "prefix": "0x…",
+   "name": "Account",
+   "family": "Ethereum and EVM chains",
+   "at_rest": "no",
+   "at_rest_label": "No, until the account first sends",
+   "note": "The address is a hash of the key, but every signed transaction lets anyone recover the key, and the account keeps the same key for life. Any account that has ever sent a transaction is exposed.",
+   "sources": [
+    "ef-pq-hub"
+   ]
+  },
+  {
+   "prefix": "32 to 44 letters and digits",
+   "name": "Account",
+   "family": "Solana and other Ed25519 chains",
+   "at_rest": "yes",
+   "at_rest_label": "Yes",
+   "note": "The address is the public key itself, so it is visible from the moment it is used.",
+   "sources": [
+    "solana-pq"
+   ]
+  }
+ ],
+ "families": [
+  {
+   "id": "bitcoin",
+   "name": "Bitcoin and its relatives",
+   "signs": "secp256k1 (ECDSA and Schnorr)",
+   "exposure": "Hidden behind a hash until spent, except Taproot and the earliest outputs.",
+   "chains": "Bitcoin. Litecoin, Bitcoin Cash and Dogecoin follow the same rules under their own governance.",
+   "sources": [
+    "bip-360"
+   ]
+  },
+  {
+   "id": "evm",
+   "name": "Ethereum and the EVM family",
+   "signs": "secp256k1 (ECDSA) for accounts",
+   "exposure": "From an account's first transaction, for good.",
+   "chains": "Ethereum; BNB Chain, Avalanche C-Chain and other EVM chains; rollups such as Arbitrum, OP Mainnet, Base and zkSync.",
+   "sources": [
+    "ef-pq-hub"
+   ]
+  },
+  {
+   "id": "ed25519",
+   "name": "Ed25519 chains",
+   "signs": "Ed25519",
+   "exposure": "From the moment the address exists: the address is the key.",
+   "chains": "Solana; also Cardano, Stellar and NEAR.",
+   "sources": [
+    "solana-pq"
+   ]
+  },
+  {
+   "id": "other",
+   "name": "Built differently",
+   "signs": "Hash-based or mixed",
+   "exposure": "Depends on the design.",
+   "chains": "A small group designed around hash-based signatures or proofs. We have not yet read these first hand.",
+   "sources": []
+  }
+ ],
+ "audiences": [
+  {
+   "id": "self",
+   "name": "A holder with your own wallet",
+   "who": "Hardware or software wallet, your own seed phrase",
+   "keys": "Your own",
+   "rules": "No",
+   "exposure": "Which kind of address your coins sit at, whether you reuse addresses, how your backup is stored, and scams dressed as migrations."
+  },
+  {
+   "id": "account",
+   "name": "A holder through an exchange, broker or fund",
+   "who": "Exchange account, exchange-traded product",
+   "keys": "None",
+   "rules": "No",
+   "exposure": "Your provider's key handling, which you can ask about but not see."
+  },
+  {
+   "id": "institution",
+   "name": "An institutional investor or corporate treasury",
+   "who": "Funds, companies holding digital assets",
+   "keys": "Usually through a custodian",
+   "rules": "No",
+   "exposure": "Your custodian's practices, concentration in one provider, and what your own duties require you to have asked."
+  },
+  {
+   "id": "custodian",
+   "name": "A custodian or exchange",
+   "who": "Centralised: you hold keys for other people",
+   "keys": "Other people's, at scale",
+   "rules": "Your own systems, not the chain",
+   "exposure": "Address reuse in hot and cold wallets, multi-party signing that the new schemes do not yet support well, and the ordinary web and cloud systems around the keys."
+  },
+  {
+   "id": "operator",
+   "name": "A bridge, rollup or oracle operator",
+   "who": "A small set of keys or proofs secures other people's funds",
+   "keys": "Operational keys with large consequences",
+   "rules": "Your own contracts",
+   "exposure": "Signer and upgrade keys, the proof system, and the chains at both ends."
+  },
+  {
+   "id": "project",
+   "name": "A DeFi or web3 project team",
+   "who": "Smart contracts, a DAO, a front end",
+   "keys": "Admin and governance keys",
+   "rules": "Your own contracts, through your governance",
+   "exposure": "Admin keys, signed governance votes, your front end, and everything you depend on: chain, bridges, oracles."
+  },
+  {
+   "id": "issuer",
+   "name": "An issuer of a stablecoin or tokenised asset",
+   "who": "You mint, freeze and redeem",
+   "keys": "Mint, freeze and upgrade keys",
+   "rules": "Your token contract; you choose the chains",
+   "exposure": "Those keys, and the weakest chain or bridge your token lives on."
+  },
+  {
+   "id": "chain",
+   "name": "A chain developer, validator, miner or node operator",
+   "who": "Decentralised: change needs agreement",
+   "keys": "Consensus keys",
+   "rules": "Yes, slowly, through governance",
+   "exposure": "The choice of signature scheme, consensus signatures, block space, and what to do about coins whose owners never move them."
+  },
+  {
+   "id": "builder",
+   "name": "A wallet, hardware or infrastructure builder",
+   "who": "Wallet software, hardware wallets, signing services, node providers",
+   "keys": "Your users' keys pass through your product",
+   "rules": "Your product, not the chain",
+   "exposure": "Roots of trust that cannot be updated, support for larger signatures, key derivation and backups, and your update channel."
+  },
+  {
+   "id": "oversight",
+   "name": "In risk, audit, insurance or regulation",
+   "who": "You set or check expectations",
+   "keys": "None",
+   "rules": "You set expectations",
+   "exposure": "Knowing which questions separate a real plan from a press release."
+  }
+ ],
+ "changes": [
+  {
+   "date": "2026-12-04",
+   "text": "First draft: the start page, how coins get exposed, and wallets and backups."
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "_about": "Sources for the /pq-blockchain/ pages. Same conventions as pqc_sources.json. Sources that guide already holds are not repeated here: they are named under \"shared\" in pqb.json.",
+ "groups": [
+  {
+   "title": "This week's statements (2 to 4 December 2026)",
+   "items": [
+    {
+     "id": "drake-3dec",
+     "cite": "Justin Drake (Ethereum Foundation researcher), post on X, 3 December 2026: his 'speculative best guess' that an improved classical attack on elliptic curves has been found, and advice for custodians and operators. We could not open the post itself and rely on The Block's report of it.",
+     "how": "secondary",
+     "links": [
+      {
+       "text": "The post",
+       "url": "https://x.com/drakefjustin/status/2128545577956782355"
+      },
+      {
+       "text": "The Block's report",
+       "url": "https://www.theblock.co/news/ecosystems/2026-12-03-solana-ethereum-major-blockchains-advance-post-quantum-roadmaps-fresh-cryptography-scares-449707"
+      }
+     ]
+    },
+    {
+     "id": "menezes-4dec",
+     "cite": "Alfred Menezes (University of Waterloo), post on LinkedIn, 4 December 2026: the guidance is consistent with a cube-root attack on 256-bit curves; described by him as speculation. Seen as a screenshot of the post.",
+     "how": "secondary",
+     "links": [
+      {
+       "text": "The 2015 paper it cites",
+       "url": "https://eprint.iacr.org/2015/1018"
+      }
+     ]
+    },
+    {
+     "id": "koblitz-menezes-2015",
+     "cite": "Neal Koblitz and Alfred Menezes, 'A Riddle Wrapped in an Enigma', IACR ePrint 2015/1018. Section 3.2 asks whether the NSA had a cube-root algorithm for elliptic-curve discrete logarithms; footnote 11 gives a mundane alternative.",
+     "how": "primary",
+     "url": "https://eprint.iacr.org/2015/1018"
+    },
+    {
+     "id": "btc-devs-3dec",
+     "cite": "Statement by nine Bitcoin developers, signing as individuals, posted by Matt Corallo on X, 3 December 2026: draft proposals by the end of January 2027; no concrete attack known to them. Read in ForkLog's report.",
+     "how": "secondary",
+     "url": "https://forklog.com/en/bitcoin-developers-to-draft-post-quantum-security-proposals-by-january-2027"
+    },
+    {
+     "id": "coinbase-3dec",
+     "cite": "Brian Armstrong, note to Coinbase staff posted on X, 3 December 2026 ('Code Red'). Read in Bitcoin Magazine's report.",
+     "how": "secondary",
+     "url": "https://bitcoinmagazine.com/news/coinbase-armstrong-code-red-quantum"
+    }
+   ]
+  },
+  {
+   "title": "Blockchains: proposals and roadmaps",
+   "items": [
+    {
+     "id": "bip-360",
+     "cite": "BIP 360, Pay-to-Merkle-Root (P2MR). Hunter Beast, Ethan Heilman, Isabel Foxen Duke. Draft; version 0.12.1, 24 July 2026. Read 4 December 2026.",
+     "how": "primary",
+     "url": "https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki"
+    },
+    {
+     "id": "bip-361",
+     "cite": "BIP 361, Post Quantum Migration and Legacy Signature Sunset. Jameson Lopp and five co-authors. Draft. Read 4 December 2026.",
+     "how": "primary",
+     "url": "https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki"
+    },
+    {
+     "id": "ef-pq-hub",
+     "cite": "Ethereum Foundation Post-Quantum team, pq.ethereum.org: roadmap, protocol layers and questions and answers. Read 4 December 2026.",
+     "how": "primary",
+     "url": "https://pq.ethereum.org/"
+    },
+    {
+     "id": "solana-pq",
+     "cite": "Solana Foundation, 'Solana Is Going Post-Quantum: Lands on Mainnet by March 2027', 3 December 2026.",
+     "how": "primary",
+     "url": "https://solana.com/news/solana-is-going-post-quantum"
+    }
+   ]
+  },
+  {
+   "title": "Blockchains: exposure and custody",
+   "items": [
+    {
+     "id": "glassnode-may",
+     "cite": "Glassnode, 'Measuring Bitcoin's Quantum-Exposed Supply', 20 May 2026 (page updated 6 October 2026).",
+     "how": "primary",
+     "url": "https://research.glassnode.com/measuring-bitcoins-quantum-exposed-supply/"
+    },
+    {
+     "id": "glassnode-nov",
+     "cite": "Glassnode's update of 10 November 2026 (7.12 million BTC, 35.4% of issued supply). Read in Crypto Briefing's report, not in the original.",
+     "how": "secondary",
+     "url": "https://cryptobriefing.com/bitcoin-public-key-exposure-record-high/"
+    },
+    {
+     "id": "trezor-ready",
+     "cite": "CryptoSlate on what Trezor's 'quantum-ready' Safe 7 covers: firmware verification and device attestation, not on-chain signatures. March 2026.",
+     "how": "secondary",
+     "url": "https://cryptoslate.com/what-trezors-new-quantum-ready-hardware-wallet-really-means-for-bitcoin/"
+    },
+    {
+     "id": "shrincs",
+     "cite": "Blockstream Research's SHRINCS, a hash-based signature proposed for Bitcoin, with a compact path that must remember which one-time keys it has used and a larger fallback that need not. Security analysis and draft proposal, November 2026. Read in Bitcoin Magazine's report.",
+     "how": "secondary",
+     "url": "https://bitcoinmagazine.com/news/blockstream-shrincs-security-shrincs"
+    }
+   ]
+  },
+  {
+   "title": "Keys and backups",
+   "items": [
+    {
+     "id": "shamir-1979",
+     "cite": "Adi Shamir, 'How to Share a Secret', Communications of the ACM, 1979.",
+     "how": "textbook",
+     "url": "https://dl.acm.org/doi/10.1145/359168.359176"
+    },
+    {
+     "id": "slip-39",
+     "cite": "SLIP-0039, Shamir's Secret-Sharing for Mnemonic Codes (SatoshiLabs).",
+     "how": "textbook",
+     "url": "https://github.com/satoshilabs/slips/blob/master/slip-0039.md"
+    },
+    {
+     "id": "bip-32",
+     "cite": "BIP 32, Hierarchical Deterministic Wallets, and BIP 39, mnemonic seed phrases.",
+     "how": "textbook",
+     "links": [
+      {
+       "text": "BIP 32",
+       "url": "https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki"
+      },
+      {
+       "text": "BIP 39",
+       "url": "https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

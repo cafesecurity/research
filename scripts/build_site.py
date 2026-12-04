@@ -630,6 +630,10 @@ def main():
                 text, problems = pqc_site.expand(text, rel)
                 for msg in problems:
                     fail(msg)
+            if rel.startswith("pq-blockchain/") and name.endswith(".md"):
+                text, problems = pqc_site.expand_pqb(text, rel)
+                for msg in problems:
+                    fail(msg)
             write(rel, convert_markdown(text, f"site/pages/{rel}", rel, None) if name.endswith(".md") else text)
     shutil.copytree(os.path.join(SITE, "assets"), os.path.join(OUT, "assets"))
     # Dated facts for the post-quantum pages, as a script for the plan builder.

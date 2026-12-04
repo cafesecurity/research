@@ -60,7 +60,7 @@ python3 scripts/build_site.py && mkdocs build --strict   # output in _site/
 `scripts/pqc_site.py` renders the post-quantum guide's data into its pages at build time (the threat meters, deadlines, figures, change log, sources and the guidance mapping, each from an HTML comment marker such as `<!--pqc:meters-->`) and writes the same data to `assets/javascripts/pqc-data.js` for the plan builder. The build fails if a marker or a source ID is unknown. The guide has its own tests, which the GitHub check also runs:
 
 ```sh
-node --test tests/pqc.test.mjs   # tested with Node 22
+node --test tests/pqc.test.mjs tests/pqb.test.mjs   # tested with Node 22
 ```
 
 The plan builder runs entirely in the browser. A profile is saved in the browser's local storage, and a shared link carries it after `#p=` in the address, a part that browsers don't send to the server.

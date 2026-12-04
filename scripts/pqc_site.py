@@ -1,10 +1,16 @@
-"""Render the dated parts of the /pqc/ pages from site/data/pqc.json and pqc_sources.json.
+"""Render the dated parts of the guide pages from the JSON under site/data/.
+
+Two guides use this: /pqc/ (pqc.json, pqc_sources.json, markers <!--pqc:NAME-->) and
+/pq-blockchain/ (pqb.json, pqb_sources.json, markers <!--pqb:NAME-->). The second guide can
+cite sources from the first by the same id, so nothing is cited two ways (see GUIDES).
+
 
 build_site.py calls expand() on every page under site/pages/pqc/ and write_data() once.
 Pages hold markers such as <!--pqc:meters--> which are replaced with static HTML and SVG,
 so the meters, deadlines and sources work without JavaScript and have one source of truth.
 
-Markers: meters, meters-brief, deadlines, changes, reviewed, sources, figures.
+Markers: meters, meters-brief, deadlines, changes, reviewed, sources, figures (pqc only: deadlines,
+figures, crosswalk; pqb only: outputs, families, audiences).
 """
 import html
 import json
@@ -22,6 +28,112 @@ ZONE_COLOURS = ["#1F8A8A", "#2F6FDB", "#B7791F", "#C8323C"]
 ZONE_INK = ["var(--cs-ink-teal)", "var(--cs-ink-blue)", "var(--cs-ink-amber)", "var(--cs-ink-red)"]
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
           "October", "November", "December"]
+
+
+# Each guide: the marker prefix, the folder its pages live in, its data file, its own sources file.
+GUIDES = {
+    "pqc": {"dir": "pqc/", "data": DATA, "sources": SOURCES},
+    "pqb": {"dir": "pq-blockchain/", "data": os.path.join(ROOT, "site", "data", "pqb.json"),
+            "sources": os.path.join(ROOT, "site", "data", "pqb_sources.json")},
+}
+
+
+def load_pqb():
+    """The blockchain guide: its own sources plus the /pqc/ sources it names in "shared"."""
+    g = GUIDES["pqb"]
+    with open(g["data"], encoding="utf-8") as f:
+        data = json.load(f)
+    with open(g["sources"], encoding="utf-8") as f:
+        own = json.load(f)
+    with open(SOURCES, encoding="utf-8") as f:
+        pqc = json.load(f)
+    pqc_index = {it["id"]: it for grp in pqc["groups"] for it in grp["items"]}
+    problems = []
+    own_ids = [it["id"] for grp in own["groups"] for it in grp["items"]]
+    if len(set(own_ids)) != len(own_ids):
+        problems.append("pqb_sources.json has a duplicate id")
+    for i in own_ids:
+        if i in pqc_index:
+            problems.append(f"pqb_sources.json repeats '{i}', which pqc_sources.json already has: list it under shared instead")
+    shared = []
+    for i in data.get("shared", []):
+        if i in pqc_index:
+            shared.append(pqc_index[i])
+        else:
+            problems.append(f"pqb.json shares unknown pqc source '{i}'")
+    sources = {"groups": own["groups"] + ([{"title": "Shared with the post-quantum migration guide", "items": shared}] if shared else [])}
+    index = {it["id"]: it for grp in sources["groups"] for it in grp["items"]}
+    cited = []
+    for m in data["meters"]:
+        cited += m.get("sources", [])
+        if not 0 <= m["zone"] <= 3:
+            problems.append(f"pqb meter {m['id']}: zone must be 0 to 3")
+    for key in ("outputs", "families", "audiences"):
+        for row in data.get(key, []):
+            cited += row.get("sources", [])
+    for s in cited:
+        if s not in index:
+            problems.append(f"pqb.json cites unknown source '{s}'")
+    return data, sources, index, problems
+
+
+def outputs(data, prefix=""):
+    """Which kinds of address show their public key while coins sit still."""
+    out = ['<table class="cs-pqc-deadlines cs-pqb-outputs"><thead><tr><th>Address starts</th><th>Kind</th>'
+           '<th>Public key visible at rest?</th><th>What changes that</th></tr></thead><tbody>']
+    for o in data["outputs"]:
+        cls = {"yes": "is-yes", "no": "is-no", "proposed": "is-proposed"}[o["at_rest"]]
+        out.append(f'<tr><td><code>{esc(o["prefix"])}</code></td><td><strong>{esc(o["name"])}</strong><br>{esc(o["family"])}</td>'
+                   f'<td><span class="cs-pqb-flag {cls}">{esc(o["at_rest_label"])}</span></td>'
+                   f'<td>{esc(o["note"])} {cites(o.get("sources"), prefix)}</td></tr>')
+    out.append("</tbody></table>")
+    return "\n".join(out)
+
+
+def families(data, prefix=""):
+    out = ['<table class="cs-pqc-deadlines cs-pqb-families"><thead><tr><th>Family</th><th>Signs with</th>'
+           '<th>When the public key shows</th><th>Chains</th></tr></thead><tbody>']
+    for f in data["families"]:
+        out.append(f'<tr id="family-{esc(f["id"])}"><td><strong>{esc(f["name"])}</strong></td><td>{esc(f["signs"])}</td>'
+                   f'<td>{esc(f["exposure"])} {cites(f.get("sources"), prefix)}</td><td>{esc(f["chains"])}</td></tr>')
+    out.append("</tbody></table>")
+    return "\n".join(out)
+
+
+def audiences(data, prefix=""):
+    out = ['<table class="cs-pqc-deadlines cs-pqb-audiences"><thead><tr><th>If you are</th><th>You hold keys</th>'
+           '<th>You can change the rules</th><th>Your main exposure</th></tr></thead><tbody>']
+    for a in data["audiences"]:
+        out.append(f'<tr id="role-{esc(a["id"])}"><td><strong>{esc(a["name"])}</strong><br>{esc(a["who"])}</td>'
+                   f'<td>{esc(a["keys"])}</td><td>{esc(a["rules"])}</td><td>{esc(a["exposure"])}</td></tr>')
+    out.append("</tbody></table>")
+    return "\n".join(out)
+
+
+def expand_pqb(text, rel):
+    """Replace <!--pqb:NAME--> markers in a page under pq-blockchain/."""
+    if "<!--pqb:" not in text:
+        return text, []
+    data, sources, _, problems = load_pqb()
+    prefix = "" if rel.endswith("index.md") else "../"
+    table = {
+        "meters": lambda: meters(data, False, prefix),
+        "outputs": lambda: outputs(data, prefix),
+        "families": lambda: families(data, prefix),
+        "audiences": lambda: audiences(data, prefix),
+        "changes": lambda: changes(data),
+        "reviewed": lambda: long_date(data["reviewed"]),
+        "sources": lambda: sources_html(sources),
+    }
+
+    def sub(m):
+        name = m.group(1)
+        if name not in table:
+            problems.append(f"{rel}: unknown marker pqb:{name}")
+            return m.group(0)
+        return table[name]()
+
+    return re.sub(r"<!--pqb:([a-z-]+)-->", sub, text), problems
 
 
 def load():
