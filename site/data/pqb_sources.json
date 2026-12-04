@@ -182,9 +182,13 @@
     },
     {
      "id": "menezes-4dec",
-     "cite": "Alfred Menezes (University of Waterloo), post on LinkedIn, 4 December 2026: the guidance is consistent with a cube-root attack on 256-bit curves; described by him as speculation. Seen as a screenshot of the post.",
-     "how": "secondary",
+     "cite": "Alfred Menezes (University of Waterloo), post on LinkedIn, 4 December 2026: the guidance is consistent with a cube-root attack on 256-bit curves; described by him as speculation. Read in full from a screenshot of the post.",
+     "how": "primary",
      "links": [
+      {
+       "text": "The post",
+       "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534562438206275584/"
+      },
       {
        "text": "The 2015 paper it cites",
        "url": "https://eprint.iacr.org/2015/1018"
