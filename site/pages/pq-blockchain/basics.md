@@ -43,7 +43,14 @@ Nothing is encrypted here. The transaction stays readable by everyone; the signa
 The link between the two keys is the important part. Going from private key to public key is quick. Going back is meant to be impossible in practice. Every large blockchain builds that one-way step from the same kind of mathematics, an elliptic curve, and [step 2](keys.md) shows it at work, from private key to address.
 
 ??? note "For the curious: what one-way means here"
-    Nothing is proved to be one-way. A function counts as one-way when the best known method of reversing it would take longer than anyone could run it. For a 256-bit elliptic curve the best published method needs about 2^128 steps, and for SHA-256 finding an input for a given fingerprint needs about 2^256. Both threats in this guide are ways those numbers could shrink.
+    A one-way function is quick to compute and, in practice, impossible to undo. Blockchains use two kinds.
+
+    - **Hashing.** SHA-256 turns any input into its fingerprint in a fraction of a second. Given only the fingerprint, the one known way to find an input that produces it is to keep guessing.
+    - **The step from private key to public key.** Multiplying a point on an elliptic curve by a secret number is quick. Working the number back out from the result is a hard problem with its own name, the elliptic-curve discrete logarithm.
+
+    The strength of each is counted as the number of steps reversal would take, written as a power of two, and each extra power doubles the work. Finding an input for a given SHA-256 fingerprint takes about 2^256 guesses. Recovering a private key from a public key on a 256-bit curve takes about 2^128 steps with the best published method. Both are treated as out of reach for anyone.
+
+    There is a caveat. These functions count as one-way because decades of public effort have found no faster way to reverse them, and nobody has proved that no faster way exists. Both threats in this guide are ways those numbers could shrink: a quantum computer running Shor's algorithm would make the curve step easy to undo, and a better method on ordinary computers could cut the 2^128 without one ([step 3](threats.md)).
 
 A third tool is newer. **A proof** lets one computer convince the others that a long calculation was done correctly without their repeating it. Ethereum's rollups depend on these, and [step 7](beyond.md) covers them.
 

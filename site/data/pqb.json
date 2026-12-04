@@ -769,7 +769,7 @@
     {
      "c": [
       "Turning a public key into an address",
-      "SHA-256 then RIPEMD-160 (Taproot uses the key itself)",
+      "SHA-256 then RIPEMD-160 (Taproot puts a tweaked public key in the address instead)",
       "Keccak-256, keeping the last 20 bytes",
       "None: the address is the public key"
      ],
@@ -783,7 +783,7 @@
      "c": [
       "Linking blocks",
       "SHA-256, applied twice",
-      "Keccak-256",
+      "Keccak-256 for the transaction layer, SHA-256 for the consensus layer",
       "SHA-256"
      ],
      "sources": [
