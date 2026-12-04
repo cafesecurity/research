@@ -5,6 +5,7 @@ import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 const require = createRequire(import.meta.url);
 const { classify } = require("../site/assets/javascripts/pqb-classify.js");
+const guide = require("../site/assets/javascripts/pqb-guide.js");
 const read = (f) => JSON.parse(readFileSync(new URL("../site/data/" + f, import.meta.url), "utf8"));
 const data = read("pqb.json"), own = read("pqb_sources.json"), pqc = read("pqc_sources.json");
 
@@ -49,6 +50,33 @@ test("every source has a link, and every cited or shared id exists", () => {
     assert.ok(["primary", "secondary", "textbook", "reasoning"].includes(it.how), it.id);
   }
   for (const s of data.shared) { assert.ok(pqcIds.has(s), s); ids.add(s); }
-  const cited = [...data.meters, ...data.outputs, ...data.families, ...data.chains].flatMap((r) => r.sources || []);
+  const rows = Object.values(data.tables).flatMap((t) => t.rows);
+  const cited = [...data.meters, ...data.outputs, ...data.families, ...data.chains, ...rows].flatMap((r) => r.sources || []);
   for (const c of cited) assert.ok(ids.has(c), c);
+});
+
+test("TRON addresses are read as Ethereum-style accounts, not as Solana ones", () => {
+  const r = classify("TNPeeaaFB7K9cmo4uQpcU32zGK8G1NYqeL");
+  assert.equal(r.family, "TRON");
+  assert.equal(r.atRest, "no");
+});
+
+test("the toy curve behaves like a group of 19 points", () => {
+  assert.deepEqual(guide.mul(1), [5, 1]);
+  assert.deepEqual(guide.mul(2), [6, 3]);
+  assert.equal(guide.mul(19), null);                       // 19 times the generator is the point at infinity
+  const seen = new Set();
+  for (let k = 1; k <= 18; k++) { const p = guide.mul(k); assert.ok(guide.onCurve(p)); seen.add(p.join(",")); }
+  assert.equal(seen.size, 18);                             // every key gives a different public key
+  assert.deepEqual(guide.add(guide.mul(7), guide.mul(5)), guide.mul(12));
+});
+
+test("bits of security: square root and cube root of the group size", () => {
+  assert.equal(guide.bits(256, "rho"), 128);
+  assert.equal(Math.round(guide.bits(256, "cube")), 85);
+  assert.equal(guide.bits(384, "cube"), 128);
+});
+
+test("every table row has one cell per column", () => {
+  for (const [name, t] of Object.entries(data.tables)) for (const r of t.rows) assert.equal(r.c.length, t.cols.length, name);
 });

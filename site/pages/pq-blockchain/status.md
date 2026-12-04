@@ -1,9 +1,9 @@
 ---
-title: "Where each chain stands"
+title: "The fixes, and where each chain stands"
 description: "What Bitcoin, Ethereum, Solana, BNB Chain and others have proposed for moving off elliptic-curve signatures, with dates, and which dates are commitments, targets or drafts. Dated and sourced."
 ---
 
-# Where each chain stands
+# 5. The fixes, and where each chain stands
 
 !!! abstract "Key takeaways"
     - No large chain yet runs post-quantum signatures for ordinary users. What exists is drafts, targets and tests.
@@ -11,6 +11,19 @@ description: "What Bitcoin, Ethereum, Solana, BNB Chain and others have proposed
     - Ethereum plans hash-based signatures for validators, with 2029 as its internal deadline, and has not chosen a scheme for accounts.
     - Solana has the firmest dates: backup keys for holders by 31 March 2027 and consensus by the end of 2027. Both are targets.
     - The new signatures are far larger, which is why this takes years: one measured switch cut throughput by about 40%.
+
+## The replacement signatures
+
+The fix for both threats is a signature that does not depend on elliptic curves. Two families are standardised and ready ([which is which, in our migration guide](../pqc/cheatsheets.md#which-signature)).
+
+- **Hash-based signatures** rest on nothing but a hash function, the tool that came out best in [step 3](threats.md#what-each-threat-hits). They are large.
+- **Lattice-based signatures** rest on a different hard problem. They are smaller and faster, and their mathematics is younger.
+
+<!--pqb:table-sizes-->
+
+Every transaction carries at least one signature, and every node stores and checks all of them, so size is the cost that matters. That is the engineering problem behind every row of the table below.
+
+## Chain by chain
 
 Last reviewed: **<!--pqb:reviewed-->**. This week moved fast, so check the date before relying on a row.
 
@@ -45,6 +58,12 @@ Ethereum's developers estimate that about 0.1% of ether is long-dormant, and des
 ## Where things stand overall
 
 <!--pqb:meters-->
+
+## Check yourself
+
+You should now be able to name the two families of replacement signature and their main trade-off, and say for your own chain whether its plan is a draft, a target or something already running.
+
+**Previous:** [4. What is exposed, and when](exposed.md) · **Next:** [6. Wallets and backups](wallets.md)
 
 ## Changes
 

@@ -1,6 +1,6 @@
 ---
 title: "Blockchains after elliptic curves: a guide"
-description: "What a quantum computer, or a faster attack on elliptic curves, would mean for Bitcoin, Ethereum, Solana and the systems built on them: which coins are exposed, where each chain stands, and what to do, by role. Dated and sourced."
+description: "A guide from first principles to what quantum computers and AI-assisted cryptanalysis mean for Bitcoin, Ethereum, tokens and the systems built on them: how the cryptography works, what is exposed, what is being done, and what to do, by role."
 hide:
   - toc
 ---
@@ -17,57 +17,63 @@ hide:
     - The defence is the same either way: keep public keys out of sight where the chain allows, and move to new signatures when your chain ships them.
     - Ordinary holders are not being asked to move anything. The likeliest attack this month is a fake migration.
 
-Almost every blockchain proves ownership with one kind of mathematics, the elliptic-curve signature. Whoever can turn a public key back into its private key can spend the coins. Two things could make that possible, and in the first week of December 2026 both were in the news.
-
-- **A large quantum computer.** The method has been known since 1994, and the published estimates of the machine it needs fell sharply in 2026. No such machine is publicly known ([sources](sources.md#google-ecc-2026)).
-- **A faster attack on ordinary computers.** After the United States government's statement of 2 December, three cryptographers said that such an attack on 256-bit curves exists or may exist. None of them has shown one, and nothing has been published ([what we can and can't verify](#what-we-cant-verify-yet)).
-
-The defence is the same for both. Keep public keys out of sight where you can, and move to signatures that do not rest on elliptic curves when your chain offers them.
+This guide starts from how a blockchain works and ends with what to do. It assumes you know roughly what encryption and a password are, and nothing about blockchains. Read it in order the first time; each page builds on the one before.
 
 !!! danger "The likeliest attack this month is a fake migration"
     No chain has asked ordinary holders to move coins to a "quantum-safe" address. Any website, message or app that does is suspect until the chain's own developers have shipped it. Never type a seed phrase into a web page.
 
+## The reading path
+
 <div class="track-grid" markdown="1">
 
-[**How coins get exposed**<br>Which kinds of address show their public key, the difference between coins at rest and in flight, and a tool that tells you which kind an address is.<br><span class="track-meta">Explainer · tool</span>](exposed.md){ .track-card }
+[**1. How a blockchain works**<br>A shared ledger, the three cryptographic tools that hold it together, and the life of one transaction.<br><span class="track-meta">Explainer · step-through</span>](basics.md){ .track-card }
 
-[**Wallets and backups**<br>What a hardware wallet does and doesn't change, why seed phrases and Shamir backups hold up, and the two things about backups that are new.<br><span class="track-meta">Explainer</span>](wallets.md){ .track-card }
+[**2. Keys, addresses and transactions**<br>From seed phrase to address, then Bitcoin, Ethereum and tokens in detail.<br><span class="track-meta">Explainer · try a toy key</span>](keys.md){ .track-card }
 
-[**Where each chain stands**<br>What Bitcoin, Ethereum, Solana and others have proposed, with dates, and which dates are commitments.<br><span class="track-meta">Status · reviewed <!--pqb:reviewed--></span>](status.md){ .track-card }
+[**3. The two threats**<br>Quantum computers, and faster attacks on ordinary computers found with AI. What each can and cannot break.<br><span class="track-meta">Explainer · calculator</span>](threats.md){ .track-card }
 
-[**Beyond the signature**<br>Rollups and zero-knowledge proofs, multi-party custody, encrypted computation, stablecoins, and the ordinary systems around a chain.<br><span class="track-meta">Explainer</span>](beyond.md){ .track-card }
+[**4. What is exposed, and when**<br>Which addresses and wallets show their public key, at rest or only when spending.<br><span class="track-meta">Explainer · address checker</span>](exposed.md){ .track-card }
 
-[**What to do, by role**<br>Ten roles, from a holder with a hardware wallet to a chain developer, with the questions to put to a custodian.<br><span class="track-meta">Plan</span>](plan.md){ .track-card }
+[**5. The fixes, and where each chain stands**<br>The replacement signatures, what they cost, and what Bitcoin, Ethereum, Solana and others have planned.<br><span class="track-meta">Status · reviewed <!--pqb:reviewed--></span>](status.md){ .track-card }
 
-[**Sources**<br>Every source behind these pages, marked by how we know it: read in the original, or someone else's report of it.<br><span class="track-meta">Reference</span>](sources.md){ .track-card }
+[**6. Wallets and backups**<br>Hardware wallets, seed phrases, Shamir backups and extended public keys.<br><span class="track-meta">Explainer</span>](wallets.md){ .track-card }
+
+[**7. Around the chain**<br>Custody, rollups and proofs, stablecoin keys, and the ordinary web and cloud systems.<br><span class="track-meta">Explainer</span>](beyond.md){ .track-card }
+
+[**8. What to do, by role**<br>Ten roles, from a holder with a hardware wallet to a chain developer, with questions for a custodian.<br><span class="track-meta">Plan · pick your role</span>](plan.md){ .track-card }
+
+[**Terms and sources**<br>A short glossary, and every source marked by how we know it.<br><span class="track-meta">Reference</span>](terms.md){ .track-card }
 
 </div>
 
-## Where things stand
+## The big picture
+
+A blockchain is a record of who owns what, kept in many copies by computers that do not need to trust one another. Nobody keeps the master copy. Each computer checks every new entry against the same rules, and the rules are enforced with cryptography in place of a bank's back office.
+
+<!--pqb:table-history-->
+
+### How much sits on these systems
+
+<!--pqb:table-assets-->
+
+These figures overlap, since stablecoins are counted inside the market value, and prices fell sharply in the week they were taken. They are here for scale. Bitcoin is more than half of the total, and Ethereum with the chains built like it carries ether and most stablecoins and tokens, which is why this guide spends most of its time on those two designs.
+
+## What can go wrong
+
+Most money lost on blockchains so far has been lost without anyone breaking any mathematics. More than $3.4 billion was stolen in 2025, and the trackers' totals for 2026 are higher still ([sources](sources.md#thefts)). The reported causes fall into the first rows of this table.
+
+<!--pqb:table-landscape-->
+
+This guide is about the last row. It deserves a guide of its own because it is different in kind: a flaw in one contract hurts that contract's users, and a break in the signature scheme would reach every account on every chain that uses it.
+
+## The two threats to the cryptography
+
+- **A large quantum computer.** The method has been known since 1994. No machine of the size it needs is publicly known ([sources](sources.md#google-ecc-2026)).
+- **A faster attack on ordinary computers.** Since 2 December three cryptographers have said that one exists or may exist for 256-bit curves. None has shown one ([what we can and can't verify](threats.md#what-we-cant-verify-yet)).
 
 <!--pqb:meters-->
 
-What each chain is doing about it is on [where each chain stands](status.md). The scale and its four zones are the same as in our [post-quantum migration guide](../pqc/status.md). A dashed needle marks a claim that is reported or inferred and not confirmed by anything public.
-
-## What we can't verify yet
-
-On 2 December the NSA's advisory listed which algorithms it no longer approves, and that list keeps the 384-bit curve while leaving out the 256-bit ones ([source](sources.md#nsa-advisory)). Three people have drawn strong conclusions since.
-
-- **Filippo Valsorda** wrote the same day that 256-bit curves are probably broken or much weaker than believed, and that the attack is probably classical. He was clear that this is his inference ([source](sources.md#valsorda-nsa)).
-- **Justin Drake** of the Ethereum Foundation went further on 3 December. He stated as fact that an improved classical attack on elliptic curves has been found, and gave no evidence for it. What he labelled as his own speculative best guess was its speed: perhaps enough to leave Bitcoin's curve with about 85 bits of security in place of 128, which he called a significant hit and not necessarily an existential one. He said the attack's running time is not public ([source](sources.md#drake-3dec)).
-- **Alfred Menezes**, one of the founders of the field, reached the same figure on 4 December, called it speculation, and pointed to a paper he co-wrote in 2015 that asked the same question for the same reason ([sources](sources.md#menezes-4dec)).
-
-These should not be counted as three confirmations. Two of them reason from the same list in the same advisory, the third gives no basis at all, and the figure of 85 bits is the same piece of arithmetic each time: what a 256-bit curve would be worth if a cube-root attack existed. There is also a plainer reading. The NSA has told its own users since 2016 to avoid the smaller curves, and its guidance from October 2026 says so ([source](sources.md#cnsa-faq)). The 2015 paper offers a similar dull explanation in a footnote ([source](sources.md#koblitz-menezes-2015)). Nine Bitcoin developers said on 3 December that they know of no concrete attack and hold no private information, and that they will draft proposals by the end of January 2027 regardless ([source](sources.md#btc-devs-3dec)).
-
-Three things would settle it: a published attack, a statement from a laboratory or an agency, or independent cryptographers reproducing a result.
-
-## Which chains this covers
-
-Chains fall into families by the signature they use and by when a public key becomes visible. That is what decides exposure, far more than the name of the chain.
-
-<!--pqb:families-->
-
-Sharing a family means sharing the problem with accounts, and often the fix for wallets. It does not mean sharing a timetable: every chain has its own consensus signatures and its own way of agreeing a change.
+Step 3 explains both, and the scale these meters use.
 
 ## Find yourself
 
@@ -75,9 +81,11 @@ What you should do depends on two things: whether you hold keys, and whether you
 
 <!--pqb:audiences-->
 
-Each name links to its advice on [what to do, by role](plan.md).
+Each name links to its advice in step 8. The steps before it explain why that advice is what it is.
 
-This guide is general information about security. It is not financial advice.
+This guide is general information about security. It is not financial advice, and it takes no view on whether anyone should hold these assets.
+
+**Next:** [1. How a blockchain works](basics.md)
 
 ## Changes
 

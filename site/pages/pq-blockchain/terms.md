@@ -1,0 +1,56 @@
+---
+title: "Terms used in this guide"
+description: "A short glossary for our guide to blockchains and post-quantum cryptography: address, private and public key, seed phrase, signature, hash, ECDSA, Schnorr, BLS, Shor, Grover, rollup, multi-party computation and more."
+---
+
+# Terms used in this guide
+
+**Address.** What you give someone so they can pay you. Usually a hash of a public key; on Solana, the public key itself.
+
+**At rest, at spend.** A public key visible at rest sits on the chain while funds stay put. One visible at spend appears only while a transaction is being confirmed. BIP 360 calls these long and short exposure.
+
+**BLS.** A signature scheme on a pairing curve, used by Ethereum's validators because many signatures can be combined into one.
+
+**Classical computer.** An ordinary computer, as opposed to a quantum one.
+
+**Consensus.** How the network agrees on the next block: proof of work on Bitcoin, proof of stake on Ethereum and Solana.
+
+**ECDSA, Schnorr, Ed25519.** The elliptic-curve signature schemes used by Bitcoin and Ethereum (ECDSA), Bitcoin's Taproot (Schnorr) and Solana (Ed25519).
+
+**Elliptic curve.** The mathematics that links a private key to its public key on every large chain today. secp256k1 is the curve Bitcoin and Ethereum use.
+
+**ERC-20.** Ethereum's standard for tokens. A token is a contract holding a table of balances.
+
+**Extended public key.** A value from which every public key and address in a wallet can be worked out. Sensitive, though it cannot spend.
+
+**Grover's algorithm.** A quantum method that speeds up searching. It weakens hash functions a little and does not break them.
+
+**Hash function.** Turns any data into a short fingerprint that cannot be reversed. SHA-256, Keccak-256 and RIPEMD-160 are examples.
+
+**Hash-based signature.** A signature built only from hash functions. SLH-DSA is the standard; SHRINCS and leanXMSS are proposals for blockchains.
+
+**Lattice-based signature.** A signature built on a different hard problem. ML-DSA and FN-DSA (Falcon) are the standards.
+
+**Multi-party computation (MPC).** Several parties sign together without any one of them holding the whole key. Used by custodians.
+
+**Node, miner, validator.** A node keeps a copy of the ledger and checks it. Miners (Bitcoin) and validators (Ethereum, Solana) also propose new blocks.
+
+**Post-quantum.** Designed to resist a quantum computer. It runs on ordinary computers.
+
+**Private key, public key.** A secret number, and the value worked out from it that others use to check your signatures.
+
+**Rollup.** A system that processes transactions off the main chain and posts a summary and a proof back to it.
+
+**Seed phrase.** The 12 or 24 words from which a wallet derives all its keys.
+
+**Shor's algorithm.** A quantum method that finds a private key from a public key. It breaks elliptic curves and RSA.
+
+**Signature.** Proof that the holder of a private key approved a particular message.
+
+**Smart contract, smart account.** A program on the chain; and a wallet that is itself such a program, so its rules for approval can change.
+
+**Stablecoin.** A token meant to hold a fixed value, usually one US dollar, issued and redeemed by a company.
+
+**Unspent output.** Bitcoin's unit of account: a coin with an amount and a lock.
+
+**Reference:** [Sources](sources.md) · **Back to:** [the start](index.md)

@@ -71,6 +71,11 @@ def load_pqb():
     for key in ("outputs", "families", "audiences", "chains"):
         for row in data.get(key, []):
             cited += row.get("sources", [])
+    for t in data.get("tables", {}).values():
+        for row in t["rows"]:
+            cited += row.get("sources", [])
+            if len(row["c"]) != len(t["cols"]):
+                problems.append(f"pqb.json table row has {len(row['c'])} cells for {len(t['cols'])} columns: {row['c'][0]}")
     for s in cited:
         if s not in index:
             problems.append(f"pqb.json cites unknown source '{s}'")
@@ -136,6 +141,61 @@ def chains(data, prefix=""):
     return label_cells("\n".join(out), ['Chain', 'Accounts', 'Consensus', 'Dates', 'Standing'])
 
 
+def _tag(tag):
+    if not tag:
+        return ""
+    kind, label = tag
+    return f' <span class="cs-pqb-flag is-{esc(kind)}">{esc(label)}</span>'
+
+
+def flow(data, name):
+    """A row of steps with arrows; stacks on a phone. With "stepper", a script walks through it."""
+    f = data["flows"][name]
+    stepper = ' data-stepper="1"' if f.get("stepper") else ""
+    out = [f'<ol class="cs-flow"{stepper}>']
+    for s in f["steps"]:
+        out.append(f'<li class="cs-fstep"><strong>{esc(s["t"])}</strong>{_tag(s.get("tag"))}<span>{esc(s["d"])}</span></li>')
+    out.append("</ol>")
+    if f.get("stepper"):
+        out.append('<ol class="cs-flow-details">')
+        for s in f["steps"]:
+            out.append(f'<li><strong>{esc(s["t"])}.</strong> {esc(s["detail"])}</li>')
+        out.append("</ol>")
+    return "\n".join(out)
+
+
+def cards(data, name):
+    out = ['<div class="cs-cards">']
+    for c in data["cards"][name]:
+        out.append(f'<div class="cs-card"><strong>{esc(c["t"])}</strong>{_tag(c.get("tag"))}<span>{esc(c["d"])}</span></div>')
+    out.append("</div>")
+    return "\n".join(out)
+
+
+def panels(data, name):
+    out = ['<div class="cs-panels">']
+    for p in data["panels"][name]:
+        out.append(f'<div class="cs-panel"><p class="cs-panel-title">{esc(p["title"])}</p><dl>')
+        for field, meaning, tag in p["rows"]:
+            out.append(f'<dt>{esc(field)}{_tag(tag)}</dt><dd>{esc(meaning)}</dd>')
+        out.append("</dl></div>")
+    out.append("</div>")
+    return "\n".join(out)
+
+
+def gen_table(data, name, prefix=""):
+    t = data["tables"][name]
+    out = ['<table class="cs-pqc-deadlines cs-pqb-gen"><thead><tr>' + "".join(f"<th>{esc(c)}</th>" for c in t["cols"]) + "</tr></thead><tbody>"]
+    for r in t["rows"]:
+        cells = [esc(c) for c in r["c"]]
+        cells[0] = f"<strong>{cells[0]}</strong>"
+        if r.get("sources"):
+            cells[-1] += " " + cites(r["sources"], prefix)
+        out.append("<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>")
+    out.append("</tbody></table>")
+    return label_cells("\n".join(out), t["cols"])
+
+
 def expand_pqb(text, rel):
     """Replace <!--pqb:NAME--> markers in a page under pq-blockchain/."""
     if "<!--pqb:" not in text:
@@ -155,12 +215,24 @@ def expand_pqb(text, rel):
 
     def sub(m):
         name = m.group(1)
-        if name not in table:
-            problems.append(f"{rel}: unknown marker pqb:{name}")
-            return m.group(0)
-        return table[name]()
+        if name in table:
+            return table[name]()
+        kind, _, key = name.partition("-")
+        try:
+            if kind == "flow":
+                return flow(data, key)
+            if kind == "cards":
+                return cards(data, key)
+            if kind == "panels":
+                return panels(data, key)
+            if kind == "table":
+                return gen_table(data, key, prefix)
+        except KeyError:
+            pass
+        problems.append(f"{rel}: unknown marker pqb:{name}")
+        return m.group(0)
 
-    return re.sub(r"<!--pqb:([a-z-]+)-->", sub, text), problems
+    return re.sub(r"<!--pqb:([a-z0-9-]+)-->", sub, text), problems
 
 
 def load():

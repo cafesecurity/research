@@ -3,7 +3,7 @@ title: "Wallets and backups"
 description: "What a hardware wallet does and does not change about quantum and elliptic-curve risk, why seed phrases and Shamir backups hold up, why an extended public key is sensitive, and what is new about backing up hash-based signing keys."
 ---
 
-# Wallets and backups
+# 6. Wallets and backups
 
 !!! abstract "Key takeaways"
     - A wallet protects the private key. The risks in this guide come from the public key, which is on the chain.
@@ -12,7 +12,7 @@ description: "What a hardware wallet does and does not change about quantum and 
     - A Shamir backup holds up against any computer, but it protects the secret, which was never the weak point here.
     - An extended public key reveals every address in a wallet. Share it sparingly.
 
-A wallet looks after a private key. The risks on these pages come from the public key, which the wallet has to show the world in order to be paid or to spend. That one distinction explains most of what follows.
+[Step 2](keys.md#from-seed-phrase-to-address) showed how a seed phrase becomes keys and addresses. A wallet looks after the private end of that chain. The risks on these pages come from the public key, which the wallet has to show the world in order to be paid or to spend. That one distinction explains most of what follows.
 
 ## Hardware wallets
 
@@ -57,3 +57,5 @@ Some of the hash-based signatures proposed for blockchains are built from one-ti
 - Share extended public keys sparingly.
 - Ask your wallet's maker what checks its updates, and which devices will sign with the new schemes.
 - Ignore anyone offering to "upgrade" your wallet from a link.
+
+**Previous:** [5. The fixes, and where each chain stands](status.md) · **Next:** [7. Around the chain](beyond.md)

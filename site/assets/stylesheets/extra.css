@@ -549,12 +549,45 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
 
 /* Blockchain guide tables on a phone: each row becomes a card, each cell carries its column name. */
 @media screen and (max-width: 44.9375em) {
-  .md-typeset table.cs-pqb-outputs, .md-typeset table.cs-pqb-families, .md-typeset table.cs-pqb-audiences, .md-typeset table.cs-pqb-chains { display: block; table-layout: auto; border: 0; box-shadow: none; }
-  .md-typeset table.cs-pqb-outputs thead, .md-typeset table.cs-pqb-families thead, .md-typeset table.cs-pqb-audiences thead, .md-typeset table.cs-pqb-chains thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .md-typeset table.cs-pqb-outputs, .md-typeset table.cs-pqb-families, .md-typeset table.cs-pqb-audiences, .md-typeset table.cs-pqb-chains, .md-typeset table.cs-pqb-gen { display: block; table-layout: auto; border: 0; box-shadow: none; }
+  .md-typeset table.cs-pqb-outputs thead, .md-typeset table.cs-pqb-families thead, .md-typeset table.cs-pqb-audiences thead, .md-typeset table.cs-pqb-chains thead, .md-typeset table.cs-pqb-gen thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .md-typeset table[class*="cs-pqb-"] tbody, .md-typeset table[class*="cs-pqb-"] tr, .md-typeset table[class*="cs-pqb-"] td { display: block; width: auto; }
   .md-typeset table[class*="cs-pqb-"] tr { margin: 0 0 .8rem; padding: .3rem 0; border: 1px solid var(--cs-edge); border-radius: .4rem; }
   .md-typeset table[class*="cs-pqb-"] td { padding: .35rem .75rem; border: 0; white-space: normal; }
   .md-typeset table[class*="cs-pqb-"] td::before { content: attr(data-label); display: block; font-size: .68rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; color: var(--cs-muted); }
   .md-typeset table[class*="cs-pqb-"] td:first-child::before { content: none; }
   .md-typeset table[class*="cs-pqb-"] td:first-child { font-size: .85rem; }
+}
+
+/* Blockchain guide: flow diagrams, cards, panels and the small tools. Real text, so they reflow on a phone. */
+.md-typeset ol.cs-flow { display: flex; gap: 1.3rem; margin: 1rem 0; padding: 0; list-style: none; }
+.md-typeset ol.cs-flow > li.cs-fstep { flex: 1 1 0; position: relative; margin: 0; padding: .6rem .7rem; border: 1px solid var(--cs-edge); border-radius: .4rem; font-size: .72rem; line-height: 1.45; }
+.cs-fstep strong, .cs-card strong { display: block; font-size: .8rem; margin-bottom: .15rem; }
+.cs-fstep span:last-child, .cs-card span:last-child { display: block; margin-top: .25rem; }
+.cs-fstep .cs-pqb-flag, .cs-card .cs-pqb-flag, .cs-panel .cs-pqb-flag { font-size: .62rem; padding: 0 .4rem; margin: 0 0 0 .1rem; }
+.cs-fstep .cs-pqb-flag, .cs-card .cs-pqb-flag { margin: .1rem 0; }
+.md-typeset ol.cs-flow > li.cs-fstep + li.cs-fstep::before { content: "→"; position: absolute; left: -1.05rem; top: 50%; transform: translateY(-50%); color: var(--cs-muted); font-weight: 700; }
+.cs-fstep.is-on { border-color: var(--cs-ink-blue); box-shadow: 0 0 0 2px var(--cs-ink-blue); }
+.md-typeset ol.cs-flow-details.is-stepping { list-style: none; margin: .6rem 0 1rem; padding: .7rem .9rem; border-left: 3px solid var(--cs-ink-blue); }
+.md-typeset ol.cs-flow-details.is-stepping > li { margin: 0; }
+.cs-pqb-bar { display: flex; align-items: center; gap: .6rem; margin: .5rem 0; flex-wrap: wrap; }
+.md-typeset .cs-pqb-btn { padding: .25rem .9rem; margin: 0; }
+.md-typeset .cs-pqb-btn:disabled { opacity: 1; color: var(--cs-muted); border-color: var(--cs-edge); cursor: default; }
+.cs-pqb-num { min-width: 2rem; text-align: center; font-size: 1.1rem; }
+.cs-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .7rem; margin: 1rem 0; }
+.cs-card { padding: .6rem .75rem; border: 1px solid var(--cs-edge); border-radius: .4rem; font-size: .72rem; line-height: 1.45; }
+.cs-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .9rem; margin: 1rem 0; }
+.cs-panel { border: 1px solid var(--cs-edge); border-radius: .4rem; padding: .7rem .9rem; }
+.md-typeset .cs-panel-title { margin: 0 0 .4rem; font-weight: 700; }
+.md-typeset .cs-panel dl, .md-typeset dl.cs-pqb-toy { margin: 0; }
+.md-typeset .cs-panel dt, .md-typeset dl.cs-pqb-toy dt { margin: .55rem 0 0; font-weight: 700; font-size: .74rem; }
+.md-typeset .cs-panel dd, .md-typeset dl.cs-pqb-toy dd { margin: .1rem 0 0; font-size: .74rem; }
+.cs-pqb-tool { margin: 1rem 0; padding: 1rem; border: 1px solid var(--cs-edge); border-radius: .4rem; }
+.cs-pqb-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0; }
+.md-typeset select.cs-pqb-input { font-family: inherit; }
+.md-typeset table.cs-pqb-gen td { white-space: normal; }
+.cs-path { counter-reset: step; }
+@media screen and (max-width: 44.9375em) {
+  .md-typeset ol.cs-flow { flex-direction: column; gap: 1.4rem; }
+  .md-typeset ol.cs-flow > li.cs-fstep + li.cs-fstep::before { content: "↓"; left: 50%; top: -1.25rem; transform: translateX(-50%); }
 }
