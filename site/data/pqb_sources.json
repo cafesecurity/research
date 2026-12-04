@@ -209,9 +209,18 @@
     },
     {
      "id": "coinbase-3dec",
-     "cite": "Brian Armstrong, note to Coinbase staff posted on X, 3 December 2026 ('Code Red'). Read in Bitcoin Magazine's report.",
-     "how": "secondary",
-     "url": "https://bitcoinmagazine.com/news/coinbase-armstrong-code-red-quantum"
+     "cite": "Brian Armstrong (chief executive, Coinbase), note to Coinbase staff posted on X, 3 December 2026: calls a 'Code Red' to speed up post-quantum protections; says there is no immediate threat; says most of the bitcoin Coinbase holds for customers is at addresses whose public keys have not been disclosed, and that work to protect customers' assets further runs to the end of 2026. Read in full from a screenshot of the post.",
+     "how": "primary",
+     "links": [
+      {
+       "text": "The post",
+       "url": "https://x.com/brian_armstrong/status/2128548577576104301"
+      },
+      {
+       "text": "Bitcoin Magazine's report",
+       "url": "https://bitcoinmagazine.com/news/coinbase-armstrong-code-red-quantum"
+      }
+     ]
     },
     {
      "id": "chains-3dec",

@@ -29,7 +29,7 @@ The reasoning behind every item is the same. An attack needs a public key, so ke
 ## A holder through an exchange, broker or fund { #account }
 
 - **You have no keys to manage,** so your part is choosing a provider and asking questions.
-- **Ask whether they reuse addresses for customer funds,** and whether they have published a plan. Several large custodians have.
+- **Ask whether they reuse addresses for customer funds,** and whether they have published a plan. Several large custodians have: Coinbase, for one, says most of the bitcoin it holds for customers is at addresses whose public keys have not been disclosed ([source](sources.md#coinbase-3dec)).
 - **Read what a fund says about this risk** in its own documents.
 
 ## An institutional investor or corporate treasury { #institution }

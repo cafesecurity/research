@@ -67,7 +67,7 @@ The larger share is the fixable one. Coins exposed through reuse become hidden a
 ## What follows
 
 - **A fresh address for every receipt** keeps a hashed Bitcoin address hidden until its one spend. This is ordinary good practice, and most wallets do it already.
-- **Large balances at reused addresses** are the first thing for an exchange or custodian to fix. This is what "bunker mode" means in the advice given to custodians on 3 December ([source](sources.md#drake-3dec)).
+- **Large balances at reused addresses** are the first thing for an exchange or custodian to fix. This is what "bunker mode" means in the advice given to custodians on 3 December ([source](sources.md#drake-3dec)). The same day, Coinbase's chief executive said that most of the bitcoin it holds for customers already sits at addresses whose public keys have not been disclosed, and that the company would work until the end of 2026 to protect those assets further ([source](sources.md#coinbase-3dec)).
 - **Ethereum and Solana accounts can't hide the key this way.** An Ethereum-style account that has never sent a transaction is still hidden, which is the most a holder can arrange; once it sends, it is exposed for good. Lasting protection has to come from the chain: Ethereum plans a gradual move through smart accounts with no cut-off day, and Solana plans backup keys that holders register, with a target of 31 March 2027. Both are targets and could move ([sources](sources.md#ef-pq-hub)).
 - **Nothing here asks an ordinary holder to act today.** The Ethereum Foundation and Solana Foundation both say so, and the advice of 3 December was addressed to custodians and operators ([sources](sources.md#solana-pq)).
 
