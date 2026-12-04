@@ -9,12 +9,18 @@ Short references to keep open in a meeting. Everything here is sourced on the [s
 
 ## What stays and what goes
 
-| | Algorithms | Where you meet them | What to do |
-| --- | --- | --- | --- |
-| **Stays** | AES, SHA-2, SHA-3 | Encrypting data, checking integrity | Nothing. Some rules require AES-256 regardless, including the NSA's for national security systems; if they apply to you, follow them. |
-| **Goes** | RSA, Diffie-Hellman, elliptic curves (ECDH, ECDSA, X25519, Ed25519) | Web traffic, VPNs, remote access, certificates, code signing | Replace, in the order below. |
-| **Key exchange →** | ML-KEM, normally in a hybrid with an elliptic curve | Every connection | First. It is exposed today: traffic recorded now can be decrypted later. |
-| **Signatures →** | ML-DSA, or SLH-DSA as the conservative alternative | Certificates, software updates, logins, firmware | Second, but plan now: the lead times are years. |
+Cryptography does four jobs. A quantum computer would leave two of them alone and break the other two.
+
+| Job | Uses in | Today | Migrate to | Priority |
+| --- | --- | --- | --- | --- |
+| **Encrypting data** | Files, disks, and a connection once its key is agreed, usually in an AEAD mode that encrypts and checks integrity in one step | AES-128, AES-192 and AES-256, including in AEAD modes such as AES-GCM and AES-CCM; ChaCha20-Poly1305 | **Nothing; AES-128 stays secure.** AES-256 where a rule requires it (the NSA's; ANSSI encourages it in France), and a sensible default for new systems. | None, unless a rule applies |
+| **Hashing** | Integrity checks, message authentication with a shared key (HMAC), turning an agreed secret into session keys (key derivation, such as HKDF), and inside signatures and certificates | SHA-2, SHA-3, and HMAC and HKDF built on them | **Nothing; SHA-256 stays secure.** SHA-384 or longer where a rule requires it (the NSA's; ANSSI encourages it in France). | None, unless a rule applies |
+| **Key exchange** (agreeing a secret key) | Every connection: web traffic, VPNs, remote access | Diffie-Hellman, ECDH, X25519, RSA key transport | **ML-KEM**, normally in a hybrid with X25519 | **First.** Exposed today: traffic recorded now can be decrypted later. |
+| **Signatures** (proving who sent something) | Certificates, software updates, logins, firmware | RSA, ECDSA, Ed25519 | **ML-DSA** for most uses; [see which signature](#which-signature) | **Second, but plan now.** The lead times are years. |
+
+**Why symmetric cryptography is safe.** The quantum search algorithm (Grover's) is often said to halve a key's strength, so that 128-bit keys need doubling. In practice its speed-up mostly disappears when the work is shared across many machines, and breaking AES-128 that way would cost vastly more than breaking an elliptic curve with Shor's algorithm. NIST, the NCSC and the BSI all keep AES-128 ([sources](sources.md#valsorda-128)); France's ANSSI is a little more conservative ([source](sources.md#anssi-hybrid)).
+
+**Other symmetric algorithms follow the same rule.** Any modern cipher with a key of at least 128 bits, any MAC built on one, and any hash with an output of at least 256 bits stays. That covers ChaCha20 and Salsa20, Poly1305, BLAKE2 and BLAKE3, SHA-3 and SHAKE, KMAC and CMAC, Camellia, national ciphers such as ARIA and SM4, and password hashing such as Argon2, scrypt and bcrypt. What should go has nothing to do with quantum computers: 3DES and other 64-bit block ciphers, RC4, MD5 and SHA-1 are weak against ordinary computers, and if your inventory finds them, retire them as part of the same work.
 
 Key exchange is also called key agreement. In the new standards the mechanism is a KEM, a key encapsulation mechanism, which does the same job.
 
@@ -29,6 +35,27 @@ Key exchange is also called key agreement. In the new standards the mechanism is
 | **HQC** | In development; expected 2027 | A backup for ML-KEM | Error-correcting codes | To be set |
 
 Three families on purpose: lattices, hash functions and codes. New mathematics has had less time to be attacked than the old, so nobody sensible wants to depend on one idea alone. SIKE, a candidate from a fourth family, reached the fourth round of NIST's process and was then broken in about an hour on a single core ([source](sources.md#castryck-decru)).
+
+## Which signature? { #which-signature }
+
+There are three new signature standards, and most organisations will use more than one.
+
+| | ML-DSA | SLH-DSA | FN-DSA |
+| --- | --- | --- | --- |
+| **Standard** | FIPS 204, final | FIPS 205, final | FIPS 206, draft |
+| **Built on** | Lattices | Hash functions only | Lattices (it is Falcon) |
+| **Signature, smallest version** | 2,420 bytes | 7,856 bytes | 666 bytes |
+| **Public key, smallest version** | 1,312 bytes | 32 bytes | 897 bytes |
+| **Speed** | Fast to sign and verify | Slow to sign; verifying is fine | Fast, but signing is intricate |
+| **Main drawback** | Rests on newer mathematics | Size and signing speed | Hard to implement safely |
+| **Use it for** | Most things: certificates, code signing, logins | Things signed rarely and trusted for decades, such as root certificates and firmware roots of trust | Where size matters most, such as certificate chains, once the standard is final |
+
+- **ML-DSA is the default.** It is the one most products will ship first, and the NSA's suite for national security systems uses it (ML-DSA-87) ([source](sources.md#cnsa-faq)).
+- **SLH-DSA is the hedge.** It relies only on the hash function, about as safe an assumption as exists, so it still stands if lattices turn out weaker than thought. The NSA has not approved it for national security systems ([source](sources.md#cnsa-faq)).
+- **FN-DSA is the compact one.** Its signatures are under a third the size of ML-DSA's. Signing uses floating-point arithmetic, which is hard to make constant-time and so exposed to side-channel attacks; verifying carries no such risk. Wait for the final standard before using it in production ([source](sources.md#fips-206)).
+- **For firmware, consider LMS or XMSS.** These stateful hash-based signatures are smaller and faster than SLH-DSA and are what the NSA prefers for firmware. The catch is that the signer must never reuse a one-time key, so they suit a tightly controlled build system and nothing else ([sources](sources.md#sp-800-208): NIST SP 800-208 and the [NSA's FAQ](sources.md#cnsa-faq)).
+
+Sizes are for the smallest version of each, from FIPS 204, FIPS 205 and the Falcon specification ([sources](sources.md#fips-204)).
 
 ## Deadlines
 
@@ -75,6 +102,7 @@ From the list published by Australia's ASD with CISA and the NSA ([source](sourc
 | **Harvest now, decrypt later** | Recording encrypted traffic today to decrypt once a suitable machine exists. |
 | **Hybrid** | An old algorithm and a new one used together, so an attacker has to break both. |
 | **KEM** | Key encapsulation mechanism: how the new standards do key exchange. |
+| **AEAD** | Authenticated encryption with associated data: a mode that encrypts data and proves it hasn't been altered in one step, such as AES-GCM or ChaCha20-Poly1305. TLS 1.3 uses only AEAD modes. |
 | **Cryptographic agility** | Being able to change an algorithm as a setting and not as a project. |
 | **Logical qubit** | One reliable qubit built from many fragile physical ones. Code-breaking designs need hundreds of physical qubits for each. |
 | **CRQC** | A cryptographically relevant quantum computer: one large and reliable enough to break today's public-key cryptography. |

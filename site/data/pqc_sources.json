@@ -70,6 +70,12 @@
           "how": "primary"
         },
         {
+          "id": "valsorda-128",
+          "cite": "Filippo Valsorda, on why 128-bit symmetric keys are safe against quantum computers, April 2026: Grover's speed-up is diluted when the attack is parallelised, and NIST, the NCSC and the BSI keep AES-128.",
+          "url": "https://words.filippo.io/128-bits/",
+          "how": "primary; expert analysis"
+        },
+        {
           "id": "eu-roadmap",
           "cite": "NIS Cooperation Group, A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography, Part 1, version 1.1, 11 June 2025.",
           "how": "primary",
@@ -107,7 +113,7 @@
         },
         {
           "id": "anssi-hybrid",
-          "cite": "ANSSI, position paper on post-quantum cryptography, 2023: hybrid solutions encouraged.",
+          "cite": "ANSSI, Views on the post-quantum cryptography transition (2023 follow-up), 21 December 2023: hybrid solutions recommended, and at least the security of AES-256 for block ciphers and SHA2-384 for hashes encouraged, which ANSSI notes is slightly more conservative than NIST and the BSI.",
           "how": "primary",
           "url": "https://cyber.gouv.fr/sites/default/files/document/follow_up_position_paper_on_post_quantum_cryptography.pdf"
         },
@@ -144,6 +150,18 @@
           "id": "fips-205",
           "cite": "NIST FIPS 205, Stateless Hash-Based Digital Signature Standard (SLH-DSA), August 2024.",
           "url": "https://doi.org/10.6028/NIST.FIPS.205",
+          "how": "primary"
+        },
+        {
+          "id": "fips-206",
+          "cite": "NIST, FIPS 206, FN-DSA (based on Falcon): draft. Status update presented by Ray Perlner at NIST's sixth post-quantum standardisation conference, September 2025. Sizes from the Falcon specification as carried in the IETF FN-DSA drafts: 666-byte signature and 897-byte public key for FN-DSA-512.",
+          "url": "https://csrc.nist.gov/presentations/2025/fips-206-fn-dsa-falcon",
+          "how": "primary; draft, not final"
+        },
+        {
+          "id": "sp-800-208",
+          "cite": "NIST SP 800-208, Recommendation for Stateful Hash-Based Signature Schemes (LMS and XMSS), October 2020.",
+          "url": "https://csrc.nist.gov/pubs/sp/800/208/final",
           "how": "primary"
         },
         {
