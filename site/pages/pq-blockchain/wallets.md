@@ -11,11 +11,13 @@ A wallet looks after a private key. The risks on these pages come from the publi
 
 A hardware wallet keeps the private key inside a chip and signs there. That protects against malware and theft of the device. It does nothing about an attack that works from the public key, because the public key is on the chain, outside the device.
 
-- **The chain has to move first.** A wallet can only produce the signatures its chain accepts. Until Bitcoin or Ethereum accepts a new kind, no device can sign with one, whatever the box says.
-- **"Quantum-ready" has so far meant the device's own updates.** Trezor's Safe 7 uses post-quantum checks for verifying firmware and proving the device is genuine, and not for signing transactions ([source](sources.md#trezor-ready)). That is useful, and it is a different thing.
-- **The root of trust may be fixed for life.** A device checks each update against a key built in at the factory. Where that check cannot itself be updated, the device is only as durable as that key. Security keys have the same limit ([source](sources.md#yubikey-pqc)). Ask the maker what verifies updates, and whether that can change.
-- **Bigger signatures need room.** The new signatures are tens of times larger than today's, which matters for a small chip and a small screen. Ask which of the maker's devices will be able to sign with them.
+- **The chain has to move first.** A wallet can only produce the signatures its chain accepts. Until Bitcoin or Ethereum accepts a new kind, no device can sign with one in a way the network will honour.
+- **Small chips struggle with the new signatures.** Ledger's own security team measured them on one of its secure elements, which has 64 kilobytes of working memory. Falcon's signing came close to that limit, and ML-DSA signing sometimes took more than ten seconds. They left the hash-based standard out because of its size and speed ([source](sources.md#ledger-donjon)). These were early measurements, and the team gave no release date.
+- **"Quantum-ready" has so far meant the device's own updates.** Trezor's Safe 7 checks its firmware with a post-quantum signature as well as an ordinary one, which protects the update path and does not change how transactions are signed ([sources](sources.md#trezor-ready)).
+- **The first check may be fixed for life.** On most devices the code that verifies an update is written at the factory and cannot be changed. An analysis of the two largest makers' designs concludes that many older devices will need replacing for this reason, and that devices built with a post-quantum update check are the ones that can be upgraded ([source](sources.md#p11-hardware)). Security keys have the same limit ([source](sources.md#yubikey-pqc)).
 - **Your companion app knows your public keys.** A hardware wallet gives its phone or desktop app an extended public key so the app can show balances. See below for why that deserves care.
+
+So ask a maker three things: what verifies updates on this device and can that change, will this device be able to sign with the schemes my chain is considering, and what will you do for the devices that can't.
 
 ## Seed phrases
 

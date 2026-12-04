@@ -10,7 +10,7 @@ Pages hold markers such as <!--pqc:meters--> which are replaced with static HTML
 so the meters, deadlines and sources work without JavaScript and have one source of truth.
 
 Markers: meters, meters-brief, deadlines, changes, reviewed, sources, figures (pqc only: deadlines,
-figures, crosswalk; pqb only: outputs, families, audiences).
+figures, crosswalk; pqb only: outputs, families, audiences, chains).
 """
 import html
 import json
@@ -68,7 +68,7 @@ def load_pqb():
         cited += m.get("sources", [])
         if not 0 <= m["zone"] <= 3:
             problems.append(f"pqb meter {m['id']}: zone must be 0 to 3")
-    for key in ("outputs", "families", "audiences"):
+    for key in ("outputs", "families", "audiences", "chains"):
         for row in data.get(key, []):
             cited += row.get("sources", [])
     for s in cited:
@@ -104,8 +104,20 @@ def audiences(data, prefix=""):
     out = ['<table class="cs-pqc-deadlines cs-pqb-audiences"><thead><tr><th>If you are</th><th>You hold keys</th>'
            '<th>You can change the rules</th><th>Your main exposure</th></tr></thead><tbody>']
     for a in data["audiences"]:
-        out.append(f'<tr id="role-{esc(a["id"])}"><td><strong>{esc(a["name"])}</strong><br>{esc(a["who"])}</td>'
+        out.append(f'<tr id="role-{esc(a["id"])}"><td><strong><a href="{prefix}plan/#{esc(a["id"])}">{esc(a["name"])}</a></strong><br>{esc(a["who"])}</td>'
                    f'<td>{esc(a["keys"])}</td><td>{esc(a["rules"])}</td><td>{esc(a["exposure"])}</td></tr>')
+    out.append("</tbody></table>")
+    return "\n".join(out)
+
+
+def chains(data, prefix=""):
+    read = {"primary": "Read in the original", "secondary": "From press reports", "mixed": "Part original, part press"}
+    out = ['<table class="cs-pqc-deadlines cs-pqb-chains"><thead><tr><th>Chain</th><th>Accounts</th><th>Consensus</th>'
+           '<th>Dates</th><th>Standing</th></tr></thead><tbody>']
+    for c in data["chains"]:
+        out.append(f'<tr id="chain-{esc(c["id"])}"><td><strong>{esc(c["name"])}</strong><br><span class="cs-pqc-how">{esc(read[c["read"]])}</span></td>'
+                   f'<td>{esc(c["accounts"])}</td><td>{esc(c["consensus"])}</td><td>{esc(c["dates"])}</td>'
+                   f'<td>{esc(c["standing"])} {cites(c.get("sources"), prefix)}</td></tr>')
     out.append("</tbody></table>")
     return "\n".join(out)
 
@@ -121,6 +133,7 @@ def expand_pqb(text, rel):
         "outputs": lambda: outputs(data, prefix),
         "families": lambda: families(data, prefix),
         "audiences": lambda: audiences(data, prefix),
+        "chains": lambda: chains(data, prefix),
         "changes": lambda: changes(data),
         "reviewed": lambda: long_date(data["reviewed"]),
         "sources": lambda: sources_html(sources),

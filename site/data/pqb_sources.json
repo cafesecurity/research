@@ -47,6 +47,12 @@
      "cite": "Brian Armstrong, note to Coinbase staff posted on X, 3 December 2026 ('Code Red'). Read in Bitcoin Magazine's report.",
      "how": "secondary",
      "url": "https://bitcoinmagazine.com/news/coinbase-armstrong-code-red-quantum"
+    },
+    {
+     "id": "chains-3dec",
+     "cite": "The Block, 3 December 2026: announcements that day from BNB Chain (BEP-713), Zcash developers, Polygon, Avalanche and StarkWare. We have not yet read each project's own notice.",
+     "how": "secondary",
+     "url": "https://www.theblock.co/news/ecosystems/2026-12-03-solana-ethereum-major-blockchains-advance-post-quantum-roadmaps-fresh-cryptography-scares-449707"
     }
    ]
   },
@@ -76,6 +82,30 @@
      "cite": "Solana Foundation, 'Solana Is Going Post-Quantum: Lands on Mainnet by March 2027', 3 December 2026.",
      "how": "primary",
      "url": "https://solana.com/news/solana-is-going-post-quantum"
+    },
+    {
+     "id": "ef-pqai",
+     "cite": "Ethereum Foundation blog, 'PQAI' series, 23 and 24 November 2026: hash-based cryptography as the priority, and Keccak-256 recommended as its hash function. Read in The Block's report.",
+     "how": "secondary",
+     "url": "https://theblock.co/news/ecosystems/2026-11-24-ethereum-foundation-doubles-protocol-security-team-calls-ai-a-more-urgent-risk-than-quantum-445497"
+    },
+    {
+     "id": "bnb-report",
+     "cite": "BNB Chain, 'BSC Post-Quantum Cryptography Migration Report', 14 May 2026: a tested replacement of transaction and consensus signatures, with its costs.",
+     "how": "primary",
+     "url": "https://www.bnbchain.org/en/blog/bsc-post-quantum-cryptography-migration-report"
+    },
+    {
+     "id": "quip-rollups",
+     "cite": "A November 2026 survey of Ethereum rollups led by Northeastern University researchers with Quip, finding none fully post-quantum. Read in Quantum Zeitgeist's report, not the paper.",
+     "how": "secondary",
+     "url": "https://quantumzeitgeist.com/starknet-post-quantum-ethereum-rollup-quip/"
+    },
+    {
+     "id": "sok-stablecoins",
+     "cite": "Chatzigiannis, Alamati, Chakraborty and Le, 'SoK: Stablecoins in the Quantum Era', arXiv 2610.02435, 1 October 2026. Abstract and extracts read.",
+     "how": "primary",
+     "url": "https://arxiv.org/abs/2610.02435"
     }
    ]
   },
@@ -105,6 +135,48 @@
      "cite": "Blockstream Research's SHRINCS, a hash-based signature proposed for Bitcoin, with a compact path that must remember which one-time keys it has used and a larger fallback that need not. Security analysis and draft proposal, November 2026. Read in Bitcoin Magazine's report.",
      "how": "secondary",
      "url": "https://bitcoinmagazine.com/news/blockstream-shrincs-security-shrincs"
+    },
+    {
+     "id": "coinbase-oct",
+     "cite": "Coinbase, technical priorities for Bitcoin's post-quantum transition, 13 October 2026. Read in The Block's report.",
+     "how": "secondary",
+     "url": "https://www.theblock.co/post/418509/coinbase-bitcoin-post-quantum-migration"
+    },
+    {
+     "id": "fireblocks-near",
+     "cite": "Fireblocks, 'Keys, Post-Quantum and Everything: Rotating a Live NEAR Account to ML-DSA-65', 1 October 2026.",
+     "how": "primary",
+     "url": "https://www.fireblocks.com/blog/post-quantum-key-rotation-ml-dsa-near"
+    },
+    {
+     "id": "threshold-auth",
+     "cite": "'Threshold Authorization Without Threshold Signatures: Signature-Agnostic MPC Custody', arXiv 2607.08226, July 2026. Abstract read.",
+     "how": "primary",
+     "url": "https://arxiv.org/abs/2607.08226v1"
+    },
+    {
+     "id": "ledger-donjon",
+     "cite": "Ledger Donjon (Yannick Seurin, Alain Magazin), 'Quantum Computing's Threat to Blockchain: The Enduring Need for Secure Keys', 26 February 2026, with benchmarks on a secure element.",
+     "how": "primary",
+     "url": "https://www.ledger.com/blog-quantum-computing-threat-to-blockchain"
+    },
+    {
+     "id": "p11-hardware",
+     "cite": "Project Eleven, 'Hardware wallets: the post-quantum upgrade problem', 27 February 2026. Project Eleven sells post-quantum products, so read it as an interested party's analysis.",
+     "how": "primary",
+     "url": "https://www.projecteleven.com/blog/hardware-wallets-the-post-quantum-upgrade-problem"
+    },
+    {
+     "id": "tob-lattice",
+     "cite": "Trail of Bits, 'Answering your questions about Anthropic's lattice cryptography results', 1 December 2026.",
+     "how": "primary",
+     "url": "https://blog.trailofbits.com/2026/12/01/answering-your-questions-about-anthropics-lattice-cryptography-results/"
+    },
+    {
+     "id": "duality-fhe",
+     "cite": "Duality Technologies, assessment of the lattice results for OpenFHE and applied homomorphic encryption, December 2026. Read as a search extract only.",
+     "how": "secondary",
+     "url": "https://dualitytech.com/blog/welcoming-the-ai-stress-test-assessing-anthropics-quantum-lattice-findings-for-openfhe-and-applied-fhe/"
     }
    ]
   },

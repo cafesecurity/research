@@ -541,3 +541,8 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
 .cs-pqb-kind { font-weight: 700; }
 .cs-pqb-small { margin: .6rem 0 0; font-size: .72rem; color: var(--cs-muted); }
 .md-typeset table.cs-pqb-outputs td:nth-child(2), .md-typeset table.cs-pqb-audiences td:nth-child(2) { white-space: normal; }
+.md-typeset table.cs-pqb-chains td:nth-child(2), .md-typeset table.cs-pqb-families td:nth-child(2) { white-space: normal; }
+.md-typeset table.cs-pqb-chains { table-layout: fixed; }
+.md-typeset table.cs-pqb-chains th:nth-child(1) { width: 16%; } .md-typeset table.cs-pqb-chains th:nth-child(2) { width: 27%; }
+.md-typeset table.cs-pqb-chains th:nth-child(3) { width: 21%; } .md-typeset table.cs-pqb-chains th:nth-child(4) { width: 20%; }
+.md-typeset table.cs-pqb-chains .cs-pqc-how { margin: .2rem 0 0; }

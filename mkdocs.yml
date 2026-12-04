@@ -154,7 +154,10 @@ nav:
   - Blockchains:
       - pq-blockchain/index.md
       - How coins get exposed: pq-blockchain/exposed.md
+      - Where each chain stands: pq-blockchain/status.md
       - Wallets and backups: pq-blockchain/wallets.md
+      - Beyond the signature: pq-blockchain/beyond.md
+      - What to do, by role: pq-blockchain/plan.md
       - Sources: pq-blockchain/sources.md
   - Glossary: glossary/index.md
   - About:

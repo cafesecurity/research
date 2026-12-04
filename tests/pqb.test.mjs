@@ -49,6 +49,6 @@ test("every source has a link, and every cited or shared id exists", () => {
     assert.ok(["primary", "secondary", "textbook", "reasoning"].includes(it.how), it.id);
   }
   for (const s of data.shared) { assert.ok(pqcIds.has(s), s); ids.add(s); }
-  const cited = [...data.meters, ...data.outputs, ...data.families].flatMap((r) => r.sources || []);
+  const cited = [...data.meters, ...data.outputs, ...data.families, ...data.chains].flatMap((r) => r.sources || []);
   for (const c of cited) assert.ok(ids.has(c), c);
 });

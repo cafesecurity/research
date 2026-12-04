@@ -8,7 +8,7 @@ hide:
 # Blockchains after elliptic curves
 
 !!! warning "Draft"
-    This guide is being written. Three pages are ready; the rest are listed at the foot of this page.
+    This guide is new and this week is moving fast. Check the review date on each page.
 
 Almost every blockchain proves ownership with one kind of mathematics, the elliptic-curve signature. Whoever can turn a public key back into its private key can spend the coins. Two things could make that possible, and in the first week of December 2026 both were in the news.
 
@@ -26,7 +26,13 @@ The defence is the same for both. Keep public keys out of sight where you can, a
 
 [**Wallets and backups**<br>What a hardware wallet does and doesn't change, why seed phrases and Shamir backups hold up, and the two things about backups that are new.<br><span class="track-meta">Explainer</span>](wallets.md){ .track-card }
 
-[**Sources**<br>Every source behind these pages, marked by how we know it: read in the original, or someone else's report of it.<br><span class="track-meta">Reference · reviewed <!--pqb:reviewed--></span>](sources.md){ .track-card }
+[**Where each chain stands**<br>What Bitcoin, Ethereum, Solana and others have proposed, with dates, and which dates are commitments.<br><span class="track-meta">Status · reviewed <!--pqb:reviewed--></span>](status.md){ .track-card }
+
+[**Beyond the signature**<br>Rollups and zero-knowledge proofs, multi-party custody, encrypted computation, stablecoins, and the ordinary systems around a chain.<br><span class="track-meta">Explainer</span>](beyond.md){ .track-card }
+
+[**What to do, by role**<br>Ten roles, from a holder with a hardware wallet to a chain developer, with the questions to put to a custodian.<br><span class="track-meta">Plan</span>](plan.md){ .track-card }
+
+[**Sources**<br>Every source behind these pages, marked by how we know it: read in the original, or someone else's report of it.<br><span class="track-meta">Reference</span>](sources.md){ .track-card }
 
 </div>
 
@@ -34,7 +40,7 @@ The defence is the same for both. Keep public keys out of sight where you can, a
 
 <!--pqb:meters-->
 
-The scale and its four zones are the same as in our [post-quantum migration guide](../pqc/status.md). A dashed needle marks a claim that is reported or inferred and not confirmed by anything public.
+What each chain is doing about it is on [where each chain stands](status.md). The scale and its four zones are the same as in our [post-quantum migration guide](../pqc/status.md). A dashed needle marks a claim that is reported or inferred and not confirmed by anything public.
 
 ## What we can't verify yet
 
@@ -62,13 +68,7 @@ What you should do depends on two things: whether you hold keys, and whether you
 
 <!--pqb:audiences-->
 
-Advice for each of these is on the page we are writing next.
-
-## Still to come
-
-- **Where each chain stands:** what Bitcoin, Ethereum, Solana and others have proposed, with dates, and which dates are commitments.
-- **Beyond the signature:** rollups and zero-knowledge proofs, multi-party custody, encrypted computation, and the ordinary web and cloud systems around a chain.
-- **What to do:** by role, with the questions to put to a custodian.
+Each name links to its advice on [what to do, by role](plan.md).
 
 This guide is general information about security. It is not financial advice.
 

@@ -17,7 +17,11 @@
   "shor",
   "fips-204",
   "fips-205",
-  "yubikey-pqc"
+  "yubikey-pqc",
+  "fips-203",
+  "cloudflare-defaults",
+  "openssh-10",
+  "sigstore-agility"
  ],
  "meters": [
   {
@@ -265,7 +269,83 @@
  "changes": [
   {
    "date": "2026-12-04",
+   "text": "Added where each chain stands, beyond the signature, and what to do by role. Hardware-wallet section now rests on Ledger's own benchmarks."
+  },
+  {
+   "date": "2026-12-04",
    "text": "First draft: the start page, how coins get exposed, and wallets and backups."
+  }
+ ],
+ "chains": [
+  {
+   "id": "bitcoin",
+   "name": "Bitcoin",
+   "family": "bitcoin",
+   "accounts": "BIP 360 would add an address type that hides the key at rest. It adds no new signature. A hash-based signature, SHRINCS, has a draft proposal and a published security analysis.",
+   "consensus": "Proof of work uses hashing, which is not at risk in the same way.",
+   "dates": "Nine developers intend to publish draft proposals by the end of January 2027. No activation date exists.",
+   "standing": "Draft proposals",
+   "read": "primary",
+   "sources": [
+    "bip-360",
+    "bip-361",
+    "shrincs",
+    "btc-devs-3dec"
+   ]
+  },
+  {
+   "id": "ethereum",
+   "name": "Ethereum",
+   "family": "evm",
+   "accounts": "Gradual, opt-in move through smart accounts, with no cut-off day. The account signature has not been chosen.",
+   "consensus": "Validators move from BLS to a hash-based signature (leanXMSS), with proofs to keep them compact. Data commitments move to hash-based ones.",
+   "dates": "The roadmap lists its forks in order without calendar dates. The Foundation says the base layer could be done by 2029, with accounts taking years longer.",
+   "standing": "Targets",
+   "read": "primary",
+   "sources": [
+    "ef-pq-hub",
+    "ef-pqai"
+   ]
+  },
+  {
+   "id": "solana",
+   "name": "Solana",
+   "family": "ed25519",
+   "accounts": "Holders register backup keys in advance, choosing from Falcon, ML-DSA and SLH-DSA. Seed-phrase wallets can prove ownership later.",
+   "consensus": "A hash-based signature replaces BLS in consensus.",
+   "dates": "Backup keys by 31 March 2027; consensus by the end of 2027.",
+   "standing": "Targets",
+   "read": "primary",
+   "sources": [
+    "solana-pq"
+   ]
+  },
+  {
+   "id": "bnb",
+   "name": "BNB Chain",
+   "family": "evm",
+   "accounts": "A tested switch to ML-DSA-44 that keeps addresses unchanged, at a cost: signatures grow from 65 to 2,420 bytes and cross-region throughput fell by about 40%.",
+   "consensus": "Tested replacement of BLS votes with a hash-based proof.",
+   "dates": "A four-phase roadmap (BEP-713) was announced on 3 December 2026, with test-network tools in four to eight weeks. No main-network date.",
+   "standing": "Tested; roadmap announced",
+   "read": "mixed",
+   "sources": [
+    "bnb-report",
+    "chains-3dec"
+   ]
+  },
+  {
+   "id": "others",
+   "name": "Avalanche, Polygon, Zcash, Starknet",
+   "family": "evm",
+   "accounts": "Each announced work on 3 December 2026: Polygon has signature checking on a development network; Zcash developers proposed hash-based signatures; Avalanche's working group gave no dates; StarkWare proposed a new base chain for Starknet, subject to a vote.",
+   "consensus": "Not yet read.",
+   "dates": "See each project.",
+   "standing": "Announced",
+   "read": "secondary",
+   "sources": [
+    "chains-3dec"
+   ]
   }
  ]
 }

@@ -1,0 +1,44 @@
+---
+title: "Where each chain stands"
+description: "What Bitcoin, Ethereum, Solana, BNB Chain and others have proposed for moving off elliptic-curve signatures, with dates, and which dates are commitments, targets or drafts. Dated and sourced."
+---
+
+# Where each chain stands
+
+Last reviewed: **<!--pqb:reviewed-->**. This week moved fast, so check the date before relying on a row.
+
+Every chain has to answer the same three questions. How do ordinary accounts get a new kind of signature? How do the validators or miners who run the chain replace theirs? And what happens to coins whose owners never move them? The table keeps the first two apart, because a chain can be well ahead on one and nowhere on the other.
+
+<!--pqb:chains-->
+
+"Standing" says how firm the plan is. A **draft proposal** is a document for discussion. A **target** is a date a foundation or team is aiming for, which its community has not necessarily agreed. Nothing in this table is yet running on a main network for ordinary users.
+
+## Three chains, three answers
+
+The choice of signature is where the chains differ most, and the reasons are worth knowing.
+
+- **Bitcoin's leading candidate is hash-based.** It rests on SHA-256, which Bitcoin already depends on, so it adds no new assumption. The price is size: the compact form starts at a few hundred bytes and the fallback is several thousand, against 64 today ([source](sources.md#shrincs)).
+- **Ethereum has chosen hash-based signatures for its validators and left accounts open.** Lattice-based and hash-based schemes are both being evaluated for accounts ([source](sources.md#ef-pq-hub)). In late November the Foundation's researchers recommended one hash function, Keccak-256, to carry all of it; core developers have not yet approved that ([source](sources.md#ef-pqai)).
+- **Solana offers holders a choice,** two lattice-based schemes and one hash-based, and uses a hash-based scheme for consensus ([source](sources.md#solana-pq)).
+
+The lean towards hash-based signatures is a hedge. Their security depends on nothing but a hash function. Lattice-based schemes are smaller and faster, and on 30 November a new quantum attack on the mathematics behind them was published. Independent reviewers say it does not affect the standardised schemes in practice, and that it should be watched ([sources](sources.md#tob-lattice)).
+
+## What it costs
+
+BNB Chain is the one large network to have published measurements of a full switch. Replacing its transaction signatures with ML-DSA-44 kept every address the same, and grew a signature from 65 bytes to 2,420. Blocks went from about 130 kilobytes to about 2 megabytes at the same load, and throughput between regions fell by about 40% ([source](sources.md#bnb-report)). The team's conclusion was that the cryptography works today and the network has to grow to carry it.
+
+That is the practical reason these migrations take years. The mathematics is ready; the block space, the wallets and the hardware are not.
+
+## Coins that never move
+
+Bitcoin has the hardest version of this problem. Roughly a tenth of all bitcoin sits in outputs that show their key by design, much of it untouched since the early years ([source](sources.md#glassnode-may)). BIP 361 proposes to retire the old signatures in stages, which would leave unmigrated coins unspendable unless their owner can prove ownership another way, and it has no such way to offer for the earliest coins ([source](sources.md#bip-361)). The alternative is to leave them for whoever can first compute the keys. Neither choice is comfortable, and the argument is about what Bitcoin's promise of ownership means, which no amount of engineering settles.
+
+Ethereum's developers estimate that about 0.1% of ether is long-dormant, and describe its handling as a question for the community ([source](sources.md#ef-pq-hub)).
+
+## Where things stand overall
+
+<!--pqb:meters-->
+
+## Changes
+
+<!--pqb:changes-->
