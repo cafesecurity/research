@@ -77,6 +77,20 @@ def load_pqb():
     return data, sources, index, problems
 
 
+def label_cells(table_html, labels):
+    """Give each body cell a data-label so the table can stack into cards on a phone (extra.css)."""
+    head, _, body = table_html.partition("<tbody>")
+    rows = body.split("<tr")
+    out = [rows[0]]
+    for r in rows[1:]:
+        parts = r.split("<td")
+        fixed = parts[0]
+        for i, cell in enumerate(parts[1:]):
+            fixed += f'<td data-label="{esc(labels[i])}"' + cell
+        out.append(fixed)
+    return head + "<tbody>" + "<tr".join(out)
+
+
 def outputs(data, prefix=""):
     """Which kinds of address show their public key while coins sit still."""
     out = ['<table class="cs-pqc-deadlines cs-pqb-outputs"><thead><tr><th>Address starts</th><th>Kind</th>'
@@ -87,7 +101,7 @@ def outputs(data, prefix=""):
                    f'<td><span class="cs-pqb-flag {cls}">{esc(o["at_rest_label"])}</span></td>'
                    f'<td>{esc(o["note"])} {cites(o.get("sources"), prefix)}</td></tr>')
     out.append("</tbody></table>")
-    return "\n".join(out)
+    return label_cells("\n".join(out), ['Address starts', 'Kind', 'Public key visible at rest?', 'What changes that'])
 
 
 def families(data, prefix=""):
@@ -97,7 +111,7 @@ def families(data, prefix=""):
         out.append(f'<tr id="family-{esc(f["id"])}"><td><strong>{esc(f["name"])}</strong></td><td>{esc(f["signs"])}</td>'
                    f'<td>{esc(f["exposure"])} {cites(f.get("sources"), prefix)}</td><td>{esc(f["chains"])}</td></tr>')
     out.append("</tbody></table>")
-    return "\n".join(out)
+    return label_cells("\n".join(out), ['Family', 'Signs with', 'When the public key shows', 'Chains'])
 
 
 def audiences(data, prefix=""):
@@ -107,7 +121,7 @@ def audiences(data, prefix=""):
         out.append(f'<tr id="role-{esc(a["id"])}"><td><strong><a href="{prefix}plan/#{esc(a["id"])}">{esc(a["name"])}</a></strong><br>{esc(a["who"])}</td>'
                    f'<td>{esc(a["keys"])}</td><td>{esc(a["rules"])}</td><td>{esc(a["exposure"])}</td></tr>')
     out.append("</tbody></table>")
-    return "\n".join(out)
+    return label_cells("\n".join(out), ['If you are', 'You hold keys', 'You can change the rules', 'Your main exposure'])
 
 
 def chains(data, prefix=""):
@@ -119,7 +133,7 @@ def chains(data, prefix=""):
                    f'<td>{esc(c["accounts"])}</td><td>{esc(c["consensus"])}</td><td>{esc(c["dates"])}</td>'
                    f'<td>{esc(c["standing"])} {cites(c.get("sources"), prefix)}</td></tr>')
     out.append("</tbody></table>")
-    return "\n".join(out)
+    return label_cells("\n".join(out), ['Chain', 'Accounts', 'Consensus', 'Dates', 'Standing'])
 
 
 def expand_pqb(text, rel):
