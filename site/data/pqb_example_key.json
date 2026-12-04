@@ -1,0 +1,18 @@
+{
+ "private_key": "f14e67b388733b5854a06dfc99098e2fbd045f037796060ef7bc8295f4d4a8ff",
+ "pub_uncompressed": "0494c0ad0b29f3cb21a4a463a9d47bfdc4b21da2c57e7fbf0f67fbb06847ea37102ab360e3938dfd52df9a8b0e4da3efec28dc00f8cd1134a06c9ff4d9330c110d",
+ "pub_compressed": "0394c0ad0b29f3cb21a4a463a9d47bfdc4b21da2c57e7fbf0f67fbb06847ea3710",
+ "sha256_of_pub": "a76b3cbf5dea6da59a084f22d905215b7082ca6a7421e5bb5df080812024ffd7",
+ "hash160": "6ac9d6b0a002ca0ff2cd2ef4322cf82039edc70d",
+ "p2pkh_checksum": "cfd1308e",
+ "p2pkh": "1AjeRL2e6DCbSvbLGbpDtJnh3EEGQXVCr9",
+ "p2wpkh": "bc1qdtyadv9qqt9qlukd9m6ryt8cyqu7m3cdkn6faw",
+ "pub_xonly": "94c0ad0b29f3cb21a4a463a9d47bfdc4b21da2c57e7fbf0f67fbb06847ea3710",
+ "taptweak": "7d004e286d4b4d3732c7726e12a93bf4d8c13181f438d0bcbe26aa0bc3fe21a7",
+ "p2tr_output_key": "ad8fb9f5d2b6cba25ac6a519faa1c4312a6447c3f67b342c2b7d78e423d2809e",
+ "p2tr": "bc1p4k8mnawjkm96ykkx55vl4gwyxy4xg37r7eangtpt04uwgg7jsz0q7fyf68",
+ "keccak_of_pub": "97dd533e9c6c42778092642b461e32677ebcde761c2cb5c24c78551f6b14890b",
+ "eth_lower": "0x461e32677ebcde761c2cb5c24c78551f6b14890b",
+ "eth": "0x461e32677EBcDE761C2Cb5C24c78551f6b14890B",
+ "seed_text": "Cafe Security Research worked example. This key is public: never send funds to it."
+}

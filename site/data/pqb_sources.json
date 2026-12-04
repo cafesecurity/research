@@ -101,6 +101,97 @@
      "cite": "TRON developer documentation, 'Accounts': ECDSA on secp256k1, with addresses built as Ethereum's are and written in a different form.",
      "how": "primary",
      "url": "https://developers.tron.network/docs/account"
+    },
+    {
+     "id": "btc-reference",
+     "cite": "Bitcoin developer reference: the block header (six fields, 80 bytes), Merkle roots, the raw transaction format and how a transaction ID is computed. Read 4 December 2026.",
+     "how": "primary",
+     "links": [
+      {
+       "text": "Block chain",
+       "url": "https://developer.bitcoin.org/reference/block_chain.html"
+      },
+      {
+       "text": "Transactions",
+       "url": "https://developer.bitcoin.org/reference/transactions.html"
+      }
+     ]
+    },
+    {
+     "id": "btc-sighash",
+     "cite": "BIP 143 (what a SegWit signature covers, and what a SegWit witness holds) and BIP 341 (what a Taproot signature covers, and how a Taproot output key is made). Read 4 December 2026.",
+     "how": "primary",
+     "links": [
+      {
+       "text": "BIP 143",
+       "url": "https://github.com/bitcoin/bips/blob/master/bip-0143.mediawiki"
+      },
+      {
+       "text": "BIP 341",
+       "url": "https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki"
+      }
+     ]
+    },
+    {
+     "id": "eip-1559",
+     "cite": "EIP-1559: the standard Ethereum transaction, its fields, and the hash its signature covers. Read 4 December 2026.",
+     "how": "primary",
+     "url": "https://eips.ethereum.org/EIPS/eip-1559"
+    },
+    {
+     "id": "eth-blocks",
+     "cite": "ethereum.org developer documentation, 'Blocks' and 'Proof-of-stake': what a block contains, 12-second slots, attestations and finality. Read 4 December 2026.",
+     "how": "primary",
+     "links": [
+      {
+       "text": "Blocks",
+       "url": "https://ethereum.org/developers/docs/blocks/"
+      },
+      {
+       "text": "Proof of stake",
+       "url": "https://ethereum.org/developers/docs/consensus-mechanisms/pos/"
+      }
+     ]
+    },
+    {
+     "id": "eth-consensus-specs",
+     "cite": "Ethereum consensus specifications: a signed beacon block is the block plus the proposer's BLS signature.",
+     "how": "textbook",
+     "url": "https://github.com/ethereum/consensus-specs/blob/dev/specs/phase0/beacon-chain.md"
+    },
+    {
+     "id": "addr-formats",
+     "cite": "Address formats: Base58Check (Bitcoin developer guide), bech32 (BIP 173), bech32m (BIP 350) and Ethereum's mixed-case checksum (EIP-55). Our worked example was computed twice, by hand and with an independent library, and the two agree.",
+     "how": "textbook",
+     "links": [
+      {
+       "text": "BIP 173",
+       "url": "https://github.com/bitcoin/bips/blob/master/bip-0173.mediawiki"
+      },
+      {
+       "text": "BIP 350",
+       "url": "https://github.com/bitcoin/bips/blob/master/bip-0350.mediawiki"
+      },
+      {
+       "text": "EIP-55",
+       "url": "https://eips.ethereum.org/EIPS/eip-55"
+      }
+     ]
+    },
+    {
+     "id": "demo-credits",
+     "cite": "Illustrations we learned from: Anders Brownworth's blockchain demo (2016), whose tamper-and-re-mine idea our chain demo follows, and Greg Walker's diagrams at learnmeabitcoin.com. Ours are our own, built for this guide.",
+     "how": "textbook",
+     "links": [
+      {
+       "text": "Brownworth's demo (transcript)",
+       "url": "https://ethereum.org/videos/blockchain-101-visual-demo/"
+      },
+      {
+       "text": "learnmeabitcoin",
+       "url": "https://learnmeabitcoin.com/technical/block"
+      }
+     ]
     }
    ]
   },

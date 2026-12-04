@@ -76,6 +76,16 @@ def load_pqb():
             cited += row.get("sources", [])
             if len(row["c"]) != len(t["cols"]):
                 problems.append(f"pqb.json table row has {len(row['c'])} cells for {len(t['cols'])} columns: {row['c'][0]}")
+    v = data.get("visuals", {})
+    for part in ("blocks", "txs"):
+        for side in v.get(part, {}).values():
+            cited += side.get("sources", [])
+    cited += v.get("addr", {}).get("sources", []) + v.get("life", {}).get("sources", [])
+    example = v.get("addr", {}).get("example", {})
+    for r in v.get("addr", {}).get("routes", []):
+        for step in r["steps"]:
+            if step[3] not in example:
+                problems.append(f"pqb.json address step '{step[0]}' names unknown value '{step[3]}'")
     for s in cited:
         if s not in index:
             problems.append(f"pqb.json cites unknown source '{s}'")
@@ -215,6 +225,143 @@ def glance(data, role):
     return ('<dl class="cs-glance">' + "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in rows) + "</dl>")
 
 
+# ---- Diagrams for the first two pages of the blockchain guide (data in pqb.json "visuals")
+
+KIND_TAG = {"secret": ("secret", "secret"), "curve": ("yes", "elliptic curve"), "hash": ("no", "hash"),
+            "encoding": ("enc", "encoding only")}
+
+
+def tabs(panels, key):
+    """Panels that a script turns into tabs. Without a script every panel shows, under its own heading.
+    panels: list of (id, label, html). Tab groups with the same key switch together."""
+    out = [f'<div class="cs-tabs" data-key="{esc(key)}">']
+    for pid, label, html in panels:
+        out.append(f'<section class="cs-tab" data-tab="{esc(pid)}" data-label="{esc(label)}">'
+                   f'<p class="cs-tab-title">{esc(label)}</p>{html}</section>')
+    out.append("</div>")
+    return "\n".join(out)
+
+
+def sign_diagram(data):
+    """Inputs on the left, the operation in the middle, the result on the right; stacks on a phone."""
+    def box(item):
+        sub = f'<span>{esc(item[2])}</span>' if item[2] else ""
+        return f'<span class="cs-sign-box is-{esc(item[0])}"><strong>{esc(item[1])}</strong>{sub}</span>'
+    out = ['<div class="cs-sign">']
+    for row in data["visuals"]["sign"]:
+        items = row["items"]
+        k = next(i for i, it in enumerate(items) if it[0] == "fn")
+        ins = [box(it) if it[0] != "op" else f'<span class="cs-sign-op" aria-hidden="true">{esc(it[1])}</span>' for it in items[:k]]
+        fn = items[k]
+        out.append(f'<div class="cs-sign-row"><p class="cs-sign-title">{esc(row["title"])}</p><div class="cs-sign-grid">'
+                   f'<div class="cs-sign-in">{"".join(ins)}</div>'
+                   f'<div class="cs-sign-fn"><span class="cs-sign-arrow" aria-hidden="true"></span><strong>{esc(fn[1])}</strong>{_tag(("yes", fn[2]))}</div>'
+                   f'<div class="cs-sign-res">{"".join(box(it) for it in items[k + 1:])}</div></div></div>')
+    out.append("</div>")
+    return "\n".join(out)
+
+
+def _fields(rows):
+    out = ['<dl class="cs-blk-fields">']
+    for name, size, desc, tag in rows:
+        sz = f' <span class="cs-blk-size">{esc(size)}</span>' if size else ""
+        out.append(f'<div class="cs-blk-field"><dt>{esc(name)}{sz}{_tag(tag)}</dt><dd>{esc(desc)}</dd></div>')
+    out.append("</dl>")
+    return "\n".join(out)
+
+
+def blocks_diagram(data, prefix=""):
+    v = data["visuals"]["blocks"]
+    panels = []
+    b = v["bitcoin"]
+    html = [f'<div class="cs-blk"><p class="cs-blk-name">{esc(b["outer"])}</p>',
+            f'<div class="cs-blk-part is-header"><p class="cs-blk-label">{esc(b["header"])}</p>{_fields(b["fields"])}</div>',
+            f'<div class="cs-blk-part is-body"><p class="cs-blk-label">{esc(b["body"])}</p><ul class="cs-blk-list">']
+    for text, tag in b["body_items"]:
+        html.append(f"<li>{esc(text)}{_tag(tag)}</li>")
+    html.append("</ul></div></div>")
+    html.append('<ul class="cs-blk-notes">' + "".join(f"<li>{esc(n)}</li>" for n in b["notes"]) + "</ul>")
+    html.append(cites(b["sources"], prefix))
+    panels.append(("bitcoin", b["label"], "\n".join(html)))
+    e = v["ethereum"]
+    s = e["signature"]
+    html = [f'<div class="cs-blk"><p class="cs-blk-name">{esc(e["outer"])}</p>',
+            f'<div class="cs-blk-part is-header"><p class="cs-blk-label">{esc(e["header"])}</p>{_fields(e["fields"])}',
+            f'<div class="cs-blk-part is-body"><p class="cs-blk-label">{esc(e["inner"])}</p>{_fields(e["inner_fields"])}</div></div>',
+            f'<div class="cs-blk-part is-sig"><dl class="cs-blk-fields"><div class="cs-blk-field"><dt>{esc(s[0])}{_tag(s[2])}</dt><dd>{esc(s[1])}</dd></div></dl></div></div>']
+    html.append('<ul class="cs-blk-notes">' + "".join(f"<li>{esc(n)}</li>" for n in e["notes"]) + "</ul>")
+    html.append(cites(e["sources"], prefix))
+    panels.append(("ethereum", e["label"], "\n".join(html)))
+    return tabs(panels, "chain")
+
+
+def addr_diagram(data, prefix=""):
+    a = data["visuals"]["addr"]
+    ex = a["example"]
+    panels = []
+    for r in a["routes"]:
+        out = [f'<ol class="cs-addr" data-steps="1">']
+        for title, kind, desc, key in r["steps"]:
+            out.append(f'<li class="cs-addr-step is-{esc(kind)}"><p class="cs-addr-head"><strong>{esc(title)}</strong>{_tag(KIND_TAG[kind])}</p>'
+                       f'<code class="cs-addr-val">{esc(ex[key])}</code><p class="cs-addr-desc">{esc(desc)}</p></li>')
+        out.append("</ol>")
+        panels.append((r["id"], r["label"], "\n".join(out)))
+    return tabs(panels, "addr") + cites(a["sources"], prefix)
+
+
+def tx_diagram(data, prefix=""):
+    v = data["visuals"]["txs"]
+    panels = []
+    for key in ("bitcoin", "ethereum"):
+        x = v[key]
+        out = ['<div class="cs-txv">', '<ul class="cs-txv-legend">'
+               '<li><span class="cs-txv-badge is-signed">Signed</span>Covered by the sender\'s signature: change it and the signature fails.</li>'
+               f'<li><span class="cs-txv-badge is-id">In the {esc(x["id_name"].lower())}</span>{esc(x["id_how"])}</li>'
+               '<li><span class="cs-txv-badge is-key">Elliptic curve</span>A signature or public key: what the threats in this guide aim at.</li></ul>',
+               '<ul class="cs-txv-fields">']
+        for name, desc, signed, in_id, curve in x["fields"]:
+            badges = "".join([
+                '<span class="cs-txv-badge is-signed">Signed</span>' if signed else '<span class="cs-txv-badge is-off">Not signed</span>',
+                f'<span class="cs-txv-badge is-id">In the {esc(x["id_name"].lower())}</span>' if in_id else f'<span class="cs-txv-badge is-off">Not in the {esc(x["id_name"].lower())}</span>',
+                '<span class="cs-txv-badge is-key">Elliptic curve</span>' if curve else ""])
+            cls = " is-signed" if signed else ""
+            cls += " is-key" if curve else ""
+            out.append(f'<li class="cs-txv-field{cls}"><p class="cs-txv-name"><strong>{esc(name)}</strong></p><p class="cs-txv-badges">{badges}</p><p class="cs-txv-desc">{esc(desc)}</p></li>')
+        for name, desc in x["outside"]:
+            out.append(f'<li class="cs-txv-field is-outside"><p class="cs-txv-name"><strong>{esc(name)}</strong> <span class="cs-txv-out">not in the transaction</span></p><p class="cs-txv-desc">{esc(desc)}</p></li>')
+        out.append("</ul>")
+        out.append('<ul class="cs-blk-notes">' + "".join(f"<li>{esc(n)}</li>" for n in x["notes"]) + "</ul>")
+        out.append(cites(x["sources"], prefix) + "</div>")
+        panels.append((key, x["label"], "\n".join(out)))
+    return tabs(panels, "chain")
+
+
+def life_diagram(data, prefix=""):
+    v = data["visuals"]["life"]
+    panels = []
+    for key, label in (("bitcoin", "Bitcoin"), ("ethereum", "Ethereum")):
+        f = {"stepper": True, "steps": [{"t": f"{i}. {t}", "d": "", "detail": d} for i, (t, d) in enumerate(v[key], 1)]}
+        tagmap = {"Sign": ["yes", "key on view"], "Include": ["amber", "work" if key == "bitcoin" else "BLS"],
+                  "Confirm": ["amber", "work"], "Finalise": ["amber", "BLS votes"]}
+        for s, (t, _) in zip(f["steps"], v[key]):
+            if t in tagmap:
+                s["tag"] = tagmap[t]
+        data.setdefault("flows", {})["_life_" + key] = f
+        panels.append((key, label, flow(data, "_life_" + key)))
+    return tabs(panels, "chain") + cites(v["sources"], prefix)
+
+
+def chain_demo(data):
+    c = data["visuals"]["chain"]
+    return (f'<div id="pqb-chain" class="cs-pqb-tool cs-chain" data-target="{esc(c["target"])}" '
+            f"data-blocks='{esc(json.dumps(c['blocks']))}'><noscript>This demonstration needs JavaScript.</noscript></div>")
+
+
+def merkle_demo(data):
+    return (f"<div id=\"pqb-merkle\" class=\"cs-pqb-tool cs-merkle\" data-txs='{esc(json.dumps(data['visuals']['merkle']))}'>"
+            "<noscript>This demonstration needs JavaScript.</noscript></div>")
+
+
 def expand_pqb(text, rel):
     """Replace <!--pqb:NAME--> markers in a page under pq-blockchain/."""
     if "<!--pqb:" not in text:
@@ -231,6 +378,14 @@ def expand_pqb(text, rel):
         "reviewed": lambda: long_date(data["reviewed"]),
         "sources": lambda: sources_html(sources),
         "role-picker": lambda: role_picker(data),
+        "sign": lambda: sign_diagram(data),
+        "blocks": lambda: blocks_diagram(data, prefix),
+        "addr": lambda: addr_diagram(data, prefix),
+        "txs": lambda: tx_diagram(data, prefix),
+        "life": lambda: life_diagram(data, prefix),
+        "chain-demo": lambda: chain_demo(data),
+        "merkle-demo": lambda: merkle_demo(data),
+        "hash-demo": lambda: '<div id="pqb-hash" class="cs-pqb-tool cs-hashdemo"><noscript>This demonstration needs JavaScript.</noscript></div>',
     }
 
     def sub(m):

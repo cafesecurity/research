@@ -612,3 +612,149 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
   .md-typeset ol.cs-flow { flex-direction: column; gap: 1.4rem; }
   .md-typeset ol.cs-flow > li.cs-fstep + li.cs-fstep::before { content: "↓"; left: 50%; top: -1.25rem; transform: translateX(-50%); }
 }
+
+/* ---- Blockchain guide diagrams (pages 1 and 2) ---- */
+.cs-pqb-flag.is-amber { color: var(--cs-ink-amber); }
+.cs-pqb-flag.is-enc { color: var(--cs-muted); border-style: dashed; }
+.cs-pqb-flag.is-secret { color: var(--md-typeset-color); }
+.md-typeset .cs-pqb-flag { margin-left: .35rem; vertical-align: .05em; }
+
+/* Tabs */
+.cs-tabs { margin: 1rem 0 1.4rem; }
+.cs-tabbar { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .7rem; }
+.md-typeset .cs-tabbtn { padding: .4rem .85rem; font: inherit; font-size: .78rem; font-weight: 700; color: var(--md-typeset-color); background: transparent;
+  border: 1.5px solid var(--cs-edge); border-radius: 2rem; cursor: pointer; }
+.md-typeset .cs-tabbtn[aria-selected="true"] { color: var(--md-default-bg-color); background: var(--cs-ink-blue); border-color: var(--cs-ink-blue); }
+.md-typeset .cs-tabbtn:focus-visible { outline: 2px solid var(--cs-ink-blue); outline-offset: 2px; }
+.md-typeset .cs-tab-title { font-weight: 700; margin: 1rem 0 .4rem; }
+.cs-tab.is-tabbed > .cs-tab-title { display: none; }
+
+/* Sign and verify */
+.cs-sign { display: grid; gap: .9rem; margin: 1rem 0 1.4rem; }
+.cs-sign-row { border: 1px solid var(--cs-edge); border-radius: .5rem; padding: .7rem .8rem; }
+.md-typeset .cs-sign-title { margin: 0 0 .5rem; font-weight: 700; font-size: .8rem; }
+.cs-sign-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) auto minmax(0, 1fr); align-items: center; gap: .7rem; }
+.cs-sign-in { display: flex; flex-direction: column; gap: .3rem; }
+.cs-sign-res { display: flex; flex-direction: column; }
+.cs-sign-box { display: flex; flex-direction: column; justify-content: center; gap: .15rem; padding: .45rem .65rem; border: 1.5px solid var(--cs-edge); border-radius: .4rem; font-size: .72rem; }
+.cs-sign-box strong { font-size: .76rem; }
+.cs-sign-box span { color: var(--cs-muted); }
+.cs-sign-box.is-secret { border: 2px solid var(--cs-ink-red); }
+.cs-sign-box.is-public { border: 2px solid var(--cs-ink-teal); }
+.cs-sign-box.is-out { border-style: dashed; }
+.cs-sign-op { text-align: center; font-weight: 700; color: var(--cs-muted); line-height: 1; }
+.cs-sign-fn { display: flex; flex-direction: column; align-items: center; gap: .25rem; font-size: .76rem; text-align: center; }
+.cs-sign-fn .cs-pqb-flag { margin-left: 0; }
+.cs-sign-arrow::before { content: "→"; font-weight: 700; color: var(--cs-muted); font-size: 1.1rem; }
+@media screen and (max-width: 44.9375em) {
+  .cs-sign-grid { grid-template-columns: 1fr; }
+  .cs-sign-fn { flex-direction: row; justify-content: center; }
+  .cs-sign-arrow::before { content: "↓"; }
+}
+
+/* Inside a block */
+.cs-blk { border: 2px solid var(--cs-edge); border-radius: .5rem; padding: .7rem; }
+.md-typeset .cs-blk-name { margin: 0 0 .5rem; font-weight: 700; }
+.cs-blk-part { border: 1.5px solid var(--cs-edge); border-radius: .4rem; padding: .55rem .7rem; margin-top: .55rem; }
+.cs-blk-part.is-header { border-color: var(--cs-ink-teal); }
+.cs-blk-part.is-body { border-style: dashed; }
+.cs-blk-part.is-sig { border-color: var(--cs-ink-red); }
+.md-typeset .cs-blk-label { margin: 0 0 .35rem; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--cs-muted); }
+.md-typeset dl.cs-blk-fields { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .45rem .8rem; }
+.md-typeset .cs-blk-field dt { margin: 0; font-weight: 700; font-size: .74rem; }
+.md-typeset .cs-blk-field dd { margin: .1rem 0 0; font-size: .72rem; }
+.cs-blk-size { font-weight: 400; color: var(--cs-muted); font-size: .68rem; }
+.md-typeset ul.cs-blk-list { margin: 0; padding-left: 1.1rem; font-size: .74rem; }
+.md-typeset ul.cs-blk-notes { margin: .7rem 0 .3rem; font-size: .76rem; }
+
+/* Address derivation */
+.md-typeset ol.cs-addr { list-style: none; margin: .5rem 0 .8rem; padding: 0; counter-reset: addr; }
+.md-typeset ol.cs-addr > li { position: relative; margin: 0 0 1.35rem; padding: .6rem .8rem; border: 1.5px solid var(--cs-edge); border-left-width: 5px; border-radius: .4rem; counter-increment: addr; }
+.md-typeset ol.cs-addr > li + li::before { content: "↓"; position: absolute; top: -1.3rem; left: 1.2rem; color: var(--cs-muted); font-weight: 700; }
+.md-typeset ol.cs-addr > li.is-curve { border-left-color: var(--cs-ink-red); }
+.md-typeset ol.cs-addr > li.is-hash { border-left-color: var(--cs-ink-teal); }
+.md-typeset ol.cs-addr > li.is-secret { border-left-color: var(--md-typeset-color); }
+.md-typeset ol.cs-addr > li.is-new { box-shadow: 0 0 0 2px var(--cs-ink-blue); }
+.md-typeset .cs-addr-head { margin: 0 0 .3rem; font-size: .8rem; }
+.md-typeset .cs-addr-head::before { content: counter(addr) ". "; font-weight: 700; }
+.md-typeset code.cs-addr-val { display: block; padding: .35rem .5rem; font-size: .72rem; word-break: break-all; white-space: normal; }
+.md-typeset .cs-addr-desc { margin: .35rem 0 0; font-size: .74rem; }
+
+/* Transaction anatomy */
+.md-typeset ul.cs-txv-legend { list-style: none; margin: 0 0 .6rem; padding: 0; font-size: .72rem; color: var(--cs-muted); }
+.md-typeset ul.cs-txv-legend li { margin: .15rem 0; }
+.cs-txv-legend .cs-txv-badge { margin-right: .35rem; }
+.md-typeset ul.cs-txv-fields { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.md-typeset ul.cs-txv-fields > li { margin: 0; padding: .5rem .7rem; border: 1.5px solid var(--cs-edge); border-radius: .4rem; }
+.md-typeset ul.cs-txv-fields > li.is-signed { border-color: var(--cs-ink-blue); }
+.md-typeset ul.cs-txv-fields > li.is-key { border-color: var(--cs-ink-red); border-width: 2px; }
+.md-typeset ul.cs-txv-fields > li.is-outside { border-style: dashed; }
+.md-typeset .cs-txv-name, .md-typeset .cs-txv-badges, .md-typeset .cs-txv-desc { margin: 0; }
+.md-typeset .cs-txv-name { font-size: .78rem; }
+.md-typeset .cs-txv-badges { margin: .2rem 0; display: flex; flex-wrap: wrap; gap: .25rem; }
+.md-typeset .cs-txv-desc { font-size: .72rem; }
+.cs-txv-badge { display: inline-block; padding: 0 .45rem; border: 1.5px solid currentColor; border-radius: 1rem; font-size: .64rem; font-weight: 700; white-space: nowrap; }
+.cs-txv-badge.is-signed { color: var(--cs-ink-blue); }
+.cs-txv-badge.is-id { color: var(--cs-ink-teal); }
+.cs-txv-badge.is-key { color: var(--cs-ink-red); }
+.cs-txv-badge.is-off { color: var(--cs-muted); border-style: dashed; font-weight: 400; }
+.cs-txv-out { font-size: .68rem; font-weight: 400; color: var(--cs-muted); }
+
+/* Live hash */
+.cs-hash-row { margin: .5rem 0 .8rem; }
+.md-typeset code.cs-hash-out { display: block; margin-top: .3rem; padding: .35rem .5rem; font-size: .74rem; word-break: break-all; white-space: normal; letter-spacing: .02em; }
+.cs-hash-out .is-diff { color: var(--cs-ink-red); font-weight: 700; }
+
+/* Chain of blocks */
+.md-typeset ol.cs-chain-row { list-style: none; margin: .6rem 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.3rem; }
+.md-typeset ol.cs-chain-row > li { position: relative; margin: 0; padding: .55rem .6rem; border: 2px solid var(--cs-ink-teal); border-radius: .45rem; font-size: .7rem; min-width: 0; }
+.md-typeset ol.cs-chain-row > li + li::before { content: "→"; position: absolute; left: -1.05rem; top: 2.4rem; font-weight: 700; color: var(--cs-muted); }
+.md-typeset ol.cs-chain-row > li.is-bad { border-color: var(--cs-ink-red); border-style: dashed; }
+.md-typeset .cs-chain-title { margin: 0 0 .3rem; font-weight: 700; font-size: .8rem; }
+.md-typeset dl.cs-chain-fields { margin: 0; }
+.md-typeset dl.cs-chain-fields dt { margin: .35rem 0 0; font-weight: 700; font-size: .64rem; color: var(--cs-muted); }
+.md-typeset dl.cs-chain-fields dd { margin: .1rem 0 0; }
+.md-typeset dl.cs-chain-fields code { font-size: .66rem; word-break: break-all; white-space: normal; }
+.md-typeset dl.cs-chain-fields code.is-bad { color: var(--cs-ink-red); font-weight: 700; }
+.md-typeset textarea.cs-chain-tx { width: 100%; padding: .3rem .4rem; font: inherit; font-size: .7rem; color: var(--md-default-fg-color); background: var(--md-default-bg-color); border: 1.5px solid var(--cs-edge); border-radius: .3rem; resize: vertical; }
+.md-typeset textarea.cs-chain-tx:focus { outline: 2px solid var(--cs-ink-blue); }
+.md-typeset .cs-chain-state { margin: .45rem 0 .2rem; font-weight: 700; color: var(--cs-ink-teal); }
+.md-typeset li.is-bad .cs-chain-state { color: var(--cs-ink-red); }
+.md-typeset .cs-chain-mine { font-size: .66rem; padding: .2rem .5rem; margin-top: .2rem; }
+.md-typeset .cs-chain-status { margin: .6rem 0; font-size: .76rem; }
+@media screen and (max-width: 59.9375em) {
+  .md-typeset ol.cs-chain-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md-typeset ol.cs-chain-row > li:nth-child(3)::before { content: none; }
+}
+@media screen and (max-width: 44.9375em) {
+  .md-typeset ol.cs-chain-row { grid-template-columns: 1fr; gap: 1.5rem; }
+  .md-typeset ol.cs-chain-row > li + li::before, .md-typeset ol.cs-chain-row > li:nth-child(3)::before { content: "↓"; left: 50%; top: -1.35rem; }
+}
+
+/* Merkle tree */
+.cs-mk { display: grid; gap: .3rem; margin: .5rem 0; }
+.cs-mk-row { display: grid; gap: .45rem; position: relative; }
+.cs-mk-row.is-root { grid-template-columns: minmax(0, 1fr); width: 50%; margin: 0 auto; }
+.cs-mk-row.is-mid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cs-mk-row.is-leaf, .cs-mk-row.is-tx { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cs-mk-row + .cs-mk-row::before { content: "↑ hashed together ↑"; display: block; grid-column: 1 / -1; text-align: center; font-size: .62rem; color: var(--cs-muted); }
+.cs-mk-node { padding: .35rem .45rem; border: 1.5px solid var(--cs-edge); border-radius: .35rem; text-align: center; min-width: 0; }
+.cs-mk-node.is-path { border-color: var(--cs-ink-blue); box-shadow: 0 0 0 1.5px var(--cs-ink-blue); }
+.cs-mk-node.is-proof { border: 2px dashed var(--cs-ink-amber); }
+.cs-mk-label { display: block; font-size: .62rem; font-weight: 700; color: var(--cs-muted); }
+.md-typeset .cs-mk-node code { font-size: .64rem; word-break: break-all; }
+.cs-mk-row.is-root .cs-mk-node { border-color: var(--cs-ink-teal); border-width: 2px; }
+.cs-mk-tx { display: flex; flex-direction: column; gap: .25rem; min-width: 0; padding: .2rem; border-radius: .35rem; }
+.cs-mk-tx.is-path { box-shadow: 0 0 0 2px var(--cs-ink-blue); }
+.md-typeset .cs-mk-tx .cs-pqb-input { font-size: .66rem; padding: .3rem .35rem; }
+.md-typeset .cs-mk-pick { font: inherit; font-size: .64rem; font-weight: 700; padding: .2rem .3rem; color: var(--md-typeset-color); background: transparent; border: 1.5px solid var(--cs-edge); border-radius: .3rem; cursor: pointer; }
+.md-typeset .cs-mk-pick[aria-pressed="true"] { border-color: var(--cs-ink-blue); color: var(--cs-ink-blue); }
+.cs-mk-num { font-size: .62rem; font-weight: 700; color: var(--cs-muted); }
+@media screen and (max-width: 44.9375em) {
+  .cs-mk-row.is-root { width: 80%; }
+  .md-typeset .cs-mk-node code { font-size: .58rem; }
+  .cs-mk-row.is-tx { grid-template-columns: 1fr; }
+  .cs-mk-row.is-tx::before { content: "↑ each transaction is hashed ↑"; }
+  .cs-mk-tx { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .4rem; }
+}
+.md-typeset .cs-mk-node code { display: inline-block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }

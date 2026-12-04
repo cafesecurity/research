@@ -8,7 +8,8 @@ description: "How a seed phrase becomes a private key, a public key and an addre
 !!! abstract "Key takeaways"
     - A wallet turns a seed phrase into private keys, each private key into a public key, and each public key into an address. Every step is one-way.
     - Only one of those steps uses an elliptic curve: private key to public key. The others are hash functions.
-    - An address is usually a hash of the public key, so the key itself can stay hidden until you spend. How long it stays hidden differs between Bitcoin and Ethereum.
+    - An address is usually a hash of the public key, so the key itself can stay hidden until you spend. Taproot is the exception: its address contains a key. How long a key stays hidden differs between Bitcoin and Ethereum.
+    - A signature covers the transaction's amounts and destinations, so nobody can alter them in transit. An Ethereum transaction has no sender field: the sender is worked out from the signature.
     - A token balance is a line in a contract's table. It is guarded by your account key, and often by the issuer's keys as well.
 
 ## From seed phrase to address
@@ -18,6 +19,17 @@ description: "How a seed phrase becomes a private key, a public key and an addre
 Each arrow can be followed forwards in a fraction of a second and, as far as anyone has shown, cannot be followed backwards. That is why you can publish an address safely, and why losing the seed phrase loses everything derived from it ([sources](sources.md#bip-32)).
 
 The labels are the point of the diagram. Four of the steps are hash functions. One, from private key to public key, is an elliptic-curve step, and it is the step both threats in this guide aim at. The address sits one hash beyond it, which is why an address alone gives an attacker nothing to work on.
+
+## Step by step, with a real key
+
+Here is every step for one private key, on four kinds of address. Choose an address type, then step through. Red steps use the elliptic curve, teal steps are hashes, and grey steps only change how the result is written.
+
+!!! danger "This example key is public"
+    The private key below is printed on a public web page, so anyone can spend from the addresses it produces. Never send anything to them, and never create a real key on a website.
+
+<!--pqb:addr-->
+
+Notice two things. The same private key gives a Bitcoin address and an Ethereum address, because both chains use the same curve. And only the Taproot address puts a curve point on view: every other route hides the key behind a hash until you spend.
 
 ## Try it with toy numbers
 
@@ -32,11 +44,15 @@ Signing combines your private key with the transaction to produce a short value.
 
 Checking needs the public key. So a chain can hide your public key behind a hash only until you sign something. After that it is on the record.
 
+## What is in a transaction, and what is signed
+
+A transaction is a short list of fields. The signature covers most of them, and an ID hash covers them in a slightly different selection. The difference matters: it decides what an attacker would have to forge, and where your public key appears.
+
+<!--pqb:txs-->
+
 ## Bitcoin in detail
 
 Bitcoin's ledger is a set of coins, called unspent outputs. Each has an amount and a lock. Most locks say "this may be spent by whoever shows a public key matching this hash, and a signature made with it".
-
-<!--pqb:panels-anatomy-->
 
 - **Signatures.** ECDSA from the start, and Schnorr since the Taproot upgrade of 2021, both on the secp256k1 curve ([source](sources.md#btc-bips)).
 - **Address types.** The lock comes in several forms, which you can tell apart by how the address begins. Most hold a hash of the key. Taproot holds a key directly. [Step 4](exposed.md#which-addresses-show-their-key) lists them all.
@@ -77,6 +93,6 @@ We will give these chains fuller pages of their own if readers find them useful.
 
 ## Check yourself
 
-You should now be able to say which step from seed to address uses an elliptic curve, why spending reveals a public key, and whose keys stand behind a stablecoin balance.
+You should now be able to say which step from seed to address uses an elliptic curve, which address type shows a key before any spend, what a signature covers, why spending reveals a public key, and whose keys stand behind a stablecoin balance.
 
 **Previous:** [1. How a blockchain works](basics.md) · **Next:** [3. The two threats](threats.md)
