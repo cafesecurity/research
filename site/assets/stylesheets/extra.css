@@ -470,3 +470,59 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
   html.cs-pqc-printing ol.cs-pqc-steps > li { break-inside: avoid; }
   @page { size: A4; margin: 10mm 11mm; }
 }
+
+/* ------------------------------------------------------------------------------------------
+   Readability in both colour schemes (design rule: STYLE.md, "Light and dark mode").
+   Brand colours stay as they are for shapes (gauges, bars, borders). Text uses an "ink"
+   version of each colour that reaches 4.5:1 against the page in that scheme, and a filled
+   badge with white text uses a darker fill. scripts/check_contrast.py checks every page.
+   ------------------------------------------------------------------------------------------ */
+:root, [data-md-color-scheme="default"] {
+  --cs-ink-teal: #177A7A; --cs-ink-blue: #2563C9; --cs-ink-amber: #8A5A12; --cs-ink-red: #B0242D;
+  --cs-fill-teal: #177A7A; --cs-fill-amber: #8A5A12;
+  --cs-edge: #8A8F98;            /* outlines of tables, chips and controls: 3:1 or more */
+  --cs-muted: #5C6470;           /* secondary text */
+}
+[data-md-color-scheme="slate"] {
+  --cs-ink-teal: #5FC4C4; --cs-ink-blue: #8FB8E8; --cs-ink-amber: #E3A63A; --cs-ink-red: #F08A80;
+  --cs-fill-teal: #177A7A; --cs-fill-amber: #8A5A12;
+  --cs-edge: #6F86A6;
+  --cs-muted: #B8C2D0;
+  --md-code-hl-number-color: #EF7D70;
+}
+[data-md-color-scheme="default"] { --md-typeset-a-color: var(--cs-ink-blue); }
+
+/* Filled badges with white text */
+.status-source, .cs-pqc-box.is-safe { background: var(--cs-fill-teal); border-color: var(--cs-fill-teal); }
+.status-inference, .cs-pqc-tag.is-monday { background: var(--cs-fill-amber); }
+[data-md-color-scheme="slate"] .pl-rank { background: var(--cs-fill-teal); }
+
+/* Coloured text */
+.cs-topic .cs-topic-n { color: var(--cs-ink-teal); }
+.cs-pqc-check small { color: var(--cs-muted); }
+
+/* Buttons: Material's outline buttons use the primary colour (navy), which vanishes on the
+   dark page. In dark mode they are light outlines with light text; the primary one is filled. */
+[data-md-color-scheme="slate"] .md-typeset .md-button { color: #E8F0FA; border-color: #8FB8E8; }
+[data-md-color-scheme="slate"] .md-typeset .md-button:hover,
+[data-md-color-scheme="slate"] .md-typeset .md-button:focus { color: #0B1F3A; background: #E8F0FA; border-color: #E8F0FA; }
+[data-md-color-scheme="slate"] .md-typeset .md-button--primary { color: #0B1F3A; background: #5FC4C4; border-color: #5FC4C4; }
+.cs-chip, .claim-filters input, .claim-filters select, .claim-filters button { border-color: var(--cs-edge); }
+
+/* Tables the site renders itself get the same outline and rules as Markdown tables */
+.md-typeset table.cs-pqc-deadlines, .md-typeset table.cs-pqc-crosswalk, .md-typeset table.cs-pqc-dates {
+  border: .05rem solid var(--cs-edge); border-radius: .1rem; border-collapse: separate; border-spacing: 0; }
+.md-typeset table.cs-pqc-deadlines td, .md-typeset table.cs-pqc-crosswalk td, .md-typeset table.cs-pqc-crosswalk th[scope="row"],
+.md-typeset table.cs-pqc-dates td, .md-typeset table.cs-pqc-dates th { border-top: .05rem solid var(--md-typeset-table-color); }
+.md-typeset table.cs-pqc-deadlines th { text-align: left; }
+.md-typeset table.cs-pqc-dates th, .md-typeset table.cs-pqc-dates td { padding: .3rem .6rem; }
+[data-md-color-scheme="slate"] .md-typeset table.cs-pqc-deadlines th { background: var(--cs-navy-2); }
+
+/* Material fades <small> with opacity, which takes small print below 4.5:1; use a muted colour instead */
+.md-typeset small { opacity: 1; color: var(--cs-muted); }
+.md-typeset small a { color: var(--md-typeset-a-color); }
+/* Dimmed items use a muted colour, not opacity, so they stay readable */
+.md-typeset table.cs-pqc-crosswalk td.is-none { opacity: 1; color: var(--cs-muted); }
+.md-typeset details.cs-pqc-curious > summary { color: var(--cs-ink-blue); }
+[data-md-color-scheme="slate"] .cs-chip[aria-pressed="true"] { background: #5FC4C4; border-color: #5FC4C4; color: #06202b; }
+.cs-pqc-step.is-off, .pl-task[data-status="na"], .md-typeset .cs-topic.cs-topic-empty { opacity: 1; color: var(--cs-muted); }

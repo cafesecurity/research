@@ -91,6 +91,8 @@
   // ---------- drawing helpers ----------
   var NS = "http://www.w3.org/2000/svg";
   var C = { teal: "#1F8A8A", blue: "#2F6FDB", amber: "#B7791F", red: "#C8323C", grey: "#8A97A8" };
+  // Text in a colour uses the readable "ink" version for the current colour scheme (extra.css).
+  var INK = { teal: "var(--cs-ink-teal)", blue: "var(--cs-ink-blue)", amber: "var(--cs-ink-amber)", red: "var(--cs-ink-red)", grey: "var(--cs-muted)" };
   function make(ns, tag, attrs, kids) {
     var el = ns ? document.createElementNS(NS, tag) : document.createElement(tag);
     Object.keys(attrs || {}).forEach(function (k) {
@@ -135,7 +137,7 @@
         s("rect", { x: px(st.y), y: 86, width: px(st.y + st.x) - px(st.y), height: 26, rx: 5, fill: C.blue }),
         s("text", { x: px(st.y) + 6, y: 80, class: "cs-pqc-svgtext", text: "the last old-style traffic must stay secret: " + st.x + " years" }),
         s("line", { x1: px(st.z), y1: 12, x2: px(st.z), y2: 150, stroke: C.red, "stroke-width": 3, "stroke-dasharray": "7 5" }),
-        s("text", { x: px(st.z) + (st.z > span * 0.7 ? -6 : 6), y: 140, class: "cs-pqc-svgtext", style: "fill:" + C.red, "text-anchor": st.z > span * 0.7 ? "end" : "start", text: "a machine exists" })
+        s("text", { x: px(st.z) + (st.z > span * 0.7 ? -6 : 6), y: 140, class: "cs-pqc-svgtext", style: "fill:" + INK.red, "text-anchor": st.z > span * 0.7 ? "end" : "start", text: "a machine exists" })
       ]);
       var lines = [svg];
       lines.push(verdict(!m.exposed, m.exposed
@@ -322,11 +324,11 @@
       var W = 640, rowH = 44, max = 256, x0 = 250, kids = [];
       GAIN.forEach(function (g, i) {
         var y = 10 + i * rowH, v = st.q ? g.quantum : g.classical, w = (v / max) * (W - x0 - 70);
-        var col = !st.q ? C.blue : g.quantum === 0 ? C.red : g.quantum < 100 ? C.amber : C.teal;
+        var hue = !st.q ? "blue" : g.quantum === 0 ? "red" : g.quantum < 100 ? "amber" : "teal", col = C[hue];
         kids.push(s("text", { x: 0, y: y + 18, class: "cs-pqc-svgtext", text: g.name }));
         kids.push(s("rect", { x: x0, y: y, width: (g.classical / max) * (W - x0 - 70), height: 26, rx: 4, fill: "none", stroke: C.grey, "stroke-dasharray": "4 4" }));
         kids.push(s("rect", { x: x0, y: y, width: Math.max(v ? w : 0, 0), height: 26, rx: 4, fill: col }));
-        kids.push(s("text", { x: x0 + (g.classical / max) * (W - x0 - 70) + 8, y: y + 18, class: "cs-pqc-svgtext", style: "fill:" + col, text: st.q && g.quantum === 0 ? "broken" : "about 2^" + v }));
+        kids.push(s("text", { x: x0 + (g.classical / max) * (W - x0 - 70) + 8, y: y + 18, class: "cs-pqc-svgtext", style: "fill:" + INK[hue], text: st.q && g.quantum === 0 ? "broken" : "about 2^" + v }));
         if (st.q) kids.push(s("text", { x: 0, y: y + 34, class: "cs-pqc-svgtext cs-pqc-small", text: g.how }));
       });
       out.replaceChildren(s("svg", { viewBox: "0 0 640 " + (20 + GAIN.length * rowH), class: "cs-pqc-svg", role: "img", "aria-label": "Work needed to break each algorithm, " + (st.q ? "with" : "without") + " a large quantum computer" }, kids),

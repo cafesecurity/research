@@ -1,0 +1,2 @@
+# Pinned for the readability check (scripts/check_contrast.py).
+playwright==1.63.0

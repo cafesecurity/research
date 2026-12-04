@@ -18,6 +18,8 @@ SOURCES = os.path.join(ROOT, "site", "data", "pqc_sources.json")
 
 # Fixed colours, the same in every video and page: teal, blue, amber, red.
 ZONE_COLOURS = ["#1F8A8A", "#2F6FDB", "#B7791F", "#C8323C"]
+# Text in a zone's colour uses the readable "ink" version for the current colour scheme (extra.css).
+ZONE_INK = ["var(--cs-ink-teal)", "var(--cs-ink-blue)", "var(--cs-ink-amber)", "var(--cs-ink-red)"]
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
           "October", "November", "December"]
 
@@ -102,7 +104,7 @@ def meters(data, brief=False, prefix=""):
         label = f"{m['name']}: {z}"
         out.append(f'<div class="cs-pqc-meter" id="meter-{esc(m["id"])}">')
         out.append(gauge(m["zone"], m.get("unverified"), label, m.get("needle", 0.5)))
-        out.append(f'<p class="cs-pqc-zone" style="color:{ZONE_COLOURS[m["zone"]]}">{esc(z)}</p>')
+        out.append(f'<p class="cs-pqc-zone" style="color:{ZONE_INK[m["zone"]]}">{esc(z)}</p>')
         out.append(f'<p class="cs-pqc-meter-name"><strong>{esc(m["name"])}</strong><br><span>{esc(m["detail"])}</span></p>')
         if not brief:
             out.append(f'<p class="cs-pqc-meter-text">{esc(m["summary"])}</p>')
