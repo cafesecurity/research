@@ -758,3 +758,5 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
   .cs-mk-tx { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .4rem; }
 }
 .md-typeset .cs-mk-node code { display: inline-block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+/* The /pqc deadline table keeps its date column on one line; the blockchain guide's tables reuse that class and must wrap. */
+.md-typeset table.cs-pqc-deadlines[class*="cs-pqb-"] td:nth-child(2) { white-space: normal; }
