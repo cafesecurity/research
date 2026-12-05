@@ -6,11 +6,12 @@ description: "A blockchain from first principles: a shared ledger, the cryptogra
 # 1. How a blockchain works
 
 !!! abstract "Key takeaways"
-    - A blockchain is a ledger kept in many copies, where every copy checks every entry by the same rules.
-    - Two tools do almost all the work. A digital signature shows that the owner approved a transfer. A hash function links the records so that history cannot be quietly changed.
-    - Signatures on every large chain today come from elliptic curves. That one choice is what the rest of this guide is about.
-    - A block is a header plus a list of transactions. The header holds a fingerprint of the block before and one fingerprint of all its own transactions, so changing anything breaks every block after it.
-    - A transaction is created, signed, broadcast, included in a block and then confirmed. Its public key becomes visible at the signing step.
+    - A blockchain is a ledger that every node checks for itself.
+    - Hashes chain the blocks together; signatures authorise payments.
+    - The signatures use elliptic curves, the target of both threats.
+    - Your public key goes on view when you sign.
+
+This page builds a blockchain up from nothing: the two cryptographic tools it relies on, what a block contains, how blocks are chained together, and the life of one payment. The demonstrations run in your browser and touch no real keys.
 
 ## A ledger with no bookkeeper
 

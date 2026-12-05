@@ -6,12 +6,10 @@ description: "Where else elliptic curves and public-key cryptography sit in a bl
 # 7. Around the chain
 
 !!! abstract "Key takeaways"
-    - The signature on a transaction is only one place the vulnerable mathematics sits.
-    - Rollup proofs built on elliptic curves could be forged by whoever breaks the curve. Hash-based proofs could not.
-    - Custodians split keys among several parties, and the new signatures do not yet split well. This is an unsolved problem for the industry.
-    - Stablecoins concentrate value behind a few mint, freeze and bridge keys.
-    - The websites, cloud accounts and update channels around a chain need the same migration as any other business.
-    - Regulators have named the risk and have not yet set rules for digital assets.
+    - Curves also sit in rollup proofs, custody and bridges.
+    - Multi-party custody does not yet work well with the new signatures.
+    - Stablecoins rest on a few mint, freeze and bridge keys.
+    - Websites and cloud accounts need the ordinary migration too.
 
 Replacing the signature on a transaction is the visible part of the job. The same mathematics sits in several other places, and each fails in its own way.
 

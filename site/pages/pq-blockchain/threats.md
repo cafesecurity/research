@@ -6,11 +6,12 @@ description: "Why blockchain cryptography is vulnerable to a large quantum compu
 # 3. The two threats
 
 !!! abstract "Key takeaways"
-    - Both threats aim at the same step: getting a private key from a public key.
-    - A quantum computer running Shor's algorithm would do it. The method is known and the machine does not yet exist in public.
-    - A faster method for ordinary computers would do it with no new machine. None has been published. In 2026 AI systems began producing real cryptanalysis, which is why the possibility is taken seriously.
-    - Hash functions hold up against both, which is why addresses that hide the key behind a hash are safer, and why the replacement signatures lean on hashes.
-    - A claim is worth what has been published and reproduced. This page shows how to tell.
+    - Both threats aim to get a private key from a public key.
+    - Quantum: the method is known; the machine is not built.
+    - Ordinary computers: a faster method is claimed, not published.
+    - Hashes resist both, so keys hidden behind them are safer.
+
+Two different kinds of attack could undo the signatures described in steps 1 and 2. This page explains each one, compares them, and shows how to judge the next claim you read about them.
 
 ## What an attacker would need to do
 

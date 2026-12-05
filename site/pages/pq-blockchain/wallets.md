@@ -6,11 +6,10 @@ description: "What a hardware wallet does and does not change about quantum and 
 # 6. Wallets and backups
 
 !!! abstract "Key takeaways"
-    - A wallet protects the private key. The risks in this guide come from the public key, which is on the chain.
-    - A hardware wallet cannot sign with a new scheme until its chain accepts one, and some older devices will need replacing.
-    - A seed phrase kept offline is as safe as it was, and may later be your proof of ownership.
-    - A Shamir backup holds up against any computer, but it protects the secret, which was never the weak point here.
-    - An extended public key reveals every address in a wallet. Share it sparingly.
+    - A wallet guards the private key; the risk is the public one.
+    - Some hardware wallets will need replacing for the new signatures.
+    - Keep your seed phrase offline: it may later prove ownership.
+    - Share extended public keys sparingly.
 
 [Step 2](keys.md#from-seed-phrase-to-address) showed how a seed phrase becomes keys and addresses. A wallet looks after the private end of that chain. The risks on these pages come from the public key, which the wallet has to show the world in order to be paid or to spend. That one distinction explains most of what follows.
 

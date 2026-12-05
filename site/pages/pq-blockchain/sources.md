@@ -1,5 +1,5 @@
 ---
-title: "Blockchains after elliptic curves: sources"
+title: "Blockchain cryptography: sources"
 description: "Every source behind our guide to blockchains and post-quantum cryptography, marked by how we know it: read in the original, or someone else's report of it."
 ---
 
