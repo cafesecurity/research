@@ -45,12 +45,12 @@
       return { kind: "address", family: "Bitcoin", name: "A newer SegWit version", atRest: "unknown", text: "We don't recognise this version." };
     }
     if (/^0x[0-9a-fA-F]{40}$/.test(s)) return { kind: "address", family: "Ethereum and EVM chains", name: "Account", atRest: "no",
-      text: "The address is a hash of the key, but any signature the account makes, on a transaction or a message, lets whoever sees it recover the key, and the account keeps that key for life. If this account has ever sent a transaction, its key is exposed, and reusing the address changes nothing. A smart-contract address has no key of its own: look at the keys that control the contract." };
+      text: "The address is a hash of the key, but anyone can recover the key from a signature the account has published, and the account keeps that key for life. If this account has ever sent a transaction, its key is exposed, and avoiding reuse changes nothing. A smart-contract address has no key of its own: look at the keys that control the contract." };
     if (/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(s)) return { kind: "address", family: "TRON", name: "Account", atRest: "no",
-      text: "A TRON account is built the same way as an Ethereum one, so the same rule applies: the key is hidden until the account first signs, and visible for good after that." };
+      text: "A TRON account is built the same way as an Ethereum one, so the same rule applies: the key is hidden until the account first sends a transaction, and visible for good after that." };
     if (B58.test(s)) {
       if (s.length >= 26 && s.length <= 35 && s.charAt(0) === "1") return { kind: "address", family: "Bitcoin", name: "Legacy (P2PKH)", atRest: "no",
-        text: "The address is a hash of the key, so the key stays hidden until you spend. If you have ever spent from this address and coins remain on it or return to it, the key is exposed." };
+        text: "The address is a hash of the key, so the key stays hidden until you spend. If you have ever spent from this address and coins remain on it or return to it, the key is exposed: use a fresh address for each payment." };
       if (s.length >= 26 && s.length <= 35 && s.charAt(0) === "3") return { kind: "address", family: "Bitcoin", name: "Script hash (P2SH)", atRest: "no",
         text: "The address is a hash of a script, so its keys stay hidden until you spend. After a spend, anything left at or returning to this address is exposed." };
       if (s.length >= 32 && s.length <= 44) return { kind: "address", family: "Solana and other Ed25519 chains", name: "Account", atRest: "yes",
