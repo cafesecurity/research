@@ -54,17 +54,21 @@ Any explanation must be consistent with the following facts. Each gives a short 
 
 The likelihoods are our own judgement, to the nearest five per cent. They say how much weight we put on each explanation being the main one. More than one may be true, since the NSA speaks of discoveries in the plural.
 
-<figure class="cs-chart" id="chart-candidates"><figcaption><strong>Our estimate of what the AI companies found</strong><span>Café Security Research's judgement as of 5 December 2026, not a measurement.</span></figcaption>
+We reached them by informal Bayesian reasoning, without a calculation. We started from how surprising each explanation would be before December: a practical attack on well-chosen curves would be a historic result, so A starts low. We then asked how much more likely each clue is under one explanation than under the others; the [clue-by-clue table](#clue-by-clue) records the direction of each judgement. The clues are not independent, because several organisations may be reacting to the same briefing, so we count agreement between them as one strong clue rather than four. Precise numbers would claim more than the evidence supports, hence the rounding.
+
+*Revised on 5 December 2026: A from 50% to 60%, D and E from 15% to 10% each. Chrome's 100-day deadline ([clue 5](#clue-5)) counts heavily against a mere trend, and the consistent pattern of dropping 256-bit curves while keeping the 384-bit one leaves fewer unlisted explanations.*
+
+<figure class="cs-chart" id="chart-candidates"><figcaption><strong>Our estimate of what the AI companies found</strong><span>Café Security Research's judgement as of 5 December 2026 (revised that day), not a measurement.</span></figcaption>
 <ul class="cs-hbars cs-hbars-wide">
-<li><span class="cs-hbar-name">A. Faster attack on 256-bit curves</span><span class="cs-hbar-track"><span class="cs-hbar is-eth" style="width:100%"></span></span><span class="cs-hbar-val">50%</span></li>
-<li><span class="cs-hbar-name">B. Faster factoring or finite-field logs</span><span class="cs-hbar-track"><span class="cs-hbar is-eth" style="width:30%"></span></span><span class="cs-hbar-val">15%</span></li>
-<li><span class="cs-hbar-name">D. A trend, not a break</span><span class="cs-hbar-track"><span class="cs-hbar is-eth" style="width:30%"></span></span><span class="cs-hbar-val">15%</span></li>
-<li><span class="cs-hbar-name">E. Something not listed here</span><span class="cs-hbar-track"><span class="cs-hbar is-eth" style="width:30%"></span></span><span class="cs-hbar-val">15%</span></li>
-<li><span class="cs-hbar-name">C. A cheaper quantum attack</span><span class="cs-hbar-track"><span class="cs-hbar is-eth" style="width:10%"></span></span><span class="cs-hbar-val">5%</span></li>
+<li><span class="cs-hbar-name">A. Faster attack on 256-bit curves</span><span class="cs-hbar-track"><span class="cs-hbar is-eth" style="width:100%"></span></span><span class="cs-hbar-val">60%</span></li>
+<li><span class="cs-hbar-name">B. Faster factoring or finite-field logs</span><span class="cs-hbar-track"><span class="cs-hbar is-eth" style="width:25%"></span></span><span class="cs-hbar-val">15%</span></li>
+<li><span class="cs-hbar-name">D. A trend, not a break</span><span class="cs-hbar-track"><span class="cs-hbar is-eth" style="width:16.7%"></span></span><span class="cs-hbar-val">10%</span></li>
+<li><span class="cs-hbar-name">E. Something not listed here</span><span class="cs-hbar-track"><span class="cs-hbar is-eth" style="width:16.7%"></span></span><span class="cs-hbar-val">10%</span></li>
+<li><span class="cs-hbar-name">C. A cheaper quantum attack</span><span class="cs-hbar-track"><span class="cs-hbar is-eth" style="width:8.3%"></span></span><span class="cs-hbar-val">5%</span></li>
 </ul>
 </figure>
 
-### A. A faster classical attack on 256-bit elliptic curves (50%)
+### A. A faster classical attack on 256-bit elliptic curves (60%)
 
 **The idea.** The best known way to recover a private key from a public key on a well-chosen curve takes about the square root of the curve's size: about 2^128 steps for a 256-bit curve, far beyond any computer. Suppose an AI-assisted method brought that to about the cube root. A 256-bit curve would then take about 2^85 steps: enormous, but within reach of a nation willing to spend heavily on one key. A 384-bit curve would still take about 2^128. Menezes worked through this arithmetic on 4 December ([source](../pq-blockchain/sources.md#menezes-4dec)); the cube root is his example, and any similar gain gives the same picture.
 
@@ -78,7 +82,7 @@ The likelihoods are our own judgement, to the nearest five per cent. They say ho
 
 **What doesn't fit.** It does not explain the hints about RSA (clues [6](#clue-6) to [8](#clue-8)). Those may be caution, or a second discovery.
 
-**Assumptions and caveats.** Any attack faster than the square root must exploit how a curve's points are written down, because an attacker who treats the group as a black box provably can't do better ([source](sources.md#shoup-1997)). After decades of searching, nobody had found such a way for well-chosen curves over prime fields ([clue 11](#clue-11)), and the October results help only at sizes far beyond real keys ([clue 10](#clue-10)). That is the strongest argument against this explanation, and the reason we stop at 50%. There is also a dull reading of the NSA's list: the agency has kept 256-bit curves out of its own systems since 2016 ([source](sources.md#cnsa-faq)). But that would not explain Chrome's deadline or Mozilla's words.
+**Assumptions and caveats.** Any attack faster than the square root must exploit how a curve's points are written down, because an attacker who treats the group as a black box provably can't do better ([source](sources.md#shoup-1997)). After decades of searching, nobody had found such a way for well-chosen curves over prime fields ([clue 11](#clue-11)), and the October results help only at sizes far beyond real keys ([clue 10](#clue-10)). That is the strongest argument against this explanation, and the reason we stop at 60%. There is also a dull reading of the NSA's list: the agency has kept 256-bit curves out of its own systems since 2016 ([source](sources.md#cnsa-faq)). But that would not explain Chrome's deadline or Mozilla's words.
 
 ### B. A faster attack on factoring and finite-field logarithms (15%)
 
@@ -98,7 +102,7 @@ The likelihoods are our own judgement, to the nearest five per cent. They say ho
 
 **What doesn't fit.** Mozilla understands the advance to be classical ([clue 6](#clue-6)). A quantum attack would not make P-384 much safer than P-256, so it can't explain the stopgap ([clue 4](#clue-4)). And the NSA describes the discoveries as an addition to the quantum concern, not part of it ([source](sources.md#nsa-press)).
 
-### D. A trend, not a single break (15%)
+### D. A trend, not a single break (10%)
 
 **The idea.** AI models have produced a run of results, each modest, and the agencies decided to act before one of them matters. The list of algorithms is simply the NSA's long-standing one.
 
@@ -106,7 +110,7 @@ The likelihoods are our own judgement, to the nearest five per cent. They say ho
 
 **What doesn't fit.** Chrome would not force the replacement of over a quarter of new certificates on 100 days' notice as a precaution ([clue 5](#clue-5)). Mozilla's "substantial advance" ([clue 6](#clue-6)) and Cloudflare's "big deal" ([clue 8](#clue-8)) don't fit either.
 
-### E. Something we haven't thought of (15%)
+### E. Something we haven't thought of (10%)
 
 The companies know what they found, and we are reasoning from press releases. This share is our measure of how far that can take us.
 
