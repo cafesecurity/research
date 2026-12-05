@@ -911,3 +911,23 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
 .md-typeset .cs-clues table:not([class]) td:not(:first-child), .md-typeset .cs-clues table:not([class]) th:not(:first-child) { width: 2.6rem; text-align: center; font-weight: 700; }
 .md-typeset .cs-clues .md-typeset__table { display: block; width: 100%; padding: 0; }
 .md-typeset .cs-clues .md-typeset__scrollwrap { margin: 1em 0; }
+
+/* Clues on /pqc/december-2026/ and the hover cards made from them by clue-cards.js. */
+.md-typeset ol.cs-clues-list > li { margin-bottom: 1rem; scroll-margin-top: 4rem; }
+.md-typeset ol.cs-clues-list > li > p { margin: .2rem 0; }
+.md-typeset ol.cs-clues-list > li:target { outline: 2px solid var(--cs-ink-blue); outline-offset: .3rem; border-radius: .2rem; }
+.md-typeset .cs-clue-quote { margin: .4rem 0; padding: .1rem 0 .1rem .8rem; border-left: .2rem solid var(--cs-ink-blue); color: var(--md-default-fg-color); }
+.md-typeset .cs-clue-quote p { margin: .15rem 0; }
+.md-typeset .cs-clue-quote p:first-child { font-style: italic; }
+.md-typeset .cs-clue-who, .md-typeset .cs-clue-src { font-size: .85em; color: var(--cs-muted); }
+.md-typeset a.cs-clue-ref { text-decoration: underline dotted; text-underline-offset: .2em; }
+.cs-cluecard { position: absolute; z-index: 5; max-width: min(24rem, calc(100vw - 16px)); padding: .7rem .9rem; font-size: .72rem; line-height: 1.5;
+  color: var(--md-default-fg-color); background: var(--md-default-bg-color); border: 1px solid var(--cs-edge); border-left: .3rem solid var(--cs-ink-blue);
+  border-radius: .3rem; box-shadow: 0 .3rem 1.2rem rgba(0, 0, 0, .22); }
+.cs-cluecard p { margin: .25rem 0; }
+.cs-cluecard .cs-cluecard-n { margin-top: 0; font-weight: 700; color: var(--cs-ink-blue); text-transform: uppercase; letter-spacing: .04em; font-size: .9em; }
+.cs-cluecard blockquote { margin: .4rem 0; padding: 0 0 0 .7rem; border-left: .2rem solid var(--cs-edge); }
+.cs-cluecard blockquote p:first-child { font-style: italic; }
+.cs-cluecard .cs-clue-who, .cs-cluecard .cs-clue-src { font-size: .9em; color: var(--cs-muted); }
+.cs-cluecard a { color: var(--cs-ink-blue); }
+.cs-cluecard .cs-cluecard-go { display: inline-block; margin-top: .3rem; font-weight: 700; }

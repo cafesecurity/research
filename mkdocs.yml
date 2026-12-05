@@ -67,6 +67,7 @@ extra_javascript:
   - assets/javascripts/pqb-guide.js
   - assets/javascripts/pqb-visual.js
   - assets/javascripts/pqb-check.js
+  - assets/javascripts/clue-cards.js
 
 plugins:
   - search
