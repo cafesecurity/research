@@ -102,7 +102,7 @@
       var cv = CURVES.filter(function (x) { return x.id === sel.value; })[0];
       a.textContent = fmt(bits(cv.n, "rho")) + ": far out of reach";
       var cube = bits(cv.n, "cube");
-      b.textContent = fmt(cube) + (cube < 100 ? ": enormous, and no longer out of the question for the best-funded attacker" : ": still far out of reach");
+      b.textContent = fmt(cube) + (cube < 100 ? ": enormous, yet in our reading no longer out of reach for the best-funded attacker" : ": still far out of reach");
       c.textContent = "Broken. The work grows only modestly with the size of the curve, so a bigger curve buys little.";
     }
     sel.addEventListener("change", show);

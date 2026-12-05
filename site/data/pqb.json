@@ -33,7 +33,7 @@
    "zone": 1,
    "needle": 0.6,
    "reviewed": "2026-12-04",
-   "summary": "Shor's algorithm recovers a private key from a public key. Published estimates for secp256k1 fell in 2026 to about 1,200 error-corrected (logical) qubits and under 500,000 physical qubits. No machine of that size is publicly known.",
+   "summary": "Shor's algorithm recovers a private key from a public key. Published estimates for a 256-bit curve fell in 2026 to fewer than 1,200 error-corrected (logical) qubits and fewer than 500,000 physical qubits. No machine of that size is publicly known.",
    "sources": [
     "shor",
     "google-ecc-2026"
@@ -795,7 +795,7 @@
      "c": [
       "The method",
       "Known since 1994: Shor's algorithm",
-      "None published. AI is accelerating the search for new attack methods"
+      "None published for elliptic curves. AI is accelerating the search for new attack methods"
      ],
      "sources": [
       "shor",
@@ -812,8 +812,8 @@
     {
      "c": [
       "What it breaks",
-      "Elliptic curves and RSA. Hash functions are only weakened, and slightly",
-      "Potentially any scheme whose security rests on an unproven mathematical problem: today's elliptic curves, and the post-quantum replacements too"
+      "Elliptic curves and RSA. Hash functions lose half their bits of security, which leaves 256-bit hashes out of reach",
+      "Potentially any scheme, since none is proved secure: today's elliptic curves, hash functions, and the post-quantum replacements too"
      ]
     },
     {
@@ -826,8 +826,8 @@
     {
      "c": [
       "State today",
-      "The estimated size of machine needed to break Bitcoin's curve fell in 2026, to about 1,200 error-corrected (logical) qubits. No machine that size is publicly known",
-      "Elliptic curves: claimed since 2 December to be weakened, though no details have been published. Hash functions: only cut-down versions broken so far"
+      "The estimated size of machine needed to break a 256-bit curve such as Bitcoin's fell in 2026, to fewer than 1,200 error-corrected (logical) qubits. No machine that size is publicly known",
+      "Elliptic curves: claimed since 2 December to be weakened, though no details have been published. Hash functions: only reduced-round versions broken so far"
      ],
      "sources": [
       "google-ecc-2026",
@@ -842,7 +842,7 @@
     "Tool",
     "Where blockchains use it",
     "Against a quantum computer",
-    "Against classical attacks today"
+    "Against classical attacks, as of December 2026"
    ],
    "rows": [
     {
@@ -872,7 +872,7 @@
      "c": [
       "Hash functions (SHA-256, Keccak-256, RIPEMD-160)",
       "Addresses, block links, proof of work, seed phrases",
-      "Security roughly halved in bits (2^256 to 2^128); still far out of reach",
+      "Bits of security halved: for a 256-bit hash, from 2^256 steps to about 2^128, still far out of reach",
       "Reduced-round versions broken in 2026; the full functions stand"
      ],
      "sources": [
@@ -882,7 +882,7 @@
     },
     {
      "c": [
-      "Hash-based signatures (the planned replacement)",
+      "Hash-based signatures (one replacement)",
       "Not yet in use on the large chains",
       "Rest only on hash functions, so as above",
       "As above"
@@ -893,10 +893,10 @@
     },
     {
      "c": [
-      "Lattice-based signatures (the other replacement)",
+      "Lattice-based signatures (the other)",
       "Offered in Solana's plan; tested on BNB Chain",
-      "A new quantum attack was published in November 2026; reviewers say the standards are not affected in practice",
-      "No improvement published"
+      "A new quantum attack was published on 30 November 2026; reviewers say the standards are not affected in practice",
+      "No published attack affects the standards"
      ],
      "sources": [
       "anthropic-lattice",
