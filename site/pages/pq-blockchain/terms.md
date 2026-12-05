@@ -31,7 +31,9 @@ description: "A short glossary for our guide to blockchains and post-quantum cry
 
 **Lattice-based signature.** A signature built on a different hard problem. ML-DSA and FN-DSA (Falcon) are the standards.
 
-**Multi-party computation (MPC).** Several parties sign together without any one of them holding the whole key. Used by custodians.
+**Multi-party computation (MPC).** A general technique, dating from the 1980s, for parties to compute a result from private inputs without revealing them. In custody it usually means threshold signing: several parties sign together without any one of them holding the whole key.
+
+**Threshold signature scheme (TSS).** A way for any agreed number of key-share holders, such as three of five, to produce one ordinary signature without rebuilding the key. What "MPC wallets" use.
 
 **Node, miner, validator.** A node keeps a copy of the ledger and checks it. Miners (Bitcoin) and validators (Ethereum, Solana) also propose new blocks.
 

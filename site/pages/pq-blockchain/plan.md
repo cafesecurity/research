@@ -52,7 +52,7 @@ Nothing here asks an ordinary holder to move funds today, and nothing here is fi
 - **Know where that works and where it doesn't.** Hiding the key works only for Bitcoin-style addresses that have never been spent from. An Ethereum-style account that has ever sent a transaction has already shown its key, and keeps that key for life, so the only way to hide again is to move the funds to a new account that never sends until it is emptied. On Solana the address is the key, so there is nothing to hide; the protection there is the backup keys the chain plans to offer ([how each kind is exposed](exposed.md#which-addresses-show-their-key)).
 - **Stop reusing addresses** for deposits, withdrawals and cold storage.
 - **Treat public keys and extended public keys as sensitive data.**
-- **Work out now how you will sign with each scheme your chains may choose,** including what you do if it does not work with multi-party signing ([why](beyond.md#multi-party-custody)).
+- **Work out now how you will sign with each scheme your chains may choose,** including what you do if it does not work with multi-party signing ([why](beyond.md#multi-party-computation)).
 - **Rehearse a rotation.** Know how long it takes to move everything, and what it costs in fees.
 - **Tell your customers what you have done.** Silence reads as having no plan.
 

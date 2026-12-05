@@ -7,7 +7,7 @@ description: "Where else elliptic curves and public-key cryptography sit in a bl
 
 !!! abstract "Key takeaways"
     - Curves also sit in rollup proofs, custody and bridges.
-    - Multi-party custody does not yet work well with the new signatures.
+    - Multi-party computation (MPC) custody does not yet work with the new signatures.
     - Stablecoins rest on a few mint, freeze and bridge keys.
     - Websites and cloud accounts need the ordinary migration too.
 
@@ -29,9 +29,20 @@ A rollup processes transactions off the main chain and posts a summary back. Whe
 
 There is a second question for systems that use these proofs for privacy. A forged proof is a problem from the day the curve breaks. Private data protected by today's encryption is a problem from the day it was recorded, because it can be kept and read later.
 
-## Multi-party custody
+## Multi-party computation { #multi-party-computation }
 
-Custodians and exchanges rarely keep a key in one place. They split it among several parties who sign together without ever assembling it, which is called multi-party computation, or MPC. It depends on the algebra of elliptic-curve signatures.
+Custodians and exchanges rarely keep a key in one place. They split it among several parties who sign together without the key ever being assembled. The industry calls this MPC, after multi-party computation; the technique doing the work is a threshold signature scheme, or TSS. It depends on the algebra of elliptic-curve signatures.
+
+??? note "For the curious: MPC, threshold signatures, and how they differ from multisig"
+    **Multi-party computation** is a general idea from the early 1980s: several parties work out a result from inputs they each keep private, and learn the result and nothing more. Andrew Yao introduced it in 1982 with the "millionaires' problem", in which two people find out which of them is richer without either revealing their wealth ([source](sources.md#yao-1982)).
+
+    **A threshold signature scheme** applies that idea to one job. The signing key is split into shares, and any agreed number of share-holders, say three of five, produce a signature together without the key ever being rebuilt anywhere. The idea goes back to Yvo Desmedt and Yair Frankel in 1989 ([source](sources.md#desmedt-frankel-1989)). The result is an ordinary signature, so the chain cannot tell that several parties made it. NIST runs a project on these schemes, which it describes as secret sharing plus multi-party computation ([source](sources.md#nist-mptc)).
+
+    **Why wallets waited.** Schnorr signatures split neatly, and a two-round protocol for them, FROST, was published as RFC 9591 in 2024 ([source](sources.md#frost-rfc9591)). ECDSA, which Bitcoin's older addresses and Ethereum use, long resisted efficient threshold signing; practical protocols arrived in 2017 and 2018, several of them written with cryptocurrency custody in mind ([source](sources.md#threshold-ecdsa)).
+
+    **Not the same as multisig or a Shamir backup.** A multisig wallet puts several separate keys and signatures on the chain, where anyone can see them once the wallet spends. A Shamir backup rebuilds the whole key whenever it is used ([more](wallets.md)). Threshold signing does neither: one key, one ordinary signature, and the key never exists in one place.
+
+    **Why the new signatures are harder.** Threshold schemes for elliptic curves lean on the way curve signatures combine arithmetically. Hash-based signatures do not combine that way at all, and lattice-based ones need new protocols, which is why the post-quantum versions below are still research.
 
 - **The new signatures split badly.** Hash-based signatures resist efficient threshold signing, and lattice-based threshold schemes are still at the research stage ([source](sources.md#threshold-auth)).
 - **Custodians have said so.** Coinbase, which says it holds about 12% of all bitcoin, asked Bitcoin's developers in October 2026 to make sure at least one post-quantum option works with MPC, and to pair any signature that keeps count with one that does not. It called this an input to discussion and not a final position ([source](sources.md#coinbase-oct)).
