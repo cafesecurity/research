@@ -102,7 +102,3 @@ What you should do depends on two things: whether you hold keys, and whether you
 This guide is general information about security. It is not financial advice, and it takes no view on whether anyone should hold these assets.
 
 **Next:** [1. How a blockchain works](basics.md)
-
-## Changes
-
-<!--pqb:changes-->
