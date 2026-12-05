@@ -2,7 +2,7 @@
   "_about": "Sources for the /pqc/ pages and the companion video. 'how' says how we know: primary (read in the original), secondary (a report of it), textbook, or reasoning (ours). A url is given only where we hold the address; otherwise search by title.",
   "groups": [
     {
-      "title": "This week's notices (30 November to 2 December 2026)",
+      "title": "This week's notices (30 November to 4 December 2026)",
       "items": [
         {
           "id": "anthropic-lattice",
@@ -51,6 +51,45 @@
           "cite": "Filippo Valsorda, reading of the NSA's wording, 2 December 2026. His stated inference, not a confirmed fact.",
           "how": "primary",
           "url": "https://words.filippo.io/nsa-advisory/"
+        },
+        {
+          "id": "chrome-p256",
+          "cite": "Chrome Security Team, 'Keeping HTTPS Connections Safe in Chrome', 3 December 2026: as of 15 March 2027 Chrome intends to stop trusting certification authority keys using ECDSA P-256; replacement certificates from a CA without a P-256 key, ideally CNSA 1.0 compliant; operators encouraged to move server keys off P-256 and to enable X25519MLKEM768; no mention of RSA or of a reason beyond increased urgency.",
+          "how": "primary",
+          "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+        },
+        {
+          "id": "mozilla-pq",
+          "cite": "Dennis Jackson and John Schanck, Mozilla, 'Accelerating our post-quantum transition', 3 December 2026: Mozilla was not told the nature of the discoveries but understands there has been 'a substantial advance in classical cryptanalysis' of at least one widely deployed public-key cryptosystem, and assumes it could be within reach of well-resourced state actors; Firefox promotes P-384 above X25519 and P-256 where hybrid post-quantum key exchange is unavailable; some components may move from P-256, Curve25519 or RSA-2048 to P-384, RSA-4096 or post-quantum algorithms.",
+          "how": "primary",
+          "url": "https://blog.mozilla.org/en/mozilla/post-quantum-transition/"
+        },
+        {
+          "id": "letsencrypt-dec",
+          "cite": "Josh Aas, Let's Encrypt, 'Cryptographic Algorithm Plans and Recommendations', 3 December 2026: ACME clients should default to 384-bit ECDSA and 3072-bit RSA, and prepare for Merkle Tree Certificates, citing recent warnings including the NSA advisory.",
+          "how": "primary",
+          "url": "https://letsencrypt.org/2026/12/03/crypto-algorithms"
+        },
+        {
+          "id": "ctlogs-p256",
+          "cite": "ctlogs.dev, analysis of certificate transparency logs, December 2026: 64 certification authorities with P-256 keys signed 27.5% of new TLS certificates in November 2026. A third party's count, not checked by us.",
+          "how": "secondary",
+          "url": "https://ctlogs.dev/blog/post-quantum-tls-certificates"
+        },
+        {
+          "id": "prince-3dec",
+          "cite": "Matthew Prince (chief executive, Cloudflare), posts on X, 3 December 2026, as quoted by the Irish News (the first post, embedded) and summarised by PostQuantum.com: briefed but unable to give details; urgent to move to post-quantum standards; assume anything using RSA or elliptic curves is affected; 'no longer a drill'. We could not open the posts themselves.",
+          "how": "secondary",
+          "links": [
+            {
+              "text": "Irish News",
+              "url": "https://www.irishnews.com/news/uk/no-imminent-risk-says-pm-after-warnings-of-ai-impact-on-online-security-5LJCGT2R2FKANAK7HNP7IRG6FA/"
+            },
+            {
+              "text": "PostQuantum.com",
+              "url": "https://postquantum.com/security-pqc/nsa-post-quantum-advisory/"
+            }
+          ]
         }
       ]
     },
@@ -392,6 +431,25 @@
               "url": "https://blog.cr.yp.to/20251004-weakened.html"
             }
           ]
+        },
+        {
+          "id": "bochum-ecdl",
+          "cite": "Akshima, Bacho, Huang, Kiltz, Nishaburi, Nooripoor, Tittelbach and Wiedijk (Ruhr University Bochum, MPI-SP), 'A Subexponential Time Algorithm for Elliptic Curve Discrete Logarithm', version 0.2, 29 October 2026: expected time 2^O(b/(log b)^(1/4)) for b-bit prime fields, building on OpenAI's claimed Boolean tensor contraction algorithm; its authors say the gain appears only at astronomically large sizes. With Liu, Zhang and Ren, ePrint 2026/3020 (November 2026), a deterministic version, following 'the October 2026 refutations' of the Exponential Time Hypothesis.",
+          "how": "primary",
+          "links": [
+            {
+              "text": "Bochum preprint",
+              "url": "https://github.com/bochum-crypto/subexponential-ecdl"
+            },
+            {
+              "text": "ePrint 2026/3020",
+              "url": "https://eprint.iacr.org/2026/3020"
+            },
+            {
+              "text": "Dataconomy (authors on practical impact)",
+              "url": "https://dataconomy.com/2026/11/04/openai-and-anthropic-claim-ai-disproved-the-exponential/"
+            }
+          ]
         }
       ]
     },
@@ -495,6 +553,12 @@
               "url": "https://research.tue.nl/en/publications/b0cf4f60-d1cf-454c-a5c2-94f2b4608119"
             }
           ]
+        },
+        {
+          "id": "shoup-1997",
+          "cite": "Victor Shoup, 'Lower Bounds for Discrete Logarithms and Related Problems', EUROCRYPT 1997: an algorithm that treats the group as a black box needs on the order of the square root of the group's size.",
+          "how": "textbook",
+          "url": "https://doi.org/10.1007/3-540-69053-0_18"
         }
       ]
     }
