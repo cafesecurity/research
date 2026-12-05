@@ -84,9 +84,15 @@ def load_pqb():
     for c in data.get("landing", {}).get("charts", []):
         cited += c.get("sources", [])
     rows = {r["c"][0] for r in data.get("tables", {}).get("landscape", {}).get("rows", [])}
-    for name in data.get("landing", {}).get("layers", []):
+    eco = data.get("landing", {}).get("eco", {})
+    for _, name in eco.get("threats", []):
         if name not in rows:
-            problems.append(f"pqb.json layer '{name}' is not a row of the landscape table")
+            problems.append(f"pqb.json threat '{name}' is not a row of the landscape table")
+    named = {n for n, _ in eco.get("threats", [])}
+    for z in eco.get("zones", []) + ([eco["base"]] if "base" in eco else []):
+        for n in z["threats"]:
+            if n not in named:
+                problems.append(f"pqb.json zone '{z['t']}' pins unknown threat {n}")
     example = v.get("addr", {}).get("example", {})
     for r in v.get("addr", {}).get("routes", []):
         for step in r["steps"]:
@@ -433,18 +439,39 @@ def timeline(data, prefix=""):
     return "\n".join(out)
 
 
-def layers(data, prefix=""):
+def threat_map(data, prefix=""):
+    """An ecosystem diagram: four zones a payment passes through, resting on the cryptography,
+    with a numbered pin where each kind of loss happens, and a key below."""
+    eco = data["landing"]["eco"]
     rows = {r["c"][0]: r for r in data["tables"]["landscape"]["rows"]}
-    out = ['<ol class="cs-layers">']
-    for i, name in enumerate(data["landing"]["layers"]):
+    kinds = {}
+    for n, name in eco["threats"]:
+        cov = rows[name]["c"][2]
+        kinds[n] = "yes" if cov.startswith("Yes") else "no" if cov.startswith("No") else "part"
+
+    def pins(ns):
+        return "".join(f'<span class="cs-pin is-{kinds[n]}" aria-label="Threat {n}">{n}</span>' for n in ns)
+
+    out = ['<figure class="cs-eco" aria-label="Where funds are lost: four zones resting on the cryptography">', '<ol class="cs-eco-zones">']
+    for z in eco["zones"]:
+        items = "".join(f"<li>{esc(i)}</li>" for i in z["items"])
+        out.append(f'<li class="cs-eco-zone"><p class="cs-eco-head"><strong>{esc(z["t"])}</strong>{pins(z["threats"])}</p>'
+                   f'<ul class="cs-eco-items">{items}</ul><p class="cs-eco-uses"><span aria-hidden="true">↓</span> {esc(z["uses"])}</p></li>')
+    out.append("</ol>")
+    b = eco["base"]
+    items = " · ".join(esc(i) for i in b["items"])
+    out.append(f'<div class="cs-eco-base"><p class="cs-eco-head"><strong>{esc(b["t"])}</strong>{pins(b["threats"])}'
+               f'<span class="cs-layer-chip is-yes">The subject of this guide</span></p><p class="cs-eco-base-items">{items}</p>'
+               f'<p class="cs-eco-base-d">{esc(b["d"])}</p></div>')
+    out.append('<ol class="cs-eco-key">')
+    for n, name in eco["threats"]:
         r = rows[name]
         _, what, covered = r["c"]
-        kind = "yes" if covered.startswith("Yes") else "no" if covered.startswith("No") else "part"
-        chip = {"yes": "This guide", "no": "Not covered", "part": "Touched on"}[kind]
-        out.append(f'<li class="cs-layer is-{kind}" style="--depth:{i}"><p class="cs-layer-head"><strong>{esc(name)}</strong>'
-                   f'<span class="cs-layer-chip is-{kind}">{chip}</span></p><p class="cs-layer-what">{esc(what)}</p>'
-                   f'<p class="cs-layer-cov">{esc(covered)} {cites(r.get("sources"), prefix)}</p></li>')
-    out.append("</ol>")
+        chip = {"yes": "This guide", "no": "Not covered", "part": "Touched on"}[kinds[n]]
+        out.append(f'<li><span class="cs-pin is-{kinds[n]}" aria-hidden="true">{n}</span><div><p><strong>{esc(name)}</strong> '
+                   f'<span class="cs-layer-chip is-{kinds[n]}">{chip}</span></p><p class="cs-eco-what">{esc(what)} '
+                   f'{cites(r.get("sources"), prefix)}</p></div></li>')
+    out.append("</ol></figure>")
     return "\n".join(out)
 
 
@@ -475,7 +502,7 @@ def expand_pqb(text, rel):
         "role-picker": lambda: role_picker(data),
         "fast": lambda: fast_track(data, prefix),
         "timeline": lambda: timeline(data, prefix),
-        "layers": lambda: layers(data, prefix),
+        "threat-map": lambda: threat_map(data, prefix),
         "role-cards": lambda: role_cards(data, prefix),
         "sign": lambda: sign_diagram(data),
         "blocks": lambda: blocks_diagram(data, prefix),

@@ -1818,13 +1818,95 @@
     ]
    }
   ],
-  "layers": [
-   "Stolen or tricked-away keys",
-   "Compromised systems around the chain",
-   "Flawed contract code",
-   "Market and price-feed manipulation",
-   "Attacks on consensus",
-   "Broken cryptography"
-  ]
+  "eco": {
+   "zones": [
+    {
+     "t": "You",
+     "items": [
+      "Wallet app or hardware wallet",
+      "Seed phrase backup"
+     ],
+     "threats": [
+      1
+     ],
+     "uses": "Your private key signs every transaction"
+    },
+    {
+     "t": "Services",
+     "items": [
+      "Websites and wallet front ends",
+      "Exchanges and custodians",
+      "Node providers and cloud accounts"
+     ],
+     "threats": [
+      2
+     ],
+     "uses": "Custody and signing keys; HTTPS to every service"
+    },
+    {
+     "t": "Applications",
+     "items": [
+      "Smart contracts: tokens, lending, trading",
+      "Bridges between chains",
+      "Price feeds (oracles)"
+     ],
+     "threats": [
+      3,
+      4
+     ],
+     "uses": "Admin, mint and bridge keys; signed permits; rollup proofs"
+    },
+    {
+     "t": "The chain",
+     "items": [
+      "Nodes that check every entry",
+      "Miners or validators",
+      "The consensus rules"
+     ],
+     "threats": [
+      5
+     ],
+     "uses": "Hashes link the blocks; validators sign their votes"
+    }
+   ],
+   "base": {
+    "t": "Cryptography",
+    "items": [
+     "Elliptic-curve signatures",
+     "Hash functions",
+     "Proofs"
+    ],
+    "threats": [
+     6
+    ],
+    "d": "Every box above relies on it. Break the signatures and an attacker could act as any key holder whose public key is on view, in every box above and on every chain that uses the same scheme."
+   },
+   "threats": [
+    [
+     1,
+     "Stolen or tricked-away keys"
+    ],
+    [
+     2,
+     "Compromised systems around the chain"
+    ],
+    [
+     3,
+     "Flawed contract code"
+    ],
+    [
+     4,
+     "Market and price-feed manipulation"
+    ],
+    [
+     5,
+     "Attacks on consensus"
+    ],
+    [
+     6,
+     "Broken cryptography"
+    ]
+   ]
+  }
  }
 }

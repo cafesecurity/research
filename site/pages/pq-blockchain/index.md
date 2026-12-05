@@ -78,11 +78,11 @@ These figures overlap, since stablecoins are counted inside the market value, an
 
 ## What can go wrong
 
-Most money lost on blockchains so far has been lost without anyone breaking any mathematics. More than $3.4 billion was stolen in 2025, and the trackers' totals for 2026 are higher still ([sources](sources.md#thefts)). The ways it happens run from the people and websites around a chain down to the cryptography underneath it.
+Most money lost on blockchains so far has been lost without anyone breaking any mathematics. More than $3.4 billion was stolen in 2025, and the trackers' totals for 2026 are higher still ([sources](sources.md#thefts)). The diagram shows where each kind of loss happens as a payment passes from you to the chain, and what all of it rests on.
 
-<!--pqb:layers-->
+<!--pqb:threat-map-->
 
-This guide is about the bottom layer. It deserves a guide of its own because it is different in kind: a flaw in one contract hurts that contract's users, and a break in the signature scheme would reach every account on every chain that uses it.
+This guide is about the foundation. It deserves a guide of its own because it is different in kind: a flaw in one contract hurts that contract's users, and a break in the signature scheme would reach every account on every chain that uses it.
 
 ## The two threats to the cryptography
 
