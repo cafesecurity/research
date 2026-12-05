@@ -21,7 +21,7 @@ Nothing here asks an ordinary holder to move funds today, and nothing here is fi
 
 <!--pqb:glance-self-->
 
-- **Do nothing in a hurry.** No chain has asked holders to move coins to a new kind of address, and the starkest warning of the week said that holders of under $10 million need take no action and should watch for scams ([source](sources.md#drake-3dec)). Coinbase's head of cryptography put it as a time to work, not to panic ([source](sources.md#lindell-3dec)).
+- **Do nothing in a hurry.** No chain has asked holders to move coins to a new kind of address. Even the starkest warning of that week, Justin Drake's on 3 December, said that holders of under $10 million need take no action and should watch for scams ([source](sources.md#drake-3dec)). Coinbase's head of cryptography put it as a time to work, not to panic ([source](sources.md#lindell-3dec)).
 - **On Bitcoin, use a fresh address for each receipt,** and prefer one whose key stays hidden until you spend. [Check which kind yours is](exposed.md#check-an-address).
 - **Keep your seed phrase offline.** It may become your proof of ownership later. See [wallets and backups](wallets.md).
 - **Keep your wallet software and device up to date,** from the maker's own site.
@@ -48,11 +48,11 @@ Nothing here asks an ordinary holder to move funds today, and nothing here is fi
 
 <!--pqb:glance-custodian-->
 
-- **Find every balance behind a visible key,** largest first, and move it to a fresh address. This is what "bunker mode" means: a new address with every spend, so the key is never on view while funds sit behind it. The researcher who gave that advice on 3 December suggested doing it within eight to twelve weeks, carefully and without rushing ([source](sources.md#drake-3dec)).
+- **Find every balance behind a visible key,** largest first, and move it to a fresh address. This is what "bunker mode" means: a new address with every spend, so the key is never on view while funds sit behind it. Justin Drake, who gave that advice on 3 December, suggested doing it within eight to twelve weeks, carefully and without rushing ([source](sources.md#drake-3dec)).
 - **Know where that works and where it doesn't.** Hiding the key works only for Bitcoin-style addresses that have never been spent from. An Ethereum-style account that has ever sent a transaction has already shown its key, and keeps that key for life, so the only way to hide again is to move the funds to a new account that never sends until it is emptied. On Solana the address is the key, so there is nothing to hide; the protection there is the backup keys the chain plans to offer ([how each kind is exposed](exposed.md#which-addresses-show-their-key)).
 - **Stop reusing addresses** for deposits, withdrawals and cold storage.
 - **Treat public keys and extended public keys as sensitive data.**
-- **Work out now how you will sign with each scheme your chains may choose,** including what you do if it does not work with multi-party signing ([why](beyond.md#multi-party-computation)).
+- **Work out now how you will sign with each scheme your chains may choose,** including what you do if it does not work with your threshold (MPC) signing ([why](beyond.md#multi-party-computation)).
 - **Rehearse a rotation.** Know how long it takes to move everything, and what it costs in fees.
 - **Tell your customers what you have done.** Silence reads as having no plan.
 
@@ -60,7 +60,7 @@ Nothing here asks an ordinary holder to move funds today, and nothing here is fi
 
 <!--pqb:glance-operator-->
 
-- **Rotate signer and upgrade keys now,** and keep rotating, since each use shows a key. The same advice of 3 December named this as the short-term measure for bridges and security councils ([source](sources.md#drake-3dec)).
+- **Rotate signer and upgrade keys now,** and keep rotating, since each use shows a key. Drake's advice of 3 December named this as the short-term measure for bridges and security councils ([source](sources.md#drake-3dec)).
 - **Add delay and a way to cancel** on large withdrawals and upgrades, so a forged signature is not final at once.
 - **Know which parts of your proof system rest on elliptic curves** ([why](beyond.md#rollups-and-zero-knowledge-proofs)), and publish your plan for them.
 - **Plan for the chain at each end** changing its signatures on a different timetable from yours.
@@ -70,7 +70,7 @@ Nothing here asks an ordinary holder to move funds today, and nothing here is fi
 <!--pqb:glance-project-->
 
 - **List your privileged keys:** admin, upgrade, treasury, governance. Move each behind a smart account or multisig that can change its signature scheme later.
-- **Check how votes and permits are signed.** A signed message that stays valid for long is a signature someone could forge later.
+- **Check how votes and permits are signed.** A signed message that stays valid for a long time gives a future forger a long window to exploit.
 - **Write down what you depend on,** chain, bridges, oracles, and read their plans.
 - **Protect your front end and build pipeline** as any business would ([the table](beyond.md#the-ordinary-systems-around-a-chain)).
 
@@ -118,11 +118,11 @@ Any custodian or exchange holding your assets should be able to answer these in 
 1. What share of the assets you hold for us sits at addresses whose public key is visible?
 2. Do you reuse addresses for deposits, withdrawals or cold storage, and when will that stop?
 3. How do you sign today, and which of the proposed post-quantum signatures will your systems support?
-4. If a chain adopts a signature that does not work with your multi-party signing, what will you do?
+4. If a chain adopts a signature that does not work with your threshold (MPC) signing, what will you do?
 5. How long would it take you to move all our assets to new addresses, and have you rehearsed it?
 6. Who can see our public keys and extended public keys, inside and outside your firm?
 7. What protects the systems around the keys: logins, update channels, cloud accounts?
 8. How will you tell us that a migration is genuine, so that we can tell it from a fraud?
 
-**Previous:** [7. Around the chain](beyond.md) · **Reference:** [Terms](terms.md) and [sources](sources.md)
+**Previous:** [7. Beyond transaction signatures](beyond.md) · **Reference:** [Terms](terms.md) and [sources](sources.md)
 {: .cs-page-nav }

@@ -38,8 +38,8 @@ Shamir's method splits a secret into shares so that, say, any three of five rebu
 Three limits are worth knowing.
 
 - **It protects the secret, and the secret was never the weak point here.** Splitting your seed does nothing for a public key that is already visible.
-- **The shares are only as safe as where they are kept.** A share stored in a cloud drive or sent between devices is usually wrapped by ordinary public-key encryption, which a recorded copy would not survive a future quantum computer. Paper and steel have no such problem.
-- **It is different from multi-party signing.** With Shamir the whole key exists in one place each time it is rebuilt. Multi-party signing, which custodians use, never rebuilds the key, and it faces its own difficulties with the new signatures. We cover that on a later page.
+- **The shares are only as safe as where they are kept.** A share stored in a cloud drive or sent between devices is usually protected by ordinary public-key encryption, and a recorded copy could be decrypted by a future quantum computer. Paper and steel have no such problem.
+- **It is different from threshold signing.** With Shamir the whole key exists in one place each time it is rebuilt. Threshold signing, which custodians call MPC, never rebuilds the key, and it faces its own difficulties with the new signatures ([step 7](beyond.md#multi-party-computation)).
 
 ## Extended public keys
 
@@ -47,7 +47,7 @@ An extended public key lets its holder work out every public key and address in 
 
 ## One new hazard: keys that keep count
 
-Some of the hash-based signatures proposed for blockchains are built from one-time keys, and the wallet has to remember which it has used. Signing twice with the same one can give the key away. Restoring an old backup is the easy way to do that by accident. The scheme proposed for Bitcoin by Blockstream's researchers pairs its compact path with a larger fallback that needs no memory, for that reason ([source](sources.md#shrincs)). When wallets start to offer such keys, how they back up and restore will matter more than it does today.
+Some of the hash-based signatures proposed for blockchains are built from one-time keys, and the wallet has to remember which it has used. Signing twice with the same one can let others forge signatures with it. Restoring an old backup is the easy way to do that by accident. The scheme proposed for Bitcoin by Blockstream's researchers pairs its compact path with a larger fallback that needs no memory, for that reason ([source](sources.md#shrincs)). When wallets start to offer such keys, how they back up and restore will matter more than it does today.
 
 ## A short checklist
 
@@ -57,4 +57,4 @@ Some of the hash-based signatures proposed for blockchains are built from one-ti
 - Ask your wallet's maker what checks its updates, and which devices will sign with the new schemes.
 - Ignore anyone offering to "upgrade" your wallet from a link.
 
-**Previous:** [5. The fixes, and where each chain stands](status.md) · **Next:** [7. Around the chain](beyond.md)
+**Previous:** [5. Replacement signatures and each chain's plans](status.md) · **Next:** [7. Beyond transaction signatures](beyond.md)

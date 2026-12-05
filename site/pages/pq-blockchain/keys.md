@@ -19,7 +19,7 @@ This page follows one key from seed phrase to address, step by step with real va
 
 Each arrow can be followed forwards in a fraction of a second and, as far as anyone has shown, cannot be followed backwards. That is why you can publish an address safely, and why losing the seed phrase loses everything derived from it ([sources](sources.md#bip-32)).
 
-The labels are the point of the diagram. Four of the steps are hash functions. One, from private key to public key, is an elliptic-curve step, and it is the step both threats in this guide aim at. The address sits one hash beyond it, which is why an address alone gives an attacker nothing to work on.
+The labels are the point of the diagram. Three of the four arrows are hash steps. One, from private key to public key, is an elliptic-curve step, and it is the step both threats in this guide aim at. For most address types the address sits one hash beyond the public key, which is why an address alone gives an attacker nothing to work on.
 
 ## Step by step, with a real key
 
@@ -64,9 +64,9 @@ Bitcoin's ledger is a set of coins, called unspent outputs. Each has an amount a
 
 Ethereum's ledger is a table of accounts. An ordinary account has a balance, a counter and one key pair, and keeps that key pair for life ([source](sources.md#eth-accounts)).
 
-- **Signatures.** ECDSA on secp256k1, the same curve as Bitcoin. The transaction does not carry the sender's public key, because Ethereum's form of signature lets anyone compute it. The effect is the same: after one transaction, the key is known.
+- **Signatures.** ECDSA on secp256k1, the same curve as Bitcoin. The transaction does not carry the sender's public key, because anyone can recover it from an Ethereum signature and the message it signs. The effect is the same: after one transaction, the key is known.
 - **Contracts.** An account can also be a program. A contract has no private key. It does whatever its code says when called.
-- **Smart accounts.** A wallet can itself be a contract that decides what counts as approval: several signers, a daily limit, or a different kind of signature altogether. Since May 2025 an ordinary account can also hand its control to contract code ([source](sources.md#eth-eips)). This is the route by which Ethereum accounts are expected to adopt new signatures.
+- **Smart accounts.** A wallet can itself be a contract that decides what counts as approval: several signers, a daily limit, or a different kind of signature altogether. Since May 2025 an ordinary account can also hand its control to contract code ([source](sources.md#eth-eips)). The Ethereum Foundation's plans expect accounts to adopt new signatures by this route ([source](sources.md#ef-pq-hub)).
 - **Validators.** The computers that agree Ethereum's blocks sign their votes with a different scheme, BLS, on a different curve. That is a separate use of elliptic curves with a separate fix.
 
 ## Tokens: ERC-20 and its relatives
@@ -86,7 +86,7 @@ Non-fungible tokens, the ERC-721 kind, work the same way with a table of owners 
 
 ## Other chains, briefly
 
-- **Chains built like Ethereum.** BNB Chain, Avalanche's C-Chain, Polygon and the rollups use the same accounts, signatures and token standards. TRON, which carries about a third of all stablecoins, uses the same account design with addresses written differently ([sources](sources.md#tron-accounts)).
+- **Chains built like Ethereum.** BNB Chain, Avalanche's C-Chain, Polygon and the rollups use the same accounts, signatures and token standards. TRON, which carries about a third of all stablecoins, uses the same account design with addresses written differently ([sources](sources.md#tron-accounts), [figures](sources.md#defillama-dec)).
 - **Chains built like Bitcoin.** Litecoin, Bitcoin Cash and Dogecoin use coins, locks and the same curve.
 - **Solana and other Ed25519 chains.** These sign with a different elliptic curve, and the address is the public key itself, with no hash in between ([source](sources.md#solana-accounts)). Solana's tokens live in a shared token program, and can likewise have an authority that mints or freezes.
 

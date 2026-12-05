@@ -33,7 +33,7 @@
    "zone": 1,
    "needle": 0.6,
    "reviewed": "2026-12-04",
-   "summary": "Shor's algorithm recovers a private key from a public key. Published estimates for secp256k1 fell in 2026 to about 1,200 logical qubits and under 500,000 physical qubits. No machine of that size is publicly known.",
+   "summary": "Shor's algorithm recovers a private key from a public key. Published estimates for secp256k1 fell in 2026 to about 1,200 error-corrected (logical) qubits and under 500,000 physical qubits. No machine of that size is publicly known.",
    "sources": [
     "shor",
     "google-ecc-2026"
@@ -233,7 +233,7 @@
    "who": "Centralised: you hold keys for other people",
    "keys": "Other people's, at scale",
    "rules": "Your own systems, not the chain",
-   "exposure": "Address reuse in hot and cold wallets, multi-party signing that the new schemes do not yet support well, and the ordinary web and cloud systems around the keys."
+   "exposure": "Address reuse in hot and cold wallets, threshold (MPC) signing, which the new schemes do not yet support, and the websites and cloud systems around the keys."
   },
   {
    "id": "operator",
@@ -307,7 +307,7 @@
    "family": "evm",
    "accounts": "Gradual, opt-in move through smart accounts, with no cut-off day. The account signature has not been chosen.",
    "consensus": "Validators move from BLS to a hash-based signature (leanXMSS), with proofs to keep them compact. Data commitments move to hash-based ones.",
-   "dates": "The roadmap lists its forks in order without calendar dates. The Foundation's internal deadline is 2029, a researcher has proposed December 2028, and a review of the timetable is planned for January 2027. Accounts will take years longer.",
+   "dates": "The roadmap lists its forks in order without calendar dates. The Foundation's internal deadline is 2029, Justin Drake has proposed December 2028, and a review of the timetable is planned for January 2027. Accounts will take years longer.",
    "standing": "Targets",
    "read": "primary",
    "sources": [
@@ -332,7 +332,7 @@
    "id": "bnb",
    "name": "BNB Chain",
    "family": "evm",
-   "accounts": "A tested switch to ML-DSA-44 that keeps addresses unchanged, at a cost: signatures grow from 65 to 2,420 bytes and cross-region throughput fell by about 40%. The roadmap has holders opt in to a post-quantum key while keeping their address.",
+   "accounts": "A tested switch to ML-DSA-44 that keeps addresses unchanged, at a cost: signatures grew from 65 to 2,420 bytes and cross-region throughput fell by about 40%. The roadmap has holders opt in to a post-quantum key while keeping their address.",
    "consensus": "Tested replacement of BLS votes with a hash-based proof.",
    "dates": "A proposed four-phase roadmap (BEP-713), published 3 December 2026. The first phase, signature-checking tools for smart accounts, is aimed at the test network around January 2027. No main-network date. Users are told they need do nothing now.",
    "standing": "Tested; roadmap proposed",
@@ -871,7 +871,7 @@
      "c": [
       "Hash functions (SHA-256, Keccak-256, RIPEMD-160)",
       "Addresses, block links, proof of work, seed phrases",
-      "Weakened a little; still far out of reach",
+      "Security roughly halved in bits (2^256 to 2^128); still far out of reach",
       "Reduced-round versions broken in 2026; the full functions stand"
      ],
      "sources": [
@@ -1378,7 +1378,7 @@
       [
        "Tweak",
        "hash",
-       "A tagged SHA-256 ('TapTweak') of the x-coordinate. With no spending scripts, that is all it covers.",
+       "A tagged SHA-256 (tag \"TapTweak\") of the x-coordinate. With no spending scripts, that is all it covers.",
        "taptweak"
       ],
       [
@@ -1462,7 +1462,7 @@
       [
        "Checksum capitals",
        "hash",
-       "Hash the lower-case address with Keccak-256 and capitalise each letter where the hash has a high digit. A typo then usually fails the check.",
+       "Hash the lower-case address with Keccak-256 and capitalise each letter where the matching hexadecimal digit of the hash is 8 or more. A typo then usually fails the check.",
        "eth"
       ]
      ]
@@ -1587,7 +1587,7 @@
      ],
      [
       "Data",
-      "Instructions for a contract, such as 'transfer 500 tokens to this address'.",
+      "Instructions for a contract, such as \"transfer 500 tokens to this address\".",
       true,
       true,
       false
@@ -1677,7 +1677,7 @@
  "landing": {
   "fast": [
    {
-    "t": "This week's claims, checked",
+    "t": "The December 2026 claims, checked",
     "d": "Since 2 December: what the NSA's advisory says, how four cryptographers read it, and what would settle it.",
     "href": "threats.md#what-we-cant-verify-yet",
     "meta": "About 5 minutes"

@@ -13,9 +13,9 @@ hide:
     - A faster attack on ordinary computers has been claimed since 2 December. It is unverified.
     - Holders need not move anything. Beware fake "migrations".
 
-Every large blockchain rests on the same kind of cryptography, and two ways of breaking it are now being taken seriously. This guide explains how that cryptography works, what is at risk and what is not, what each chain is doing about it, and what to do in your role. It assumes you know roughly what encryption and a password are, and nothing about blockchains.
+Every large blockchain proves ownership with the same kind of cryptography, elliptic-curve signatures, and two ways of breaking it are now being taken seriously. This guide explains how that cryptography works, what is at risk and what is not, what each chain is doing about it, and what to do in your role. It assumes you know roughly what encryption and a password are, and nothing about blockchains.
 
-!!! warning cs-compact "The likeliest attack this month is a fake migration"
+!!! warning cs-compact "The likeliest attack now is a fake migration"
     No chain has asked holders to move coins to a "quantum-safe" address. Treat any website, message or app that asks as a scam until the chain's own developers ship it, and never type a seed phrase into a web page.
 
 ## Short on time?
@@ -34,15 +34,15 @@ Read in order the first time; each page builds on the one before.
 
 [**2. Keys, addresses and transactions**<br>From seed phrase to address, then Bitcoin, Ethereum and tokens in detail.<br><span class="track-meta">Explainer · try a toy key</span>](keys.md){ .track-card }
 
-[**3. The two threats**<br>Quantum computers, and faster attacks on ordinary computers found with AI. What each can and cannot break.<br><span class="track-meta">Explainer · calculator</span>](threats.md){ .track-card }
+[**3. The two threats**<br>Quantum computers, and faster classical attacks that AI may help find. What each can and cannot break.<br><span class="track-meta">Explainer · calculator</span>](threats.md){ .track-card }
 
-[**4. What is exposed, and when**<br>Which addresses and wallets show their public key, at rest or only when spending.<br><span class="track-meta">Explainer · address checker</span>](exposed.md){ .track-card }
+[**4. When public keys are exposed**<br>Which addresses and wallets show their public key, at rest or only when spending.<br><span class="track-meta">Explainer · address checker</span>](exposed.md){ .track-card }
 
-[**5. The fixes, and where each chain stands**<br>The replacement signatures, what they cost, and what Bitcoin, Ethereum, Solana and others have planned.<br><span class="track-meta">Status · reviewed <!--pqb:reviewed--></span>](status.md){ .track-card }
+[**5. Replacement signatures and each chain's plans**<br>The replacement signatures, what they cost, and what Bitcoin, Ethereum, Solana and others have planned.<br><span class="track-meta">Status · reviewed <!--pqb:reviewed--></span>](status.md){ .track-card }
 
 [**6. Wallets and backups**<br>Hardware wallets, seed phrases, Shamir backups and extended public keys.<br><span class="track-meta">Explainer</span>](wallets.md){ .track-card }
 
-[**7. Around the chain**<br>Custody, rollups and proofs, stablecoin keys, and the ordinary web and cloud systems.<br><span class="track-meta">Explainer</span>](beyond.md){ .track-card }
+[**7. Beyond transaction signatures**<br>Rollup proofs, threshold signing in custody, stablecoin and bridge keys, regulators, and the websites and cloud systems around a chain.<br><span class="track-meta">Explainer</span>](beyond.md){ .track-card }
 
 [**8. What to do, by role**<br>Ten roles, from a holder with a hardware wallet to a chain developer, with questions for a custodian.<br><span class="track-meta">Plan · pick your role</span>](plan.md){ .track-card }
 
@@ -93,7 +93,7 @@ This guide is about the foundation. It deserves a guide of its own because it is
 
 Step 3 explains both, and the scale these meters use.
 
-## Find yourself
+## Find your role
 
 What you should do depends on two things: whether you hold keys, and whether you can change the rules. A central operator can rotate its keys by deciding to. A decentralised network has to agree first. Pick the role closest to yours for its advice.
 
