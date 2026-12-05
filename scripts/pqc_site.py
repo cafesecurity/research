@@ -81,6 +81,12 @@ def load_pqb():
         for side in v.get(part, {}).values():
             cited += side.get("sources", [])
     cited += v.get("addr", {}).get("sources", []) + v.get("life", {}).get("sources", [])
+    for c in data.get("landing", {}).get("charts", []):
+        cited += c.get("sources", [])
+    rows = {r["c"][0] for r in data.get("tables", {}).get("landscape", {}).get("rows", [])}
+    for name in data.get("landing", {}).get("layers", []):
+        if name not in rows:
+            problems.append(f"pqb.json layer '{name}' is not a row of the landscape table")
     example = v.get("addr", {}).get("example", {})
     for r in v.get("addr", {}).get("routes", []):
         for step in r["steps"]:
@@ -362,6 +368,95 @@ def merkle_demo(data):
             "<noscript>This demonstration needs JavaScript.</noscript></div>")
 
 
+# ---- Start page of the blockchain guide (data in pqb.json "landing")
+
+def _md_href(href, prefix):
+    """'threats.md#x' -> 'threats/#x' relative to the page (index pages sit one level up)."""
+    page, _, frag = href.partition("#")
+    url = prefix + (page[:-3] + "/" if page != "index.md" else "")
+    if prefix == "":  # index.md: links are relative to /pq-blockchain/
+        url = page[:-3] + "/"
+    return url + ("#" + frag if frag else "")
+
+
+def fast_track(data, prefix=""):
+    out = ['<div class="cs-fast">']
+    for c in data["landing"]["fast"]:
+        meta = c["meta"].replace("<!--pqb:reviewed-->", long_date(data["reviewed"]))
+        out.append(f'<a class="cs-fast-card" href="{esc(_md_href(c["href"], prefix))}"><strong>{esc(c["t"])}</strong>'
+                   f'<span>{esc(c["d"])}</span><span class="cs-fast-meta">{esc(meta)}</span></a>')
+    out.append("</div>")
+    return "\n".join(out)
+
+
+def _fmt(v, unit):
+    if unit == "%":
+        return f"{v:g}%"
+    return f"${v:g} billion"
+
+
+def chart(data, cid, prefix=""):
+    c = next(x for x in data["landing"]["charts"] if x["id"] == cid)
+    approx = set(c.get("approx", []))
+    label = lambda name, v: ("about " if name in approx else "") + _fmt(v, c["unit"])
+    out = [f'<figure class="cs-chart" id="chart-{esc(cid)}"><figcaption><strong>{esc(c["title"])}</strong>'
+           f'<span>{esc(c["total"])}. Figures as of {esc(c["asof"])}.</span></figcaption>']
+    if c["kind"] == "share":
+        total = sum(p[1] for p in c["parts"])
+        out.append('<div class="cs-part" role="img" aria-label="' + esc("; ".join(f"{n}: {label(n, v)}" for n, v, _ in c["parts"])) + '">')
+        for name, v, k in c["parts"]:
+            out.append(f'<span class="cs-part-seg is-{esc(k)}" style="flex-grow:{v / total * 100:.2f}" title="{esc(name)}: {esc(label(name, v))}"></span>')
+        out.append('</div><ul class="cs-part-key">')
+        for name, v, k in c["parts"]:
+            out.append(f'<li><span class="cs-key-dot is-{esc(k)}" aria-hidden="true"></span>{esc(name)} <strong>{esc(label(name, v))}</strong></li>')
+        out.append("</ul>")
+    else:
+        top = max(p[1] for p in c["parts"])
+        out.append('<ul class="cs-hbars">')
+        for name, v, k in c["parts"]:
+            out.append(f'<li><span class="cs-hbar-name">{esc(name)}</span><span class="cs-hbar-track">'
+                       f'<span class="cs-hbar is-{esc(k)}" style="width:{v / top * 100:.1f}%" title="{esc(name)}: {esc(label(name, v))}"></span></span>'
+                       f'<span class="cs-hbar-val">{esc(label(name, v))}</span></li>')
+        out.append("</ul>")
+    out.append(cites(c["sources"], prefix) + "</figure>")
+    return "\n".join(out)
+
+
+def timeline(data, prefix=""):
+    t = data["tables"]["history"]
+    out = ['<ol class="cs-tl">']
+    for r in t["rows"]:
+        when, what, why = r["c"]
+        out.append(f'<li><span class="cs-tl-when">{esc(when)}</span><div class="cs-tl-body"><p>{esc(what)}</p>'
+                   f'<p class="cs-tl-why">{esc(why)} {cites(r.get("sources"), prefix)}</p></div></li>')
+    out.append("</ol>")
+    return "\n".join(out)
+
+
+def layers(data, prefix=""):
+    rows = {r["c"][0]: r for r in data["tables"]["landscape"]["rows"]}
+    out = ['<ol class="cs-layers">']
+    for i, name in enumerate(data["landing"]["layers"]):
+        r = rows[name]
+        _, what, covered = r["c"]
+        kind = "yes" if covered.startswith("Yes") else "no" if covered.startswith("No") else "part"
+        chip = {"yes": "This guide", "no": "Not covered", "part": "Touched on"}[kind]
+        out.append(f'<li class="cs-layer is-{kind}" style="--depth:{i}"><p class="cs-layer-head"><strong>{esc(name)}</strong>'
+                   f'<span class="cs-layer-chip is-{kind}">{chip}</span></p><p class="cs-layer-what">{esc(what)}</p>'
+                   f'<p class="cs-layer-cov">{esc(covered)} {cites(r.get("sources"), prefix)}</p></li>')
+    out.append("</ol>")
+    return "\n".join(out)
+
+
+def role_cards(data, prefix=""):
+    out = ['<div class="cs-roles-grid cs-roles-links">']
+    for a in data["audiences"]:
+        out.append(f'<a class="cs-role" href="{prefix}plan/#{esc(a["id"])}"><span class="cs-role-name">{esc(a["name"])}</span>'
+                   f'<span class="cs-role-who">{esc(a["who"])}</span></a>')
+    out.append("</div>")
+    return "\n".join(out)
+
+
 def expand_pqb(text, rel):
     """Replace <!--pqb:NAME--> markers in a page under pq-blockchain/."""
     if "<!--pqb:" not in text:
@@ -378,6 +473,10 @@ def expand_pqb(text, rel):
         "reviewed": lambda: long_date(data["reviewed"]),
         "sources": lambda: sources_html(sources),
         "role-picker": lambda: role_picker(data),
+        "fast": lambda: fast_track(data, prefix),
+        "timeline": lambda: timeline(data, prefix),
+        "layers": lambda: layers(data, prefix),
+        "role-cards": lambda: role_cards(data, prefix),
         "sign": lambda: sign_diagram(data),
         "blocks": lambda: blocks_diagram(data, prefix),
         "addr": lambda: addr_diagram(data, prefix),
@@ -404,6 +503,8 @@ def expand_pqb(text, rel):
                 return gen_table(data, key, prefix)
             if kind == "glance":
                 return glance(data, key)
+            if kind == "chart":
+                return chart(data, key, prefix)
         except (KeyError, StopIteration):
             pass
         problems.append(f"{rel}: unknown marker pqb:{name}")

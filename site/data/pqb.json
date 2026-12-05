@@ -286,6 +286,10 @@
  ],
  "changes": [
   {
+   "date": "2026-12-05",
+   "text": "Retitled the guide. The start page gains quick links to the latest and to advice, a timeline, charts of value on chain, and a diagram of how funds are lost. Pages 1 and 2 gain diagrams and live demonstrations. Takeaways are shorter."
+  },
+  {
    "date": "2026-12-04",
    "text": "Reworked as one reading path from first principles: how blockchains work, keys and transactions on Bitcoin, Ethereum and tokens, the two threats, then exposure, fixes and actions. Added TRON."
   },
@@ -544,7 +548,7 @@
    "rows": [
     {
      "c": [
-      "2008 to 2009",
+      "2008–2009",
       "The Bitcoin paper is published on 31 October 2008, and the network starts in January 2009.",
       "Ownership is proved by an elliptic-curve signature, and has been ever since."
      ],
@@ -565,7 +569,7 @@
     },
     {
      "c": [
-      "2020 to 2022",
+      "2020–2022",
       "Ethereum starts a proof-of-stake chain on 1 December 2020 and moves to it fully on 15 September 2022.",
       "Its blocks are now agreed by validators' signatures, a second place elliptic curves are used."
      ],
@@ -585,7 +589,7 @@
     },
     {
      "c": [
-      "2024 to 2025",
+      "2024–2025",
       "Ethereum adds cheap data space for rollups on 13 March 2024, and on 7 May 2025 lets ordinary accounts hand control to contract code.",
       "Rollups and programmable accounts are both part of how a move to new signatures could happen."
      ],
@@ -1701,5 +1705,126 @@
     "eth-blocks"
    ]
   }
+ },
+ "landing": {
+  "fast": [
+   {
+    "t": "This week's claims, checked",
+    "d": "Since 2 December: what the NSA's advisory says, how four cryptographers read it, and what would settle it.",
+    "href": "threats.md#what-we-cant-verify-yet",
+    "meta": "About 5 minutes"
+   },
+   {
+    "t": "Is your address exposed?",
+    "d": "Paste an address to see whether its public key is already on view. It never asks for a seed phrase.",
+    "href": "exposed.md#check-an-address",
+    "meta": "Address checker"
+   },
+   {
+    "t": "Where each chain stands",
+    "d": "Bitcoin, Ethereum, Solana, BNB Chain and others: what is drafted, what is dated, and what is only a target.",
+    "href": "status.md#chain-by-chain",
+    "meta": "Reviewed <!--pqb:reviewed-->"
+   },
+   {
+    "t": "What to do in your role",
+    "d": "Ten roles, from a holder with a hardware wallet to a chain developer, plus eight questions for a custodian.",
+    "href": "plan.md",
+    "meta": "Pick your role"
+   }
+  ],
+  "charts": [
+   {
+    "id": "market",
+    "title": "Market value of all crypto-assets",
+    "total": "$1.8 to 2.1 trillion, depending on the tracker",
+    "asof": "4 December 2026",
+    "kind": "share",
+    "unit": "%",
+    "parts": [
+     [
+      "Bitcoin",
+      56,
+      "btc"
+     ],
+     [
+      "Ether",
+      10,
+      "eth"
+     ],
+     [
+      "Everything else",
+      34,
+      "rest"
+     ]
+    ],
+    "sources": [
+     "market-dec"
+    ]
+   },
+   {
+    "id": "stable",
+    "title": "Stablecoins on the three largest chains",
+    "total": "About $278 billion across all chains (1 December 2026)",
+    "asof": "4 December 2026",
+    "kind": "bars",
+    "unit": "$bn",
+    "parts": [
+     [
+      "Ethereum",
+      127.8,
+      "eth"
+     ],
+     [
+      "TRON",
+      93,
+      "rest"
+     ],
+     [
+      "Solana",
+      12.0,
+      "rest"
+     ]
+    ],
+    "approx": [
+     "TRON"
+    ],
+    "sources": [
+     "stablecoins-dec",
+     "defillama-dec"
+    ]
+   },
+   {
+    "id": "defi",
+    "title": "Value held in lending, trading and similar applications",
+    "total": "$62.5 billion across all chains",
+    "asof": "4 December 2026",
+    "kind": "share",
+    "unit": "$bn",
+    "parts": [
+     [
+      "Ethereum",
+      34.3,
+      "eth"
+     ],
+     [
+      "All other chains",
+      28.2,
+      "rest"
+     ]
+    ],
+    "sources": [
+     "defillama-dec"
+    ]
+   }
+  ],
+  "layers": [
+   "Stolen or tricked-away keys",
+   "Compromised systems around the chain",
+   "Flawed contract code",
+   "Market and price-feed manipulation",
+   "Attacks on consensus",
+   "Broken cryptography"
+  ]
  }
 }

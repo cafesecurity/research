@@ -6,11 +6,12 @@ description: "How a seed phrase becomes a private key, a public key and an addre
 # 2. Keys, addresses and transactions
 
 !!! abstract "Key takeaways"
-    - A wallet turns a seed phrase into private keys, each private key into a public key, and each public key into an address. Every step is one-way.
-    - Only one of those steps uses an elliptic curve: private key to public key. The others are hash functions.
-    - An address is usually a hash of the public key, so the key itself can stay hidden until you spend. Taproot is the exception: its address contains a key. How long a key stays hidden differs between Bitcoin and Ethereum.
-    - A signature covers the transaction's amounts and destinations, so nobody can alter them in transit. An Ethereum transaction has no sender field: the sender is worked out from the signature.
-    - A token balance is a line in a contract's table. It is guarded by your account key, and often by the issuer's keys as well.
+    - Seed, private key, public key, address: each step is one-way.
+    - Only private to public key uses the curve. The rest are hashes.
+    - Most addresses hide the key until you spend. Taproot does not.
+    - A token is guarded by your key, and often by the issuer's.
+
+This page follows one key from seed phrase to address, step by step with real values, then shows what a transaction contains and what its signature covers, for Bitcoin, Ethereum and tokens.
 
 ## From seed phrase to address
 
