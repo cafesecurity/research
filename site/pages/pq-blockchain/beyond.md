@@ -31,7 +31,7 @@ There is a second question for systems that use these proofs for privacy. A forg
 
 ## Multi-party computation { #multi-party-computation }
 
-Custodians and exchanges rarely keep a key in one place. They split it among several parties who sign together without the key ever being assembled. The industry calls this MPC, but the two terms are not the same. Multi-party computation is the general idea: any computation, done jointly by several parties on inputs each keeps private. A threshold signature scheme, or TSS, is one specific application of that idea, to producing a digital signature. An "MPC wallet" is a TSS wallet. It depends on the algebra of elliptic-curve signatures.
+Custodians and exchanges rarely keep a key in one place. They split it among several parties who sign together without the key ever being assembled. The industry calls this MPC, which is looser than it sounds. Multi-party computation is the general idea: any computation, done jointly by several parties on inputs each keeps private. A threshold signature scheme, or TSS, is one specific application of that idea, to producing a digital signature. So what is sold as an "MPC wallet" is, more precisely, a TSS wallet. For today's chains it depends on the algebra of elliptic-curve signatures.
 
 ??? note "For the curious: MPC, threshold signatures, and how they differ from multisig"
     **Multi-party computation** is a general idea from the early 1980s, and it covers any computation: several parties work out a result from inputs they each keep private, and learn the result and nothing more. Andrew Yao introduced it in 1982 with the "millionaires' problem", in which two people find out which of them is richer without either revealing their wealth ([source](sources.md#yao-1982)).
