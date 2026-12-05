@@ -104,4 +104,4 @@ Ask four questions of any headline about broken cryptography.
 
 You should now be able to say what Shor's algorithm breaks and what it leaves alone, why a classical attack would give less warning than a quantum one, and what would have to happen for the claim about elliptic curves to count as established.
 
-**Previous:** [2. Keys, addresses and transactions](keys.md) · **Next:** [4. When public keys are exposed](exposed.md)
+**Previous:** [2. Keys, addresses and transactions](keys.md) · **Next:** [4. When public keys are exposed, and when funds are at risk](exposed.md)

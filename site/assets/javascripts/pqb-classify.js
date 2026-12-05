@@ -41,13 +41,13 @@
       if (v === "p") return { kind: "address", family: "Bitcoin", name: "Taproot (P2TR)", atRest: "yes",
         text: "A Taproot output carries a public key, so the key is visible whether or not you have spent from this address." };
       if (v === "q") return { kind: "address", family: "Bitcoin", name: low.length === 42 ? "SegWit (P2WPKH)" : "SegWit (P2WPKH or P2WSH)", atRest: "no",
-        text: "The address is a hash of the key, so the key stays hidden until you spend. If you have ever spent from this address and coins remain on it or return to it, the key is exposed." };
+        text: "The address is a hash of the key, so the key stays hidden until you spend. If you have ever spent from this address and coins remain on it or return to it, the key is exposed: use a fresh address for each payment." };
       return { kind: "address", family: "Bitcoin", name: "A newer SegWit version", atRest: "unknown", text: "We don't recognise this version." };
     }
     if (/^0x[0-9a-fA-F]{40}$/.test(s)) return { kind: "address", family: "Ethereum and EVM chains", name: "Account", atRest: "no",
-      text: "The address is a hash of the key, but any transaction the account signs lets anyone recover the key, and the account keeps that key for life. If this account has ever sent a transaction, its key is exposed. A smart-contract address has no key of its own: look at the keys that control the contract." };
+      text: "The address is a hash of the key, but any signature the account makes, on a transaction or a message, lets whoever sees it recover the key, and the account keeps that key for life. If this account has ever sent a transaction, its key is exposed, and reusing the address changes nothing. A smart-contract address has no key of its own: look at the keys that control the contract." };
     if (/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(s)) return { kind: "address", family: "TRON", name: "Account", atRest: "no",
-      text: "A TRON account is built the same way as an Ethereum one, so the same rule applies: the key is hidden until the account first sends a transaction, and visible for good after that." };
+      text: "A TRON account is built the same way as an Ethereum one, so the same rule applies: the key is hidden until the account first signs, and visible for good after that." };
     if (B58.test(s)) {
       if (s.length >= 26 && s.length <= 35 && s.charAt(0) === "1") return { kind: "address", family: "Bitcoin", name: "Legacy (P2PKH)", atRest: "no",
         text: "The address is a hash of the key, so the key stays hidden until you spend. If you have ever spent from this address and coins remain on it or return to it, the key is exposed." };

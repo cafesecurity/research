@@ -158,7 +158,7 @@ nav:
       - 1. How a blockchain works: pq-blockchain/basics.md
       - 2. Keys, addresses and transactions: pq-blockchain/keys.md
       - 3. The two threats: pq-blockchain/threats.md
-      - 4. When public keys are exposed: pq-blockchain/exposed.md
+      - 4. When keys are exposed: pq-blockchain/exposed.md
       - 5. Replacement signatures: pq-blockchain/status.md
       - 6. Wallets and backups: pq-blockchain/wallets.md
       - 7. Beyond transaction signatures: pq-blockchain/beyond.md

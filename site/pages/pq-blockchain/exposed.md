@@ -1,17 +1,27 @@
 ---
-title: "When public keys are exposed"
-description: "Which kinds of Bitcoin, Ethereum and Solana address show their public key, the difference between coins at rest and coins in flight, how much bitcoin sits behind visible keys, and a tool that tells you which kind an address is."
+title: "When public keys are exposed, and when funds are at risk"
+description: "When a crypto asset becomes vulnerable to an attack on its signature: which Bitcoin, Ethereum and Solana addresses show their public key and when, how Bitcoin and Ethereum differ (and why address reuse matters on one and not the other), how much bitcoin sits behind visible keys, and a tool that tells you which kind an address is."
 ---
 
-# 4. When public keys are exposed
+# 4. When public keys are exposed, and when funds are at risk
 
 !!! abstract "Key takeaways"
-    - A coin is at risk when its public key is visible.
-    - Bitcoin hides the key until you spend, except Taproot and the earliest coins.
-    - Ethereum shows an account's key after its first transaction; on Solana the address is the key.
-    - About a third of all bitcoin sits behind visible keys, mostly through reuse.
+    - Funds are at risk only if their key is visible and someone can break it. No one is known to be able to yet.
+    - Bitcoin hides the key until you spend; reusing an address throws that away.
+    - An Ethereum account's key is visible from its first signature, so reuse changes nothing.
+    - About a third of all bitcoin sits behind visible keys.
 
-Every attack on a blockchain signature, quantum or otherwise, starts from a public key. So the first question about any coin is whether its public key can be seen, and for how long. [Step 2](keys.md) showed that an address is usually a hash of the key, and [step 3](threats.md) that hashes hold up against both threats. This page is about when the key comes out from behind the hash.
+Every attack on a blockchain signature, quantum or classical, starts from a public key. [Step 2](keys.md) showed that an address is usually a hash of the key, and [step 3](threats.md) that hashes hold up against both threats. This page sets out when the key comes out from behind the hash, and so when the funds behind it could be taken.
+
+## When an asset is at risk
+
+An asset can be stolen by breaking its signature only when three things are true at once.
+
+1. **The public key is visible.** Either it is written on the chain, or it has appeared in a signature the owner published.
+2. **Someone can turn that public key into the private key,** with a large quantum computer or a faster classical attack. As of December 2026 nobody is publicly known to be able to do either ([step 3](threats.md#where-things-stand)).
+3. **They can do it while the funds are still there.** A key that has been on view for years gives an attacker unlimited time. A key that appears only while a payment is waiting to be confirmed gives them minutes.
+
+The first condition is the one holders and custodians control, and it is what the rest of this page is about. Until the second becomes true, a visible key is a weakness to fix in good time, not a loss.
 
 ## Long and short exposure
 
@@ -29,6 +39,20 @@ The diagram follows one Bitcoin address of the common hashed kind. Careful habit
 <!--pqb:outputs-->
 
 The Bitcoin rows follow the table in BIP 360. Two points are easy to miss. Taproot, Bitcoin's newest address type, shows its key at rest, where the older hashed types do not. And on Ethereum the protection ends with the first transaction an account ever sends, because an account never changes its key.
+
+## Bitcoin and Ethereum compared
+
+The two largest chains expose keys in different ways, because they keep their books differently ([step 1](basics.md#coins-and-accounts-two-ways-to-keep-the-ledger)).
+
+<!--pqb:table-compare-->
+
+### Is reusing an address bad on Bitcoin but fine on Ethereum?
+
+In part. On Bitcoin, avoiding reuse genuinely keeps keys hidden. Each address is meant to receive once and spend once. When you spend, its key appears, and if the address then receives again, or still holds coins, those coins sit behind a visible key. Using a fresh address every time costs nothing, so the advice is simple: don't reuse. (Reuse also links your payments together for anyone watching, which is a separate reason to avoid it.)
+
+On Ethereum, reuse is the normal way to use an account, and avoiding it buys nothing once the account has signed anything. The key is already public, and every later transaction reveals the same key again, so the thousandth transaction exposes no more than the first. The only Ethereum equivalent of a fresh address is a fresh account, which helps only for funds that sit untouched in it. That is a fair choice for long-term holdings in a separate account that only receives. For an account in daily use it changes nothing.
+
+So reuse is not safe on Ethereum. The risk is simply already there, and it can't be avoided by changing habits. The lasting fix has to come from the chain, through smart accounts that can move to a new kind of signature ([step 5](status.md#chain-by-chain)).
 
 ## By kind of wallet
 
@@ -67,11 +91,11 @@ The larger share is the fixable one. Coins exposed through reuse become hidden a
 
 - **A fresh address for every receipt** keeps a hashed Bitcoin address hidden until its one spend. This is ordinary good practice, and most wallets do it already.
 - **Large balances at reused addresses** are the first thing for an exchange or custodian to fix. This is what "bunker mode" means in the advice given to custodians on 3 December ([source](sources.md#drake-3dec)). The same day, Coinbase's chief executive said that most of the bitcoin it holds for customers already sits at addresses whose public keys have not been disclosed, and that the company would work until the end of 2026 to protect those assets further ([source](sources.md#coinbase-3dec)).
-- **Ethereum and Solana accounts can't hide the key this way.** An Ethereum-style account that has never sent a transaction is still hidden, which is the most a holder can arrange; once it sends, it is exposed for good. Lasting protection has to come from the chain: Ethereum plans a gradual move through smart accounts with no cut-off day, and Solana plans backup keys that holders register, with a target of 31 March 2027. Both dates could move ([sources](sources.md#ef-pq-hub)).
+- **Ethereum and Solana accounts can't hide the key this way.** An Ethereum-style account that has never signed anything is still hidden, which is the most a holder can arrange; once it signs, it is exposed for good. Lasting protection has to come from the chain: Ethereum plans a gradual move through smart accounts with no cut-off day, and Solana plans backup keys that holders register, with a target of 31 March 2027. Both dates could move ([sources](sources.md#ef-pq-hub)).
 - **Nothing here asks an ordinary holder to act today.** The Ethereum Foundation and Solana Foundation both say so, and the advice of 3 December was addressed to custodians and operators ([sources](sources.md#solana-pq)).
 
 ## Check yourself
 
-You should now be able to say whether a given address shows its key at rest, why reuse matters on Bitcoin, and why an Ethereum account cannot hide its key again once it has sent.
+You should now be able to say the three conditions for funds to be at risk, whether a given address shows its key at rest, why reuse matters on Bitcoin, and why it makes no difference to an Ethereum account that has already signed.
 
 **Previous:** [3. The two threats](threats.md) · **Next:** [5. Replacement signatures and each chain's plans](status.md)

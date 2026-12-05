@@ -36,7 +36,7 @@ Read in order the first time; each page builds on the one before.
 
 [**3. The two threats**<br>Quantum computers, and faster classical attacks that AI may help find. What each can and cannot break.<br><span class="track-meta">Explainer · calculator</span>](threats.md){ .track-card }
 
-[**4. When public keys are exposed**<br>Which addresses and wallets show their public key, at rest or only when spending.<br><span class="track-meta">Explainer · address checker</span>](exposed.md){ .track-card }
+[**4. When public keys are exposed, and when funds are at risk**<br>When funds become vulnerable, which addresses show their public key, and how Bitcoin and Ethereum differ.<br><span class="track-meta">Explainer · address checker</span>](exposed.md){ .track-card }
 
 [**5. Replacement signatures and each chain's plans**<br>The replacement signatures, what they cost, and what Bitcoin, Ethereum, Solana and others have planned.<br><span class="track-meta">Status · reviewed <!--pqb:reviewed--></span>](status.md){ .track-card }
 

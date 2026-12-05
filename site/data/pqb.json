@@ -129,8 +129,8 @@
    "name": "Account",
    "family": "Ethereum and EVM chains",
    "at_rest": "no",
-   "at_rest_label": "No, until the account first sends",
-   "note": "The address is a hash of the key, but every signed transaction lets anyone recover the key, and the account keeps the same key for life. Any account that has ever sent a transaction is exposed.",
+   "at_rest_label": "No, until the account first signs",
+   "note": "The address is a hash of the key, but every signature the account makes, on a transaction or a message, lets anyone who sees it recover the key, and the account keeps the same key for life. Any account that has ever sent a transaction is exposed.",
    "sources": [
     "eth-accounts",
     "ef-pq-hub"
@@ -141,7 +141,7 @@
    "name": "Account",
    "family": "TRON",
    "at_rest": "no",
-   "at_rest_label": "No, until the account first sends",
+   "at_rest_label": "No, until the account first signs",
    "note": "Built the same way as an Ethereum account and written differently, so the same rule applies. About a third of all stablecoins sit on TRON.",
    "sources": [
     "tron-accounts",
@@ -1004,6 +1004,75 @@
      ],
      "sources": [
       "fips-205"
+     ]
+    }
+   ]
+  },
+  "compare": {
+   "cols": [
+    "",
+    "Bitcoin (hashed address)",
+    "Ethereum (ordinary account)"
+   ],
+   "rows": [
+    {
+     "c": [
+      "What you own",
+      "Separate coins, each with its own lock",
+      "One account with one key pair for life"
+     ]
+    },
+    {
+     "c": [
+      "What the address shows",
+      "A hash of the public key (Taproot shows a tweaked key instead)",
+      "The last 20 bytes of a hash of the public key"
+     ],
+     "sources": [
+      "btc-devguide",
+      "eth-accounts"
+     ]
+    },
+    {
+     "c": [
+      "When the key first appears",
+      "When you spend from that address",
+      "When the account first signs anything: a transaction, or a message for a website or a token permit"
+     ],
+     "sources": [
+      "eth-tx"
+     ]
+    },
+    {
+     "c": [
+      "What sits behind a visible key",
+      "Coins left at that address, and any later sent to it",
+      "Everything the account holds, now and later, including its tokens"
+     ]
+    },
+    {
+     "c": [
+      "How to keep funds hidden",
+      "Use each address once. Wallets do this already, sending change to a fresh address",
+      "Only by moving everything to a new account and never sending from it until it is emptied"
+     ]
+    },
+    {
+     "c": [
+      "What that costs",
+      "Almost nothing",
+      "A fee for every asset moved, lost approvals and on-chain names (such as ENS), and the new account is exposed as soon as it signs"
+     ]
+    },
+    {
+     "c": [
+      "Lasting fix",
+      "A new output and signature type, agreed by the network (drafts due by the end of January 2027)",
+      "Smart accounts that switch to a new signature, gradually and with no cut-off date"
+     ],
+     "sources": [
+      "btc-devs-3dec",
+      "ef-pq-hub"
      ]
     }
    ]
