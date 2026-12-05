@@ -794,10 +794,11 @@
      "c": [
       "The method",
       "Known since 1994: Shor's algorithm",
-      "Unknown until someone finds it"
+      "None published. AI is accelerating the search for new attack methods"
      ],
      "sources": [
-      "shor"
+      "shor",
+      "anthropic-lattice"
      ]
     },
     {
@@ -811,12 +812,12 @@
      "c": [
       "What it breaks",
       "Elliptic curves and RSA. Hash functions are only weakened, and slightly",
-      "Could be anything, including the replacements"
+      "Potentially any scheme whose security rests on an unproven mathematical problem: today's elliptic curves, and the post-quantum replacements too"
      ]
     },
     {
      "c": [
-      "Warning you get",
+      "Expected advance warning",
       "Probably years of visible progress in hardware, though a state could build one and keep it secret",
       "Possibly none. A state could keep a discovery secret too, and the most capable AI models are run by a handful of companies, so early warning depends on their disclosing what they find responsibly"
      ]
