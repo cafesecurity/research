@@ -561,6 +561,16 @@ def load():
             problems.append(f"pqc.json cites unknown source '{s}'")
     if len(index) != sum(len(g["items"]) for g in sources["groups"]):
         problems.append("pqc_sources.json has a duplicate id")
+    for k, c in enumerate(data.get("clues", []), 1):
+        if c.get("n") != k:
+            problems.append(f"clue {c.get('n')}: clues must be numbered 1, 2, 3 ... in order")
+        if c.get("how") not in ("primary", "secondary", "textbook"):
+            problems.append(f"clue {k}: how must be primary, secondary or textbook")
+        if c.get("quote") and len(c["quote"].split()) > 15:
+            problems.append(f"clue {k}: quotations stay under 15 words")
+        for s_ in c.get("sources", []):
+            if s_ not in index:
+                problems.append(f"clue {k} cites unknown source '{s_}'")
     return data, sources, index, problems
 
 
@@ -693,6 +703,25 @@ def crosswalk(data, prefix=""):
     return "\n".join(out)
 
 
+def clues(data, prefix=""):
+    """The numbered clues on /pqc/december-2026/. Each item has id clue-N, which the page's
+    links point at; clue-cards.js shows the item as a card when a reader hovers over or taps a link."""
+    out = ['<ol class="cs-clues-list">']
+    for c in data.get("clues", []):
+        srcs = ", ".join(f'<a href="{prefix}sources/#{esc(i)}">{esc(i)}</a>' for i in c.get("sources", []))
+        for text, href in c.get("also", []):
+            srcs += f', <a href="{esc(href)}">{esc(text)}</a>'
+        if c.get("quote"):
+            q = (f'<blockquote class="cs-clue-quote"><p>"{esc(c["quote"])}"</p>'
+                 f'<p class="cs-clue-who">{esc(c["who"])}</p></blockquote>')
+        else:
+            q = f'<p class="cs-clue-who">No short quotation; {esc(c["who"])}.</p>'
+        out.append(f'<li id="clue-{c["n"]}" class="cs-clue"><p><strong>{esc(c["title"])}</strong> {esc(c["text"])}</p>{q}'
+                   f'<p class="cs-clue-src">Sources: {srcs} <span class="cs-pqc-how">{esc(c["how"])}</span></p></li>')
+    out.append("</ol>")
+    return "\n".join(out)
+
+
 STEP_TITLES = [(1, "Own it"), (2, "Stop creating new exposure"), (3, "Find where your cryptography is"),
                (4, "Rank what you've found"), (5, "Take the quick wins"), (6, "Bring your vendors with you"),
                (7, "Plan the slow part: signatures"), (8, "Make it swappable, and measure")]
@@ -713,6 +742,7 @@ def expand(text, rel):
         "figures": lambda: figures(data),
         "reviewed": lambda: long_date(data["reviewed"]),
         "sources": lambda: sources_html(sources),
+        "clues": lambda: clues(data, prefix),
     }
 
     def sub(m):
@@ -722,7 +752,12 @@ def expand(text, rel):
             return m.group(0)
         return table[name]()
 
-    return re.sub(r"<!--pqc:([a-z-]+)-->", sub, text), problems
+    out = re.sub(r"<!--pqc:([a-z-]+)-->", sub, text)
+    if "<!--pqc:clues-->" in text:
+        have = {c["n"] for c in data.get("clues", [])}
+        for n in sorted({int(x) for x in re.findall(r"\(#clue-(\d+)\)", text)} - have):
+            problems.append(f"{rel}: links to clue {n}, which does not exist")
+    return out, problems
 
 
 def write_data(out_dir):

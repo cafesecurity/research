@@ -330,5 +330,136 @@
     "7": "Implement through patches, library changes or replacement, putting hard-to-update systems early."
    }
   }
+ ],
+ "clues": [
+  {
+   "n": 1,
+   "title": "The source is AI work, and plural.",
+   "text": "\"Frontier SI companies\", the NSA's term for leading AI developers, disclosed recent discoveries to the US government. The joint statement adds that frontier models have solved previously unsolved mathematical problems.",
+   "quote": "recent discoveries that impact the security of some cryptographic systems currently in use",
+   "who": "NSA press release, 2 December 2026",
+   "sources": [
+    "nsa-press",
+    "us-joint"
+   ],
+   "how": "primary"
+  },
+  {
+   "n": 2,
+   "title": "It affects cryptography in use today, and the cure is post-quantum cryptography.",
+   "text": "The NSA tells owners, operators and vendors of national security systems to speed up their move to post-quantum cryptography.",
+   "quote": "immediately accelerate the transition to post-quantum cryptography (PQC)",
+   "who": "NSA press release, 2 December 2026",
+   "sources": [
+    "nsa-press"
+   ],
+   "how": "primary"
+  },
+  {
+   "n": 3,
+   "title": "It is not immediate or widespread.",
+   "text": "The White House cyber office, the NSA and CISA assess the recent advances as no immediate, widespread threat.",
+   "quote": "do not present an immediate and widespread threat",
+   "who": "ONCD, NSA and CISA joint statement, 2 December 2026",
+   "sources": [
+    "us-joint"
+   ],
+   "how": "primary"
+  },
+  {
+   "n": 4,
+   "title": "The NSA's list singles out the smaller curves.",
+   "text": "Its advisory tells users to inventory elliptic curves other than P-384 and P-521, EdDSA, pairing-based schemes and old Diffie-Hellman groups, and to remove weak curves. As a stopgap it still accepts P-384 and RSA-3072, and RSA-2048 for legacy roots.",
+   "quote": null,
+   "who": "our summary of NSA Cybersecurity Advisory PP-26-4956, read in full on 2 December 2026 (the link refused a later fetch)",
+   "sources": [
+    "nsa-advisory"
+   ],
+   "how": "primary"
+  },
+  {
+   "n": 5,
+   "title": "Chrome is removing 256-bit curve keys from certificate authorities in about 100 days.",
+   "text": "From 15 March 2027. It recommends, but does not require, moving websites' own keys off P-256, and says nothing about RSA. By one count, P-256 authorities signed over a quarter of new certificates in November (a third party's figure). A browser would not ask that many sites to change certificates on a mere precaution; that judgement is ours.",
+   "quote": "Chrome intends to stop trusting Certification Authority (CA) keys using ECDSA P-256",
+   "who": "Chrome Security blog, 3 December 2026",
+   "sources": [
+    "chrome-p256",
+    "ctlogs-p256"
+   ],
+   "how": "primary"
+  },
+  {
+   "n": 6,
+   "title": "Mozilla understands the advance to be classical.",
+   "text": "Mozilla says it was not told what was found. It assumes the advance could be within reach of well-resourced state actors, now ranks P-384 above X25519 and P-256, and is considering moving some RSA-2048 uses to RSA-4096.",
+   "quote": "a substantial advance in classical cryptanalysis",
+   "who": "Mozilla blog, 3 December 2026",
+   "sources": [
+    "mozilla-pq"
+   ],
+   "how": "primary"
+  },
+  {
+   "n": 7,
+   "title": "Let's Encrypt now recommends 384-bit curves and RSA-3072.",
+   "text": "It asks the software that requests certificates to default to 384-bit ECDSA and 3,072-bit RSA keys.",
+   "quote": "default to requesting 384 bit certificates",
+   "who": "Let's Encrypt, 3 December 2026",
+   "sources": [
+    "letsencrypt-dec"
+   ],
+   "how": "primary"
+  },
+  {
+   "n": 8,
+   "title": "Cloudflare's chief executive says it is serious, and to assume RSA is affected too.",
+   "text": "Matthew Prince said Cloudflare had been briefed but could not give details. In later posts, as reported, he said to assume anything using RSA or elliptic curves is affected.",
+   "quote": "Yes, we were briefed on something. Yes, it's a big deal.",
+   "who": "Matthew Prince on X, 3 December 2026, as embedded by the Irish News; the later posts as summarised by PostQuantum.com",
+   "sources": [
+    "prince-3dec"
+   ],
+   "how": "secondary"
+  },
+  {
+   "n": 9,
+   "title": "The UK did not move its dates.",
+   "text": "The NCSC kept 1 January 2031 for the highest-priority migrations and advised most organisations to take a measured approach.",
+   "quote": "a measured approach to PQC migration",
+   "who": "NCSC statement, 2 December 2026",
+   "sources": [
+    "ncsc-statement"
+   ],
+   "how": "primary"
+  },
+  {
+   "n": 10,
+   "title": "There is a public precursor.",
+   "text": "Since October there have been subexponential algorithms for elliptic-curve discrete logarithms, building on an AI lab's result. Their authors say the gain appears only at sizes far beyond real keys.",
+   "quote": "Following the October 2026 refutations of the Exponential Time Hypothesis (ETH)",
+   "who": "Liu, Zhang and Ren, IACR ePrint 2026/3020",
+   "sources": [
+    "bochum-ecdl"
+   ],
+   "how": "primary"
+  },
+  {
+   "n": 11,
+   "title": "Decades passed without progress on well-chosen curves.",
+   "text": "An attack that treats the group as a black box provably needs about the square root of the group's size, so anything faster must exploit how the curve's points are written down. Before October nobody had found such a way for well-chosen curves over prime fields.",
+   "quote": null,
+   "who": "our summary of Shoup (1997) and Koblitz and Menezes (2015)",
+   "sources": [
+    "shoup-1997"
+   ],
+   "also": [
+    [
+     "Koblitz and Menezes 2015",
+     "../../pq-blockchain/sources/#koblitz-menezes-2015"
+    ]
+   ],
+   "how": "textbook"
+  }
  ]
 }

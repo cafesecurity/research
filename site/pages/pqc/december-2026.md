@@ -1,6 +1,6 @@
 ---
 title: "What did the AI companies find? Reading the December 2026 announcements"
-description: "The NSA, the White House, nine technology companies, the NCSC, Anthropic, Chrome and Mozilla all spoke in the first week of December 2026. What each said, four common confusions, the clues, and our reasoned guesses at what was found, with assumptions, caveats and likelihoods."
+description: "The NSA, the White House, nine technology companies, the NCSC, Anthropic, Chrome and Mozilla all spoke in the first week of December 2026. What each said, four common confusions, eleven clues, and our reasoned guesses at what was found, with assumptions, caveats and likelihoods."
 ---
 
 # What did the AI companies find?
@@ -26,28 +26,29 @@ Between 30 November and 4 December 2026 more than a dozen organisations said som
 
 ## Four confusions
 
-**The attack seems to be classical, yet the cure is post-quantum cryptography.** The clues below suggest the discoveries were made with ordinary computers, not quantum ones. That looks odd until you ask what the new algorithms are built on, not what they are named after. RSA, Diffie-Hellman and elliptic curves all rest on two closely related problems, factoring and discrete logarithms. Shor's algorithm breaks both, and, if our reading of the clues is right, ordinary computers have now dented one of them. ML-KEM and ML-DSA rest on lattices, where an attack on discrete logarithms gives no purchase. So post-quantum cryptography is the only standardised way off that family of problems, whatever is attacking it. Bigger curves and longer RSA keys buy time, and the NSA accepts them as a stopgap ([source](sources.md#nsa-advisory)), but they stay on the same mathematics and still fall to a quantum computer. Every government already had a post-quantum plan, and moving once, to lattices, costs less than moving twice. Lattices are younger mathematics, which is why the advice is hybrid key exchange: an attacker then has to break both halves ([the plan](plan.md)).
+Numbers such as [clue 4](#clue-4) point to the clues in the next section. Hover over one, or tap it, to see the evidence.
 
-**Anthropic's paper is not what the NSA is talking about.** Anthropic's result is a quantum attack on lattices, the basis of the new standards, and it needs resources far beyond any realistic computer, in the NCSC's words ([source](sources.md#ncsc-cto)). The NSA's discoveries affect cryptography "currently in use", and its remedy is to move to those same lattice standards ([source](sources.md#nsa-press)). Both point to the same conclusion: the NSA's discoveries are about the old algorithms, not the new ones. The two are linked only by timing and by showing what AI models can now do in mathematics.
+### 1. A classical attack with a post-quantum cure
 
-**"Move immediately" and "not an immediate threat" are both true.** The joint statement says the advances do not present "an immediate and widespread threat" ([source](sources.md#us-joint)). The NSA's own release calls the discoveries, together with the quantum concern, a significant threat ([source](sources.md#nsa-press)). The two fit if an attack is real but costly: not something criminals can run against everyone, but something a well-funded state might run against chosen targets. Mozilla, which was not told the details, works on exactly that assumption ([source](sources.md#mozilla-pq)). And moving takes years, so the time to start is before the threat is immediate.
+The clues suggest the discoveries were made with ordinary computers, not quantum ones ([clues 4](#clue-4) and [6](#clue-6)), yet the advice is to move to post-quantum cryptography ([clue 2](#clue-2)). That looks odd until you ask what the new algorithms are built on, rather than what they are named after. RSA, Diffie-Hellman and elliptic curves all rest on two closely related problems, factoring and discrete logarithms. Shor's algorithm breaks both, and, if our reading of the clues is right, ordinary computers have now weakened one of them. ML-KEM and ML-DSA rest on lattices, where an attack on discrete logarithms gives no purchase. So post-quantum cryptography is the only standardised way off that family of problems, whatever is attacking it. Bigger curves and longer RSA keys buy time, and the NSA accepts them as a stopgap ([clue 4](#clue-4)), but they stay on the same mathematics and still fall to a quantum computer. Every government already had a post-quantum plan, and moving once, to lattices, costs less than moving twice. Lattices are younger mathematics, which is why the advice is hybrid key exchange: an attacker then has to break both halves ([the plan](plan.md)).
 
-**The US and the UK are not disagreeing.** The NSA wrote for national security systems, whose secrets must last decades. The NCSC wrote for everyone else: organisations with high-value data or critical systems should finish their highest-priority work by 1 January 2031, and most should take a measured approach ([source](sources.md#ncsc-statement)). Same direction, different readers.
+### 2. Anthropic's paper is a separate result
+
+Anthropic's result is a quantum attack on lattices, the basis of the new standards, and in the NCSC's words it needs resources far beyond any realistic computer ([source](sources.md#ncsc-cto)). The NSA's discoveries affect cryptography in use today, and its remedy is to move to those same lattice standards ([clue 2](#clue-2)). The NSA's discoveries therefore concern the old algorithms, not the new ones. The two are linked only by timing, and by what they show AI models can now do in mathematics.
+
+### 3. "Move immediately" and "not an immediate threat" are both true
+
+The joint statement says the advances do not present "an immediate and widespread threat" ([clue 3](#clue-3)). The NSA's own release calls the discoveries, together with the quantum concern, a significant threat ([source](sources.md#nsa-press)). The two fit if an attack is real but costly: beyond criminals working at scale, and within reach of a well-funded state choosing its targets. Mozilla, which was not told the details, works on that assumption ([clue 6](#clue-6)). Moving takes years, so the time to start is before the threat is immediate.
+
+### 4. The US and the UK are not disagreeing
+
+The NSA wrote for national security systems, whose secrets must stay secret for decades. The NCSC wrote for everyone else: organisations with high-value data or critical systems should finish their highest-priority work by 1 January 2031, and most should take a measured approach ([clue 9](#clue-9)). Both point the same way; they differ in how fast, because their readers differ.
 
 ## The clues
 
-These are the facts any explanation has to fit. Each is from the organisation's own words unless marked.
+Any explanation must be consistent with the following facts. Each gives a short verbatim quotation where the source has one, and says whether we read the source in the original (primary) or only in a report of it (secondary).
 
-1. **The source is AI work, and plural.** "Frontier SI companies", the NSA's term for leading AI developers, disclosed "recent discoveries" ([source](sources.md#nsa-press)). The White House says frontier models have solved previously unsolved mathematical problems ([source](sources.md#us-joint)).
-2. **It affects cryptography in use today, and the cure is post-quantum cryptography** ([source](sources.md#nsa-press)).
-3. **It is not immediate or widespread** ([source](sources.md#us-joint)).
-4. **The NSA's list singles out the smaller curves.** Its advisory tells users to inventory elliptic curves other than P-384 and P-521, EdDSA, pairing-based schemes and old Diffie-Hellman groups, and to remove weak curves. As a stopgap it still accepts P-384 and RSA-3072, and RSA-2048 for legacy roots ([source](sources.md#nsa-advisory)).
-5. **Chrome is removing 256-bit curve keys from certificate authorities in about 100 days.** It recommends, but does not require, moving websites' own keys off P-256, and says nothing about RSA ([source](sources.md#chrome-p256)). By one count, P-256 authorities signed over a quarter of new certificates in November ([secondary source](sources.md#ctlogs-p256)). A browser would not ask that many sites to change certificates on a mere precaution; that judgement is ours.
-6. **Mozilla understands it to be "a substantial advance in classical cryptanalysis"** of at least one widely used public-key system. It now ranks P-384 above X25519 and P-256, and is considering moving some RSA-2048 uses to RSA-4096 ([source](sources.md#mozilla-pq)). This is second-hand, and Mozilla says so.
-7. **Let's Encrypt now recommends 384-bit curves and RSA-3072** as defaults ([source](sources.md#letsencrypt-dec)).
-8. **Cloudflare's chief executive said to assume RSA and elliptic curves are both affected**, and that this was "no longer a drill" ([secondary source](sources.md#prince-3dec)).
-9. **The UK did not move its dates** ([source](sources.md#ncsc-statement)).
-10. **There is a public precursor.** Since October there have been subexponential algorithms for elliptic-curve discrete logarithms, building on an AI lab's result and useless at real sizes ([sources](sources.md#bochum-ecdl)). Before that, nothing better than the square-root attacks had been known for well-chosen curves for decades.
+<!--pqc:clues-->
 
 ## Five explanations, and how well each fits
 
@@ -69,23 +70,23 @@ The likelihoods are our own judgement, to the nearest five per cent. They say ho
 
 **Why it fits.**
 
-- It explains why the NSA, Chrome, Mozilla and Let's Encrypt all drop the 256-bit curves and keep the 384-bit one (clues 4 to 7).
-- It explains "real but not widespread" (clue 3): each key would cost a fortune to break, so only chosen targets are at risk.
-- It explains why Chrome moves certificate-authority keys first and leaves websites' keys for later (clue 5). Breaking one authority's key would let an attacker impersonate any website, for as long as the authority is trusted. Breaking one website's key gives access to that one site. If each key costs a fortune, the authorities are the targets worth paying for. That reading of Chrome's priorities is ours.
-- It fits Mozilla's "classical" (clue 6) and the October precursor (clue 10): a public result already showed the square-root barrier could be broken in principle.
+- It explains why the NSA, Chrome, Mozilla and Let's Encrypt all drop the 256-bit curves and keep the 384-bit one (clues [4](#clue-4) to [7](#clue-7)).
+- It explains "real but not widespread" ([clue 3](#clue-3)): each key would cost a fortune to break, so only chosen targets are at risk.
+- It explains why Chrome moves certificate-authority keys first and leaves websites' keys for later ([clue 5](#clue-5)). Breaking one authority's key would let an attacker impersonate any website, for as long as the authority is trusted. Breaking one website's key gives access to that one site. If each key costs a fortune, the authorities are the targets worth paying for. That reading of Chrome's priorities is ours.
+- It fits Mozilla's "classical" ([clue 6](#clue-6)) and the October precursor ([clue 10](#clue-10)): a public result already showed the square-root barrier could be broken in principle.
 - The same arithmetic covers P-256, X25519, Ed25519 and Bitcoin's secp256k1, which are all about 256 bits. That fits Mozilla demoting X25519 along with P-256.
 
-**What doesn't fit.** It does not explain the hints about RSA (clues 6 to 8). Those may be caution, or a second discovery.
+**What doesn't fit.** It does not explain the hints about RSA (clues [6](#clue-6) to [8](#clue-8)). Those may be caution, or a second discovery.
 
-**Assumptions and caveats.** Any attack faster than the square root must exploit how a curve's points are written down, because an attacker who treats the group as a black box provably can't do better ([source](sources.md#shoup-1997)). After decades of searching, nobody had found such a way for well-chosen curves over prime fields ([source](../pq-blockchain/sources.md#koblitz-menezes-2015)), and the October results help only at sizes far beyond real keys ([source](sources.md#bochum-ecdl)). That is the strongest argument against this explanation, and the reason we stop at 50%. There is also a dull reading of the NSA's list: the agency has kept 256-bit curves out of its own systems since 2016 ([source](sources.md#cnsa-faq)). But that would not explain Chrome's deadline or Mozilla's words.
+**Assumptions and caveats.** Any attack faster than the square root must exploit how a curve's points are written down, because an attacker who treats the group as a black box provably can't do better ([source](sources.md#shoup-1997)). After decades of searching, nobody had found such a way for well-chosen curves over prime fields ([clue 11](#clue-11)), and the October results help only at sizes far beyond real keys ([clue 10](#clue-10)). That is the strongest argument against this explanation, and the reason we stop at 50%. There is also a dull reading of the NSA's list: the agency has kept 256-bit curves out of its own systems since 2016 ([source](sources.md#cnsa-faq)). But that would not explain Chrome's deadline or Mozilla's words.
 
 ### B. A faster attack on factoring and finite-field logarithms (15%)
 
 **The idea.** RSA, classic Diffie-Hellman and the pairing-based schemes all rest on problems attacked with the same family of methods, the number field sieve. An improvement there would weaken all three at once.
 
-**Why it fits.** It explains why the NSA names old Diffie-Hellman groups and pairing-based schemes (clue 4), why Let's Encrypt and Mozilla raise RSA sizes (clues 6 and 7), and Cloudflare's chief executive saying to assume RSA is affected (clue 8).
+**Why it fits.** It explains why the NSA names old Diffie-Hellman groups and pairing-based schemes ([clue 4](#clue-4)), why Let's Encrypt and Mozilla raise RSA sizes ([clues 6](#clue-6) and [7](#clue-7)), and Cloudflare's chief executive saying to assume RSA is affected ([clue 8](#clue-8)).
 
-**What doesn't fit.** Nobody has acted against RSA-2048 the way Chrome acted against P-256. The NSA still accepts RSA-2048 for legacy roots, and Chrome said nothing about RSA at all (clues 4 and 5). If RSA-2048 had fallen as far as P-256 seems to have, that would be strange.
+**What doesn't fit.** Nobody has acted against RSA-2048 the way Chrome acted against P-256. The NSA still accepts RSA-2048 for legacy roots, and Chrome said nothing about RSA at all ([clues 4](#clue-4) and [5](#clue-5)). If RSA-2048 had fallen as far as P-256 seems to have, that would be strange.
 
 **Assumptions and caveats.** This could be true alongside A, and that combination would fit every clue. As the main discovery it fits less well.
 
@@ -93,17 +94,17 @@ The likelihoods are our own judgement, to the nearest five per cent. They say ho
 
 **The idea.** An AI-found improvement to Shor's algorithm that cuts the size of the quantum computer needed.
 
-**Why it fits.** It would explain "move to post-quantum cryptography" (clue 2) and "not immediate", since no such machine exists.
+**Why it fits.** It would explain "move to post-quantum cryptography" ([clue 2](#clue-2)) and "not immediate" ([clue 3](#clue-3)), since no such machine exists.
 
-**What doesn't fit.** Mozilla understands the advance to be classical (clue 6). A quantum attack would not make P-384 much safer than P-256, so it can't explain the stopgap (clue 4). And the NSA describes the discoveries as an addition to the quantum concern, not part of it ([source](sources.md#nsa-press)).
+**What doesn't fit.** Mozilla understands the advance to be classical ([clue 6](#clue-6)). A quantum attack would not make P-384 much safer than P-256, so it can't explain the stopgap ([clue 4](#clue-4)). And the NSA describes the discoveries as an addition to the quantum concern, not part of it ([source](sources.md#nsa-press)).
 
 ### D. A trend, not a single break (15%)
 
 **The idea.** AI models have produced a run of results, each modest, and the agencies decided to act before one of them matters. The list of algorithms is simply the NSA's long-standing one.
 
-**Why it fits.** It explains the vague wording, "not immediate" (clue 3), and the UK leaving its dates alone (clue 9).
+**Why it fits.** It explains the vague wording, "not immediate" ([clue 3](#clue-3)), and the UK leaving its dates alone ([clue 9](#clue-9)).
 
-**What doesn't fit.** Chrome would not force the replacement of over a quarter of new certificates on 100 days' notice as a precaution (clue 5). Mozilla's "substantial advance" (clue 6) and "no longer a drill" (clue 8) don't fit either.
+**What doesn't fit.** Chrome would not force the replacement of over a quarter of new certificates on 100 days' notice as a precaution ([clue 5](#clue-5)). Mozilla's "substantial advance" ([clue 6](#clue-6)) and Cloudflare's "big deal" ([clue 8](#clue-8)) don't fit either.
 
 ### E. Something we haven't thought of (15%)
 
@@ -117,17 +118,17 @@ How well each explanation fits each clue: A is a faster attack on 256-bit curves
 
 | Clue | A | B | C | D |
 | --- | :-: | :-: | :-: | :-: |
-| 1. AI work, plural | ✓ | ✓ | ✓ | ✓ |
-| 2. Cure is post-quantum | ✓ | ✓ | ✓ | ✓ |
-| 3. Not immediate or widespread | ✓ | ✓ | ✓ | ✓ |
-| 4. P-384 kept, smaller curves out | ✓ | · | ✗ | ✓ |
-| 5. Chrome's 100-day deadline | ✓ | ✗ | ✗ | ✗ |
-| 6. Mozilla: classical advance | ✓ | ✓ | ✗ | ✗ |
-| 7. Let's Encrypt's new defaults | ✓ | ✓ | · | · |
-| 8. "Assume RSA and curves" | · | ✓ | ✓ | ✗ |
-| 9. UK dates unchanged | ✓ | ✓ | ✓ | ✓ |
-| 10. October precursor | ✓ | · | · | · |
-| Decades without progress on curves | ✗ | · | · | · |
+| [1. AI work, plural](#clue-1) | ✓ | ✓ | ✓ | ✓ |
+| [2. Cure is post-quantum](#clue-2) | ✓ | ✓ | ✓ | ✓ |
+| [3. Not immediate or widespread](#clue-3) | ✓ | ✓ | ✓ | ✓ |
+| [4. P-384 kept, smaller curves out](#clue-4) | ✓ | · | ✗ | ✓ |
+| [5. Chrome's 100-day deadline](#clue-5) | ✓ | ✗ | ✗ | ✗ |
+| [6. Mozilla: classical advance](#clue-6) | ✓ | ✓ | ✗ | ✗ |
+| [7. Let's Encrypt's new defaults](#clue-7) | ✓ | ✓ | · | · |
+| [8. Cloudflare: "a big deal"](#clue-8) | · | ✓ | ✓ | ✗ |
+| [9. UK dates unchanged](#clue-9) | ✓ | ✓ | ✓ | ✓ |
+| [10. October precursor](#clue-10) | ✓ | · | · | · |
+| [11. Decades without progress on curves](#clue-11) | ✗ | · | · | · |
 
 </div>
 
@@ -146,5 +147,7 @@ None of this changes the plan, which works for every explanation above.
 - **Check whether your certificates chain to a P-256 authority** before 15 March 2027, and replace them if so ([source](sources.md#chrome-p256)).
 - **Move long-lived signing keys off 256-bit curves**, to P-384 or RSA-3072 as a stopgap and to ML-DSA where you can.
 - **Holding cryptocurrency?** Bitcoin and Ethereum use a 256-bit curve. [Our blockchain guide](../pq-blockchain/threats.md) explains what this means for coins, and why nothing has been taken.
+
+**Check yourself:** you should now be able to explain why a classical attack is cured by post-quantum cryptography, why Anthropic's paper is a separate result, and which clues point to the 256-bit curves.
 
 *Reasoning by Café Security Research, 5 December 2026. The likelihoods are opinion; the clues are facts, each with its source.*
