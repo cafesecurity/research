@@ -902,3 +902,12 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
 .cs-chk { clear: both; }
 .md-typeset ol.cs-chk-steps ul { margin: .3rem 0 .3rem 1.2rem; }
 .md-typeset ol.cs-chk-steps ul li { margin-bottom: .2rem; }
+
+/* Candidate chart on /pqc/december-2026/: longer names than the landing-page charts. */
+.md-typeset ul.cs-hbars-wide li { grid-template-columns: minmax(8rem, 15rem) minmax(0, 1fr) 2.6rem; }
+@media screen and (max-width: 44.9375em) { .md-typeset ul.cs-hbars-wide li { grid-template-columns: minmax(0, 1fr) 2.6rem; } .md-typeset ul.cs-hbars-wide .cs-hbar-name { grid-column: 1 / -1; } }
+.md-typeset .cs-clues table:not([class]) { display: table; width: 100%; }
+.md-typeset .cs-clues table:not([class]) th, .md-typeset .cs-clues table:not([class]) td { padding: .45rem .6rem; min-width: 0; }
+.md-typeset .cs-clues table:not([class]) td:not(:first-child), .md-typeset .cs-clues table:not([class]) th:not(:first-child) { width: 2.6rem; text-align: center; font-weight: 700; }
+.md-typeset .cs-clues .md-typeset__table { display: block; width: 100%; padding: 0; }
+.md-typeset .cs-clues .md-typeset__scrollwrap { margin: 1em 0; }

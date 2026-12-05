@@ -153,6 +153,7 @@ nav:
       - For your board: pqc/board.md
       - How it works: pqc/how-it-works.md
       - Where things stand: pqc/status.md
+      - "What did the AI companies find?": pqc/december-2026.md
       - Sources: pqc/sources.md
   - Blockchains:
       - pq-blockchain/index.md

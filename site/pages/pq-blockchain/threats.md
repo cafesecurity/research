@@ -80,6 +80,8 @@ The four zones are the same as in our migration guide. NO ATTACK means nothing b
 
 ## What we can't verify yet
 
+A fuller reading of every announcement that week, with Chrome's and Mozilla's moves and the likelihood we give each explanation, is in [our post-quantum guide](../pqc/december-2026.md).
+
 The NSA's advisory of 2 December tells its users to move to post-quantum algorithms now. As a stopgap it still allows the 384-bit curve and RSA, and it leaves out the 256-bit curves ([source](sources.md#nsa-advisory)). An accompanying public statement, as Filippo Valsorda reports it, said that recent advances do not present an immediate and widespread threat. Four cryptographers have drawn conclusions since.
 
 - **Filippo Valsorda** wrote the same day that 256-bit curves are probably broken or much weaker than believed, and that the attack is probably classical. He was clear that this is his inference ([source](sources.md#valsorda-nsa)).
