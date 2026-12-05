@@ -1,5 +1,5 @@
 ---
-title: "The two threats: quantum computers and AI-assisted cryptanalysis"
+title: "The two threats: quantum computers and faster classical attacks"
 description: "Why blockchain cryptography is vulnerable to a large quantum computer and to faster classical attacks found with AI: what each can and cannot break, how the two differ, what happened in 2026, and what remains unverified."
 ---
 
@@ -49,13 +49,13 @@ What changed in 2026 is who is looking. AI systems started to produce cryptanaly
 - **The replacement algorithms.** On 30 November an AI-found quantum attack on the lattice problems behind the new standards was published. Independent reviewers judge that it does not affect the standards in practice ([sources](sources.md#anthropic-lattice)).
 - **Elliptic curves.** Since 2 December a faster classical attack on 256-bit curves has been asserted or inferred. None has been published. That is covered [below](#what-we-cant-verify-yet).
 
-We call this threat AI-assisted classical cryptanalysis: new or better attack methods that run on ordinary computers, found or sped up with AI.
+There is no single agreed name for this threat. "Classical" is the standard word for an attack that runs on ordinary computers, as opposed to a quantum one, and researchers who use AI to look for such attacks call the work AI-assisted or AI-aided cryptanalysis. In this guide the threat is a faster classical attack, and AI is how one is now most likely to be found.
 
 ## How the two differ
 
 <!--pqb:table-clocks-->
 
-The practical difference is warning time. A quantum computer of the necessary size will be seen coming. A mathematical result can arrive in a paper overnight, or stay unpublished.
+The practical difference is warning time. A quantum computer of the necessary size will probably be seen coming. A mathematical result can arrive in a paper overnight, or stay unpublished.
 
 ## What each threat hits
 

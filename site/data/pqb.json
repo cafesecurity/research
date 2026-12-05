@@ -793,7 +793,7 @@
     {
      "c": [
       "The method",
-      "Known since 1994",
+      "Known since 1994: Shor's algorithm",
       "Unknown until someone finds it"
      ],
      "sources": [
@@ -802,30 +802,35 @@
     },
     {
      "c": [
-      "What it needs",
-      "A machine far larger than any publicly known",
-      "Ordinary computers"
+      "Prerequisites",
+      "A quantum computer far larger than any publicly known",
+      "Ordinary computers, and the method"
      ]
     },
     {
      "c": [
-      "What it can hit",
-      "Elliptic curves and RSA; hash functions only slightly",
-      "Anything, including the replacements"
+      "What it breaks",
+      "Elliptic curves and RSA. Hash functions are only weakened, and slightly",
+      "Could be anything, including the replacements"
      ]
     },
     {
      "c": [
       "Warning you get",
-      "Years of visible progress in hardware",
-      "Possibly none: a paper, or a rumour"
+      "Probably years of visible progress in hardware, though a state could build one and keep it secret",
+      "Possibly none. A state could keep a discovery secret too, and the most capable AI models are run by a handful of companies, so early warning depends on their disclosing what they find responsibly"
      ]
     },
     {
      "c": [
       "State today",
-      "Estimates falling, no machine",
-      "Reduced versions of hash functions broken; a claim against elliptic curves that nobody has shown"
+      "The estimated size of machine needed to break Bitcoin's curve fell in 2026, to about 1,200 error-corrected (logical) qubits. No machine that size is publicly known",
+      "Elliptic curves: claimed since 2 December to be weakened, though no details have been published. Hash functions: only cut-down versions broken so far"
+     ],
+     "sources": [
+      "google-ecc-2026",
+      "ef-pqai",
+      "valsorda-nsa"
      ]
     }
    ]
