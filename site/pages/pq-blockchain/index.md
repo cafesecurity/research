@@ -1,6 +1,6 @@
 ---
 title: "Blockchain cryptography: how it works, what threatens it, and what to do"
-description: "The cryptography behind Bitcoin, Ethereum, tokens and the systems built on them, the quantum and AI-assisted classical attacks now taken seriously, what is exposed, what each chain is doing, and what to do in your role."
+description: "The cryptography behind Bitcoin, Ethereum, tokens and the systems built on them, the quantum and faster classical attacks now taken seriously, what is exposed, what each chain is doing, and what to do in your role."
 hide:
   - toc
 ---
