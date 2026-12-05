@@ -12,7 +12,7 @@
     },
     {
      "id": "btc-devguide",
-     "cite": "Bitcoin developer guide: transactions, and the block chain.",
+     "cite": "Bitcoin developer guide: transactions, and the block chain. The section 'Avoiding key reuse' (read 5 December 2026) gives both reasons for unique addresses: privacy, and keeping the public key hidden behind its hash until the funds are spent. It recommends sending change to a new address.",
      "how": "textbook",
      "links": [
       {
