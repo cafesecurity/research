@@ -15,11 +15,8 @@ hide:
 
 Every large blockchain rests on the same kind of cryptography, and two ways of breaking it are now being taken seriously. This guide explains how that cryptography works, what is at risk and what is not, what each chain is doing about it, and what to do in your role. It assumes you know roughly what encryption and a password are, and nothing about blockchains.
 
-!!! warning "Draft"
-    This guide is new and this week is moving fast. Check the review date on each page.
-
-!!! danger "The likeliest attack this month is a fake migration"
-    No chain has asked ordinary holders to move coins to a "quantum-safe" address. Any website, message or app that does is suspect until the chain's own developers have shipped it. Never type a seed phrase into a web page.
+!!! warning cs-compact "The likeliest attack this month is a fake migration"
+    No chain has asked holders to move coins to a "quantum-safe" address. Treat any website, message or app that asks as a scam until the chain's own developers ship it, and never type a seed phrase into a web page.
 
 ## Short on time?
 

@@ -839,3 +839,7 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
   .md-typeset ol.cs-tl > li::before { left: 3.6rem; }
   .cs-tl-when { font-size: .7rem; white-space: normal; }
 }
+/* A small warning: same triangle, less space */
+.md-typeset .admonition.cs-compact { font-size: .7rem; margin: .8rem 0; }
+.md-typeset .admonition.cs-compact > .admonition-title { font-size: .72rem; padding-top: .35rem; padding-bottom: .35rem; }
+.md-typeset .admonition.cs-compact > p:not(.admonition-title) { margin: .45rem 0 .55rem; }
