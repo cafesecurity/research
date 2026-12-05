@@ -1,6 +1,6 @@
 ---
 title: "What did the AI companies find? Reading the December 2026 announcements"
-description: "The NSA, the White House, nine technology companies, the NCSC, Anthropic, Chrome and Mozilla all spoke in the first week of December 2026. What each said, three common confusions, the clues, and our reasoned guesses at what was found, with assumptions, caveats and likelihoods."
+description: "The NSA, the White House, nine technology companies, the NCSC, Anthropic, Chrome and Mozilla all spoke in the first week of December 2026. What each said, four common confusions, the clues, and our reasoned guesses at what was found, with assumptions, caveats and likelihoods."
 ---
 
 # What did the AI companies find?
@@ -11,7 +11,7 @@ description: "The NSA, the White House, nine technology companies, the NCSC, Ant
     - The clues point most strongly to a classical attack on 256-bit elliptic curves that is costly but within a nation's reach. That is our inference, not a confirmed fact.
     - What to do doesn't depend on the answer: hybrid post-quantum key exchange now, and long-lived keys off 256-bit curves.
 
-Between 30 November and 4 December 2026 more than a dozen organisations said something about cryptography, and none of them said what had actually been found. This page sorts out who said what, clears up three common confusions, and then does some detective work: it lists the clues and asks which explanations fit them. Everything in the last part is our reasoning, labelled as such, and it will be wrong in places. We will update it when the facts come out.
+Between 30 November and 4 December 2026 more than a dozen organisations said something about cryptography, and none of them said what had actually been found. This page sorts out who said what, clears up four common confusions, and then does some detective work: it lists the clues and asks which explanations fit them. Everything in the last part is our reasoning, labelled as such, and it will be wrong in places. We will update it when the facts come out.
 
 ## Who said what
 
@@ -24,7 +24,9 @@ Between 30 November and 4 December 2026 more than a dozen organisations said som
 <li><span class="cs-tl-when">4 December</span><div class="cs-tl-body"><p>Cryptographers, Alfred Menezes among them, publish readings of the advisory. Each says it is speculation.</p><p class="cs-tl-why"><a href="../pq-blockchain/sources.md#menezes-4dec">Source</a></p></div></li>
 </ol>
 
-## Three confusions
+## Four confusions
+
+**The attack seems to be classical, yet the cure is post-quantum cryptography.** The clues below suggest the discoveries were made with ordinary computers, not quantum ones. That looks odd until you ask what the new algorithms are built on, not what they are named after. RSA, Diffie-Hellman and elliptic curves all rest on two closely related problems, factoring and discrete logarithms. Shor's algorithm breaks both, and, if our reading of the clues is right, ordinary computers have now dented one of them. ML-KEM and ML-DSA rest on lattices, where an attack on discrete logarithms gives no purchase. So post-quantum cryptography is the only standardised way off that family of problems, whatever is attacking it. Bigger curves and longer RSA keys buy time, and the NSA accepts them as a stopgap ([source](sources.md#nsa-advisory)), but they stay on the same mathematics and still fall to a quantum computer. Every government already had a post-quantum plan, and moving once, to lattices, costs less than moving twice. Lattices are younger mathematics, which is why the advice is hybrid key exchange: an attacker then has to break both halves ([the plan](plan.md)).
 
 **Anthropic's paper is not what the NSA is talking about.** Anthropic's result is a quantum attack on lattices, the basis of the new standards, and it needs resources far beyond any realistic computer, in the NCSC's words ([source](sources.md#ncsc-cto)). The NSA's discoveries affect cryptography "currently in use", and its remedy is to move to those same lattice standards ([source](sources.md#nsa-press)). Both point to the same conclusion: the NSA's discoveries are about the old algorithms, not the new ones. The two are linked only by timing and by showing what AI models can now do in mathematics.
 
