@@ -518,6 +518,58 @@
      "cite": "Solana documentation, 'Solana Account Model': most accounts use an Ed25519 public key as their address; program-derived addresses have no private key.",
      "how": "primary",
      "url": "https://solana.com/docs/core/accounts"
+    },
+    {
+     "id": "mempool-api",
+     "cite": "mempool.space, REST API documentation: GET /api/address/:address returns an address's confirmed and unconfirmed totals (transactions, outputs funded and spent, amounts in satoshis). Read 5 December 2026. Used by the optional lookup on the check page.",
+     "how": "primary",
+     "url": "https://mempool.space/docs/api/rest#get-address"
+    },
+    {
+     "id": "publicnode",
+     "cite": "PublicNode (Allnodes), free public Ethereum JSON-RPC endpoint, ethereum-rpc.publicnode.com. Read 5 December 2026. Used by the optional lookup on the check page; its pages do not state a logging policy.",
+     "how": "primary",
+     "url": "https://ethereum-rpc.publicnode.com"
+    },
+    {
+     "id": "circle-fiattoken",
+     "cite": "Circle, 'FiatToken design' (circlefin/stablecoin-evm, doc/tokendesign.md): the admin, owner, masterMinter, minter, pauser, blacklister and rescuer roles; 'Circle will control the address of all roles'; the token is a proxy whose logic Circle can upgrade. Read 5 December 2026. USDC's Ethereum contract is 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48.",
+     "how": "primary",
+     "url": "https://github.com/circlefin/stablecoin-evm/blob/master/doc/tokendesign.md"
+    },
+    {
+     "id": "tether-contract",
+     "cite": "Tether USDT (TetherToken) contract on Ethereum, 0xdAC17F958D2ee523a2206206994597C13D831ec7, source verified on Etherscan: issue, redeem, pause, unpause, addBlackList, removeBlackList, destroyBlackFunds, deprecate and setParams are marked onlyOwner. Read 5 December 2026, with OpenZeppelin's audit of the same code.",
+     "how": "primary",
+     "links": [
+      {
+       "text": "Contract on Etherscan",
+       "url": "https://etherscan.io/address/0xdac17f958d2ee523a2206206994597c13d831ec7#code"
+      },
+      {
+       "text": "OpenZeppelin audit",
+       "url": "https://blog.openzeppelin.com/tether-token-audit-438d561a380"
+      }
+     ]
+    },
+    {
+     "id": "wbtc-docs",
+     "cite": "WBTC: contract addresses (Ethereum 0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599, 8 decimals); backing of 1:1 by bitcoin in multi-signature cold storage, minted and burned only by approved merchants; and BitGo's 2024 announcement that WBTC custody moves to a multi-jurisdictional joint venture with BiT Global. Read 5 December 2026.",
+     "how": "primary",
+     "links": [
+      {
+       "text": "WBTC contract addresses",
+       "url": "https://docs.wbtc.network/resources/contract-addresses"
+      },
+      {
+       "text": "wbtc.network",
+       "url": "https://wbtc.network/"
+      },
+      {
+       "text": "BitGo blog",
+       "url": "https://www.bitgo.com/resources/blog/bitgo-to-move-wbtc-to-multi-jurisdictional-custody-to-accelerate-global"
+      }
+     ]
     }
    ]
   },

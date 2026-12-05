@@ -864,3 +864,41 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
   .md-typeset ol.cs-eco-zones, .md-typeset ol.cs-eco-key { grid-template-columns: 1fr; }
   .md-typeset ol.cs-eco-zones > li + li::before, .md-typeset ol.cs-eco-zones > li:nth-child(3)::before { content: "↓"; left: 50%; top: -1.3rem; }
 }
+
+/* "Is my coin at risk?" (/pq-blockchain/check/). Built by pqb-check.js. */
+.cs-chk { margin: 1rem 0 1.5rem; }
+.cs-chk [hidden] { display: none !important; }
+.cs-chk-examples, .cs-chk-q, .cs-chk-addr, .cs-chk-hist { margin: 0 0 1rem; padding: .9rem 1rem; border: 1px solid var(--cs-edge); border-radius: .4rem; }
+.cs-chk-q { min-width: 0; }
+.cs-chk-hist .cs-chk-q { margin: .8rem 0 0; padding: 0; border: 0; }
+.cs-chk-q > legend { float: left; width: 100%; padding: 0; margin: 0 0 .5rem; font-weight: 700; }
+.cs-chk-hist .cs-chk-q > legend { font-weight: 400; }
+.cs-chk-opts { clear: both; display: flex; flex-wrap: wrap; gap: .5rem; }
+.cs-chk-opt { display: inline-flex; align-items: center; gap: .45rem; padding: .4rem .8rem; border: 2px solid var(--cs-edge); border-radius: .3rem; cursor: pointer; }
+.cs-chk-opt:has(input:checked) { border-color: var(--cs-ink-blue); box-shadow: inset 0 0 0 1px var(--cs-ink-blue); font-weight: 700; }
+.cs-chk-opt input { margin: 0; accent-color: var(--cs-ink-blue); }
+.cs-chk-opt:focus-within { outline: 2px solid var(--cs-ink-blue); outline-offset: 2px; }
+.cs-chk-exrow { display: flex; flex-wrap: wrap; gap: .5rem; }
+.md-typeset .cs-chk-ex { padding: .35rem .8rem; font: inherit; font-size: .72rem; color: var(--cs-ink-blue); background: none; border: 2px solid var(--cs-ink-blue); border-radius: 1rem; cursor: pointer; }
+.md-typeset .cs-chk-ex:hover, .md-typeset .cs-chk-ex:focus-visible { background: var(--cs-ink-blue); color: var(--md-default-bg-color); }
+.cs-chk-msg { margin: .5rem 0 0; min-height: 1em; }
+.cs-chk-msg.is-bad { color: var(--cs-ink-red); font-weight: 700; }
+.cs-chk-look { margin: .4rem 0 0; }
+.cs-chk-look .cs-pqb-small { margin: 0 0 .5rem; }
+.md-typeset .cs-chk-title { margin-top: 1.5rem; }
+.md-typeset ol.cs-chk-steps { margin-left: 1.4rem; }
+.md-typeset ol.cs-chk-steps > li { margin-bottom: .9rem; }
+.md-typeset ol.cs-chk-steps > li > p { margin: .25rem 0; }
+.md-typeset .cs-chk-st { font-weight: 700; }
+.md-typeset .cs-chk-verdict { margin: 1rem 0; padding: .9rem 1rem; border: 2px solid var(--cs-edge); border-left-width: .5rem; border-radius: .3rem; }
+.md-typeset .cs-chk-verdict p { margin: .3rem 0; }
+.md-typeset .cs-chk-verdict .cs-chk-vt { font-size: 1.05em; font-weight: 700; }
+.cs-chk-verdict.is-exposed { border-color: var(--cs-ink-red); }
+.cs-chk-verdict.is-exposed .cs-chk-vt { color: var(--cs-ink-red); }
+.cs-chk-verdict.is-hidden { border-color: var(--cs-ink-teal); }
+.cs-chk-verdict.is-hidden .cs-chk-vt { color: var(--cs-ink-teal); }
+.cs-chk-verdict.is-exposed-empty, .cs-chk-verdict.is-custodial, .cs-chk-verdict.is-contract { border-color: var(--cs-ink-amber); }
+.cs-chk-verdict.is-exposed-empty .cs-chk-vt, .cs-chk-verdict.is-custodial .cs-chk-vt, .cs-chk-verdict.is-contract .cs-chk-vt { color: var(--cs-ink-amber); }
+.cs-chk { clear: both; }
+.md-typeset ol.cs-chk-steps ul { margin: .3rem 0 .3rem 1.2rem; }
+.md-typeset ol.cs-chk-steps ul li { margin-bottom: .2rem; }
