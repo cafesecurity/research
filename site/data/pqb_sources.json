@@ -550,6 +550,58 @@
        "url": "https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki"
       }
      ]
+    },
+    {
+     "id": "yao-1982",
+     "cite": "Andrew C. Yao, 'Protocols for secure computations', 23rd IEEE Symposium on Foundations of Computer Science, 1982: introduces secure computation with the millionaires' problem.",
+     "how": "textbook",
+     "url": "https://doi.org/10.1109/SFCS.1982.38"
+    },
+    {
+     "id": "desmedt-frankel-1989",
+     "cite": "Yvo Desmedt and Yair Frankel, 'Threshold cryptosystems', Crypto '89 (Springer, 1990): an early paper on letting a threshold of parties use a key together.",
+     "how": "textbook",
+     "url": "https://doi.org/10.1007/0-387-34805-0_28"
+    },
+    {
+     "id": "nist-mptc",
+     "cite": "NIST Multi-Party Threshold Cryptography project, and NIST IR 8214C, First Call for Multi-Party Threshold Schemes (January 2026): a key is secret-shared across parties and used through multi-party computation without being rebuilt.",
+     "how": "primary",
+     "links": [
+      {
+       "text": "Project page",
+       "url": "https://csrc.nist.gov/projects/threshold-cryptography"
+      },
+      {
+       "text": "NIST IR 8214C",
+       "url": "https://doi.org/10.6028/NIST.IR.8214C"
+      }
+     ]
+    },
+    {
+     "id": "frost-rfc9591",
+     "cite": "RFC 9591, 'The Flexible Round-Optimized Schnorr Threshold (FROST) Protocol for Two-Round Schnorr Signatures', June 2024, with a ciphersuite for secp256k1.",
+     "how": "textbook",
+     "url": "https://www.rfc-editor.org/rfc/rfc9591"
+    },
+    {
+     "id": "threshold-ecdsa",
+     "cite": "Practical threshold ECDSA: Lindell, 'Fast Secure Two-Party ECDSA Signing' (Crypto 2017); Gennaro and Goldfeder, 'Fast Multiparty Threshold ECDSA with Fast Trustless Setup' (CCS 2018); Lindell, Nof and Ranellucci, 'Fast Secure Multiparty ECDSA … Applications to Cryptocurrency Custody' (CCS 2018).",
+     "how": "textbook",
+     "links": [
+      {
+       "text": "Lindell 2017",
+       "url": "https://eprint.iacr.org/2017/552"
+      },
+      {
+       "text": "Lindell, Nof, Ranellucci 2018",
+       "url": "https://eprint.iacr.org/2018/987"
+      },
+      {
+       "text": "Gennaro and Goldfeder 2018",
+       "url": "https://eprint.iacr.org/2019/114"
+      }
+     ]
     }
    ]
   },
