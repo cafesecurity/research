@@ -66,6 +66,7 @@ extra_javascript:
   - assets/javascripts/pqb-classify.js
   - assets/javascripts/pqb-guide.js
   - assets/javascripts/pqb-visual.js
+  - assets/javascripts/pqb-check.js
 
 plugins:
   - search
@@ -163,6 +164,7 @@ nav:
       - 6. Wallets and backups: pq-blockchain/wallets.md
       - 7. Beyond transaction signatures: pq-blockchain/beyond.md
       - 8. What to do, by role: pq-blockchain/plan.md
+      - "Tool: is my coin at risk?": pq-blockchain/check.md
       - Terms: pq-blockchain/terms.md
       - Sources: pq-blockchain/sources.md
   - Glossary: glossary/index.md

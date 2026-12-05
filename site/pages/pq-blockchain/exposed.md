@@ -72,7 +72,7 @@ Signed permits and long-lived approvals deserve a mention here too. Both are per
 
 <div id="pqb-classify" class="cs-pqb-classify"></div>
 
-The tool tells you which row of the table an address belongs to. It cannot tell you whether an address has been spent from, because it never contacts a network. A block explorer will show that.
+The tool tells you which row of the table an address belongs to. It cannot tell you whether an address has been spent from, because it never contacts a network. The [full check](check.md) takes the history into account, from your answers or an optional lookup, and works through the analysis step by step.
 
 ## How much bitcoin is behind visible keys
 

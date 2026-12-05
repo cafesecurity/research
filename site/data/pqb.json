@@ -1754,10 +1754,10 @@
     "meta": "About 5 minutes"
    },
    {
-    "t": "Is your address exposed?",
-    "d": "Paste an address to see whether its public key is already on view. It never asks for a seed phrase.",
-    "href": "exposed.md#check-an-address",
-    "meta": "Address checker"
+    "t": "Is my coin at risk?",
+    "d": "A worked check for bitcoin, ether and tokens such as USDT and USDC: is the key on view, and what to do. It never asks for a seed phrase.",
+    "href": "check.md",
+    "meta": "Interactive check"
    },
    {
     "t": "Where each chain stands",
