@@ -1,9 +1,9 @@
 ---
-title: "Around the chain"
-description: "Where else elliptic curves and public-key cryptography sit in a blockchain system: rollups and zero-knowledge proofs, multi-party custody, encrypted computation, stablecoins, and the ordinary web and cloud systems around a chain."
+title: "Beyond transaction signatures: proofs, custody, issuers and web systems"
+description: "Where else elliptic curves and public-key cryptography sit in a blockchain system: rollup and zero-knowledge proofs, multi-party computation (threshold signing) in custody, encrypted computation, stablecoin and bridge keys, what regulators have said, and the websites and cloud systems around a chain."
 ---
 
-# 7. Around the chain
+# 7. Beyond transaction signatures: proofs, custody, issuers and web systems
 
 !!! abstract "Key takeaways"
     - Curves also sit in rollup proofs, custody and bridges.
@@ -22,9 +22,9 @@ These are the parts between a person and a chain. Each has keys or proofs of its
 A rollup processes transactions off the main chain and posts a summary back. Whether that summary can be trusted rests on its proof system.
 
 - **Proofs built on elliptic curves can be forged by whoever breaks the curve.** Groth16, PLONK with KZG commitments and similar systems take their soundness from pairings or discrete logarithms. Breaking those would let someone prove a false statement, such as an invalid balance ([source](sources.md#sok-stablecoins)). Hash-based proofs, the STARK family, do not have this weakness.
-- **These curves are named in this week's claim.** The pairing curves behind most such proofs, BLS12-381 and BN254, have about the same size as Bitcoin's. One researcher has said they are more exposed still to the claimed classical attack, because of their extra structure. That is his assertion, and nothing has been published ([sources](sources.md#drake-3dec)).
+- **These curves are named in the claims of 3 December.** The pairing curves behind most such proofs, BLS12-381 and BN254, are roughly the same size as Bitcoin's. Justin Drake has said they are more exposed still to the claimed classical attack, because of their extra structure. That is his assertion, and nothing has been published ([sources](sources.md#drake-3dec)).
 - **Rollups share one dependency.** Those that post their data to Ethereum as blobs rely on the same KZG commitments, which Ethereum plans to replace with hash-based ones ([sources](sources.md#ef-pq-hub)).
-- **No rollup is finished.** A survey in November 2026 found none of the leading Ethereum rollups fully post-quantum, including those whose proofs already are ([source](sources.md#quip-rollups)). We have read this in a report, not the paper.
+- **No leading rollup is fully post-quantum yet.** A survey in November 2026 found none of the leading Ethereum rollups fully post-quantum, including those whose proofs already are ([source](sources.md#quip-rollups)). We have read this in a report, not the paper.
 - **The upgrade keys are ordinary keys.** Most rollups can be changed by a small group signing with today's signatures. That group's keys deserve the care described for custodians.
 
 There is a second question for systems that use these proofs for privacy. A forged proof is a problem from the day the curve breaks. Private data protected by today's encryption is a problem from the day it was recorded, because it can be kept and read later.
@@ -44,16 +44,16 @@ Custodians and exchanges rarely keep a key in one place. They split it among sev
 
     **Why the new signatures are harder.** Threshold schemes for elliptic curves lean on the way curve signatures combine arithmetically. Hash-based signatures do not combine that way at all, and lattice-based ones need new protocols, which is why the post-quantum versions below are still research.
 
-- **The new signatures split badly.** Hash-based signatures resist efficient threshold signing, and lattice-based threshold schemes are still at the research stage ([source](sources.md#threshold-auth)).
+- **The new signatures do not split easily.** No efficient way is known to split a hash-based signing key among several signers, and lattice-based threshold schemes are still at the research stage ([source](sources.md#threshold-auth)).
 - **Custodians have said so.** Coinbase, which says it holds about 12% of all bitcoin, asked Bitcoin's developers in October 2026 to make sure at least one post-quantum option works with MPC, and to pair any signature that keeps count with one that does not. It called this an input to discussion and not a final position ([source](sources.md#coinbase-oct)).
 - **The chain side can be ready first.** Fireblocks moved a live NEAR account from an elliptic-curve key to ML-DSA-65 without changing its address, using a single signer. It said plainly that doing the same under MPC waits on a threshold signer that has been independently reviewed ([source](sources.md#fireblocks-near)).
 - **There are designs that avoid the problem.** One is to let each party sign normally and enforce the threshold separately; another is to hold keys in hardware modules under a quorum policy ([source](sources.md#threshold-auth)).
 
-Until then the protection available to a custodian is hygiene: a fresh address for every spend on Bitcoin, no large balance behind a visible key, and extended public keys handled as secrets.
+Until then, a custodian's protection is operational: a fresh address for every spend on Bitcoin, no large balance behind a visible key, and extended public keys handled as secrets.
 
 ## Encrypted computation
 
-Fully homomorphic encryption lets a contract compute on data that stays encrypted. It is built on lattices, so it never depended on elliptic curves. The lattice results of 30 November are the relevant news here, and the reading so far is calm: deployed systems are reported to remain secure in practice, and the plain form of the underlying problem is untouched ([sources](sources.md#duality-fhe)).
+Fully homomorphic encryption lets a contract compute on data that stays encrypted. It is built on lattices, so it never depended on elliptic curves. The lattice results of 30 November are the relevant news here, and early assessments are reassuring: deployed systems are reported to remain secure in practice, and the plain form of the underlying problem is untouched ([sources](sources.md#duality-fhe)).
 
 Two cautions apply. Encrypted data published to a chain is recorded for good, so a later break exposes all of it. And these systems decrypt results through a committee holding shares of a key, which brings back every question in the section above.
 
@@ -70,7 +70,7 @@ Financial regulators have begun to name the risk, and have not yet set rules for
 
 Neither document sets requirements for custodians or exchanges. We have found no regulator that has, and will add any that does.
 
-## The ordinary systems around a chain
+## Websites, cloud and other systems around a chain { #the-ordinary-systems-around-a-chain }
 
 A signature scheme is one of several things between an attacker and the funds. Wallet websites, signing services, staff laptops and cloud accounts are others, and they use the same public-key cryptography as any other business. Our [post-quantum migration guide](../pqc/plan.md) covers them step by step. This table says where to look.
 

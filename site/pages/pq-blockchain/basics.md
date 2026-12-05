@@ -25,11 +25,11 @@ That raises three questions, and each has a cryptographic answer.
 | How do we know the record has not been altered? | Every block carries a fingerprint of the one before | Hash function |
 | When copies disagree, which one counts? | The one with the most work, or the most votes, behind it | Hashing, or more signatures |
 
-## The two tools
+## The two main tools
 
 ### Hash functions
 
-**A hash function** turns any data into a short fixed-length fingerprint. The same data always gives the same fingerprint, the smallest change gives a completely different one, and nobody can work backwards from a fingerprint to the data. SHA-256 and Keccak-256 are the two you will meet most. Try it:
+**A hash function** turns any data into a short fixed-length fingerprint. The same data always gives the same fingerprint, the smallest change gives a completely different one, and the only known way to get from a fingerprint back to the data is to keep guessing. SHA-256 and Keccak-256 are the two you will meet most. Try it:
 
 <!--pqb:hash-demo-->
 
@@ -41,7 +41,7 @@ That raises three questions, and each has a cryptographic answer.
 
 Nothing is encrypted here. The transaction stays readable by everyone; the signature only proves who approved it and that nothing in it has changed since.
 
-The link between the two keys is the important part. Going from private key to public key is quick. Going back is meant to be impossible in practice. Every large blockchain builds that one-way step from the same kind of mathematics, an elliptic curve, and [step 2](keys.md) shows it at work, from private key to address.
+The link between the two keys is the important part. Going from private key to public key is quick. Going back is, as far as anyone has published, impractical. Every large blockchain builds that one-way step from the same kind of mathematics, an elliptic curve, and [step 2](keys.md) shows it at work, from private key to address.
 
 ??? note "For the curious: what one-way means here"
     A one-way function is quick to compute and, in practice, impossible to undo. Blockchains use two kinds.
@@ -63,7 +63,7 @@ A block has two parts: a short header, and the list of transactions. The header 
 
 ## A chain of blocks
 
-Each block's header carries the hash of the block before. That is the whole trick: change anything in an old block and its hash changes, so the next block's "previous" field no longer matches, and so on to the end of the chain. The demonstration below uses real SHA-256 in your browser, with a much easier target than Bitcoin's.
+Each block's header carries the hash of the block before. This is what makes history hard to change: alter anything in an old block and its hash changes, so the next block's "previous" field no longer matches, and so on to the end of the chain. The demonstration below uses real SHA-256 in your browser, with a much easier target than Bitcoin's.
 
 <!--pqb:chain-demo-->
 
@@ -71,11 +71,11 @@ To keep the demonstration readable, each block here is a few lines of text and i
 
 ## How one fingerprint covers every transaction
 
-A block can hold thousands of transactions, yet its header has room for one 32-byte fingerprint of them. The fingerprint is built as a tree, called a Merkle tree after its inventor: hash each transaction, then hash the results in pairs, and keep going until one hash is left. That last hash, the root, goes in the header.
+A block can hold thousands of transactions, yet its header has room for one 32-byte fingerprint of them. The fingerprint is built as a tree, called a Merkle tree after its inventor, Ralph Merkle: hash each transaction, then hash the results in pairs, and keep going until one hash is left. That last hash, the root, goes in the header.
 
 <!--pqb:merkle-demo-->
 
-The tree has a second use. To show that one transaction is in a block, you need only the hashes along its branch, not the whole block. Light wallets on phones rely on this. Bitcoin builds its tree from transaction IDs with double SHA-256; the demo hashes the text once, which shows the same idea ([source](sources.md#btc-reference)). Ethereum uses a different kind of tree for the same purpose.
+The tree has a second use. To show that one transaction is in a block, you need only the hashes along its branch, not the whole block. Lightweight wallets, which do not download every block, rely on this. Bitcoin builds its tree from transaction IDs with double SHA-256; the demo hashes the text once, which shows the same idea ([source](sources.md#btc-reference)). Ethereum uses a different kind of tree for the same purpose.
 
 ## The life of one transaction
 
@@ -94,7 +94,7 @@ Altering an old transaction would change that block's hash, and with it every bl
 
 So Bitcoin's agreement rests on hashing, and Ethereum's on a second layer of signatures. That difference returns in [step 5](status.md).
 
-## Two ways to keep the books
+## Coins and accounts: two ways to keep the ledger
 
 - **Bitcoin tracks coins.** The ledger is a set of unspent coins, each locked to an owner. A transaction spends whole coins and creates new ones.
 - **Ethereum tracks accounts.** The ledger is a table of accounts and balances, as a bank's is. A transaction debits one account and credits another, or runs a program.
@@ -105,7 +105,7 @@ The distinction decides when a public key becomes visible, which is the subject 
 
 <!--pqb:table-algos-->
 
-Read down the first row. Whatever else differs, every chain signs transactions with an elliptic curve.
+Look at the first row: whatever else differs, every chain signs transactions with an elliptic curve.
 
 ## Check yourself
 

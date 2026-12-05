@@ -7,11 +7,9 @@ description: "A short glossary for our guide to blockchains and post-quantum cry
 
 **Address.** What you give someone so they can pay you. Usually a hash of a public key; on Solana, the public key itself.
 
-**At rest, at spend.** A public key visible at rest sits on the chain while funds stay put. One visible at spend appears only while a transaction is being confirmed. BIP 360 calls these long and short exposure.
-
 **BLS.** A signature scheme on a pairing curve, used by Ethereum's validators because many signatures can be combined into one.
 
-**Classical computer.** An ordinary computer, as opposed to a quantum one.
+**Classical computer, classical attack.** An ordinary computer, as opposed to a quantum one; and an attack that runs on one.
 
 **Consensus.** How the network agrees on the next block: proof of work on Bitcoin, proof of stake on Ethereum and Solana.
 
@@ -23,17 +21,19 @@ description: "A short glossary for our guide to blockchains and post-quantum cry
 
 **Extended public key.** A value from which every public key and address in a wallet can be worked out. Sensitive, though it cannot spend.
 
-**Grover's algorithm.** A quantum method that speeds up searching. It weakens hash functions a little and does not break them.
+**Grover's algorithm.** A quantum method that speeds up blind search by a square root. Against a 256-bit hash it cuts the work from about 2^256 to about 2^128 steps, which is still out of reach.
 
-**Hash function.** Turns any data into a short fingerprint that cannot be reversed. SHA-256, Keccak-256 and RIPEMD-160 are examples.
+**Hash function.** Turns any data into a short fingerprint that, as far as is known, can be reversed only by guessing. SHA-256, Keccak-256 and RIPEMD-160 are examples.
 
 **Hash-based signature.** A signature built only from hash functions. SLH-DSA is the standard; SHRINCS and leanXMSS are proposals for blockchains.
 
 **Lattice-based signature.** A signature built on a different hard problem. ML-DSA and FN-DSA (Falcon) are the standards.
 
-**Multi-party computation (MPC).** The general idea, dating from the 1980s, of several parties computing any result from private inputs without revealing them. In custody the word is used loosely for one application of it, threshold signing.
+**Long and short exposure.** A public key with long exposure sits on the chain while funds stay put (visible at rest). One with short exposure appears only while a transaction is being confirmed (visible at spend). The terms come from BIP 360.
 
-**Threshold signature scheme (TSS).** Multi-party computation applied specifically to signing: any agreed number of key-share holders, such as three of five, produce one ordinary signature without rebuilding the key. What "MPC wallets" use.
+**Merkle tree.** A way to fingerprint many items with one hash: hash each item, then hash the results in pairs until one value, the root, remains. A block header holds the root of its transactions.
+
+**Multi-party computation (MPC).** The general idea, dating from the 1980s, of several parties computing any result from private inputs without revealing them. In custody the word is used loosely for one application of it, threshold signing.
 
 **Node, miner, validator.** A node keeps a copy of the ledger and checks it. Miners (Bitcoin) and validators (Ethereum, Solana) also propose new blocks.
 
@@ -52,6 +52,8 @@ description: "A short glossary for our guide to blockchains and post-quantum cry
 **Smart contract, smart account.** A program on the chain; and a wallet that is itself such a program, so its rules for approval can change.
 
 **Stablecoin.** A token meant to hold a fixed value, usually one US dollar, issued and redeemed by a company.
+
+**Threshold signature scheme (TSS).** Multi-party computation applied specifically to signing: any agreed number of key-share holders, such as three of five, produce one ordinary signature without rebuilding the key. What "MPC wallets" use.
 
 **Unspent output.** Bitcoin's unit of account: a coin with an amount and a lock.
 
