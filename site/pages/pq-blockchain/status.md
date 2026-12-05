@@ -65,7 +65,3 @@ Ethereum's developers estimate that about 0.1% of ether is long-dormant, and des
 You should now be able to name the two families of replacement signature and their main trade-off, and say for your own chain whether its plan is a draft, a target or something already running.
 
 **Previous:** [4. What is exposed, and when](exposed.md) · **Next:** [6. Wallets and backups](wallets.md)
-
-## Changes
-
-<!--pqb:changes-->

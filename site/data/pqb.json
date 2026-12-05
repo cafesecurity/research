@@ -284,44 +284,6 @@
    "exposure": "Knowing which questions separate a real plan from a press release."
   }
  ],
- "changes": [
-  {
-   "date": "2026-12-05",
-   "text": "Retitled the guide. The start page gains quick links to the latest and to advice, a timeline, charts of value on chain, and a diagram of how funds are lost. Pages 1 and 2 gain diagrams and live demonstrations. Takeaways are shorter."
-  },
-  {
-   "date": "2026-12-04",
-   "text": "Reworked as one reading path from first principles: how blockchains work, keys and transactions on Bitcoin, Ethereum and tokens, the two threats, then exposure, fixes and actions. Added TRON."
-  },
-  {
-   "date": "2026-12-04",
-   "text": "Added key takeaways to the top of each page; tables now stack into cards on phones."
-  },
-  {
-   "date": "2026-12-04",
-   "text": "Read in the original: Coinbase's October post, Trezor's own account of its device, BNB Chain's roadmap, and the Ethereum and Solana documentation behind the address table."
-  },
-  {
-   "date": "2026-12-04",
-   "text": "Said where \"bunker mode\" works and where it doesn't: Bitcoin-style addresses that have never spent, and Ethereum-style accounts that have never sent."
-  },
-  {
-   "date": "2026-12-04",
-   "text": "Justin Drake's post of 3 December read in full. Corrected our account of it: he states that an attack exists and labels only its speed as his guess."
-  },
-  {
-   "date": "2026-12-04",
-   "text": "Read in the original: the Ethereum Foundation's two November posts, the SHRINCS drafts, and Glassnode's November figure. Added what European and Hong Kong regulators have said."
-  },
-  {
-   "date": "2026-12-04",
-   "text": "Added where each chain stands, beyond the signature, and what to do by role. Hardware-wallet section now rests on Ledger's own benchmarks."
-  },
-  {
-   "date": "2026-12-04",
-   "text": "First draft: the start page, how coins get exposed, and wallets and backups."
-  }
- ],
  "chains": [
   {
    "id": "bitcoin",
