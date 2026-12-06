@@ -27,7 +27,7 @@
    "zone": 0,
    "unverified": 2,
    "reviewed": "2026-12-06",
-   "summary": "No public attack. On 2 December 2026 the NSA said AI labs had disclosed discoveries affecting some cryptography in use, without naming an algorithm. On 5 December Anthropic and OpenAI said the weaknesses are in the underlying mathematics, again without naming one. Cryptographers including Filippo Valsorda read the guidance as pointing to 256-bit curves, and Bruce Schneier relays an unnamed source saying P-256 was broken; the same guidance also matches NSA policy since 2016. The dashed needle marks that unverified reading.",
+   "summary": "No public attack. On 2 December 2026 the NSA said AI labs had disclosed discoveries affecting some cryptography in use, without naming an algorithm. On 5 December Anthropic and OpenAI said the weaknesses are in the underlying mathematics, again without naming one. Cryptographers including Filippo Valsorda read the guidance as pointing to 256-bit curves, and several people, Bruce Schneier among them, relay that they have heard of a classical attack; none of it is on the record, and the same guidance also matches NSA policy announced in 2015. The dashed needle marks that unverified reading.",
    "sources": [
     "nsa-press",
     "valsorda-nsa",
@@ -248,6 +248,10 @@
  "changes": [
   {
    "date": "2026-12-06",
+   "text": "What did the AI labs find?: reorganised for readers arriving after 5 December, with a summary of what changed, a table of the common claims and their status, evidence-type tags on the observations, the case that the alarm is overblown, and a list of what we're watching. Observation 13 now gathers every relayed report of a classical attack on elliptic curves."
+  },
+  {
+   "date": "2026-12-06",
    "text": "What did the AI labs find?: the joint statement from Anthropic and OpenAI of 5 December, Bruce Schneier's note about P-256 and the NCSC's confirmation of 3 December added as observations 12 to 14; Chrome's change to its own update-signing key on 21 November added as observation 15; NIST's statement of 3 December added to the timeline; likelihoods revised to A 70%, B 10%, E 10%, D 5%, C 5%. The elliptic-curve meter's summary updated to match."
   },
   {
@@ -348,7 +352,8 @@
     "nsa-press",
     "us-joint"
    ],
-   "how": "primary"
+   "how": "primary",
+   "kind": "record"
   },
   {
    "n": 2,
@@ -359,7 +364,8 @@
    "sources": [
     "nsa-press"
    ],
-   "how": "primary"
+   "how": "primary",
+   "kind": "record"
   },
   {
    "n": 3,
@@ -370,7 +376,8 @@
    "sources": [
     "us-joint"
    ],
-   "how": "primary"
+   "how": "primary",
+   "kind": "record"
   },
   {
    "n": 4,
@@ -381,7 +388,8 @@
    "sources": [
     "nsa-advisory"
    ],
-   "how": "primary"
+   "how": "primary",
+   "kind": "record"
   },
   {
    "n": 5,
@@ -393,7 +401,8 @@
     "chrome-p256",
     "ctlogs-p256"
    ],
-   "how": "primary"
+   "how": "primary",
+   "kind": "action"
   },
   {
    "n": 6,
@@ -404,7 +413,8 @@
    "sources": [
     "mozilla-pq"
    ],
-   "how": "primary"
+   "how": "primary",
+   "kind": "action"
   },
   {
    "n": 7,
@@ -415,7 +425,8 @@
    "sources": [
     "letsencrypt-dec"
    ],
-   "how": "primary"
+   "how": "primary",
+   "kind": "action"
   },
   {
    "n": 8,
@@ -426,7 +437,8 @@
    "sources": [
     "prince-3dec"
    ],
-   "how": "secondary"
+   "how": "secondary",
+   "kind": "relayed"
   },
   {
    "n": 9,
@@ -437,7 +449,8 @@
    "sources": [
     "ncsc-statement"
    ],
-   "how": "primary"
+   "how": "primary",
+   "kind": "record"
   },
   {
    "n": 10,
@@ -448,7 +461,8 @@
    "sources": [
     "bochum-ecdl"
    ],
-   "how": "primary"
+   "how": "primary",
+   "kind": "background"
   },
   {
    "n": 11,
@@ -465,7 +479,8 @@
      "../../pq-blockchain/sources/#koblitz-menezes-2015"
     ]
    ],
-   "how": "textbook"
+   "how": "textbook",
+   "kind": "background"
   },
   {
    "n": 12,
@@ -476,18 +491,24 @@
    "sources": [
     "labs-5dec"
    ],
-   "how": "primary"
+   "how": "primary",
+   "kind": "record"
   },
   {
    "n": 13,
-   "title": "A well-connected cryptographer relays that P-256 was broken.",
-   "text": "Bruce Schneier added a note to a blog post saying a reliable source had told him this. He says he doesn't know the details, that they matter, that other things are safe for now, and that cryptographers mean something narrower by \"broken\" than most people do. The source is unnamed, so this is second-hand.",
+   "title": "Well-placed people relay a classical attack on elliptic curves.",
+   "text": "Bruce Schneier relays an unnamed source who told him P-256 was broken, and says he doesn't know the details. Justin Drake of the Ethereum Foundation states that an improved classical attack on elliptic curves has been found, without giving evidence. Ian Miers of the University of Maryland says AI results have changed cryptographers' estimates of the best classical attack on one kind of cryptography. Matt Huang of Paradigm says he has been briefed on new classical attacks on elliptic curves, and a PostQuantum.com author cites unnamed sources who say one lab has found a path to breaking a public-key family in use. None of them has seen the method, and they may have heard the same few briefings, so we count them together as one observation.",
    "quote": "I just heard from a reliable source that ECC P-256 was broken.",
    "who": "Bruce Schneier, Schneier on Security, in an undated note added to his post of 3 December 2026",
    "sources": [
-    "schneier-3dec"
+    "schneier-3dec",
+    "drake-3dec",
+    "miers-3dec",
+    "huang-5dec",
+    "postquantum-5dec"
    ],
-   "how": "primary"
+   "how": "secondary",
+   "kind": "relayed"
   },
   {
    "n": 14,
@@ -498,7 +519,8 @@
    "sources": [
     "ncsc-3dec"
    ],
-   "how": "secondary"
+   "how": "secondary",
+   "kind": "record"
   },
   {
    "n": 15,
@@ -509,7 +531,8 @@
    "sources": [
     "chrome-seedkey"
    ],
-   "how": "secondary"
+   "how": "secondary",
+   "kind": "action"
   }
  ]
 }

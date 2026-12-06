@@ -8,10 +8,42 @@ description: "The NSA, the White House, nine technology companies, the NCSC, Ant
 !!! abstract "Key takeaways"
     - Researchers at Anthropic and OpenAI separately found weaknesses in some cryptography in use today and told the US government. The labs say the weaknesses lie in the mathematics, but nobody has said publicly which algorithms they affect.
     - Anthropic's lattice paper is a separate result, as the labs now confirm, and it does not threaten the new standards.
-    - The public evidence points most strongly to a classical attack on 256-bit elliptic curves that is costly but within a state's reach. That is our inference, not a confirmed fact.
+    - The public evidence points most strongly to a classical attack on 256-bit elliptic curves that is costly but within a state's reach. Many well-placed people say they have heard as much, but no one has said it on the record. That is our inference, not a confirmed fact.
     - What to do doesn't depend on the answer: turn on hybrid post-quantum key exchange now, and move long-lived keys off 256-bit curves.
 
+!!! info "What changed on 6 December"
+    - Anthropic and OpenAI say their researchers found the weaknesses separately, in the mathematics itself, and that NIST's post-quantum standards are unaffected ([observation 12](#obs-12)).
+    - The UK's NCSC calls the discovery new and valid, and separate from Anthropic's papers ([observation 14](#obs-14)).
+    - Several well-placed people say they have heard of a classical attack on elliptic curves. None of it is on the record ([observation 13](#obs-13)).
+    - We now put 70% on a faster attack on 256-bit curves, up from 60% ([our estimate](#explanations)).
+
+    This page considers evidence published up to midday on 6 December 2026.
+
 Between 30 November and 5 December 2026 more than a dozen organisations said something about cryptography. By the end of the week we knew who had found the weaknesses, but still not what they are. This page sets out who said what, clears up four common confusions, and then reasons from the public evidence: it lists fifteen observations and asks which explanations are consistent with them. That last part is our reasoning, labelled as such, and it will be wrong in places. We will update it when the facts come out.
+
+## What to do now
+
+None of this changes the plan, which works whichever explanation below turns out to be right.
+
+- **Turn on hybrid post-quantum key exchange** (X25519MLKEM768) wherever it is a setting. It protects traffic recorded today under each of [explanations A to D](#explanations), provided ML-KEM holds ([the plan](plan.md)).
+- **Check whether your certificates chain to a P-256 authority** before 15 March 2027, and if so replace them with certificates from an authority whose key is not on P-256 ([source](sources.md#chrome-p256)).
+- **Move long-lived signing keys off 256-bit curves**, to P-384 or RSA-3072 as a stopgap and to ML-DSA where you can.
+- **If you hold cryptocurrency,** note that Bitcoin and Ethereum sign with a 256-bit curve. [Our blockchain guide](../pq-blockchain/threats.md) explains what this means for coins. Nobody is publicly known to have taken funds this way.
+
+## Is it broken?
+
+Cryptographers call an algorithm broken when someone finds an attack cheaper than its design promised, even if the attack is still far too costly to use. That is the sense Bruce Schneier warns about ([source](sources.md#schneier-3dec)). Below, "weakened" means broken in that sense, and "readable" means someone can actually recover keys or read traffic. The status column keeps what is on the record apart from our view.
+
+<div class="cs-claims" markdown="1">
+
+| Claim | What it rests on | Status |
+|---|---|---|
+| 256-bit elliptic curves (P-256, X25519, Bitcoin's secp256k1) are weakened | The NSA phases them out; Chrome will distrust P-256 authorities; several people relay a classical attack ([observations 4](#obs-4), [5](#obs-5), [13](#obs-13)) | **On the record:** no official body names an algorithm. **Our view:** likely, at a cost only a state could meet ([explanation A](#explanation-a)) |
+| RSA-2048 is broken | Cloudflare's chief executive said to assume RSA is affected, and in a deleted reply wrote that "there are things worse than that", which could be read either way ([observation 8](#obs-8)) | **On the record:** no. Rob Joyce, a former NSA cybersecurity director, says "There is no break of RSA" ([source](sources.md#joyce-3dec)). **Our view:** unlikely to be the main discovery ([explanation B](#explanation-b)) |
+| The new post-quantum standards are broken | Anthropic's lattice paper ([observation 12](#obs-12)) | **On the record:** no. NIST, the NCSC and the labs all say ML-KEM and ML-DSA are unaffected. **Our view:** not broken |
+| Encrypted traffic can be read today | Nothing published | **On the record:** no. The US agencies and the labs say there is no immediate threat ([observations 3](#obs-3), [12](#obs-12)). **Our view:** not for almost everyone; a state might target a few high-value keys |
+
+</div>
 
 ## Who said what
 
@@ -23,7 +55,7 @@ Between 30 November and 5 December 2026 more than a dozen organisations said som
 <li><span class="cs-tl-when">2 December</span><div class="cs-tl-body"><p>The <strong>NSA</strong> tells owners of national security systems to speed up their move to post-quantum cryptography immediately, because AI labs have disclosed discoveries that affect some cryptography in use. A <strong>joint statement</strong> from the White House cyber office, the NSA and CISA says those advances are not an immediate and widespread threat. <strong>Eight technology companies</strong>, nine on a later copy of the statement, back the move. The <strong>NCSC</strong> keeps its 2031 milestone.</p><p class="cs-tl-why">Sources: <a href="sources.md#nsa-press">NSA</a>, <a href="sources.md#us-joint">joint statement</a>, <a href="sources.md#industry-joint">companies</a>, <a href="sources.md#ncsc-statement">NCSC</a></p></div></li>
 <li><span class="cs-tl-when">3 December</span><div class="cs-tl-body"><p><strong>Chrome</strong> says it will stop trusting certificate authorities with 256-bit curve keys (P-256) from 15 March 2027. <strong>Mozilla</strong> ranks the 384-bit curve first where post-quantum key exchange isn't available, and <strong>Let's Encrypt</strong> recommends 384-bit keys by default. Cloudflare's chief executive says the matter is serious and, as reported, to assume RSA and elliptic curves are affected.</p><p class="cs-tl-why">Sources: <a href="sources.md#chrome-p256">Chrome</a>, <a href="sources.md#mozilla-pq">Mozilla</a>, <a href="sources.md#letsencrypt-dec">Let's Encrypt</a>, <a href="sources.md#prince-3dec">Cloudflare (secondary)</a></p></div></li>
 <li><span class="cs-tl-when">3 December</span><div class="cs-tl-body"><p>The <strong>NCSC</strong>'s chief technology officer tells journalists the discovery is new and valid, affects algorithms in use and is separate from Anthropic's papers. <strong>NIST</strong> says it remains confident in its post-quantum standards and will re-evaluate how long quantum-vulnerable algorithms stay adequate.</p><p class="cs-tl-why">Sources: <a href="sources.md#ncsc-3dec">NCSC (secondary)</a>, <a href="sources.md#nist-3dec">NIST</a></p></div></li>
-<li><span class="cs-tl-when">3–4 December</span><div class="cs-tl-body"><p><strong>Bruce Schneier</strong> adds an undated note to his blog post of 3 December: a reliable source has told him that P-256 was broken. He says he doesn't know the details, and that cryptographers mean something narrower by "broken" than most people do.</p><p class="cs-tl-why"><a href="sources.md#schneier-3dec">Source</a></p></div></li>
+<li><span class="cs-tl-when">3–4 December</span><div class="cs-tl-body"><p>Reports of a classical attack on elliptic curves spread. <strong>Justin Drake</strong> of the Ethereum Foundation states that one has been found; <strong>Ian Miers</strong> says AI results have changed cryptographers' estimates; <strong>Bruce Schneier</strong> adds an undated note to his post of 3 December saying a reliable source told him P-256 was broken. None has seen the method. <strong>Rob Joyce</strong>, a former NSA cybersecurity director, says there is no break of RSA and elliptic curves are still solid.</p><p class="cs-tl-why">Sources: <a href="sources.md#drake-3dec">Drake</a>, <a href="sources.md#miers-3dec">Miers (secondary)</a>, <a href="sources.md#schneier-3dec">Schneier</a>, <a href="sources.md#joyce-3dec">Joyce (secondary)</a></p></div></li>
 <li><span class="cs-tl-when">4 December</span><div class="cs-tl-body"><p>Cryptographers, Alfred Menezes among them, publish readings of the advisory. Menezes calls his own speculation.</p><p class="cs-tl-why"><a href="../pq-blockchain/sources.md#menezes-4dec">Source</a></p></div></li>
 <li><span class="cs-tl-when">5 December</span><div class="cs-tl-body"><p><strong>Anthropic and OpenAI</strong> say in a joint statement that their researchers, testing unreleased models, separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics, do not affect NIST's post-quantum standards, and are unrelated to Anthropic's lattice papers. The labs are withholding their methods, and are moving their own systems to post-quantum cryptography in the first half of 2027.</p><p class="cs-tl-why"><a href="sources.md#labs-5dec">Source</a></p></div></li>
 </ol>
@@ -38,7 +70,7 @@ The evidence suggests the discoveries are attacks that run on classical computer
 
 ### 2. Anthropic's paper is a separate result
 
-Anthropic's result is a quantum attack on lattices, the basis of the new standards, and in the NCSC's words it needs resources far beyond any realistic computer ([source](sources.md#ncsc-cto)). The discoveries the NSA describes affect cryptography in use today, and its remedy is to move to those same lattice standards ([observation 2](#obs-2)). Those discoveries therefore concern the old algorithms, not the new ones. On 3 December the NCSC's chief technology officer said as much: the discovery is new and valid, concerns algorithms in use, and is not in the same ballpark as Anthropic's papers ([observation 14](#obs-14)). On 5 December the labs confirmed it: the weaknesses they found are unrelated to Anthropic's lattice papers and do not affect NIST's post-quantum standards ([observation 12](#obs-12)). The two are linked only by timing, and by what they show AI models can now do in mathematics.
+Anthropic's result is a quantum attack on lattices, the basis of the new standards, and in the NCSC's words it needs resources far beyond any realistic computer ([source](sources.md#ncsc-cto)). The discoveries the NSA describes affect cryptography in use today, and its remedy is to move to those same lattice standards ([observation 2](#obs-2)), so they must concern the old algorithms. The NCSC said so on 3 December ([observation 14](#obs-14)) and the labs on 5 December ([observation 12](#obs-12)). The two are linked only by timing, and by what they show AI models can now do in mathematics.
 
 ### 3. "Move immediately" and "not an immediate threat" are both true
 
@@ -52,17 +84,20 @@ The NSA wrote for national security systems, whose secrets must stay secret for 
 
 Any explanation must be consistent with the following observations. Each gives a short verbatim quotation where the source has one, and says whether we read the source in the original (primary) or only in a report of it (secondary).
 
+<p class="cs-kind-legend">Each also carries a tag for the kind of evidence it is: <span class="cs-clue-kind cs-kind-record">On the record</span> a government or one of the labs, speaking publicly; <span class="cs-clue-kind cs-kind-action">Action</span> something a company did; <span class="cs-clue-kind cs-kind-relayed">Relayed</span> people passing on what they heard or were briefed on; <span class="cs-clue-kind cs-kind-background">Background</span> the research record.</p>
+
 <!--pqc:clues-->
 
-## Five explanations, and how well each fits
+## Five explanations, and how well each fits { #explanations }
 
 The likelihoods are our own judgement, to the nearest five per cent. They say how much weight we put on each explanation being the main one. More than one may be true: the NSA speaks of discoveries in the plural, and the labs say their researchers found weaknesses separately ([observation 12](#obs-12)).
 
 We reached them by informal Bayesian reasoning, without a calculation. We started from how surprising each explanation would be before December: a practical attack on well-chosen curves would be a historic result, so A starts low. We then asked how much more likely each observation is under one explanation than under the others; the [table below](#how-each-explanation-fits-each-observation) records the direction of each judgement. The observations are not independent, because several organisations may be reacting to the same briefing, so we count agreement between them as one strong observation, not four. Precise numbers would claim more than the evidence supports, hence the rounding.
 
-*Revised on 6 December 2026: A from 60% to 70%, B from 15% to 10%, D from 10% to 5%. The labs' statement places the weaknesses in the mathematics of cryptography in use, found separately at two labs, which counts against a mere trend, as does the NCSC calling the discovery new and valid ([observations 12](#obs-12) and [14](#obs-14)). Schneier's source names P-256 and says other things are safe for now ([observation 13](#obs-13)); it is second-hand and may share a source with the browser makers, so we give it limited weight.*
+??? note "How our estimate has changed: A at 50%, then 60%, now 70%"
+    Revised on 6 December 2026: A from 60% to 70%, B from 15% to 10%, D from 10% to 5%. The labs' statement places the weaknesses in the mathematics of cryptography in use, found separately at two labs, which counts against a mere trend, as does the NCSC calling the discovery new and valid ([observations 12](#obs-12) and [14](#obs-14)). Schneier's source names P-256 and says other things are safe for now ([observation 13](#obs-13)); it is second-hand and may share a source with the browser makers, so we give it limited weight.
 
-*Revised on 5 December 2026: A from 50% to 60%, D and E from 15% to 10% each. Chrome's 100-day deadline ([observation 5](#obs-5)) counts heavily against a mere trend, and the consistent pattern of dropping 256-bit curves while keeping the 384-bit one leaves fewer unlisted explanations.*
+    Revised on 5 December 2026: A from 50% to 60%, D and E from 15% to 10% each. Chrome's 100-day deadline ([observation 5](#obs-5)) counts heavily against a mere trend, and the consistent pattern of dropping 256-bit curves while keeping the 384-bit one leaves fewer unlisted explanations.
 
 <figure class="cs-chart" id="chart-candidates"><figcaption><strong>Our estimate of what the AI labs found</strong><span>Café Security Research's judgement as of 6 December 2026, not a measurement.</span></figcaption>
 <ul class="cs-hbars cs-hbars-wide">
@@ -74,7 +109,7 @@ We reached them by informal Bayesian reasoning, without a calculation. We starte
 </ul>
 </figure>
 
-### A. A faster classical attack on 256-bit elliptic curves (70%)
+### A. A faster classical attack on 256-bit elliptic curves (70%) { #explanation-a }
 
 **The idea.** The best published way to recover a private key from a public key on a well-chosen curve takes about the square root of the number of points on the curve: about 2^128 steps for a 256-bit curve, far beyond any computer. Suppose a new method, found with the help of AI, brought that to about the cube root. A 256-bit curve would then take about 2^85 steps, which Alfred Menezes, who worked through this arithmetic on 4 December, calls feasible but barely ([source](../pq-blockchain/sources.md#menezes-4dec)). We take that to mean a state willing to spend heavily on one key. A 384-bit curve would still take about 2^128 steps. The cube root is his example; any similar gain gives the same picture.
 
@@ -92,7 +127,7 @@ We reached them by informal Bayesian reasoning, without a calculation. We starte
 
 **Assumptions and caveats.** Any attack faster than the square root must exploit how a curve's points are written down, because an attacker who treats the group as a black box provably can't do better ([source](sources.md#shoup-1997)). After decades of searching, nobody had found such a way for well-chosen curves over prime fields ([observation 11](#obs-11)), and the October results help only at sizes far beyond real keys ([observation 10](#obs-10)). That is the strongest argument against this explanation, and the reason we stop at 70%. There is also a mundane reading of the NSA's list: the agency has kept 256-bit curves out of its own systems since 2016 ([source](sources.md#cnsa-faq)). That reading would not explain Chrome's deadline or Mozilla's words.
 
-### B. A faster attack on factoring and finite-field logarithms (10%)
+### B. A faster attack on factoring and finite-field logarithms (10%) { #explanation-b }
 
 **The idea.** RSA, classic Diffie-Hellman and the pairing-based schemes all rest on problems attacked with the same family of methods, the number field sieve. An improvement there would weaken all three at once.
 
@@ -110,13 +145,15 @@ We reached them by informal Bayesian reasoning, without a calculation. We starte
 
 **What doesn't fit.** Mozilla understands the advance to be classical ([observation 6](#obs-6)). Against a quantum computer P-384 is little safer than P-256, so this explanation can't account for the stopgap ([observation 4](#obs-4)). And the NSA describes the discoveries as adding to the quantum concern, not as part of it ([source](sources.md#nsa-press)). The labs' statement does not mention quantum computers ([observation 12](#obs-12)).
 
-### D. A trend, not a single break (5%)
+### D. A trend, not a single break (5%) { #explanation-d }
 
 **The idea.** AI models have produced a run of results, each modest, and the agencies decided to act before one of them proves serious. The list of algorithms is simply the NSA's long-standing one.
 
 **Why it fits.** It explains the vague wording, "not immediate" ([observation 3](#obs-3)), and the UK leaving its dates alone ([observation 9](#obs-9)).
 
 **What doesn't fit.** Chrome would not force the replacement of over a quarter of new certificates on 100 days' notice as a precaution ([observation 5](#obs-5)). Mozilla's "substantial advance" ([observation 6](#obs-6)) and Cloudflare's "big deal" ([observation 8](#obs-8)) don't fit either, and the labs describe specific weaknesses, found separately at each of them, which the NCSC calls new and valid ([observations 12](#obs-12) and [14](#obs-14)).
+
+**The case that it's overblown.** This is the explanation the sceptics hold. Rob Joyce, a former NSA cybersecurity director, wrote on 3 December: "There is no break of RSA. Elliptic curve crypt is still solid." He added that people are reading too much into the advisories ([source](sources.md#joyce-3dec)). And the NSA's list of curves to drop matches a policy it announced for its own systems in 2015 ([source](../pq-blockchain/sources.md#koblitz-menezes-2015)). We weigh this low for three reasons. Joyce wrote before the labs and the NCSC confirmed a specific discovery; Chrome's deadline is new, not old policy; and "still solid" at modern key lengths is consistent with A, which leaves the 384-bit curve standing.
 
 ### E. Something we haven't thought of (10%)
 
@@ -142,29 +179,24 @@ How well each explanation fits each observation: A is a faster attack on 256-bit
 | [10. October precursor](#obs-10) | ✓ | · | · | · |
 | [11. Decades without progress on curves](#obs-11) | ✗ | · | · | · |
 | [12. The labs: weaknesses in the mathematics](#obs-12) | ✓ | ✓ | · | ✗ |
-| [13. Schneier's source: P-256 broken](#obs-13) | ✓ | ✗ | ✗ | ✗ |
+| [13. Relayed: a classical attack on curves](#obs-13) | ✓ | ✗ | ✗ | ✗ |
 | [14. UK: new, valid, separate](#obs-14) | ✓ | ✓ | · | ✗ |
 | [15. Chrome's own P-256 key, 21 November](#obs-15) | ✓ | · | · | · |
 
 </div>
 
-## What would change our view
+## What we're watching
 
-- **A published attack, or a statement naming the algorithm.** This would settle it. The labs' statement of 5 December names who found the weaknesses, not which algorithms they affect.
-- **A named source confirming Schneier's report.** That would raise A further; a denial would lower it.
-- **Chrome or Mozilla acting against RSA-2048** as Chrome has against P-256. That would raise B.
-- **Guidance that drops P-384.** That would count against A, and for C or something wider.
-- **Silence until 15 March 2027, with Chrome's deadline kept.** That would mean the browser makers remain convinced, whatever the details.
+Each of these would move our estimate, and we will revise the page when one happens.
 
-## What to do meanwhile
+- **A published method, or an official statement naming the algorithm.** This would settle it.
+- **A named, first-hand source confirming or denying the reports in [observation 13](#obs-13).** Confirmation would raise A; a denial would lower it.
+- **Microsoft confirming that Edge will follow Chrome on P-256 authorities.** Some reports say it will; we have not found Microsoft saying so. A second browser maker acting on its own judgement would strengthen A.
+- **NIST's revised timeline for retiring quantum-vulnerable algorithms**, which it says is coming ([source](sources.md#nist-3dec)).
+- **Action against RSA-2048** like Chrome's against P-256. That would raise B.
+- **Guidance that drops the 384-bit curve.** That would count against A, and for C or something wider.
+- **Chrome's 15 March 2027 date.** If it holds, the browser makers remain convinced, whatever the details; if it slips, D gains.
 
-None of this changes the plan, which works for every explanation above.
-
-- **Turn on hybrid post-quantum key exchange** (X25519MLKEM768) wherever it is a setting. It protects traffic recorded today under each of explanations A to D, provided ML-KEM holds ([the plan](plan.md)).
-- **Check whether your certificates chain to a P-256 authority** before 15 March 2027, and if so replace them with certificates from an authority whose key is not on P-256 ([source](sources.md#chrome-p256)).
-- **Move long-lived signing keys off 256-bit curves**, to P-384 or RSA-3072 as a stopgap and to ML-DSA where you can.
-- **If you hold cryptocurrency,** note that Bitcoin and Ethereum sign with a 256-bit curve. [Our blockchain guide](../pq-blockchain/threats.md) explains what this means for coins. Nobody is publicly known to have taken funds this way.
-
-**Check yourself:** you should now be able to explain why post-quantum cryptography is the remedy for a classical attack, why Anthropic's paper is a separate result, and which observations point to the 256-bit curves.
+**Check yourself:** you should now be able to explain why post-quantum cryptography is the remedy for a classical attack, why Anthropic's paper is a separate result, which observations point to the 256-bit curves, and why the relayed reports count as one observation rather than many.
 
 *Reasoning by Café Security Research, first published 5 December 2026 and last revised 6 December 2026. The likelihoods are our opinion; each observation reports what its source says.*

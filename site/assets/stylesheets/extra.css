@@ -931,3 +931,25 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
 .cs-cluecard .cs-clue-who, .cs-cluecard .cs-clue-src { font-size: .9em; color: var(--cs-muted); }
 .cs-cluecard a { color: var(--cs-ink-blue); }
 .cs-cluecard .cs-cluecard-go { display: inline-block; margin-top: .3rem; font-weight: 700; }
+
+/* Evidence-type tags on the observations (/pqc/december-2026/) */
+.md-typeset .cs-clue-kind { display: inline-block; margin-right: .35rem; padding: 0 .45rem; border: 1.5px solid currentColor; border-radius: 1rem; font-size: .7rem; font-weight: 600; line-height: 1.5; vertical-align: .08em; }
+.md-typeset .cs-kind-record { color: var(--cs-ink-teal); }
+.md-typeset .cs-kind-action { color: var(--cs-ink-blue); }
+.md-typeset .cs-kind-relayed { color: var(--cs-ink-amber); }
+.md-typeset .cs-kind-background { color: var(--cs-muted); }
+.md-typeset .cs-kind-legend { font-size: .85em; }
+
+/* "Is it broken?" claims table: a normal table on wide screens, stacked cards on phones */
+.md-typeset .cs-claims table:not([class]) { display: table; width: 100%; }
+.md-typeset .cs-claims table:not([class]) th, .md-typeset .cs-claims table:not([class]) td { min-width: 0; vertical-align: top; }
+.md-typeset .cs-claims table:not([class]) td:first-child { font-weight: 600; width: 24%; }
+.md-typeset .cs-claims .md-typeset__table { display: block; width: 100%; padding: 0; }
+.md-typeset .cs-claims .md-typeset__scrollwrap { margin: 1em 0; }
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .cs-claims table:not([class]), .md-typeset .cs-claims table:not([class]) tbody, .md-typeset .cs-claims table:not([class]) tr, .md-typeset .cs-claims table:not([class]) td { display: block; width: 100% !important; }
+  .md-typeset .cs-claims table:not([class]) thead { display: none; }
+  .md-typeset .cs-claims table:not([class]) tr { border-top: 1px solid var(--cs-edge); padding: .4rem 0; }
+  .md-typeset .cs-claims table:not([class]) td { border: 0; padding: .2rem .6rem; }
+  .md-typeset .cs-claims table:not([class]) td:nth-child(2)::before { content: "What it rests on: "; font-weight: 600; }
+}

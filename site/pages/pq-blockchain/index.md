@@ -87,7 +87,7 @@ This guide is about the foundation. It deserves a guide of its own because it is
 ## The two threats to the cryptography
 
 - **A large quantum computer.** The method has been known since 1994. No machine of the size it needs is publicly known ([sources](sources.md#google-ecc-2026)).
-- **A faster attack on classical computers.** Since 2 December five cryptographers have said or relayed that one exists or may exist for 256-bit curves, and on 5 December two AI labs said they had found weaknesses in the mathematics of some cryptography in use, without naming an algorithm. None has shown one ([what we can and can't verify](threats.md#what-we-cant-verify-yet)).
+- **A faster attack on classical computers.** Since 2 December several cryptographers and researchers have said or relayed that one exists or may exist for 256-bit curves, and on 5 December two AI labs said they had found weaknesses in the mathematics of some cryptography in use, without naming an algorithm. None has shown one ([what we can and can't verify](threats.md#what-we-cant-verify-yet)).
 
 <!--pqb:meters-->
 

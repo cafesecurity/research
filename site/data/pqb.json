@@ -11,13 +11,16 @@
   "anthropic-lattice",
   "cloudflare-defaults",
   "cnsa-faq",
+  "drake-3dec",
   "fips-203",
   "fips-204",
   "fips-205",
   "fips-206",
   "google-ecc-2026",
   "grover",
+  "joyce-3dec",
   "labs-5dec",
+  "miers-3dec",
   "nsa-advisory",
   "openssh-10",
   "schneier-3dec",
@@ -49,7 +52,7 @@
    "needle": 0.8,
    "unverified": 2,
    "reviewed": "2026-12-06",
-   "summary": "Nothing better than the long-known attacks has been published. On 5 December Anthropic and OpenAI said their models had found weaknesses in the mathematics of some cryptography in use, without naming an algorithm. Since 2 December five cryptographers have said or relayed that a faster attack on 256-bit curves exists or may exist: three infer it from the official wording, one states it without giving evidence, and Bruce Schneier passes on an unnamed source. None has shown one, and the NSA's own earlier guidance offers a plainer reading. The dashed needle shows that unverified claim.",
+   "summary": "Nothing better than the long-known attacks has been published. On 5 December Anthropic and OpenAI said their models had found weaknesses in the mathematics of some cryptography in use, without naming an algorithm. Since 2 December cryptographers and researchers including Filippo Valsorda, Justin Drake, Ian Miers, Bruce Schneier and Alfred Menezes have said or relayed that a faster attack on 256-bit curves exists or may exist: most infer it from the official wording or pass on what they have heard. None has shown one, and the NSA's own earlier guidance offers a plainer reading. The dashed needle shows that unverified claim.",
    "sources": [
     "valsorda-nsa",
     "drake-3dec",
@@ -1753,7 +1756,7 @@
   "fast": [
    {
     "t": "The December 2026 claims, checked",
-    "d": "Since 2 December: what the NSA's advisory and the AI labs' statement say, how five cryptographers read them, and what would settle it.",
+    "d": "Since 2 December: what the NSA's advisory and the AI labs' statement say, what cryptographers have inferred or heard, and what would settle it.",
     "href": "threats.md#what-we-cant-verify-yet",
     "meta": "About 5 minutes"
    },

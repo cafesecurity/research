@@ -246,21 +246,6 @@
    "title": "This week's statements (2 to 4 December 2026)",
    "items": [
     {
-     "id": "drake-3dec",
-     "cite": "Justin Drake (Ethereum Foundation researcher), post on X, 3 December 2026. States that an improved classical attack on elliptic curves has been found, without evidence; labels its guesses about the attack's speed as speculative; advises custodians, bridge operators and developers, and tells holders of under $10 million that no action is needed. Read in full.",
-     "how": "primary",
-     "links": [
-      {
-       "text": "The post",
-       "url": "https://x.com/drakefjustin/status/2128545577956782355"
-      },
-      {
-       "text": "The Block's report",
-       "url": "https://www.theblock.co/news/ecosystems/2026-12-03-solana-ethereum-major-blockchains-advance-post-quantum-roadmaps-fresh-cryptography-scares-449707"
-      }
-     ]
-    },
-    {
      "id": "lindell-3dec",
      "cite": "Yehuda Lindell (head of cryptography at Coinbase), post on X, 3 December 2026. Reads the announcements' wording as describing classical weaknesses that cannot be run today; guesses, and says he needs more information, that the advice to move to post-quantum means 'if you are moving anyway, move to post-quantum' rather than that all classical cryptography is in danger; urges work to migrate now, without panic. Read in full.",
      "how": "primary",
