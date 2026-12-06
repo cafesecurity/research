@@ -48,7 +48,7 @@ Cryptography is trusted because many people have tried to break it and failed. T
 What changed in 2026 is who is looking. AI systems began to produce cryptanalysis that specialists accept as real, and researchers call this work AI-assisted or AI-aided cryptanalysis. There is no single agreed name for the threat itself. In this guide it is a faster classical attack, and in our view AI is now the likeliest way for one to be found.
 
 - **The replacement algorithms.** On 30 November Anthropic published a quantum attack on lattice problems that one of its AI models had found. Lattice problems underlie the new standards, and independent reviewers judge that the standards are not affected in practice ([sources](sources.md#anthropic-lattice)).
-- **Elliptic curves.** The NSA's advisory of 2 December refers to discoveries that AI companies had disclosed to the US government. Since then a faster classical attack on 256-bit curves has been asserted or inferred, and none has been published ([details below](#what-we-cant-verify-yet)).
+- **Elliptic curves.** The NSA's advisory of 2 December refers to discoveries that AI labs had disclosed to the US government. Since then a faster classical attack on 256-bit curves has been asserted or inferred, and none has been published ([details below](#what-we-cant-verify-yet)).
 - **Hash functions.** Attacks on reduced-round versions of SHA-256 advanced during the year: practical collisions now reach 35 of its 64 rounds, and the best collision attack reaches 38. The Ethereum Foundation post that reports this does not say whether AI was involved ([source](sources.md#ef-pqai)). The full function is unbroken.
 
 ## How the two differ
@@ -95,7 +95,7 @@ There is also a plainer reading. The NSA has told its own users since 2016 to av
 
 Those closest to Bitcoin's code report nothing more. Nine Bitcoin developers said on 3 December that they know of no concrete attack and have no non-public information. They added that recent events, including the discoveries the US government referred to on 2 December, raise the priority of work already under way, and that they intend to draft proposals by the end of January 2027 ([source](sources.md#btc-devs-3dec)).
 
-Any one of three things would settle the question: a published attack, a statement from an AI company or an agency saying what was found, or independent cryptographers confirming a result.
+Any one of three things would settle the question: a published attack, a statement from an AI lab or an agency saying what was found, or independent cryptographers confirming a result.
 
 ## How to read the next claim
 

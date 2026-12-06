@@ -31,7 +31,7 @@ Report the same five each time. A number that moves the wrong way is more useful
 ## Questions directors ask
 
 **Has our encryption been broken?**
-No. Nothing in use has been shown broken in public. In December 2026 three US agencies said recent discoveries by AI companies do not present an immediate and widespread threat ([source](sources.md#us-joint)).
+No. Nothing in use has been shown broken in public. In December 2026 three US agencies said recent discoveries by AI labs do not present an immediate and widespread threat ([source](sources.md#us-joint)).
 
 **When will a quantum computer be able to break it?**
 Nobody knows, and the NSA says so itself: expert assessments disagree significantly ([source](sources.md#cnsa-faq)). Some respected cryptographers doubt it will happen by 2035; others won't rule out 2030. They agree on what to do, which is to migrate.

@@ -27,7 +27,7 @@
    "zone": 0,
    "unverified": 2,
    "reviewed": "2026-12-03",
-   "summary": "No public attack. On 2 December 2026 the NSA said AI companies had disclosed discoveries affecting some cryptography in use, without naming an algorithm. One cryptographer reads the wording as a hint about 256-bit curves; the same wording matches NSA policy since 2016. The dashed needle marks that unverified reading.",
+   "summary": "No public attack. On 2 December 2026 the NSA said AI labs had disclosed discoveries affecting some cryptography in use, without naming an algorithm. One cryptographer reads the wording as a hint about 256-bit curves; the same wording matches NSA policy since 2016. The dashed needle marks that unverified reading.",
    "sources": [
     "nsa-press",
     "valsorda-nsa",
@@ -334,8 +334,8 @@
  "clues": [
   {
    "n": 1,
-   "title": "The discoveries came from AI companies, and there is more than one.",
-   "text": "\"Frontier SI companies\" disclosed recent discoveries to the US government; we take the NSA's term to mean leading AI developers. The joint statement adds that frontier models have solved previously unsolved mathematical problems.",
+   "title": "The discoveries came from AI labs, and there is more than one.",
+   "text": "\"Frontier SI companies\" disclosed recent discoveries to the US government; we take the NSA's term to mean the leading AI labs. The NSA names none of them, and no lab has said publicly that the discovery was its own. The joint statement adds that frontier models have solved previously unsolved mathematical problems.",
    "quote": "recent discoveries that impact the security of some cryptographic systems currently in use",
    "who": "NSA press release, 2 December 2026",
    "sources": [
