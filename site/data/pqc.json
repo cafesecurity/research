@@ -26,12 +26,14 @@
    "detail": "ECDH, ECDSA, X25519, Ed25519",
    "zone": 0,
    "unverified": 2,
-   "reviewed": "2026-12-03",
-   "summary": "No public attack. On 2 December 2026 the NSA said AI labs had disclosed discoveries affecting some cryptography in use, without naming an algorithm. One cryptographer reads the wording as a hint about 256-bit curves; the same wording matches NSA policy since 2016. The dashed needle marks that unverified reading.",
+   "reviewed": "2026-12-06",
+   "summary": "No public attack. On 2 December 2026 the NSA said AI labs had disclosed discoveries affecting some cryptography in use, without naming an algorithm. On 5 December Anthropic and OpenAI said the weaknesses are in the underlying mathematics, again without naming one. Several cryptographers read the guidance as pointing to 256-bit curves, and Bruce Schneier relays an unnamed source saying P-256 was broken; the same guidance also matches NSA policy since 2016. The dashed needle marks that unverified reading.",
    "sources": [
     "nsa-press",
     "valsorda-nsa",
-    "cnsa-faq"
+    "cnsa-faq",
+    "labs-5dec",
+    "schneier-3dec"
    ]
   },
   {
@@ -245,6 +247,10 @@
  },
  "changes": [
   {
+   "date": "2026-12-06",
+   "text": "What did the AI labs find?: the joint statement from Anthropic and OpenAI of 5 December and Bruce Schneier's note about P-256 added as observations 12 and 13; likelihoods revised to A 70%, B 10%, E 10%, D 5%, C 5%. The elliptic-curve meter's summary updated to match."
+  },
+  {
    "date": "2026-12-04",
    "text": "Singapore: the proposed MAS milestones filled in from the consultation paper. Cloudflare's post-quantum share read on Radar itself (72.8% of human HTTPS requests over the last seven days). Every source now has a link."
   },
@@ -335,7 +341,7 @@
   {
    "n": 1,
    "title": "The discoveries came from AI labs, and there is more than one.",
-   "text": "\"Frontier SI companies\" disclosed recent discoveries to the US government; we take the NSA's term to mean the leading AI labs. The NSA names none of them, and no lab has said publicly that the discovery was its own. The joint statement adds that frontier models have solved previously unsolved mathematical problems.",
+   "text": "\"Frontier SI companies\" disclosed recent discoveries to the US government; we take the NSA's term to mean the leading AI labs. The NSA names none of them; on 5 December Anthropic and OpenAI said their researchers had found the weaknesses separately (observation 12). The joint statement adds that frontier models have solved previously unsolved mathematical problems.",
    "quote": "recent discoveries that impact the security of some cryptographic systems currently in use",
    "who": "NSA press release, 2 December 2026",
    "sources": [
@@ -460,6 +466,28 @@
     ]
    ],
    "how": "textbook"
+  },
+  {
+   "n": 12,
+   "title": "Two labs say they found weaknesses in the mathematics itself.",
+   "text": "Anthropic and OpenAI say their researchers, testing unreleased models, separately found weaknesses in some of the cryptography that protects the internet, and reported them to the US government. The weaknesses do not affect NIST's post-quantum standards, are not an immediate threat to the public, and are unrelated to Anthropic's lattice papers. The statement names no algorithm, and the labs are not publishing their methods.",
+   "quote": "The weaknesses are in the underlying mathematics and have always existed.",
+   "who": "Anthropic and OpenAI joint statement, 5 December 2026",
+   "sources": [
+    "labs-5dec"
+   ],
+   "how": "primary"
+  },
+  {
+   "n": 13,
+   "title": "A well-connected cryptographer relays that P-256 was broken.",
+   "text": "Bruce Schneier added a note to a blog post saying a reliable source had told him this. He says he doesn't know the details, that they matter, that other things are safe for now, and that cryptographers mean something narrower by \"broken\" than most people do. The source is unnamed, so this is second-hand.",
+   "quote": "I just heard from a reliable source that ECC P-256 was broken.",
+   "who": "Bruce Schneier, Schneier on Security, note added to his post of 3 December 2026",
+   "sources": [
+    "schneier-3dec"
+   ],
+   "how": "primary"
   }
  ]
 }

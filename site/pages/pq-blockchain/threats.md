@@ -8,7 +8,7 @@ description: "Why blockchain cryptography is vulnerable to a large quantum compu
 !!! abstract "Key takeaways"
     - Both threats aim to derive a private key from a public key.
     - Quantum: the method is known, and no machine large enough is publicly known.
-    - Classical: a faster method has been claimed since 2 December 2026. None is published.
+    - Classical: a faster method has been claimed since 2 December 2026, and two AI labs say they found weaknesses in the mathematics. None is published.
     - Hash functions have held up against both, so keys hidden behind a hash are safer.
 
 Two different kinds of attack could break the signatures described in steps 1 and 2. This page explains each one, compares them, sets out what is and is not verified as of December 2026, and shows how to judge the next claim you read.
@@ -48,7 +48,7 @@ Cryptography is trusted because many people have tried to break it and failed. T
 What changed in 2026 is who is looking. AI systems began to produce cryptanalysis that specialists accept as real, and researchers call this work AI-assisted or AI-aided cryptanalysis. There is no single agreed name for the threat itself. In this guide it is a faster classical attack, and in our view AI is now the likeliest way for one to be found.
 
 - **The replacement algorithms.** On 30 November Anthropic published a quantum attack on lattice problems that one of its AI models had found. Lattice problems underlie the new standards, and independent reviewers judge that the standards are not affected in practice ([sources](sources.md#anthropic-lattice)).
-- **Elliptic curves.** The NSA's advisory of 2 December refers to discoveries that AI labs had disclosed to the US government. Since then a faster classical attack on 256-bit curves has been asserted or inferred, and none has been published ([details below](#what-we-cant-verify-yet)).
+- **Elliptic curves.** The NSA's advisory of 2 December refers to discoveries that AI labs had disclosed to the US government, and on 5 December Anthropic and OpenAI said the weaknesses are in the underlying mathematics, without naming an algorithm. A faster classical attack on 256-bit curves has been asserted or inferred, and none has been published ([details below](#what-we-cant-verify-yet)).
 - **Hash functions.** Attacks on reduced-round versions of SHA-256 advanced during the year: practical collisions now reach 35 of its 64 rounds, and the best collision attack reaches 38. The Ethereum Foundation post that reports this does not say whether AI was involved ([source](sources.md#ef-pqai)). The full function is unbroken.
 
 ## How the two differ
@@ -82,16 +82,19 @@ The four zones are the same as in our migration guide. NO ATTACK means nothing b
 
 A fuller reading of every announcement that week, with Chrome's and Mozilla's moves and the likelihood we give each explanation, is in [our post-quantum guide](../pqc/december-2026.md).
 
-The NSA's advisory of 2 December tells its users to move to post-quantum algorithms now. As a stopgap it still allows the 384-bit curve and RSA, and it leaves out the 256-bit curves ([source](sources.md#nsa-advisory)). An accompanying public statement, as Filippo Valsorda reports it, said that recent advances do not present an immediate and widespread threat. Four cryptographers have drawn conclusions since.
+The NSA's advisory of 2 December tells its users to move to post-quantum algorithms now. As a stopgap it still allows the 384-bit curve and RSA, and it leaves out the 256-bit curves ([source](sources.md#nsa-advisory)). An accompanying public statement, as Filippo Valsorda reports it, said that recent advances do not present an immediate and widespread threat. Five cryptographers have drawn conclusions or passed on reports since.
 
 - **Filippo Valsorda** wrote the same day that 256-bit curves are probably broken or much weaker than believed, and that the attack is probably classical. He was clear that this is his inference ([source](sources.md#valsorda-nsa)).
 - **Yehuda Lindell**, who leads cryptography at Coinbase, wrote on 3 December that the wording of the announcements points to classical weaknesses, not quantum ones, and to nothing that can be run today, so assets are not at risk now. He gave two readings of the advice to move to post-quantum signatures: that all classical cryptography is in danger, or simply that anyone migrating anyway should migrate to post-quantum. He favoured the second and said it was a guess that needed more information. His conclusion was to start the work now without panic ([source](sources.md#lindell-3dec)).
 - **Justin Drake** of the Ethereum Foundation went much further later that day. He stated as fact that an improved classical attack on elliptic curves has been found, and gave no evidence for it. What he labelled as his own speculative best guess was its speed: perhaps enough to leave Bitcoin's curve with about 85 bits of security in place of 128, which he called a significant hit and not necessarily an existential one. He said the attack's running time is not public ([source](sources.md#drake-3dec)).
+- **Bruce Schneier** added a note to his blog on 3 December: a reliable source had told him that P-256 was broken. He said he did not know the details, that they matter, and that other things are safe for now ([source](sources.md#schneier-3dec)).
 - **Alfred Menezes** reached the same figure on 4 December, called it speculation, and pointed to a paper he co-wrote in 2015 that asked the same question for the same reason ([sources](sources.md#menezes-4dec)).
 
-These should not be counted as four confirmations. Three of them reason from the same official wording and the fourth gives no basis at all. The figure of 85 bits, which two of them give, is the same piece of arithmetic each time: what a 256-bit curve would be worth if a cube-root attack existed.
+These should not be counted as five confirmations. Three of them reason from the same official wording, one gives no basis at all, and one relays an unnamed source who may have heard the same briefing as the browser makers. The figure of 85 bits, which two of them give, is the same piece of arithmetic each time: what a 256-bit curve would be worth if a cube-root attack existed.
 
 There is also a plainer reading. The NSA has told its own users since 2016 to avoid the smaller curves, and its guidance from October 2026 says so ([source](sources.md#cnsa-faq)). The 2015 paper offers a similarly mundane explanation in a footnote ([source](sources.md#koblitz-menezes-2015)).
+
+On 5 December Anthropic and OpenAI said that researchers at each lab, testing unreleased models, had separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and do not affect NIST's post-quantum standards. The statement does not name an algorithm, and the labs are not publishing their methods ([source](sources.md#labs-5dec)). It says who found the weaknesses, not which curves or keys they affect.
 
 Those closest to Bitcoin's code report nothing more. Nine Bitcoin developers said on 3 December that they know of no concrete attack and have no non-public information. They added that recent events, including the discoveries the US government referred to on 2 December, raise the priority of work already under way, and that they intend to draft proposals by the end of January 2027 ([source](sources.md#btc-devs-3dec)).
 

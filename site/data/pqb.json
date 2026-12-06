@@ -17,8 +17,10 @@
   "fips-206",
   "google-ecc-2026",
   "grover",
+  "labs-5dec",
   "nsa-advisory",
   "openssh-10",
+  "schneier-3dec",
   "shor",
   "sigstore-agility",
   "us-joint",
@@ -46,14 +48,16 @@
    "zone": 0,
    "needle": 0.8,
    "unverified": 2,
-   "reviewed": "2026-12-04",
-   "summary": "Nothing better than the long-known attacks has been published. Since 2 December four cryptographers have said that a faster attack on 256-bit curves exists or may exist: three infer it from the official wording and one states it without giving evidence. None has shown one, and the NSA's own earlier guidance offers a plainer reading. The dashed needle shows that unverified claim.",
+   "reviewed": "2026-12-06",
+   "summary": "Nothing better than the long-known attacks has been published. On 5 December Anthropic and OpenAI said their models had found weaknesses in the mathematics of some cryptography in use, without naming an algorithm. Since 2 December five cryptographers have said or relayed that a faster attack on 256-bit curves exists or may exist: three infer it from the official wording, one states it without giving evidence, and Bruce Schneier passes on an unnamed source. None has shown one, and the NSA's own earlier guidance offers a plainer reading. The dashed needle shows that unverified claim.",
    "sources": [
     "valsorda-nsa",
     "drake-3dec",
     "lindell-3dec",
     "menezes-4dec",
-    "cnsa-faq"
+    "cnsa-faq",
+    "labs-5dec",
+    "schneier-3dec"
    ]
   }
  ],
@@ -1749,7 +1753,7 @@
   "fast": [
    {
     "t": "The December 2026 claims, checked",
-    "d": "Since 2 December: what the NSA's advisory says, how four cryptographers read it, and what would settle it.",
+    "d": "Since 2 December: what the NSA's advisory and the AI labs' statement say, how five cryptographers read them, and what would settle it.",
     "href": "threats.md#what-we-cant-verify-yet",
     "meta": "About 5 minutes"
    },

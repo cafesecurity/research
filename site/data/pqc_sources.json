@@ -2,7 +2,7 @@
   "_about": "Sources for the /pqc/ pages and the companion video. 'how' says how we know: primary (read in the original), secondary (a report of it), textbook, or reasoning (ours). A url is given only where we hold the address; otherwise search by title.",
   "groups": [
     {
-      "title": "This week's notices (30 November to 4 December 2026)",
+      "title": "This week's notices (30 November to 5 December 2026)",
       "items": [
         {
           "id": "anthropic-lattice",
@@ -90,6 +90,18 @@
               "url": "https://postquantum.com/security-pqc/nsa-post-quantum-advisory/"
             }
           ]
+        },
+        {
+          "id": "labs-5dec",
+          "cite": "Anthropic and OpenAI, joint statement on recent advances in cryptography, 5 December 2026: researchers at each lab separately found weaknesses in some of the cryptography that protects the internet; the weaknesses are in the underlying mathematics, do not affect NIST's post-quantum standards and are unrelated to Anthropic's lattice papers; the labs are moving their own systems to post-quantum cryptography in the first half of 2027.",
+          "how": "primary",
+          "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+        },
+        {
+          "id": "schneier-3dec",
+          "cite": "Bruce Schneier, 'NSA Urging Rapid Transition to Post-Quantum Cryptography', Schneier on Security, 3 December 2026, with an undated added note relaying an unnamed source who told him P-256 was broken; he says he doesn't know the details. The page was last modified at 17:10 UTC on 3 December.",
+          "how": "primary",
+          "url": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html"
         }
       ]
     },
