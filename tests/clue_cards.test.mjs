@@ -7,7 +7,7 @@ test("clue cards build the DOM without HTML strings and store nothing", () => {
   const js = readFileSync(new URL("../site/assets/javascripts/clue-cards.js", import.meta.url), "utf8");
   assert.ok(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function/.test(js));
   assert.ok(!/localStorage|sessionStorage|document\.cookie|fetch\(/.test(js));
-  assert.match(js, /\^#clue-\\d\{1,3\}\$/);
+  assert.match(js, /\^#obs-\\d\{1,3\}\$/);
 });
 
 test("every clue is numbered in order, cites sources and keeps quotations short", () => {

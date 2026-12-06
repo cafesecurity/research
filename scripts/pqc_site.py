@@ -704,7 +704,7 @@ def crosswalk(data, prefix=""):
 
 
 def clues(data, prefix=""):
-    """The numbered clues on /pqc/december-2026/. Each item has id clue-N, which the page's
+    """The numbered clues on /pqc/december-2026/. Each item has id obs-N, which the page's
     links point at; clue-cards.js shows the item as a card when a reader hovers over or taps a link."""
     out = ['<ol class="cs-clues-list">']
     for c in data.get("clues", []):
@@ -716,7 +716,7 @@ def clues(data, prefix=""):
                  f'<p class="cs-clue-who">{esc(c["who"])}</p></blockquote>')
         else:
             q = f'<p class="cs-clue-who">No short quotation; {esc(c["who"])}.</p>'
-        out.append(f'<li id="clue-{c["n"]}" class="cs-clue"><p><strong>{esc(c["title"])}</strong> {esc(c["text"])}</p>{q}'
+        out.append(f'<li id="obs-{c["n"]}" class="cs-clue"><p><strong>{esc(c["title"])}</strong> {esc(c["text"])}</p>{q}'
                    f'<p class="cs-clue-src">Sources: {srcs} <span class="cs-pqc-how">{esc(c["how"])}</span></p></li>')
     out.append("</ol>")
     return "\n".join(out)
@@ -755,8 +755,8 @@ def expand(text, rel):
     out = re.sub(r"<!--pqc:([a-z-]+)-->", sub, text)
     if "<!--pqc:clues-->" in text:
         have = {c["n"] for c in data.get("clues", [])}
-        for n in sorted({int(x) for x in re.findall(r"\(#clue-(\d+)\)", text)} - have):
-            problems.append(f"{rel}: links to clue {n}, which does not exist")
+        for n in sorted({int(x) for x in re.findall(r"\(#obs-(\d+)\)", text)} - have):
+            problems.append(f"{rel}: links to observation {n}, which does not exist")
     return out, problems
 
 

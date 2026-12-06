@@ -1,5 +1,5 @@
-// Clue cards for /pqc/december-2026/ (and any page with li.cs-clue items).
-// A link such as <a href="#clue-5"> shows the matching clue as a card when a reader hovers over
+// Observation cards for /pqc/december-2026/ (and any page with li.cs-clue items).
+// A link such as <a href="#obs-5"> shows the matching clue as a card when a reader hovers over
 // it, focuses it with the keyboard, or taps it on a touch screen. Without this script the link
 // simply jumps to the clue. The card is a copy of the clue's own markup, made with cloneNode:
 // no HTML strings are built from text. Licence: MIT. Café Security Research.
@@ -9,7 +9,7 @@
 
   function target(a) {
     var h = a.getAttribute("href") || "";
-    if (!/^#clue-\d{1,3}$/.test(h)) return null;
+    if (!/^#obs-\d{1,3}$/.test(h)) return null;
     var li = document.getElementById(h.slice(1));
     return li && li.classList.contains("cs-clue") ? li : null;
   }
@@ -27,7 +27,7 @@
     c.setAttribute("role", "tooltip");
     var head = document.createElement("p");
     head.className = "cs-cluecard-n";
-    head.textContent = "Clue " + li.id.replace("clue-", "");
+    head.textContent = "Observation " + li.id.replace("obs-", "");
     c.appendChild(head);
     Array.prototype.forEach.call(li.children, function (ch) {
       var k = ch.cloneNode(true);
@@ -37,7 +37,7 @@
     var go = document.createElement("a");
     go.href = "#" + li.id;
     go.className = "cs-cluecard-go";
-    go.textContent = "Go to the clue in the list";
+    go.textContent = "Go to this observation in the list";
     go.addEventListener("click", function () { hide(true); });
     c.appendChild(go);
     c.addEventListener("mouseenter", function () { clearTimeout(hideTimer); });
@@ -82,7 +82,7 @@
   }
 
   function wire() {
-    var links = document.querySelectorAll('.md-typeset a[href^="#clue-"]');
+    var links = document.querySelectorAll('.md-typeset a[href^="#obs-"]');
     Array.prototype.forEach.call(links, function (a) {
       if (a.getAttribute("data-clue-ready") || !target(a)) return;
       a.setAttribute("data-clue-ready", "1");
