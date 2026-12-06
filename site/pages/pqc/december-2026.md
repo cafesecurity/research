@@ -1,12 +1,12 @@
 ---
-title: "What did the AI companies find? Reading the December 2026 announcements"
+title: "What did the AI labs find? Reading the December 2026 announcements"
 description: "The NSA, the White House, nine technology companies, the NCSC, Anthropic, Chrome and Mozilla all spoke in the first week of December 2026. What each said, four common confusions, eleven observations, and our reasoned estimate of what was found, with assumptions, caveats and likelihoods."
 ---
 
-# What did the AI companies find?
+# What did the AI labs find?
 
 !!! abstract "Key takeaways"
-    - AI companies told the US government about discoveries that affect the security of some cryptography in use today. Nobody has said publicly what they are.
+    - AI labs told the US government about discoveries that affect the security of some cryptography in use today. Nobody has said publicly what they are.
     - Anthropic's lattice paper is a separate result, and it does not threaten the new standards.
     - The public evidence points most strongly to a classical attack on 256-bit elliptic curves that is costly but within a state's reach. That is our inference, not a confirmed fact.
     - What to do doesn't depend on the answer: turn on hybrid post-quantum key exchange now, and move long-lived keys off 256-bit curves.
@@ -19,7 +19,7 @@ Between 30 November and 4 December 2026 more than a dozen organisations said som
 <li><span class="cs-tl-when">October</span><div class="cs-tl-body"><p>AI labs publish results that claim to refute a long-standing conjecture about how hard certain problems are (the Exponential Time Hypothesis). Researchers build on them to give the first subexponential algorithms for elliptic-curve discrete logarithms, with gains only at sizes far beyond real keys.</p><p class="cs-tl-why"><a href="sources.md#bochum-ecdl">Sources</a></p></div></li>
 <li><span class="cs-tl-when">30 November</span><div class="cs-tl-body"><p><strong>Anthropic</strong> publishes four papers on lattices, the mathematics under ML-KEM and ML-DSA, found by one of its models. The main result is a quantum attack that only helps at sizes far beyond the standards.</p><p class="cs-tl-why"><a href="sources.md#anthropic-lattice">Source</a></p></div></li>
 <li><span class="cs-tl-when">1 December</span><div class="cs-tl-body"><p>The <strong>NCSC</strong> says Anthropic's work does not threaten ML-KEM or ML-DSA, and that its advice is unchanged.</p><p class="cs-tl-why"><a href="sources.md#ncsc-cto">Source</a></p></div></li>
-<li><span class="cs-tl-when">2 December</span><div class="cs-tl-body"><p>The <strong>NSA</strong> tells owners of national security systems to speed up their move to post-quantum cryptography immediately, because AI companies have disclosed discoveries that affect some cryptography in use. A <strong>joint statement</strong> from the White House cyber office, the NSA and CISA says those advances are not an immediate and widespread threat. <strong>Eight technology companies</strong>, nine on a later copy of the statement, back the move. The <strong>NCSC</strong> keeps its 2031 milestone.</p><p class="cs-tl-why">Sources: <a href="sources.md#nsa-press">NSA</a>, <a href="sources.md#us-joint">joint statement</a>, <a href="sources.md#industry-joint">companies</a>, <a href="sources.md#ncsc-statement">NCSC</a></p></div></li>
+<li><span class="cs-tl-when">2 December</span><div class="cs-tl-body"><p>The <strong>NSA</strong> tells owners of national security systems to speed up their move to post-quantum cryptography immediately, because AI labs have disclosed discoveries that affect some cryptography in use. A <strong>joint statement</strong> from the White House cyber office, the NSA and CISA says those advances are not an immediate and widespread threat. <strong>Eight technology companies</strong>, nine on a later copy of the statement, back the move. The <strong>NCSC</strong> keeps its 2031 milestone.</p><p class="cs-tl-why">Sources: <a href="sources.md#nsa-press">NSA</a>, <a href="sources.md#us-joint">joint statement</a>, <a href="sources.md#industry-joint">companies</a>, <a href="sources.md#ncsc-statement">NCSC</a></p></div></li>
 <li><span class="cs-tl-when">3 December</span><div class="cs-tl-body"><p><strong>Chrome</strong> says it will stop trusting certificate authorities with 256-bit curve keys (P-256) from 15 March 2027. <strong>Mozilla</strong> ranks the 384-bit curve first where post-quantum key exchange isn't available, and <strong>Let's Encrypt</strong> recommends 384-bit keys by default. Cloudflare's chief executive says the matter is serious and, as reported, to assume RSA and elliptic curves are affected.</p><p class="cs-tl-why">Sources: <a href="sources.md#chrome-p256">Chrome</a>, <a href="sources.md#mozilla-pq">Mozilla</a>, <a href="sources.md#letsencrypt-dec">Let's Encrypt</a>, <a href="sources.md#prince-3dec">Cloudflare (secondary)</a></p></div></li>
 <li><span class="cs-tl-when">4 December</span><div class="cs-tl-body"><p>Cryptographers, Alfred Menezes among them, publish readings of the advisory. Menezes calls his own speculation.</p><p class="cs-tl-why"><a href="../pq-blockchain/sources.md#menezes-4dec">Source</a></p></div></li>
 </ol>
@@ -58,7 +58,7 @@ We reached them by informal Bayesian reasoning, without a calculation. We starte
 
 *Revised on 5 December 2026: A from 50% to 60%, D and E from 15% to 10% each. Chrome's 100-day deadline ([observation 5](#obs-5)) counts heavily against a mere trend, and the consistent pattern of dropping 256-bit curves while keeping the 384-bit one leaves fewer unlisted explanations.*
 
-<figure class="cs-chart" id="chart-candidates"><figcaption><strong>Our estimate of what the AI companies found</strong><span>Café Security Research's judgement as of 5 December 2026 (revised that day), not a measurement.</span></figcaption>
+<figure class="cs-chart" id="chart-candidates"><figcaption><strong>Our estimate of what the AI labs found</strong><span>Café Security Research's judgement as of 5 December 2026 (revised that day), not a measurement.</span></figcaption>
 <ul class="cs-hbars cs-hbars-wide">
 <li><span class="cs-hbar-name">A. Faster attack on 256-bit curves</span><span class="cs-hbar-track"><span class="cs-hbar is-eth" style="width:100%"></span></span><span class="cs-hbar-val">60%</span></li>
 <li><span class="cs-hbar-name">B. Faster factoring or finite-field logs</span><span class="cs-hbar-track"><span class="cs-hbar is-eth" style="width:25%"></span></span><span class="cs-hbar-val">15%</span></li>
@@ -112,7 +112,7 @@ We reached them by informal Bayesian reasoning, without a calculation. We starte
 
 ### E. Something we haven't thought of (10%)
 
-The companies know what they found, and we are reasoning from public statements. This share reflects how far such reasoning can go.
+The labs know what they found, and we are reasoning from public statements. This share reflects how far such reasoning can go.
 
 ## How each explanation fits each observation
 
