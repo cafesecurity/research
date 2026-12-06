@@ -127,6 +127,12 @@
           "cite": "NIST, statement on implications of recent research on cryptographic security, 3 December 2026: NIST remains confident in its post-quantum standards after assessing Anthropic's results, urges organisations to accelerate their move, and says it will re-evaluate how long quantum-vulnerable algorithms remain adequate.",
           "how": "primary",
           "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security"
+        },
+        {
+          "id": "chrome-seedkey",
+          "cite": "XDA Developers, 'Google rushed to replace its P-256 signing key in Chrome 11 days before the NSA's AI cryptography warning', 4 December 2026. Reports Chromium code review 8845209, merged on 21 November 2026, which moves the signature on Chrome's configuration updates (the Variations seed) from a single ECDSA P-256 key to a hybrid of ML-DSA-44 and P-256, and marks the old key distrusted; Google has not said why. We could not open the code review ourselves.",
+          "how": "secondary",
+          "url": "https://www.xda-developers.com/google-rushed-replace-cryptographic-signing-key-chrome-before-nsa/"
         }
       ]
     },

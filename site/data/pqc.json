@@ -248,7 +248,7 @@
  "changes": [
   {
    "date": "2026-12-06",
-   "text": "What did the AI labs find?: the joint statement from Anthropic and OpenAI of 5 December, Bruce Schneier's note about P-256 and the NCSC's confirmation of 3 December added as observations 12 to 14; NIST's statement of 3 December added to the timeline; likelihoods revised to A 70%, B 10%, E 10%, D 5%, C 5%. The elliptic-curve meter's summary updated to match."
+   "text": "What did the AI labs find?: the joint statement from Anthropic and OpenAI of 5 December, Bruce Schneier's note about P-256 and the NCSC's confirmation of 3 December added as observations 12 to 14; Chrome's change to its own update-signing key on 21 November added as observation 15; NIST's statement of 3 December added to the timeline; likelihoods revised to A 70%, B 10%, E 10%, D 5%, C 5%. The elliptic-curve meter's summary updated to match."
   },
   {
    "date": "2026-12-04",
@@ -497,6 +497,17 @@
    "who": "Ollie Whitehouse, NCSC chief technology officer, 3 December 2026, as reported by The Record",
    "sources": [
     "ncsc-3dec"
+   ],
+   "how": "secondary"
+  },
+  {
+   "n": 15,
+   "title": "Chrome quietly stopped relying on P-256 alone for its own updates, 11 days earlier.",
+   "text": "On 21 November Google merged a change that moves the signature on Chrome's configuration updates from a single P-256 key to a hybrid of P-256 and the post-quantum ML-DSA, and stops trusting the old key; it reached stable Chrome on 23 November. Google hasn't explained it, and nothing in the change links it to the AI labs' discoveries. The hybrid keeps P-256, so it reads as a precaution, not proof that P-256 is broken.",
+   "quote": "a single ECDSA P-256 public key embedded in the browser",
+   "who": "XDA Developers, 4 December 2026, describing Chromium code review 8845209",
+   "sources": [
+    "chrome-seedkey"
    ],
    "how": "secondary"
   }

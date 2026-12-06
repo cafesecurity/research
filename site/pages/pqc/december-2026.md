@@ -1,6 +1,6 @@
 ---
 title: "What did the AI labs find? Reading the December 2026 announcements"
-description: "The NSA, the White House, nine technology companies, the NCSC, Anthropic and OpenAI, Chrome and Mozilla all spoke in the first week of December 2026. What each said, four common confusions, fourteen observations, and our reasoned estimate of what was found, with assumptions, caveats and likelihoods."
+description: "The NSA, the White House, nine technology companies, the NCSC, Anthropic and OpenAI, Chrome and Mozilla all spoke in the first week of December 2026. What each said, four common confusions, fifteen observations, and our reasoned estimate of what was found, with assumptions, caveats and likelihoods."
 ---
 
 # What did the AI labs find?
@@ -11,12 +11,13 @@ description: "The NSA, the White House, nine technology companies, the NCSC, Ant
     - The public evidence points most strongly to a classical attack on 256-bit elliptic curves that is costly but within a state's reach. That is our inference, not a confirmed fact.
     - What to do doesn't depend on the answer: turn on hybrid post-quantum key exchange now, and move long-lived keys off 256-bit curves.
 
-Between 30 November and 5 December 2026 more than a dozen organisations said something about cryptography. By the end of the week we knew who had found the weaknesses, but still not what they are. This page sets out who said what, clears up four common confusions, and then reasons from the public evidence: it lists fourteen observations and asks which explanations are consistent with them. That last part is our reasoning, labelled as such, and it will be wrong in places. We will update it when the facts come out.
+Between 30 November and 5 December 2026 more than a dozen organisations said something about cryptography. By the end of the week we knew who had found the weaknesses, but still not what they are. This page sets out who said what, clears up four common confusions, and then reasons from the public evidence: it lists fifteen observations and asks which explanations are consistent with them. That last part is our reasoning, labelled as such, and it will be wrong in places. We will update it when the facts come out.
 
 ## Who said what
 
 <ol class="cs-tl">
 <li><span class="cs-tl-when">October</span><div class="cs-tl-body"><p>AI labs publish results that claim to refute a long-standing conjecture about how hard certain problems are (the Exponential Time Hypothesis). Researchers build on them to give the first subexponential algorithms for elliptic-curve discrete logarithms, with gains only at sizes far beyond real keys.</p><p class="cs-tl-why"><a href="sources.md#bochum-ecdl">Sources</a></p></div></li>
+<li><span class="cs-tl-when">21 November</span><div class="cs-tl-body"><p><strong>Chrome</strong> merges a change that stops it relying on a single P-256 key to sign its own configuration updates, moving to a hybrid with post-quantum ML-DSA. Google gives no reason; it is reported on 4 December.</p><p class="cs-tl-why"><a href="sources.md#chrome-seedkey">Source (secondary)</a></p></div></li>
 <li><span class="cs-tl-when">30 November</span><div class="cs-tl-body"><p><strong>Anthropic</strong> publishes four papers on lattices, the mathematics under ML-KEM and ML-DSA, found by one of its models. The main result is a quantum attack that only helps at sizes far beyond the standards.</p><p class="cs-tl-why"><a href="sources.md#anthropic-lattice">Source</a></p></div></li>
 <li><span class="cs-tl-when">1 December</span><div class="cs-tl-body"><p>The <strong>NCSC</strong> says Anthropic's work does not threaten ML-KEM or ML-DSA, and that its advice is unchanged.</p><p class="cs-tl-why"><a href="sources.md#ncsc-cto">Source</a></p></div></li>
 <li><span class="cs-tl-when">2 December</span><div class="cs-tl-body"><p>The <strong>NSA</strong> tells owners of national security systems to speed up their move to post-quantum cryptography immediately, because AI labs have disclosed discoveries that affect some cryptography in use. A <strong>joint statement</strong> from the White House cyber office, the NSA and CISA says those advances are not an immediate and widespread threat. <strong>Eight technology companies</strong>, nine on a later copy of the statement, back the move. The <strong>NCSC</strong> keeps its 2031 milestone.</p><p class="cs-tl-why">Sources: <a href="sources.md#nsa-press">NSA</a>, <a href="sources.md#us-joint">joint statement</a>, <a href="sources.md#industry-joint">companies</a>, <a href="sources.md#ncsc-statement">NCSC</a></p></div></li>
@@ -83,6 +84,7 @@ We reached them by informal Bayesian reasoning, without a calculation. We starte
 - It explains "real but not widespread" ([observation 3](#obs-3)): each key would cost a fortune to break, so only chosen targets are at risk.
 - It explains why Chrome moves certificate-authority keys first and leaves websites' keys for later ([observation 5](#obs-5)). Breaking one authority's key would let an attacker impersonate any website, for as long as the authority is trusted. Breaking one website's key lets them impersonate that one site. If each key costs a fortune to break, the authorities' keys are the ones worth the cost. That reading of Chrome's priorities is ours.
 - It fits the labs' description of weaknesses in the underlying mathematics that have always existed ([observation 12](#obs-12)), and Schneier's report that P-256 was broken while other things are safe for now ([observation 13](#obs-13)). His source is unnamed and may have heard the same briefing as the browser makers, so we count it with them, not as independent confirmation.
+- Chrome stopped relying on P-256 alone to sign its own updates on 21 November, eleven days before the NSA spoke ([observation 15](#obs-15)). Google hasn't said why, and the new scheme keeps P-256 alongside ML-DSA, so we treat this as a faint pointer, not evidence of a break.
 - It fits Mozilla's "classical" ([observation 6](#obs-6)) and the October precursor ([observation 10](#obs-10)): public preprints already claim that the square-root barrier can be beaten in principle.
 - The same arithmetic would cover P-256, X25519, Ed25519 and Bitcoin's secp256k1, which are all about 256 bits. That is consistent with Mozilla ranking X25519 below P-384 along with P-256.
 
@@ -142,6 +144,7 @@ How well each explanation fits each observation: A is a faster attack on 256-bit
 | [12. The labs: weaknesses in the mathematics](#obs-12) | ✓ | ✓ | · | ✗ |
 | [13. Schneier's source: P-256 broken](#obs-13) | ✓ | ✗ | ✗ | ✗ |
 | [14. UK: new, valid, separate](#obs-14) | ✓ | ✓ | · | ✗ |
+| [15. Chrome's own P-256 key, 21 November](#obs-15) | ✓ | · | · | · |
 
 </div>
 
