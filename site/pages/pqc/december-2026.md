@@ -1,6 +1,6 @@
 ---
 title: "What did the AI labs find? Reading the December 2026 announcements"
-description: "The NSA, the White House, nine technology companies, the NCSC, Anthropic and OpenAI, Chrome and Mozilla all spoke in the first week of December 2026. What each said, four common confusions, thirteen observations, and our reasoned estimate of what was found, with assumptions, caveats and likelihoods."
+description: "The NSA, the White House, nine technology companies, the NCSC, Anthropic and OpenAI, Chrome and Mozilla all spoke in the first week of December 2026. What each said, four common confusions, fourteen observations, and our reasoned estimate of what was found, with assumptions, caveats and likelihoods."
 ---
 
 # What did the AI labs find?
@@ -11,7 +11,7 @@ description: "The NSA, the White House, nine technology companies, the NCSC, Ant
     - The public evidence points most strongly to a classical attack on 256-bit elliptic curves that is costly but within a state's reach. That is our inference, not a confirmed fact.
     - What to do doesn't depend on the answer: turn on hybrid post-quantum key exchange now, and move long-lived keys off 256-bit curves.
 
-Between 30 November and 5 December 2026 more than a dozen organisations said something about cryptography. By the end of the week we knew who had found the weaknesses, but still not what they are. This page sets out who said what, clears up four common confusions, and then reasons from the public evidence: it lists thirteen observations and asks which explanations are consistent with them. That last part is our reasoning, labelled as such, and it will be wrong in places. We will update it when the facts come out.
+Between 30 November and 5 December 2026 more than a dozen organisations said something about cryptography. By the end of the week we knew who had found the weaknesses, but still not what they are. This page sets out who said what, clears up four common confusions, and then reasons from the public evidence: it lists fourteen observations and asks which explanations are consistent with them. That last part is our reasoning, labelled as such, and it will be wrong in places. We will update it when the facts come out.
 
 ## Who said what
 
@@ -21,9 +21,10 @@ Between 30 November and 5 December 2026 more than a dozen organisations said som
 <li><span class="cs-tl-when">1 December</span><div class="cs-tl-body"><p>The <strong>NCSC</strong> says Anthropic's work does not threaten ML-KEM or ML-DSA, and that its advice is unchanged.</p><p class="cs-tl-why"><a href="sources.md#ncsc-cto">Source</a></p></div></li>
 <li><span class="cs-tl-when">2 December</span><div class="cs-tl-body"><p>The <strong>NSA</strong> tells owners of national security systems to speed up their move to post-quantum cryptography immediately, because AI labs have disclosed discoveries that affect some cryptography in use. A <strong>joint statement</strong> from the White House cyber office, the NSA and CISA says those advances are not an immediate and widespread threat. <strong>Eight technology companies</strong>, nine on a later copy of the statement, back the move. The <strong>NCSC</strong> keeps its 2031 milestone.</p><p class="cs-tl-why">Sources: <a href="sources.md#nsa-press">NSA</a>, <a href="sources.md#us-joint">joint statement</a>, <a href="sources.md#industry-joint">companies</a>, <a href="sources.md#ncsc-statement">NCSC</a></p></div></li>
 <li><span class="cs-tl-when">3 December</span><div class="cs-tl-body"><p><strong>Chrome</strong> says it will stop trusting certificate authorities with 256-bit curve keys (P-256) from 15 March 2027. <strong>Mozilla</strong> ranks the 384-bit curve first where post-quantum key exchange isn't available, and <strong>Let's Encrypt</strong> recommends 384-bit keys by default. Cloudflare's chief executive says the matter is serious and, as reported, to assume RSA and elliptic curves are affected.</p><p class="cs-tl-why">Sources: <a href="sources.md#chrome-p256">Chrome</a>, <a href="sources.md#mozilla-pq">Mozilla</a>, <a href="sources.md#letsencrypt-dec">Let's Encrypt</a>, <a href="sources.md#prince-3dec">Cloudflare (secondary)</a></p></div></li>
-<li><span class="cs-tl-when">3 December</span><div class="cs-tl-body"><p><strong>Bruce Schneier</strong> adds a note to a blog post: a reliable source has told him that P-256 was broken. He says he doesn't know the details, and that cryptographers mean something narrower by "broken" than most people do.</p><p class="cs-tl-why"><a href="sources.md#schneier-3dec">Source</a></p></div></li>
+<li><span class="cs-tl-when">3 December</span><div class="cs-tl-body"><p>The <strong>NCSC</strong>'s chief technology officer tells journalists the discovery is new and valid, affects algorithms in use and is separate from Anthropic's papers. <strong>NIST</strong> says it remains confident in its post-quantum standards and will re-evaluate how long quantum-vulnerable algorithms stay adequate.</p><p class="cs-tl-why">Sources: <a href="sources.md#ncsc-3dec">NCSC (secondary)</a>, <a href="sources.md#nist-3dec">NIST</a></p></div></li>
+<li><span class="cs-tl-when">3–4 December</span><div class="cs-tl-body"><p><strong>Bruce Schneier</strong> adds an undated note to his blog post of 3 December: a reliable source has told him that P-256 was broken. He says he doesn't know the details, and that cryptographers mean something narrower by "broken" than most people do.</p><p class="cs-tl-why"><a href="sources.md#schneier-3dec">Source</a></p></div></li>
 <li><span class="cs-tl-when">4 December</span><div class="cs-tl-body"><p>Cryptographers, Alfred Menezes among them, publish readings of the advisory. Menezes calls his own speculation.</p><p class="cs-tl-why"><a href="../pq-blockchain/sources.md#menezes-4dec">Source</a></p></div></li>
-<li><span class="cs-tl-when">5 December</span><div class="cs-tl-body"><p><strong>Anthropic and OpenAI</strong> say in a joint statement that their researchers, testing unreleased models, separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics, do not affect NIST's post-quantum standards, and are unrelated to Anthropic's lattice papers. The labs are withholding their methods, and are moving their own systems to post-quantum cryptography by mid-2027.</p><p class="cs-tl-why"><a href="sources.md#labs-5dec">Source</a></p></div></li>
+<li><span class="cs-tl-when">5 December</span><div class="cs-tl-body"><p><strong>Anthropic and OpenAI</strong> say in a joint statement that their researchers, testing unreleased models, separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics, do not affect NIST's post-quantum standards, and are unrelated to Anthropic's lattice papers. The labs are withholding their methods, and are moving their own systems to post-quantum cryptography in the first half of 2027.</p><p class="cs-tl-why"><a href="sources.md#labs-5dec">Source</a></p></div></li>
 </ol>
 
 ## Four confusions
@@ -36,7 +37,7 @@ The evidence suggests the discoveries are attacks that run on classical computer
 
 ### 2. Anthropic's paper is a separate result
 
-Anthropic's result is a quantum attack on lattices, the basis of the new standards, and in the NCSC's words it needs resources far beyond any realistic computer ([source](sources.md#ncsc-cto)). The discoveries the NSA describes affect cryptography in use today, and its remedy is to move to those same lattice standards ([observation 2](#obs-2)). Those discoveries therefore concern the old algorithms, not the new ones. On 5 December the labs confirmed this: the weaknesses they found are unrelated to Anthropic's lattice papers and do not affect NIST's post-quantum standards ([observation 12](#obs-12)). The two are linked only by timing, and by what they show AI models can now do in mathematics.
+Anthropic's result is a quantum attack on lattices, the basis of the new standards, and in the NCSC's words it needs resources far beyond any realistic computer ([source](sources.md#ncsc-cto)). The discoveries the NSA describes affect cryptography in use today, and its remedy is to move to those same lattice standards ([observation 2](#obs-2)). Those discoveries therefore concern the old algorithms, not the new ones. On 3 December the NCSC's chief technology officer said as much: the discovery is new and valid, concerns algorithms in use, and is not in the same ballpark as Anthropic's papers ([observation 14](#obs-14)). On 5 December the labs confirmed it: the weaknesses they found are unrelated to Anthropic's lattice papers and do not affect NIST's post-quantum standards ([observation 12](#obs-12)). The two are linked only by timing, and by what they show AI models can now do in mathematics.
 
 ### 3. "Move immediately" and "not an immediate threat" are both true
 
@@ -58,7 +59,7 @@ The likelihoods are our own judgement, to the nearest five per cent. They say ho
 
 We reached them by informal Bayesian reasoning, without a calculation. We started from how surprising each explanation would be before December: a practical attack on well-chosen curves would be a historic result, so A starts low. We then asked how much more likely each observation is under one explanation than under the others; the [table below](#how-each-explanation-fits-each-observation) records the direction of each judgement. The observations are not independent, because several organisations may be reacting to the same briefing, so we count agreement between them as one strong observation, not four. Precise numbers would claim more than the evidence supports, hence the rounding.
 
-*Revised on 6 December 2026: A from 60% to 70%, B from 15% to 10%, D from 10% to 5%. The labs' statement places the weaknesses in the mathematics of cryptography in use, found separately at two labs, which counts against a mere trend ([observation 12](#obs-12)). Schneier's source names P-256 and says other things are safe for now ([observation 13](#obs-13)); it is second-hand and may share a source with the browser makers, so we give it limited weight.*
+*Revised on 6 December 2026: A from 60% to 70%, B from 15% to 10%, D from 10% to 5%. The labs' statement places the weaknesses in the mathematics of cryptography in use, found separately at two labs, which counts against a mere trend, as does the NCSC calling the discovery new and valid ([observations 12](#obs-12) and [14](#obs-14)). Schneier's source names P-256 and says other things are safe for now ([observation 13](#obs-13)); it is second-hand and may share a source with the browser makers, so we give it limited weight.*
 
 *Revised on 5 December 2026: A from 50% to 60%, D and E from 15% to 10% each. Chrome's 100-day deadline ([observation 5](#obs-5)) counts heavily against a mere trend, and the consistent pattern of dropping 256-bit curves while keeping the 384-bit one leaves fewer unlisted explanations.*
 
@@ -113,7 +114,7 @@ We reached them by informal Bayesian reasoning, without a calculation. We starte
 
 **Why it fits.** It explains the vague wording, "not immediate" ([observation 3](#obs-3)), and the UK leaving its dates alone ([observation 9](#obs-9)).
 
-**What doesn't fit.** Chrome would not force the replacement of over a quarter of new certificates on 100 days' notice as a precaution ([observation 5](#obs-5)). Mozilla's "substantial advance" ([observation 6](#obs-6)) and Cloudflare's "big deal" ([observation 8](#obs-8)) don't fit either, and the labs describe specific weaknesses, found separately at each of them ([observation 12](#obs-12)).
+**What doesn't fit.** Chrome would not force the replacement of over a quarter of new certificates on 100 days' notice as a precaution ([observation 5](#obs-5)). Mozilla's "substantial advance" ([observation 6](#obs-6)) and Cloudflare's "big deal" ([observation 8](#obs-8)) don't fit either, and the labs describe specific weaknesses, found separately at each of them, which the NCSC calls new and valid ([observations 12](#obs-12) and [14](#obs-14)).
 
 ### E. Something we haven't thought of (10%)
 
@@ -140,6 +141,7 @@ How well each explanation fits each observation: A is a faster attack on 256-bit
 | [11. Decades without progress on curves](#obs-11) | ✗ | · | · | · |
 | [12. The labs: weaknesses in the mathematics](#obs-12) | ✓ | ✓ | · | ✗ |
 | [13. Schneier's source: P-256 broken](#obs-13) | ✓ | ✗ | ✗ | ✗ |
+| [14. UK: new, valid, separate](#obs-14) | ✓ | ✓ | · | ✗ |
 
 </div>
 

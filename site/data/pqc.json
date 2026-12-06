@@ -27,7 +27,7 @@
    "zone": 0,
    "unverified": 2,
    "reviewed": "2026-12-06",
-   "summary": "No public attack. On 2 December 2026 the NSA said AI labs had disclosed discoveries affecting some cryptography in use, without naming an algorithm. On 5 December Anthropic and OpenAI said the weaknesses are in the underlying mathematics, again without naming one. Several cryptographers read the guidance as pointing to 256-bit curves, and Bruce Schneier relays an unnamed source saying P-256 was broken; the same guidance also matches NSA policy since 2016. The dashed needle marks that unverified reading.",
+   "summary": "No public attack. On 2 December 2026 the NSA said AI labs had disclosed discoveries affecting some cryptography in use, without naming an algorithm. On 5 December Anthropic and OpenAI said the weaknesses are in the underlying mathematics, again without naming one. Cryptographers including Filippo Valsorda read the guidance as pointing to 256-bit curves, and Bruce Schneier relays an unnamed source saying P-256 was broken; the same guidance also matches NSA policy since 2016. The dashed needle marks that unverified reading.",
    "sources": [
     "nsa-press",
     "valsorda-nsa",
@@ -248,7 +248,7 @@
  "changes": [
   {
    "date": "2026-12-06",
-   "text": "What did the AI labs find?: the joint statement from Anthropic and OpenAI of 5 December and Bruce Schneier's note about P-256 added as observations 12 and 13; likelihoods revised to A 70%, B 10%, E 10%, D 5%, C 5%. The elliptic-curve meter's summary updated to match."
+   "text": "What did the AI labs find?: the joint statement from Anthropic and OpenAI of 5 December, Bruce Schneier's note about P-256 and the NCSC's confirmation of 3 December added as observations 12 to 14; NIST's statement of 3 December added to the timeline; likelihoods revised to A 70%, B 10%, E 10%, D 5%, C 5%. The elliptic-curve meter's summary updated to match."
   },
   {
    "date": "2026-12-04",
@@ -420,9 +420,9 @@
   {
    "n": 8,
    "title": "Cloudflare's chief executive says the matter is serious and, as reported, that RSA is affected too.",
-   "text": "Matthew Prince said Cloudflare had been briefed but could not give details. In later posts, as reported, he said to assume anything using RSA or elliptic curves is affected.",
+   "text": "Matthew Prince said Cloudflare had been briefed but could not give details. In later posts, as reported, he said to assume anything using RSA or elliptic curves is affected, and in a since-deleted reply, asked whether RSA-2048 had been cracked, wrote that there are things worse than that.",
    "quote": "Yes, we were briefed on something. Yes, it's a big deal.",
-   "who": "Matthew Prince on X, 3 December 2026, as embedded by the Irish News; the later posts as summarised by PostQuantum.com",
+   "who": "Matthew Prince on X, 3 December 2026, as embedded by the Irish News; the later posts as reported by PostQuantum.com and TechCrunch",
    "sources": [
     "prince-3dec"
    ],
@@ -470,7 +470,7 @@
   {
    "n": 12,
    "title": "Two labs say they found weaknesses in the mathematics itself.",
-   "text": "Anthropic and OpenAI say their researchers, testing unreleased models, separately found weaknesses in some of the cryptography that protects the internet, and reported them to the US government. The weaknesses do not affect NIST's post-quantum standards, are not an immediate threat to the public, and are unrelated to Anthropic's lattice papers. The statement names no algorithm, and the labs are not publishing their methods.",
+   "text": "Anthropic and OpenAI say their researchers, testing unreleased models, separately found weaknesses in some of the cryptography that protects the internet, and that these are the discoveries the government referred to on 2 December. The weaknesses do not affect NIST's post-quantum standards, are not an immediate threat to the public, and are unrelated to Anthropic's lattice papers. The statement names no algorithm, and the labs are not publishing their methods.",
    "quote": "The weaknesses are in the underlying mathematics and have always existed.",
    "who": "Anthropic and OpenAI joint statement, 5 December 2026",
    "sources": [
@@ -483,11 +483,22 @@
    "title": "A well-connected cryptographer relays that P-256 was broken.",
    "text": "Bruce Schneier added a note to a blog post saying a reliable source had told him this. He says he doesn't know the details, that they matter, that other things are safe for now, and that cryptographers mean something narrower by \"broken\" than most people do. The source is unnamed, so this is second-hand.",
    "quote": "I just heard from a reliable source that ECC P-256 was broken.",
-   "who": "Bruce Schneier, Schneier on Security, note added to his post of 3 December 2026",
+   "who": "Bruce Schneier, Schneier on Security, in an undated note added to his post of 3 December 2026",
    "sources": [
     "schneier-3dec"
    ],
    "how": "primary"
+  },
+  {
+   "n": 14,
+   "title": "The UK confirms the discovery is new, valid and separate from Anthropic's.",
+   "text": "The NCSC's chief technology officer told journalists that the discovery behind the US warning relates to algorithms currently in use and is not in the same ballpark as Anthropic's papers. He declined to name the algorithms or say whether quantum computers are involved.",
+   "quote": "that discovery is new, and that discovery is valid",
+   "who": "Ollie Whitehouse, NCSC chief technology officer, 3 December 2026, as reported by The Record",
+   "sources": [
+    "ncsc-3dec"
+   ],
+   "how": "secondary"
   }
  ]
 }
