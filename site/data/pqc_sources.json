@@ -2,7 +2,7 @@
   "_about": "Sources for the /pqc/ pages and the companion video. 'how' says how we know: primary (read in the original), secondary (a report of it), textbook, or reasoning (ours). A url is given only where we hold the address; otherwise search by title.",
   "groups": [
     {
-      "title": "This week's notices (30 November to 4 December 2026)",
+      "title": "This week's notices (30 November to 5 December 2026)",
       "items": [
         {
           "id": "anthropic-lattice",
@@ -78,7 +78,7 @@
         },
         {
           "id": "prince-3dec",
-          "cite": "Matthew Prince (chief executive, Cloudflare), posts on X, 3 December 2026. The first post, embedded by the Irish News, says Cloudflare was briefed, that it is a big deal and that moving to post-quantum standards is urgent. PostQuantum.com summarises later posts: assume anything using RSA or elliptic curves is affected. We could not open the posts on X ourselves.",
+          "cite": "Matthew Prince (chief executive, Cloudflare), posts on X, 3 December 2026. The first post, embedded by the Irish News, says Cloudflare was briefed, that it is a big deal and that moving to post-quantum standards is urgent. PostQuantum.com summarises later posts: assume anything using RSA or elliptic curves is affected. TechCrunch reports a since-deleted reply in which, asked whether RSA-2048 had been cracked, he wrote that there are things worse than that. We could not open the posts on X ourselves.",
           "how": "secondary",
           "links": [
             {
@@ -88,8 +88,51 @@
             {
               "text": "PostQuantum.com",
               "url": "https://postquantum.com/security-pqc/nsa-post-quantum-advisory/"
+            },
+            {
+              "text": "TechCrunch, 5 December",
+              "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/"
             }
           ]
+        },
+        {
+          "id": "labs-5dec",
+          "cite": "Anthropic and OpenAI, joint statement on recent advances in cryptography, 5 December 2026, published on both labs' sites: researchers at each lab, testing unreleased models, separately found weaknesses in some of the cryptography that protects the internet; the weaknesses are in the underlying mathematics, are the discoveries the government referred to on 2 December, do not affect NIST's post-quantum standards and are unrelated to Anthropic's lattice papers; the labs are moving their own systems to post-quantum cryptography in the first half of 2027. Read in full.",
+          "how": "primary",
+          "links": [
+            {
+              "text": "Anthropic",
+              "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+            },
+            {
+              "text": "OpenAI",
+              "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+            }
+          ]
+        },
+        {
+          "id": "schneier-3dec",
+          "cite": "Bruce Schneier, 'NSA Urging Rapid Transition to Post-Quantum Cryptography', Schneier on Security, posted 3 December 2026. A later, undated note relays an unnamed source who told him P-256 was broken; he says he doesn't know the details. The note was there by 5 December, and press reports first cite it on 4 December.",
+          "how": "primary",
+          "url": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html"
+        },
+        {
+          "id": "ncsc-3dec",
+          "cite": "Ollie Whitehouse, NCSC chief technology officer, speaking to journalists on 3 December 2026, as reported by The Record: the discovery behind the US warning is new and valid, relates to algorithms currently in use and is separate from Anthropic's research; he declined to name the algorithms or say whether quantum computers are involved.",
+          "how": "secondary",
+          "url": "https://therecord.media/uk-cryptography-cyber-encryption"
+        },
+        {
+          "id": "nist-3dec",
+          "cite": "NIST, statement on implications of recent research on cryptographic security, 3 December 2026: NIST remains confident in its post-quantum standards after assessing Anthropic's results, urges organisations to accelerate their move, and says it will re-evaluate how long quantum-vulnerable algorithms remain adequate.",
+          "how": "primary",
+          "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security"
+        },
+        {
+          "id": "chrome-seedkey",
+          "cite": "XDA Developers, 'Google rushed to replace its P-256 signing key in Chrome 11 days before the NSA's AI cryptography warning', 4 December 2026. Reports Chromium code review 8845209, merged on 21 November 2026, which moves the signature on Chrome's configuration updates (the Variations seed) from a single ECDSA P-256 key to a hybrid of ML-DSA-44 and P-256, and marks the old key distrusted; Google has not said why. We could not open the code review ourselves.",
+          "how": "secondary",
+          "url": "https://www.xda-developers.com/google-rushed-replace-cryptographic-signing-key-chrome-before-nsa/"
         }
       ]
     },
