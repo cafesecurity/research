@@ -566,6 +566,8 @@ def load():
             problems.append(f"clue {c.get('n')}: clues must be numbered 1, 2, 3 ... in order")
         if c.get("how") not in ("primary", "secondary", "textbook"):
             problems.append(f"clue {k}: how must be primary, secondary or textbook")
+        if c.get("kind") not in CLUE_KINDS:
+            problems.append(f"clue {k}: kind must be one of {', '.join(CLUE_KINDS)}")
         if c.get("quote") and len(c["quote"].split()) > 15:
             problems.append(f"clue {k}: quotations stay under 15 words")
         for s_ in c.get("sources", []):
@@ -703,6 +705,11 @@ def crosswalk(data, prefix=""):
     return "\n".join(out)
 
 
+# What kind of evidence an observation is, shown as a tag on each card so readers can tell
+# statements on the record from reports passed on second-hand.
+CLUE_KINDS = {"record": "On the record", "action": "Action", "relayed": "Relayed", "background": "Background"}
+
+
 def clues(data, prefix=""):
     """The numbered clues on /pqc/december-2026/. Each item has id obs-N, which the page's
     links point at; clue-cards.js shows the item as a card when a reader hovers over or taps a link."""
@@ -716,7 +723,9 @@ def clues(data, prefix=""):
                  f'<p class="cs-clue-who">{esc(c["who"])}</p></blockquote>')
         else:
             q = f'<p class="cs-clue-who">No short quotation; {esc(c["who"])}.</p>'
-        out.append(f'<li id="obs-{c["n"]}" class="cs-clue"><p><strong>{esc(c["title"])}</strong> {esc(c["text"])}</p>{q}'
+        kind = c.get("kind", "")
+        tag = f'<span class="cs-clue-kind cs-kind-{esc(kind)}">{esc(CLUE_KINDS.get(kind, kind))}</span> '
+        out.append(f'<li id="obs-{c["n"]}" class="cs-clue"><p>{tag}<strong>{esc(c["title"])}</strong> {esc(c["text"])}</p>{q}'
                    f'<p class="cs-clue-src">Sources: {srcs} <span class="cs-pqc-how">{esc(c["how"])}</span></p></li>')
     out.append("</ol>")
     return "\n".join(out)

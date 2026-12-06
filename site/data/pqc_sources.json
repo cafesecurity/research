@@ -2,7 +2,7 @@
   "_about": "Sources for the /pqc/ pages and the companion video. 'how' says how we know: primary (read in the original), secondary (a report of it), textbook, or reasoning (ours). A url is given only where we hold the address; otherwise search by title.",
   "groups": [
     {
-      "title": "This week's notices (30 November to 5 December 2026)",
+      "title": "This week's notices and reports (30 November to 6 December 2026)",
       "items": [
         {
           "id": "anthropic-lattice",
@@ -133,6 +133,63 @@
           "cite": "XDA Developers, 'Google rushed to replace its P-256 signing key in Chrome 11 days before the NSA's AI cryptography warning', 4 December 2026. Reports Chromium code review 8845209, merged on 21 November 2026, which moves the signature on Chrome's configuration updates (the Variations seed) from a single ECDSA P-256 key to a hybrid of ML-DSA-44 and P-256, and marks the old key distrusted; Google has not said why. We could not open the code review ourselves.",
           "how": "secondary",
           "url": "https://www.xda-developers.com/google-rushed-replace-cryptographic-signing-key-chrome-before-nsa/"
+        },
+        {
+          "id": "drake-3dec",
+          "cite": "Justin Drake (Ethereum Foundation researcher), post on X, 3 December 2026. States that an improved classical attack on elliptic curves has been found, without evidence; labels its guesses about the attack's speed as speculative; advises custodians, bridge operators and developers, and tells holders of under $10 million that no action is needed. Read in full.",
+          "how": "primary",
+          "links": [
+            {
+              "text": "The post",
+              "url": "https://x.com/drakefjustin/status/2128545577956782355"
+            },
+            {
+              "text": "The Block's report",
+              "url": "https://www.theblock.co/news/ecosystems/2026-12-03-solana-ethereum-major-blockchains-advance-post-quantum-roadmaps-fresh-cryptography-scares-449707"
+            }
+          ]
+        },
+        {
+          "id": "miers-3dec",
+          "cite": "Ian Miers (University of Maryland), posts on X, 3 December 2026, as quoted by Bitcoin Takeover: AI results have made cryptographers change their estimates of the best attack on one kind of cryptography, by attacks that run on normal computers, not quantum ones. We could not open the posts on X ourselves.",
+          "how": "secondary",
+          "links": [
+            {
+              "text": "Bitcoin Takeover",
+              "url": "https://bitcoin-takeover.com/the-day-bitcoin-ossification-died-zcash-rose-22"
+            },
+            {
+              "text": "The post",
+              "url": "https://x.com/secparam/status/2128507505961554006"
+            }
+          ]
+        },
+        {
+          "id": "huang-5dec",
+          "cite": "Matt Huang (Paradigm), post on X, 5 December 2026, text as indexed by a search engine: based on what he knows and has been briefed on, elliptic-curve cryptography has new theoretical attacks, classical not quantum, that make it weaker than previously known. We could not open the post ourselves.",
+          "how": "secondary",
+          "url": "https://x.com/matthuang/status/2129274509308088643"
+        },
+        {
+          "id": "postquantum-5dec",
+          "cite": "Marin Ivezic, 'Is P-256 Broken? What I'm Hearing and What to Do', PostQuantum.com, 5 December 2026: unnamed sources, some in government and some briefed, say a US frontier AI lab has found a path to breaking a public-key family in use today, without saying which; he has not seen the work and calls his conclusion his judgement.",
+          "how": "primary",
+          "url": "https://postquantum.com/post-quantum/is-p256-broken/"
+        },
+        {
+          "id": "joyce-3dec",
+          "cite": "Rob Joyce (former NSA cybersecurity director), post on LinkedIn, 3 December 2026, as reported by The Register and CyberScoop: there is no break of RSA, elliptic-curve cryptography is still solid, use modern key lengths; people are reading too much into the government advisories. We could not open the post ourselves.",
+          "how": "secondary",
+          "links": [
+            {
+              "text": "The Register",
+              "url": "https://www.theregister.com/security/2026/12/04/calm-the-fud-down-and-use-post-quantum-cryptography-says-former-nsa-cyber-boss/5314463"
+            },
+            {
+              "text": "CyberScoop",
+              "url": "https://cyberscoop.com/nist-post-quantum-encryption-standards-deprecation-timeline/"
+            }
+          ]
         }
       ]
     },
