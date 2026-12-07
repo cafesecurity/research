@@ -73,6 +73,7 @@ Use a picture whenever it explains faster than text: architectures, processes, c
   - Systems and threats: an architecture or ecosystem diagram, with what sits where, how data or value flows, and where each risk applies (a small threat model).
   - Step-by-step processes: a stepper that shows one step at a time, with Bitcoin and Ethereum, or other cases, in tabs.
   - Many attributes across a few items: a table.
+- **Prefer a small interactive demo for anything abstract** (an algorithm, a protocol step, a mathematical idea such as noise, structure or a hash chain). Let the reader change one thing and watch the effect, computed in the page with real values; it explains faster and more convincingly than paragraphs of description. Keep a static fallback inside `<noscript>` that states the result in words.
 - **Simplify for intuition, never at the cost of accuracy.** A cryptographer must recognise and agree with what is drawn. Put the extra mathematics in a "For the curious" box beside a simple picture.
 - **Use real values in worked examples,** computed twice by independent means and checked by a test.
 - **Charts:** every chart has a title, a date and its sources; labels sit on or beside the marks; colour is never the only way to tell series apart; the figures are also available as a table. Check categorical colours for colour-blind readers in both schemes (we use a palette validator).
