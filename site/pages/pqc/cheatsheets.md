@@ -34,6 +34,26 @@ Key exchange is also called key agreement. In the new standards the mechanism is
 | **FN-DSA** (was Falcon) | FIPS 206, not yet published | Signatures, where size matters | Lattices | About 666 bytes (Falcon specification) |
 | **HQC** | FIPS 207, not yet published; final expected 2027 | A backup for ML-KEM | Error-correcting codes | To be set |
 
+## Nicknames to remember them by { #nicknames }
+
+Each algorithm has a job and a character, and a label makes them easier to tell apart. The labels are ours, not official names.
+
+<div class="cs-fit" markdown="1">
+
+| Nickname | Algorithm | Why it fits |
+| --- | --- | --- |
+| **The workhorse** | ML-KEM | The key exchange nearly everyone will use; in a hybrid with X25519 it already protects most browser traffic that Cloudflare sees ([source](sources.md#cloudflare-radar)) |
+| **The all-rounder** | ML-DSA | The signature for most jobs: certificates, code signing, logins |
+| **The hedge** | SLH-DSA | Rests only on a hash function, so it still stands if lattices prove weaker than thought; the price is size and slow signing ([source](sources.md#fips-205)) |
+| **The compact one** | FN-DSA | The smallest signatures of the three, 666 bytes, but intricate to implement, and its standard is not out yet ([source](sources.md#fips-206)) |
+| **The bookkeepers** | LMS and XMSS | Small and fast hash-based signatures, provided the signer counts every signature and never reuses a one-time key ([source](sources.md#sp-800-208)) |
+| **The understudy** | HQC | NIST's backup for ML-KEM, built on error-correcting codes, ready in case a weakness turns up in the lattices ([source](sources.md#nist-hqc)) |
+| **The veteran** | Classic McEliece | Proposed in 1978 and still standing; a public key of a quarter of a megabyte, a ciphertext of 96 bytes ([source](sources.md#mceliece-impl)) |
+| **The plain one** | FrodoKEM | Lattices without the ring structure that makes ML-KEM compact: more conservative, and about twelve times larger at the lowest level ([source](sources.md#frodokem)) |
+| **The cautionary tale** | SIKE | Reached the fourth round of NIST's process, then was broken in about an hour on a single core ([source](sources.md#castryck-decru)) |
+
+</div>
+
 Three families on purpose: lattices, hash functions and codes. New mathematics has had less time to be attacked than the old, so nobody sensible wants to depend on one idea alone. SIKE, a candidate from a fourth family, reached the fourth round of NIST's process and was then broken in about an hour on a single core ([source](sources.md#castryck-decru)).
 
 ## Which signature? { #which-signature }
@@ -50,10 +70,10 @@ There are three new signature standards, two of them final, and most organisatio
 | **Main drawback** | Rests on newer mathematics | Size and signing speed | Hard to implement safely |
 | **Use it for** | Most things: certificates, code signing, logins | Things signed rarely and trusted for decades, such as root certificates and firmware roots of trust | Where size matters most, such as certificate chains, once the standard is final |
 
-- **ML-DSA is the default.** It is the one most products will ship first, and the NSA's suite for national security systems uses it (ML-DSA-87) ([source](sources.md#cnsa-faq)).
+- **ML-DSA is the all-rounder.** It is the one most products will ship first, and the NSA's suite for national security systems uses it (ML-DSA-87) ([source](sources.md#cnsa-faq)).
 - **SLH-DSA is the hedge.** It relies only on the hash function, about as safe an assumption as exists, so it still stands if lattices turn out weaker than thought. The NSA has not approved it for national security systems ([source](sources.md#cnsa-faq)).
 - **FN-DSA is the compact one.** Its signatures are under a third the size of ML-DSA's. Signing uses floating-point arithmetic, which is hard to make constant-time and so exposed to side-channel attacks; verifying carries no such risk. Wait for the final standard before using it in production ([source](sources.md#fips-206)).
-- **For firmware, consider LMS or XMSS.** These stateful hash-based signatures are smaller and faster than SLH-DSA and are what the NSA prefers for firmware. The catch is that the signer must never reuse a one-time key, so they suit a tightly controlled build system and nothing else ([sources](sources.md#sp-800-208): NIST SP 800-208 and the [NSA's FAQ](sources.md#cnsa-faq)).
+- **For firmware, consider LMS or XMSS, the bookkeepers.** These stateful hash-based signatures are smaller and faster than SLH-DSA and are what the NSA prefers for firmware. The catch is that the signer must never reuse a one-time key, so they suit a tightly controlled build system and nothing else ([sources](sources.md#sp-800-208): NIST SP 800-208 and the [NSA's FAQ](sources.md#cnsa-faq)).
 
 Sizes are for the smallest version of each, from FIPS 204, FIPS 205 and the Falcon specification ([sources](sources.md#fips-204)).
 
