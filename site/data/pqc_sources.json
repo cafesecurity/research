@@ -210,6 +210,12 @@
           "url": "https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/"
         },
         {
+          "id": "ms-trp-p256",
+          "cite": "Microsoft Trusted Root Program, 'Microsoft to Remove Trust in ECDSA P-256 Root Certificates', announcement of 4 December 2026: removal on Windows on 23 February 2027 and in Microsoft Edge on 15 March 2027; plans and timelines for other Microsoft products and platforms are still being evaluated.",
+          "how": "primary",
+          "url": "https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md"
+        },
+        {
           "id": "asd-3dec",
           "cite": "Australian Signals Directorate, 'Acting now on post-quantum cryptography', blog post (undated; reported on 3 December 2026): frontier AI systems are now showing they can find weaknesses in some traditional asymmetric cryptography, and Australian organisations should have a refined post-quantum transition plan by the end of 2026. Names no algorithm.",
           "how": "primary",
