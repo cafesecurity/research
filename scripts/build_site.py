@@ -305,9 +305,52 @@ def convert_markdown(text, src_rel, dst_rel, pages, study=None, known=(), claims
             pos = t.end()
         rest = line[pos:]
         pieces.append(link_claims_any(rest, dst_rel, study, known) if claims else rest)
-        out.append("".join(pieces))
+        joined = "".join(pieces)
+        if stripped.startswith("<"):
+            joined = html_links(joined, dst_rel)
+        out.append(joined)
         i += 1
     return "\n".join(out)
+
+
+HTML_LINKS = []  # (page, href, target) from raw HTML, checked once every page is written
+
+
+def check_html_links():
+    for page, href, target in HTML_LINKS:
+        if not os.path.exists(os.path.join(OUT, target)):
+            fail(f"{page}: HTML link to {href!r} points nowhere")
+
+
+def site_url(md_path):
+    """The directory URL MkDocs gives a page: a/b.md -> a/b/, a/index.md -> a/."""
+    base = md_path[:-3]
+    if base == "index" or base.endswith("/index"):
+        return base[:-5]
+    return base + "/"
+
+
+def html_links(line, dst_rel):
+    """MkDocs leaves raw HTML alone, so links inside it must already be site URLs.
+
+    Turn Markdown claim links into anchors and relative `.md` hrefs into the
+    directory URLs MkDocs publishes, relative to this page's own URL.
+    """
+    here = site_url(dst_rel)
+
+    def to_url(href):
+        path, _, frag = href.partition("#")
+        if not path.endswith(".md") or re.match(r"^[a-z][a-z0-9+.-]*:", path, re.I) or path.startswith("/"):
+            return href
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(dst_rel), path))
+        HTML_LINKS.append((dst_rel, href, target))
+        rel = posixpath.relpath(site_url(target) or ".", here or ".")
+        rel = "./" if rel == "." else rel + "/"
+        return rel + (f"#{frag}" if frag else "")
+
+    line = re.sub(r"\[(C\d{3})\]\(([^)\s]+)\)",
+                  lambda m: f'<a href="{html.escape(to_url(m.group(2)), quote=True)}">{m.group(1)}</a>', line)
+    return re.sub(r'href="([^"]+)"', lambda m: f'href="{to_url(m.group(1))}"', line)
 
 
 def inline_diagram(source, src_rel):
@@ -668,6 +711,7 @@ def main():
             "claims": [{**c, "url": f"https://research.cafesecurity.com/claims/#{anchor(s, c['id'])}"} for c in d["claims"]],
         }
     write("data/claims.json", json.dumps(export, ensure_ascii=False, indent=1, default=str) + "\n")
+    check_html_links()
 
     if errors:
         print(f"build_site.py: {len(errors)} problem(s):", file=sys.stderr)
