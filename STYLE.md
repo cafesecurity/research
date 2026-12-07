@@ -50,7 +50,7 @@ These read as filler or as machine-written text. Cut them or use the plain word.
 - **Where a company's own notice and press coverage differ, follow the notice,** and say so if the difference matters.
 - **Label our own judgement** ("our reading", "this is our assessment") and keep it apart from what sources say.
 - **No attribution of attacks** to specific groups or nations unless it is well sourced.
-- **Word choices we have settled:** "regulators", not "supervisors"; "a faster classical attack" for a better attack on ordinary computers (AI-assisted cryptanalysis is how one may be found).
+- **Word choices we have settled:** "regulators", not "supervisors"; "classical computer", never "ordinary computer" or "normal computer", for the kind of computer in use today as opposed to a quantum one (define it once per page, as "a classical computer, the kind in use today"); "a faster classical attack" for a better attack on one (AI-assisted cryptanalysis is how one may be found).
 - **Brand only.** Pages credit Café Security Research; no personal names unless the author opts in.
 - Where readers might act with money, say plainly that the page is general security information and not financial advice.
 

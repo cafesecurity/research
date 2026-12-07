@@ -140,6 +140,7 @@
     var want = [];
     REGIMES.forEach(function (r) { if (p.regimes.indexOf(r.id) !== -1) r.deadlines.forEach(function (d) { if (want.indexOf(d) === -1) want.push(d); }); });
     if (want.indexOf("nist") === -1) want.push("nist");     // the backstop for everyone who buys products
+    if (want.indexOf("browsers-p256") === -1) want.push("browsers-p256");  // anyone with a public website
     var dates = want.map(function (id) { return byId[id]; }).filter(Boolean)
       .sort(function (a, b) { return a.sort < b.sort ? -1 : a.sort > b.sort ? 1 : 0; });
 

@@ -96,7 +96,7 @@
     CURVES.forEach(function (c) { var o = el("option", null, c.name); o.value = c.id; sel.appendChild(o); });
     var out = el("dl", "cs-pqb-toy");
     function row(label) { var dt = el("dt", null, label), dd = el("dd"); out.appendChild(dt); out.appendChild(dd); return dd; }
-    var a = row("Best published attack on ordinary computers"), b = row("If a cube-root attack existed (claimed, not shown)"), c = row("With a large quantum computer");
+    var a = row("Best published attack on classical computers"), b = row("If a cube-root attack existed (claimed, not shown)"), c = row("With a large quantum computer");
     function fmt(x) { return "about 2^" + Math.round(x) + " steps"; }
     function show() {
       var cv = CURVES.filter(function (x) { return x.id === sel.value; })[0];

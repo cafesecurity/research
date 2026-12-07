@@ -8,7 +8,7 @@ description: "What Bitcoin, Ethereum, Solana, BNB Chain and others have proposed
 !!! abstract "Key takeaways"
     - No large chain yet runs post-quantum signatures for users.
     - Bitcoin: drafts due by the end of January 2027, no activation date.
-    - Ethereum: hash-based signatures for validators by an internal 2029 deadline; none chosen yet for accounts.
+    - Ethereum: hash-based signatures for validators, now aimed at mid-2028 according to Justin Drake; a hash-based account signature is favoured but not yet agreed.
     - Solana: backup keys targeted for 31 March 2027.
 
 This page covers the signatures that would replace today's, what they cost in size and speed, and where each chain's plans stand, dated and sourced. It is the page most likely to change.
@@ -39,7 +39,7 @@ Every chain has to answer the same three questions. How do ordinary accounts get
 The choice of signature is where the chains differ most, and the reasons are worth knowing.
 
 - **Bitcoin's leading candidate is hash-based.** It rests on SHA-256, which Bitcoin already depends on, so it adds no new assumption. The price is size: the compact form starts at a few hundred bytes and the fallback is several thousand, against 64 bytes for a Schnorr signature today. Its authors call both the specification and the security analysis research drafts that have not been peer reviewed ([source](sources.md#shrincs)).
-- **Ethereum has chosen hash-based signatures for its validators and left accounts open.** Lattice-based and hash-based schemes are both being evaluated for accounts ([source](sources.md#ef-pq-hub)). In late November the Foundation recommended one hash function, Keccak-256, to carry all of it, preferring the one with the longest record of failed attacks over faster candidates. Its posts describe early specifications and a first test network, and do not say that core developers have agreed the plan ([source](sources.md#ef-pqai)).
+- **Ethereum has chosen hash-based signatures for its validators and left accounts open.** Lattice-based and hash-based schemes are both being evaluated for accounts ([source](sources.md#ef-pq-hub)), and on 1 December Justin Drake said the Foundation is moving towards a hash-based one ([source](sources.md#zk-419)). In late November the Foundation recommended one hash function, Keccak-256, to carry all of it, preferring the one with the longest record of failed attacks over faster candidates. Its posts describe early specifications and a first test network, and do not say that core developers have agreed the plan ([source](sources.md#ef-pqai)).
 - **Solana offers holders a choice,** two lattice-based schemes and one hash-based, and uses a hash-based scheme for consensus ([source](sources.md#solana-pq)).
 
 The lean towards hash-based signatures is a hedge. Their security depends on nothing but a hash function. Lattice-based schemes are smaller and faster, and on 30 November a new quantum attack on the mathematics behind them was published. Independent reviewers say it does not affect the standardised schemes in practice, and that it should be watched ([sources](sources.md#tob-lattice)).

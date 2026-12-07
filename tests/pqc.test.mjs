@@ -43,9 +43,9 @@ test("who is making you: requirement beats supervisor beats contract beats guida
 
 test("dates follow the chosen regimes, sorted, with NIST as the backstop", () => {
   const ids = (p) => plan.buildPlan(p, data).dates.map((d) => d.id);
-  assert.deepEqual(ids({}), ["nist"]);
-  assert.deepEqual(ids({ regimes: ["uk"] }), ["uk", "nist"]);
-  assert.deepEqual(ids({ regimes: ["us-nss"] }), ["us-nss", "us-fed", "nist"]);
+  assert.deepEqual(ids({}), ["browsers-p256", "nist"]);
+  assert.deepEqual(ids({ regimes: ["uk"] }), ["browsers-p256", "uk", "nist"]);
+  assert.deepEqual(ids({ regimes: ["us-nss"] }), ["us-nss", "browsers-p256", "us-fed", "nist"]);
   const all = plan.buildPlan({ regimes: plan.REGIMES.map((r) => r.id) }, data).dates;
   assert.equal(all.length, data.deadlines.length, "every deadline in the data file is reachable");
   assert.deepEqual(all.map((d) => d.sort), all.map((d) => d.sort).slice().sort());
@@ -164,7 +164,7 @@ test("the data files are consistent", () => {
     for (const s of m.sources) assert.ok(known.has(s), `${m.id} cites ${s}`);
   }
   for (const d of data.deadlines) for (const s of d.sources) assert.ok(known.has(s), `${d.id} cites ${s}`);
-  const reachable = new Set(plan.REGIMES.flatMap((r) => r.deadlines).concat("nist"));
+  const reachable = new Set(plan.REGIMES.flatMap((r) => r.deadlines).concat("nist", "browsers-p256"));
   for (const d of data.deadlines) assert.ok(reachable.has(d.id), `${d.id} is offered by the plan builder`);
   for (const g of sources.groups) for (const i of g.items) if (i.url) assert.match(i.url, /^https:\/\//);
 });

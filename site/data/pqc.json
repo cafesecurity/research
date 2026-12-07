@@ -1,6 +1,6 @@
 {
  "_about": "Meters: zone is 0 to 3; the optional needle (0 to 1, default 0.5) places the needle within its zone and label overrides the zone name shown. Single source for the dated facts on the /pqc/ pages: threat meters, deadlines, key figures and the change log. scripts/pqc_site.py renders it into the pages at build time and writes assets/javascripts/pqc-data.js for the plan builder. Edit this file, not the generated output. Review monthly.",
- "reviewed": "2026-12-03",
+ "reviewed": "2026-12-07",
  "zones": [
   "NO ATTACK",
   "ON PAPER",
@@ -13,11 +13,16 @@
    "name": "Lattice-based standards",
    "detail": "ML-KEM (FIPS 203), ML-DSA (FIPS 204)",
    "zone": 1,
-   "reviewed": "2026-12-03",
-   "summary": "A new quantum attack on lattice problems was published on 30 November 2026, found by an AI model. The UK's NCSC says it would need resources far beyond the capabilities of any realistic future computer and that its advice is unchanged.",
+   "reviewed": "2026-12-07",
+   "summary": "A new quantum attack on lattice problems was published on 30 November 2026, found by an AI model. The UK's NCSC says it would need resources far beyond the capabilities of any realistic future computer, NIST says it remains confident in its standards, and Australia's ASD agrees. On 5 December Anthropic and OpenAI said the weaknesses their models found elsewhere do not affect NIST's post-quantum standards. The independent review group that assessed the attack expects it to improve and advises continuing the move to post-quantum cryptography. Justin Drake of the Ethereum Foundation says its estimated cost had already fallen from about 2^10,000 to about 2^1,000 quantum operations in the two weeks before publication; both figures are far beyond anything that could be run. He expects a gradual move away from structured lattices, for instance by adding a third scheme of a different kind to hybrids; that is his forecast.",
    "sources": [
     "anthropic-lattice",
-    "ncsc-cto"
+    "cirg-1",
+    "zk-419",
+    "ncsc-cto",
+    "nist-3dec",
+    "asd-lattice",
+    "labs-5dec"
    ]
   },
   {
@@ -26,14 +31,35 @@
    "detail": "ECDH, ECDSA, X25519, Ed25519",
    "zone": 0,
    "unverified": 2,
-   "reviewed": "2026-12-06",
-   "summary": "No public attack. On 2 December 2026 the NSA said AI labs had disclosed discoveries affecting some cryptography in use, without naming an algorithm. On 5 December Anthropic and OpenAI said the weaknesses are in the underlying mathematics, again without naming one. Cryptographers including Filippo Valsorda read the guidance as pointing to 256-bit curves, and several people, Bruce Schneier among them, relay that they have heard of a classical attack; none of it is on the record, and the same guidance also matches NSA policy announced in 2015. The dashed needle marks that unverified reading.",
+   "reviewed": "2026-12-07",
+   "summary": "No attack has been published. Since 2 December the NSA has told its most sensitive systems to move off curves smaller than 384 bits, Chrome and Microsoft Edge will stop trusting P-256 certificate authorities on 15 March 2027, Australia's ASD says frontier AI is finding weaknesses in some traditional asymmetric cryptography, and Anthropic and OpenAI say their researchers found weaknesses in the underlying mathematics. None of them names an algorithm. We place the solid needle at the top of NO ATTACK: authorities are acting as if the 256-bit curves were weakened, but nothing is public. The dashed needle marks our unverified reading, explained in What did the AI labs find?",
    "sources": [
     "nsa-press",
-    "valsorda-nsa",
-    "cnsa-faq",
+    "chrome-p256",
+    "edge-p256",
+    "asd-3dec",
     "labs-5dec",
-    "schneier-3dec"
+    "valsorda-nsa",
+    "schneier-3dec",
+    "cnsa-faq"
+   ],
+   "needle": 0.85,
+   "label": "NO ATTACK published, near the edge"
+  },
+  {
+   "id": "rsa-classical",
+   "name": "RSA and finite-field Diffie-Hellman, on classical computers",
+   "detail": "RSA, classic Diffie-Hellman, DSA",
+   "zone": 0,
+   "needle": 0.6,
+   "reviewed": "2026-12-07",
+   "summary": "No faster attack has been published; the best known method is still the number field sieve. In September 2026 an engineer working with an AI coding agent used it to factor an 862-bit RSA challenge number, the largest yet, for about $400,000 of GPU time and with no new algorithm. Since 2 December Let's Encrypt and Mozilla have moved towards longer RSA keys, but the NSA still accepts RSA-3072, and RSA-2048 for legacy roots, and Chrome's new rule leaves RSA alone. We place the needle a little above the middle of NO ATTACK: the longer keys are precautions, and nobody has acted against RSA-2048 as Chrome has against P-256. Our reading of the December hints about RSA is in What did the AI labs find?",
+   "sources": [
+    "cognition-rsa260",
+    "letsencrypt-dec",
+    "mozilla-pq",
+    "nsa-advisory",
+    "chrome-p256"
    ]
   },
   {
@@ -41,11 +67,14 @@
    "name": "RSA, Diffie-Hellman and elliptic curves, against a quantum computer",
    "detail": "Shor's algorithm",
    "zone": 1,
-   "reviewed": "2026-12-03",
-   "summary": "The attack has been known since 1994 and needs a machine nobody has built. Estimates for RSA-2048 have fallen from about 20 million physical qubits (2019) to about one million (2025); the largest error-corrected machines reported have fewer than 100 logical qubits.",
+   "reviewed": "2026-12-07",
+   "summary": "The attack has been known since 1994 and needs a machine nobody has built. Estimates for RSA-2048 have fallen from about 20 million physical qubits (2019) to about one million (2025) and, on paper, below 100,000 in 2026. Designs for newer kinds of qubit go lower still: about 23,000 cat qubits for three days, or as few as 10,000 to 14,000 neutral atoms running for far longer. None of those machines exists; the largest error-corrected machines reported have fewer than 100 logical qubits.",
    "sources": [
     "shor",
     "google-rsa-2025",
+    "arxiv-2602-11457",
+    "alicebob-2026",
+    "oratomic-2026",
     "google-ecc-2026",
     "quera-nature"
    ]
@@ -55,13 +84,14 @@
    "name": "Symmetric encryption and hash functions",
    "detail": "AES, SHA-2, SHA-3",
    "zone": 0,
-   "reviewed": "2026-12-03",
-   "summary": "Grover's algorithm gives a square-root speed-up to key search, which parallelises poorly. NIST does not expect to move away from its symmetric standards during this migration. Some rules require AES-256 regardless, including the NSA's for national security systems.",
+   "reviewed": "2026-12-07",
+   "summary": "Grover's algorithm gives a square-root speed-up to key search, which parallelises poorly. NIST does not expect to move away from its symmetric standards during this migration. Some rules require AES-256 regardless, including the NSA's for national security systems. In July 2026 an AI model found a faster attack on a seven-round version of AES-128, which leaves the full ten-round cipher unaffected.",
    "sources": [
     "grover",
     "zalka",
     "nist-ir-8547",
-    "cnsa-faq"
+    "cnsa-faq",
+    "anthropic-aes-hawk"
    ]
   },
   {
@@ -69,7 +99,7 @@
    "name": "Hash-based signatures",
    "detail": "SLH-DSA (FIPS 205), LMS, XMSS",
    "zone": 0,
-   "reviewed": "2026-12-03",
+   "reviewed": "2026-12-07",
    "summary": "Security rests only on the hash function. No attack beyond the generic ones.",
    "sources": [
     "fips-205"
@@ -82,7 +112,7 @@
    "zone": 1,
    "needle": 0.9,
    "label": "ON PAPER, close to WEAKENED",
-   "reviewed": "2026-12-03",
+   "reviewed": "2026-12-07",
    "summary": "Germany's BSI said on 1 October 2026 that it should no longer be used for new developments, 55 days after the first paper against it, while stating that the results do not allow a practical attack. We place it high in ON PAPER, a touch below WEAKENED: an authority advises against new use, and the same authority says no practical attack exists.",
    "sources": [
     "bsi-tr-02102",
@@ -94,7 +124,7 @@
    "name": "SIKE",
    "detail": "isogeny-based key exchange (withdrawn)",
    "zone": 3,
-   "reviewed": "2026-12-03",
+   "reviewed": "2026-12-07",
    "summary": "Shown for scale. It had reached the fourth round of NIST's process when it was broken in July 2022, in about an hour on a single core of a classical computer.",
    "sources": [
     "castryck-decru"
@@ -107,10 +137,11 @@
    "who": "United States: national security systems",
    "date": "1 January 2027",
    "sort": "2027-01-01",
-   "what": "Post-quantum algorithms required in all new acquisitions (CNSA 2.0). Applies to national security systems and their suppliers only.",
+   "what": "Post-quantum algorithms required in all new acquisitions (CNSA 2.0). Applies to national security systems and their suppliers only. On 2 December 2026 the NSA told their operators to accelerate the move immediately.",
    "kind": "requirement",
    "sources": [
-    "cnsa-faq"
+    "cnsa-faq",
+    "nsa-press"
    ]
   },
   {
@@ -161,12 +192,13 @@
   {
    "id": "au",
    "who": "Australia",
-   "date": "End of 2030",
-   "sort": "2030-12-31",
-   "what": "ASD recommends ceasing the use of traditional asymmetric cryptography altogether. The strictest target of those listed.",
+   "date": "End of 2026 and end of 2030",
+   "sort": "2026-12-31",
+   "what": "A refined post-quantum transition plan by the end of 2026 (added on 3 December 2026, citing frontier AI as well as quantum computers), and ceasing traditional asymmetric cryptography altogether by the end of 2030. The strictest target of those listed.",
    "kind": "guidance",
    "sources": [
-    "asd-planning"
+    "asd-planning",
+    "asd-3dec"
    ]
   },
   {
@@ -189,6 +221,18 @@
    "kind": "consultation",
    "sources": [
     "mas-consultation"
+   ]
+  },
+  {
+   "id": "browsers-p256",
+   "who": "Web browsers: Chrome and Edge",
+   "date": "15 March 2027",
+   "sort": "2027-03-15",
+   "what": "Both stop trusting certificate authority keys that use ECDSA P-256; a site whose certificate chains to one gets a full-page warning. Edge applies the same rule in apps built on WebView2. Site operators need a certificate from another authority before the date.",
+   "kind": "browser policy",
+   "sources": [
+    "chrome-p256",
+    "edge-p256"
    ]
   }
  ],
@@ -225,11 +269,19 @@
     "sources": [
      "arxiv-2602-11457"
     ]
+   },
+   {
+    "year": 2026,
+    "qubits": 23000,
+    "label": "about 23,000 cat qubits, a kind not yet built beyond 12 on one chip",
+    "sources": [
+     "alicebob-2026"
+    ]
    }
   ],
   "logical_qubits": {
    "value": "fewer than 100",
-   "note": "Largest error-corrected machines reported so far.",
+   "note": "Largest error-corrected machines reported so far (checked 7 December 2026).",
    "sources": [
     "quera-nature"
    ]
@@ -237,7 +289,7 @@
   "standards_in_progress": [
    {
     "name": "FN-DSA (FIPS 206)",
-    "status": "Draft; not final when last reviewed."
+    "status": "Draft; not final when last reviewed (7 December 2026)."
    },
    {
     "name": "HQC",
@@ -246,6 +298,10 @@
   ]
  },
  "changes": [
+  {
+   "date": "2026-12-07",
+   "text": "Monthly-style review after the week's notices. Elliptic curves (classical): solid needle moved to the top of NO ATTACK, since the NSA, Chrome, Edge, Australia's ASD and the AI labs are all acting on an undisclosed weakness but nothing is published; zone unchanged. Quantum attacks: 2026 resource estimates added (below 100,000 qubits; about 23,000 cat qubits; as few as 10,000 neutral atoms at long runtimes); zone unchanged. New meter: RSA and finite-field Diffie-Hellman on classical computers, in NO ATTACK, a little above the middle. Lattices: NIST, ASD and the labs' statements, the review group's expectation of improvements and Justin Drake's account of the falling cost estimate added; zone unchanged. Symmetric: the seven-round AES result noted. Deadlines: Chrome and Edge's P-256 date added; Australia's end-2026 plan added; the NSA's call to accelerate noted. Cloudflare's share could not be re-read and stays as of 4 December."
+  },
   {
    "date": "2026-12-06",
    "text": "What did the AI labs find?: reorganised for readers arriving after 5 December, with a summary of what changed, a table of the common claims and their status, evidence-type tags on the observations, the case that the alarm is overblown, and a list of what we're watching. Observation 13 now gathers every relayed report of a classical attack on elliptic curves."
@@ -393,12 +449,13 @@
   },
   {
    "n": 5,
-   "title": "Chrome will stop trusting certificate authorities' 256-bit curve keys in about 100 days.",
-   "text": "The change takes effect on 15 March 2027. Chrome recommends, but does not require, moving websites' own keys off P-256, and says nothing about RSA. By a third party's count, authorities with P-256 keys signed 27.5% of new certificates in November 2026.",
+   "title": "Chrome and Edge will stop trusting certificate authorities' 256-bit curve keys in about 100 days.",
+   "text": "The change takes effect on 15 March 2027. Chrome recommends, but does not require, moving websites' own keys off P-256, and says nothing about RSA. Microsoft said on 4 December that Edge will do the same, citing the NSA's advisory. By a third party's count, authorities with P-256 keys signed 27.5% of new certificates in November 2026.",
    "quote": "Chrome intends to stop trusting Certification Authority (CA) keys using ECDSA P-256",
    "who": "Chrome Security blog, 3 December 2026",
    "sources": [
     "chrome-p256",
+    "edge-p256",
     "ctlogs-p256"
    ],
    "how": "primary",

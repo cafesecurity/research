@@ -24,7 +24,7 @@ Everything below is about how hard each of these is, and for whom.
 
 ## Threat one: a quantum computer
 
-A quantum computer computes with quantum states. For some problems it needs far fewer steps than any ordinary computer, and two of its algorithms matter here.
+A quantum computer computes with quantum states. For some problems it needs far fewer steps than any classical computer, and two of its algorithms matter here.
 
 - **Shor's algorithm reverses the curve step.** Published in 1994, it finds a private key from a public key in a number of steps that grows only modestly with the key's size, roughly as its cube ([source](sources.md#shor)). The same method breaks RSA.
 - **Grover's algorithm speeds up blind search, by a square root.** Against a hash function it turns 2^256 steps into about 2^128 quantum steps, which remains far out of reach ([source](sources.md#grover)). Hash functions with 256-bit outputs are therefore regarded as safe against quantum computers ([our migration guide](../pqc/how-it-works.md) has more).
@@ -37,11 +37,11 @@ What is missing is the machine. In March 2026 researchers at Google estimated th
 One difference from the rest of the internet is worth noting. Elsewhere the worry is "harvest now, decrypt later": encrypted traffic recorded today can be decrypted once the machine exists. A blockchain needs no harvesting. Every public key it has revealed is already published, permanently, for whoever builds the machine first.
 
 ??? note "For the curious: why a bigger curve does not help much"
-    Against ordinary computers, every two extra bits of curve size double the attacker's work. Against Shor's algorithm, the work grows roughly with the cube of the key size, so doubling the size of the curve makes the attack about eight times harder and no more. Against a quantum computer, moving to a 384-bit or 521-bit curve would buy little time. The fix has to be a different kind of mathematics.
+    Against classical computers, every two extra bits of curve size double the attacker's work. Against Shor's algorithm, the work grows roughly with the cube of the key size, so doubling the size of the curve makes the attack about eight times harder and no more. Against a quantum computer, moving to a 384-bit or 521-bit curve would buy little time. The fix has to be a different kind of mathematics.
 
 ## Threat two: a faster classical attack
 
-"Classical" is the standard word for an attack that runs on ordinary computers, as opposed to a quantum one. The threat here is that someone finds a better classical method than those known today.
+"Classical" is the standard word for an attack that runs on the kind of computer in use today, as opposed to a quantum one. The threat here is that someone finds a better classical method than those known today.
 
 Cryptography is trusted because many people have tried to break it and failed. That is evidence, and it falls short of proof. A better method could exist for any of these problems.
 
@@ -88,7 +88,7 @@ The NSA's advisory of 2 December tells its users to move to post-quantum algorit
 - **Yehuda Lindell**, who leads cryptography at Coinbase, wrote on 3 December that the wording of the announcements points to classical weaknesses, not quantum ones, and to nothing that can be run today, so assets are not at risk now. He gave two readings of the advice to move to post-quantum signatures: that all classical cryptography is in danger, or simply that anyone migrating anyway should migrate to post-quantum. He favoured the second and said it was a guess that needed more information. His conclusion was to start the work now without panic ([source](sources.md#lindell-3dec)).
 - **Justin Drake** of the Ethereum Foundation went much further later that day. He stated as fact that an improved classical attack on elliptic curves has been found, and gave no evidence for it. What he labelled as his own speculative best guess was its speed: perhaps enough to leave Bitcoin's curve with about 85 bits of security in place of 128, which he called a significant hit and not necessarily an existential one. He said the attack's running time is not public ([source](sources.md#drake-3dec)).
 - **Bruce Schneier** added a note to his blog on 3 December: a reliable source had told him that P-256 was broken. He said he did not know the details, that they matter, and that other things are safe for now ([source](sources.md#schneier-3dec)).
-- **Ian Miers** of the University of Maryland wrote on 3 December, as quoted in a report, that AI results have changed cryptographers' estimates of the best attack on one kind of cryptography, by attacks that run on ordinary computers ([source](sources.md#miers-3dec)).
+- **Ian Miers** of the University of Maryland wrote on 3 December, as quoted in a report, that AI results have changed cryptographers' estimates of the best attack on one kind of cryptography, by attacks that run on classical computers ([source](sources.md#miers-3dec)).
 - **Rob Joyce**, a former NSA cybersecurity director, took the opposite view the same day: there is no break of RSA, and elliptic-curve cryptography is still solid at modern key lengths ([source](sources.md#joyce-3dec)).
 - **Alfred Menezes** reached the same figure as Drake on 4 December, called it speculation, and pointed to a paper he co-wrote in 2015 that asked the same question for the same reason ([sources](sources.md#menezes-4dec)).
 

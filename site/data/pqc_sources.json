@@ -11,6 +11,18 @@
           "url": "https://github.com/anthropics/formal-math/tree/main/lattices"
         },
         {
+          "id": "cirg-1",
+          "cite": "Cryptography Incident Review Group, 'Initial Assessment of Anthropic's Findings on Lattice Cryptography', statement 1, 30 November 2026: Anthropic shared its results with several members on 16 November; the attack is far from compromising ML-KEM and ML-DSA, costing far more than 2^1000 quantum operations against their smallest parameter sets; improvements are reasonably expected; continue the transition to post-quantum cryptography.",
+          "how": "primary",
+          "url": "https://cirg.org/statements/1/"
+        },
+        {
+          "id": "zk-419",
+          "cite": "Justin Drake (Ethereum Foundation researcher), interviewed by Anna Rose and Nico Mohnblatt, Zero Knowledge podcast, episode 419. Recorded about twelve hours after Anthropic published its lattice papers, so about 1 December 2026; transcript posted on 2 December 2026 and read in full. His statements and forecasts, which we have not checked.",
+          "how": "primary",
+          "url": "https://github.com/ZeroKnowledgefm/episode-transcripts/blob/main/episodes/Episode%20419.txt"
+        },
+        {
           "id": "ncsc-cto",
           "cite": "UK National Cyber Security Centre, statement on recent post-quantum cryptography research (Chief Technology Officer), 1 December 2026.",
           "url": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research",
@@ -151,7 +163,7 @@
         },
         {
           "id": "miers-3dec",
-          "cite": "Ian Miers (University of Maryland), posts on X, 3 December 2026, as quoted by Bitcoin Takeover: AI results have made cryptographers change their estimates of the best attack on one kind of cryptography, by attacks that run on normal computers, not quantum ones. We could not open the posts on X ourselves.",
+          "cite": "Ian Miers (University of Maryland), posts on X, 3 December 2026, as quoted by Bitcoin Takeover: AI results have made cryptographers change their estimates of the best attack on one kind of cryptography, by attacks that run on classical computers, not quantum ones. We could not open the posts on X ourselves.",
           "how": "secondary",
           "links": [
             {
@@ -190,6 +202,24 @@
               "url": "https://cyberscoop.com/nist-post-quantum-encryption-standards-deprecation-timeline/"
             }
           ]
+        },
+        {
+          "id": "edge-p256",
+          "cite": "Microsoft Edge Team, 'Post-quantum certificate changes coming to Microsoft Edge', 4 December 2026: by 15 March 2027 Edge plans to stop trusting ECDSA P-256 keys in certification authority certificates, including in apps built on WebView2, and to support Merkle Tree Certificates in early 2027. The post cites the NSA's advisory of 2 December.",
+          "how": "primary",
+          "url": "https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/"
+        },
+        {
+          "id": "asd-3dec",
+          "cite": "Australian Signals Directorate, 'Acting now on post-quantum cryptography', blog post (undated; reported on 3 December 2026): frontier AI systems are now showing they can find weaknesses in some traditional asymmetric cryptography, and Australian organisations should have a refined post-quantum transition plan by the end of 2026. Names no algorithm.",
+          "how": "primary",
+          "url": "https://www.cyber.gov.au/blog/acting-now-on-post-quantum-cryptography"
+        },
+        {
+          "id": "asd-lattice",
+          "cite": "Australian Signals Directorate, 'AI and the future of cryptography', blog post (undated, after 30 November 2026): agrees with the NCSC that Anthropic's lattice research does not threaten deployed post-quantum standards, citing the Cryptography Incident Review Group's view that the speed-up does not directly apply to ML-KEM and ML-DSA.",
+          "how": "primary",
+          "url": "https://www.cyber.gov.au/blog/ai-and-the-future-of-cryptography"
         }
       ]
     },
@@ -481,6 +511,24 @@
               "url": "https://scottaaronson.blog/?p=9718"
             }
           ]
+        },
+        {
+          "id": "oratomic-2026",
+          "cite": "Madelyn Cain and others (Oratomic, Caltech, UC Berkeley), 'Shor's algorithm is possible with as few as 10,000 reconfigurable atomic qubits', arXiv 2603.28627, March 2026: about 10,000 to 26,000 neutral-atom qubits for a 256-bit elliptic curve, with runtimes from days upwards; RSA-2048 takes one to two orders of magnitude longer. Not peer-reviewed.",
+          "how": "primary",
+          "url": "https://arxiv.org/abs/2603.28627"
+        },
+        {
+          "id": "alicebob-2026",
+          "cite": "Alice & Bob and others, 'Shor's algorithm compiled on cat qubits: 22 593 qubits for RSA-2048 in 3.14 days', ePrint 2026/2665, October 2026 (revised November): about 23,000 cat qubits for RSA-2048 in 3.14 days, and at most 30,000 for a 256-bit elliptic curve in about an hour, assuming cat qubits with bit-flip times of about 100 years; the largest chip Alice & Bob has reported error-correction results on has 12 cat qubits.",
+          "how": "primary",
+          "url": "https://eprint.iacr.org/2026/2665"
+        },
+        {
+          "id": "anthropic-aes-hawk",
+          "cite": "Anthropic, 'Discovering cryptographic weaknesses with Claude', 28 July 2026: an improved attack on HAWK, a candidate signature scheme, and a 200- to 800-fold faster attack on seven-round AES-128, which does not affect the full ten-round cipher.",
+          "how": "primary",
+          "url": "https://www.anthropic.com/research/discovering-cryptographic-weaknesses"
         }
       ]
     },
@@ -550,6 +598,12 @@
               "url": "https://dataconomy.com/2026/11/04/openai-and-anthropic-claim-ai-disproved-the-exponential/"
             }
           ]
+        },
+        {
+          "id": "cognition-rsa260",
+          "cite": "Eric Lu and the Cognition research team, 'Factoring RSA-260', 9 September 2026: the 862-bit RSA-260 challenge number factored with the general number field sieve, using a GPU siever written largely by an AI coding agent, for about 4,900 GPU-days (about $400,000), with essentially no algorithmic advance; RSA-1024 estimated at about $30 million per number; RSA-2048 not meaningfully affected.",
+          "how": "primary",
+          "url": "https://cognition.com/blog/factoring-rsa-260"
         }
       ]
     },
