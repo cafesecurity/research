@@ -15,17 +15,17 @@ This page is the follow-on to [How it works](how-it-works.md), for readers who k
 
 ## The map
 
-Each post-quantum standard has a classical counterpart that does the same job, and most follow its design.
+Each post-quantum standard has a classical counterpart that does the same job, and most follow its design. The nicknames in italics are ours, to help tell them apart ([all of them](cheatsheets.md#nicknames)).
 
 <div class="cs-fit" markdown="1">
 
 | Job | Classical, then post-quantum | How it works, and what an attacker must solve |
 |---|---|---|
-| Agree a key | ECDH and RSA key transport, then **ML-KEM** ([FIPS 203](sources.md#fips-203)) | Built like ElGamal encryption; module learning with errors (MLWE) |
-| Sign | ECDSA and Ed25519, then **ML-DSA** ([FIPS 204](sources.md#fips-204)) | Built like a Schnorr signature; MLWE, and finding short solutions to module equations (MSIS) |
-| Sign, compactly | RSA-PSS, then **FN-DSA** ([FIPS 206, not yet published](sources.md#fips-206)) | RSA's hash-and-sign with a lattice trapdoor; short solutions on NTRU lattices |
-| Sign, conservatively | **SLH-DSA** ([FIPS 205](sources.md#fips-205)); LMS and XMSS ([SP 800-208](sources.md#sp-800-208)) | Lamport's and Merkle's hash-based designs; only the hash function's security |
-| Backup key agreement | **HQC** (FIPS 207 to come); **Classic McEliece** and **FrodoKEM** (ISO) | Codes with deliberate errors, or plain learning with errors; decoding random codes, or LWE without structure |
+| Agree a key | ECDH and RSA key transport, then **ML-KEM**, *the workhorse* ([FIPS 203](sources.md#fips-203)) | Built like ElGamal encryption; module learning with errors (MLWE) |
+| Sign | ECDSA and Ed25519, then **ML-DSA**, *the all-rounder* ([FIPS 204](sources.md#fips-204)) | Built like a Schnorr signature; MLWE, and finding short solutions to module equations (MSIS) |
+| Sign, compactly | RSA-PSS, then **FN-DSA**, *the compact one* ([FIPS 206, not yet published](sources.md#fips-206)) | RSA's hash-and-sign with a lattice trapdoor; short solutions on NTRU lattices |
+| Sign, conservatively | **SLH-DSA**, *the hedge* ([FIPS 205](sources.md#fips-205)); LMS and XMSS, *the bookkeepers* ([SP 800-208](sources.md#sp-800-208)) | Lamport's and Merkle's hash-based designs; only the hash function's security |
+| Backup key agreement | **HQC**, *the understudy* (FIPS 207 to come); **Classic McEliece**, *the veteran*, and **FrodoKEM**, *the plain one* (ISO) | Codes with deliberate errors, or plain learning with errors; decoding random codes, or LWE without structure |
 
 </div>
 
