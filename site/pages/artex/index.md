@@ -13,6 +13,8 @@ A study of the source code of **ARTEX**, the open-source AI hacking tool the FBI
 
 </div>
 
+Thinking of running ARTEX yourself? Our 12-minute video, [Thinking of Running ARTEX on Your Own Network? Watch This First.](https://youtu.be/A5uVSvDkz8s), covers the risks and the containment, and the [guide for red teams](for-red-teams.md) has the detail.
+
 ## Start where you fit
 
 <div class="track-grid" markdown="1">
