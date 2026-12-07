@@ -6,13 +6,13 @@
 (function (root) {
   "use strict";
 
-  var CONTENT_VERSION = "2026-11-26";
+  var CONTENT_VERSION = "2026-12-07";
   var STORE_KEY = "csr-readiness-planner";
   var SCHEMA = 1;
   var CLAIM_URL = "/claims/#artex-2026-11-";
   var IND_URL = "/artex/indicators/";
   var STATUSES = [["todo", "Not started"], ["doing", "In progress"], ["done", "Done"], ["na", "Not applicable"]];
-  var STATUS_LABEL = {}; STATUSES.forEach(function (s) { STATUS_LABEL[s[0]] = s[1]; });
+  var STATUS_LABEL = Object.create(null); STATUSES.forEach(function (s) { STATUS_LABEL[s[0]] = s[1]; });
 
   // The plan. Task IDs are stable: a later version of this page keeps your status, owner,
   // dates and notes for every task whose ID it still has.
@@ -28,7 +28,7 @@
         { id: "ws1-exposed", text: "Find exposed secrets and rotate them", detail: "Search repositories, CI logs, JavaScript bundles and environment files." }
       ] },
     { id: "ws2", rank: 2, title: "Detection", team: "Security operations centre",
-      why: "Four alerts that watch what credentials and accounts do. They also cover you while the other workstreams are under way.",
+      why: "Five alerts that watch what credentials and accounts do. They also cover you while the other workstreams are under way.",
       question: "If a key was used from somewhere new tonight, who would know by morning?",
       tasks: [
         { id: "ws2-logging", text: "Make sure internal web apps and APIs log requests", detail: "A detection engineer who ran ARTEX against his own network found most of his internal apps logged nothing.", claims: ["C213"] },
@@ -36,6 +36,7 @@
         { id: "ws2-alert2", text: "Alert 2: a secret exposed, then any credential used from a new address within the hour", detail: "Joins a secret-exposure event with credential use from an address that credential hasn't used before.", link: true },
         { id: "ws2-alert3", text: "Alert 3: a burst of failed sign-ins, then a success", detail: "Bitrise saw failed sign-ins on three bots two minutes before the one that got in.", claims: ["C219"], link: true },
         { id: "ws2-alert4", text: "Alert 4: traffic calling itself an authorised test you didn't book", detail: "ARTEX's built-in prompts describe the work as an authorised penetration test.", claims: ["C184", "C211"], link: true },
+        { id: "ws2-alert5", text: "Alert 5: a decoy credential used", detail: "Plant decoy keys and accounts that nobody has a reason to use, so any use at all is worth an alert. Microsoft recommends decoys against agentic attack frameworks, and in one lab study an agent reported a planted fake secret as genuine in 30 of 120 tasks.", claims: ["C230", "C229"], link: true },
         { id: "ws2-history", text: "Search past logs for tool names and test labels", detail: "\"norma/0.4\", \"artex-enrich/1.0\", \"authorized-pentest\". These find older copies and past visits only: newer builds use ordinary browser user agents.", claims: ["C208", "C209", "C210"], link: true }
       ] },
     { id: "ws3", rank: 3, title: "Accounts and exposure", team: "Identity and infrastructure teams",
@@ -59,17 +60,36 @@
         { id: "ws4-secret-reads", text: "Log who reads your secrets" },
         { id: "ws4-runbook", text: "Write a revocation runbook for each important key", detail: "Where it's honoured, how to kill it there, and a fixed window for judging the damage. Disabling a key doesn't recall tokens already issued from it.", claims: ["C219"] },
         { id: "ws4-supplier-question", text: "If you commission AI-driven testing, ask the supplier: is scope enforced in the network, or only in a prompt?", claims: ["C082", "C083"] }
+      ] },
+    // Optional: shown only when the plan says the organisation tests with an AI agent itself.
+    { id: "ws5", rank: 5, optional: true, title: "Testing with an agent of your own", team: "Security testing team, or your testing supplier",
+      why: "A tool like ARTEX enforces scope only in its instructions, and the targets it attacks can attack it back. Its safety depends on controls outside the agent.", claims: ["C081", "C207"],
+      question: "If a target took over our agent mid-test, what could it reach?",
+      tasks: [
+        { id: "ws5-build", text: "Before: run a pinned release from source you have checked, not a prebuilt image", detail: "A prebuilt ARTEX image carried a backdoor and was pulled about 9,000 times.", claims: ["C004", "C006"] },
+        { id: "ws5-authorise", text: "Before: get written authorisation and check the cloud provider's testing rules", detail: "Providers set their own rules for testing, and running code on an attacker's systems is a crime in many countries, even when they attack you first.", claims: ["C231", "C232"] },
+        { id: "ws5-isolate", text: "Before: give each engagement its own disposable environment, one per client", detail: "A target took over a community copy with one planted note. Nothing from one client should be within its reach.", claims: ["C221"] },
+        { id: "ws5-network", text: "Before: enforce scope in the network, not the prompt", detail: "Allow only the in-scope targets at the firewall, and keep the tool, any model server and your own laptop on separate networks.", claims: ["C204", "C237"] },
+        { id: "ws5-gateway", text: "Before: send model calls through a gateway that holds the key, a spending cap and the logs", detail: "Keep the gateway off the internet: AI gateways with default keys and open admin pages are themselves targets.", claims: ["C236", "C233"] },
+        { id: "ws5-approve", text: "During: approve by hand only the commands built from what a target sent back", detail: "Approving everything leads to approval fatigue; approving nothing leaves the target in charge.", claims: ["C236"] },
+        { id: "ws5-files", text: "During: treat every file from a target as hostile", detail: "Decoy files took over an unmodified ARTEX in 33 of 36 lab runs. Some file formats run code when they are opened.", claims: ["C220"] },
+        { id: "ws5-teardown", text: "After: destroy the environment and rotate every key it held", detail: "In the setups reviewed, every agent command could read the model keys and database password.", claims: ["C106", "C236"] },
+        { id: "ws5-review", text: "After: check the logs for anything outside scope before you write the report" }
       ] }
   ];
-  var TASK_INDEX = {};
+  // Lookups keyed by values from imports and share links have no prototype, so a key such as
+  // "__proto__" or "constructor" matches nothing (no prototype pollution).
+  var TASK_INDEX = Object.create(null);
   PLAN.forEach(function (ws) { ws.tasks.forEach(function (t) { TASK_INDEX[t.id] = { ws: ws, task: t }; }); });
+  // The workstreams this plan uses: optional ones only when the plan has switched them on.
+  function activePlan(st) { return PLAN.filter(function (ws) { return !ws.optional || (st && st.settings && st.settings.agentTesting === true); }); }
 
   // ---------- state ----------
   function today() { return new Date().toISOString().slice(0, 10); }
   function addDays(iso, n) { var d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
   function blankState() {
     var s = today();
-    return { schema: SCHEMA, content: CONTENT_VERSION, settings: { org: "", owner: "", start: s, target: addDays(s, 30) }, tasks: {}, custom: [], updated: "" };
+    return { schema: SCHEMA, content: CONTENT_VERSION, settings: { org: "", owner: "", start: s, target: addDays(s, 30), agentTesting: false }, tasks: {}, custom: [], updated: "" };
   }
   function str(v, max) { return typeof v === "string" ? v.slice(0, max || 2000) : ""; }
   function isoDate(v) { return typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : ""; }
@@ -82,7 +102,7 @@
     var st = blankState();
     if (!raw || typeof raw !== "object") return st;
     var se = raw.settings || {};
-    st.settings = { org: str(se.org, 200), owner: str(se.owner, 200), start: isoDate(se.start) || st.settings.start, target: isoDate(se.target) || st.settings.target };
+    st.settings = { org: str(se.org, 200), owner: str(se.owner, 200), start: isoDate(se.start) || st.settings.start, target: isoDate(se.target) || st.settings.target, agentTesting: se.agentTesting === true };
     var tasks = raw.tasks || {};
     Object.keys(tasks).forEach(function (id) { if (TASK_INDEX[id] || /^custom-/.test(id)) st.tasks[id] = cleanEntry(tasks[id]); });
     (Array.isArray(raw.custom) ? raw.custom : []).slice(0, 200).forEach(function (c) {
@@ -92,12 +112,12 @@
     st.updated = str(raw.updated, 40);
     return st;
   }
-  function entry(st, id) { return st.tasks[id] || (st.tasks[id] = cleanEntry({})); }
+  function entry(st, id) { return Object.prototype.hasOwnProperty.call(st.tasks, id) ? st.tasks[id] : (st.tasks[id] = cleanEntry({})); }
 
   // Every task row, in plan order, custom tasks after each workstream's own.
   function rows(st) {
     var out = [];
-    PLAN.forEach(function (ws) {
+    activePlan(st).forEach(function (ws) {
       ws.tasks.forEach(function (t) { var e = entry(st, t.id); out.push({ ws: ws, id: t.id, text: t.text, detail: t.detail || "", custom: false, owner: e.owner, status: e.status, due: e.due, notes: e.notes, updated: e.updated }); });
       st.custom.filter(function (c) { return c.ws === ws.id; }).forEach(function (c) { var e = entry(st, c.id); out.push({ ws: ws, id: c.id, text: c.text, detail: "", custom: true, owner: e.owner, status: e.status, due: e.due, notes: e.notes, updated: e.updated }); });
     });
@@ -131,6 +151,7 @@
       { s: themeState(st, ["ws3-dormant", "ws3-supplier-keys", "ws3-consoles", "ws3-forgotten"]), done: "closed old accounts and exposed consoles", doing: "closing old accounts and exposed consoles", todo: "close old accounts and exposed consoles" },
       { s: themeState(st, ["ws2-alert1", "ws2-alert2", "ws2-alert3", "ws2-alert4"]), done: "set up alerts for keys used in the wrong place", doing: "setting up alerts for keys used in the wrong place", todo: "set up alerts for keys used in the wrong place" }
     ];
+    if (st.settings.agentTesting === true) themes.push({ s: themeState(st, ["ws5-isolate", "ws5-network", "ws5-gateway", "ws5-teardown"]), done: "contained the agent we test with", doing: "containing the agent we test with", todo: "contain the agent we test with" });
     var done = themes.filter(function (t) { return t.s === "done"; }).map(function (t) { return t.done; });
     var doing = themes.filter(function (t) { return t.s === "doing"; }).map(function (t) { return t.doing; });
     var todo = themes.filter(function (t) { return t.s === "todo"; }).map(function (t) { return t.todo; });
@@ -184,7 +205,7 @@
     var col = function (name) { return head.indexOf(name.toLowerCase()); };
     var iId = col("Task ID"), iTask = col("Task"), iWs = col("Workstream"), iOwner = col("Owner"), iStatus = col("Status"), iDue = col("Due"), iNotes = col("Notes");
     if (iId < 0 || iStatus < 0) throw new Error("This doesn't look like a CSV exported from the planner (no Task ID or Status column).");
-    var byLabel = {}; STATUSES.forEach(function (s) { byLabel[s[1].toLowerCase()] = s[0]; byLabel[s[0]] = s[0]; });
+    var byLabel = Object.create(null); STATUSES.forEach(function (s) { byLabel[s[1].toLowerCase()] = s[0]; byLabel[s[0]] = s[0]; });
     var n = 0;
     data.slice(1).forEach(function (r) {
       var id = (r[iId] || "").trim(); if (!id) return;
@@ -218,7 +239,7 @@
     L.push("Progress: " + p.done + " of " + p.total + " tasks done (" + p.pct + "%)");
     L.push("");
     L.push("## For the board"); L.push(""); L.push(mdText(boardAnswer(st))); L.push("");
-    PLAN.forEach(function (ws) {
+    activePlan(st).forEach(function (ws) {
       var list = rows(st).filter(function (r) { return r.ws === ws; });
       L.push("## " + ws.rank + ". " + ws.title + " (" + ws.team + ")"); L.push("");
       L.push("Question for the team: " + ws.question); L.push("");
@@ -317,7 +338,7 @@
   function b64urlEncode(s) { return (typeof btoa === "function" ? btoa(utf8(s)) : Buffer.from(s, "utf8").toString("base64")).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
   function b64urlDecode(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return typeof atob === "function" ? decodeURIComponent(escape(atob(s))) : Buffer.from(s, "base64").toString("utf8"); }
 
-  var api = { PLAN: PLAN, CONTENT_VERSION: CONTENT_VERSION, blankState: blankState, normalise: normalise, rows: rows, progress: progress, boardAnswer: boardAnswer,
+  var api = { PLAN: PLAN, activePlan: activePlan, CONTENT_VERSION: CONTENT_VERSION, blankState: blankState, normalise: normalise, rows: rows, progress: progress, boardAnswer: boardAnswer,
     toCSV: toCSV, toTSV: toTSV, parseCSV: parseCSV, fromCSV: fromCSV, toMarkdown: toMarkdown, toICS: toICS, toXLSX: toXLSX, toJSON: toJSON, fromJSON: fromJSON,
     b64urlEncode: b64urlEncode, b64urlDecode: b64urlDecode, crc32: crc32 };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
@@ -387,7 +408,9 @@
     var pace14 = el("button", { type: "button", class: "md-button", text: "A fortnight from start", onclick: function () { s.target = addDays(s.start || today(), 14); render(); save(); } });
     mount.appendChild(el("section", { class: "pl-settings", "aria-label": "Plan settings" }, [
       setting("org", "Organisation (optional)"), setting("owner", "Plan owner"), setting("start", "Start date", "date"), setting("target", "Target date", "date"),
-      el("div", { class: "pl-pace" }, [pace30, pace14])
+      el("div", { class: "pl-pace" }, [pace30, pace14]),
+      el("label", { class: "pl-check" }, [el("input", { type: "checkbox", checked: s.agentTesting === true, onchange: function (e) { s.agentTesting = e.target.checked; render(); save(); } }),
+        el("span", { text: "We test our own systems with an AI agent, or pay a supplier who does. Adds a fifth workstream on running it safely." })])
     ]));
 
     refs.bar = el("div", { class: "pl-bar-fill" });
@@ -436,7 +459,7 @@
     ]));
 
     refs.ws = {};
-    PLAN.forEach(function (ws) {
+    activePlan(state).forEach(function (ws) {
       var list = el("ol", { class: "pl-tasks" });
       rows(state).filter(function (r) { return r.ws === ws; }).forEach(function (r) { list.appendChild(taskRow(r)); });
       refs.ws[ws.id] = el("span", { class: "pl-ws-count" });
@@ -487,7 +510,7 @@
     if (refs.progressText) refs.progressText.textContent = p.done + " of " + p.total + " tasks done (" + p.pct + "%)";
     if (refs.board) refs.board.textContent = boardAnswer(state);
     if (refs.wsList) refs.wsList.textContent = "";
-    PLAN.forEach(function (ws) {
+    activePlan(state).forEach(function (ws) {
       var q = progress(all.filter(function (r) { return r.ws === ws; }));
       if (refs.ws && refs.ws[ws.id]) refs.ws[ws.id].textContent = q.done + " / " + q.total + " done";
       if (refs.wsList) refs.wsList.appendChild(el("li", {}, [el("a", { href: "#" + ws.id, text: ws.rank + ". " + ws.title }), el("span", { text: q.done + " / " + q.total })]));
@@ -502,7 +525,7 @@
       el("p", { text: "Plan owner: " + (s.owner || "not set") + " · Start: " + (longDate(s.start) || "not set") + " · Target: " + (longDate(s.target) || "not set") + " · " + p.done + " of " + p.total + " tasks done (" + p.pct + "%)" }),
       el("h2", { text: "For the board" }), el("p", { text: boardAnswer(state) })
     ]);
-    PLAN.forEach(function (ws) {
+    activePlan(state).forEach(function (ws) {
       var tb = el("tbody");
       rows(state).filter(function (r) { return r.ws === ws; }).forEach(function (r) {
         tb.appendChild(el("tr", {}, [el("td", { text: STATUS_LABEL[r.status] }), el("td", { text: r.text }), el("td", { text: r.owner }), el("td", { text: r.due }), el("td", { text: r.notes })]));

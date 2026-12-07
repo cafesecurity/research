@@ -105,4 +105,4 @@ These are not exotic questions, and good answers to them are within reach. That 
 
 Next: [For security teams](for-security-teams.md), for the detections behind these questions, or the [readiness planner](readiness.md) to turn them into a plan.
 
-<small>Written in November 2026 and reviewed on 7 December 2026 (study version 1.7). Tools and reporting change quickly, so check the date before relying on a detail.</small>
+<small>Written in November 2026 and reviewed on 7 December 2026 (study version 1.7.1). Tools and reporting change quickly, so check the date before relying on a detail.</small>

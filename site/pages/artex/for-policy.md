@@ -68,7 +68,7 @@ These are live debates, set out without a recommendation:
 - **Control at the model boundary.** Model providers can see sustained offensive activity that victims cannot (C205), and some are developing automated shutdown capabilities for misuse (C206). How such controls are designed, triggered and overseen is unsettled.
 - **Attribution and response.** When an attack is carried out by an autonomous system, questions of who is responsible (the operator, the deployer or the model provider) and how a victim should respond are not resolved. In at least one 2026 case a target believed it faced a human threat group before learning otherwise.
 - **Dual-use research and disclosure.** Reading and publishing on offensive tools, as this project does, strengthens defence but also spreads understanding. Norms for what to publish, and how, are still forming; our own approach is set out in our [publication policy](../about/publication-policy.md).
-- **Hacking back.** A decoy can do more than mislead: NebuSec's public decoy received shells from two real ARTEX operators (C228). Using that access against an attacker's own systems would be a crime almost everywhere, and the US law has no self-defence exemption (C232). Whether defenders should ever be allowed more than deception, and under whose authority, is a long-running and unresolved debate.
+- **Hacking back.** A decoy can do more than mislead: NebuSec's public decoy received shells from two real ARTEX operators (C228). Using that access against an attacker's own systems would be a crime in many countries, and the US law has no self-defence exemption (C232). Whether defenders should ever be allowed more than deception, and under whose authority, is a long-running and unresolved debate.
 - **Support for the under-resourced.** Because the economics now expose smaller organisations, public bodies and the wider economy (C194), the question of how to raise the defensive floor, not just for large enterprises, is a policy choice rather than a technical one.
 
 ## A grounded outlook
@@ -79,4 +79,4 @@ For the technical evidence behind any point on this page, see the [claims explor
 
 **Check yourself:** you should now be able to explain why the capability sits in the AI model rather than in any one tool, what the 2026 incidents showed about containment, which laws already apply, what the 2026 warnings and tests added, and which governance questions are still open, hacking back among them.
 
-<small>Written in November 2026 and reviewed on 7 December 2026 (study version 1.7). Tools and reporting change quickly, so check the date before relying on a detail.</small>
+<small>Written in November 2026 and reviewed on 7 December 2026 (study version 1.7.1). Tools and reporting change quickly, so check the date before relying on a detail.</small>

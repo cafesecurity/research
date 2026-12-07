@@ -80,9 +80,9 @@ An agent that trusts what it finds can be misled, and the evidence for doing so 
 </ul>
 </figure>
 
-- **Decoys and honeytokens.** Fake systems worth attacking, and fake credentials that raise an alert the moment anyone uses them. Microsoft recommends both against agentic frameworks like ARTEX, along with tarpits that consume the agent's time and budget and fake wins that convince it the job is done (C230). A honeytoken firing is about as clear a signal as detection gets.
+- **Decoys and honeytokens.** Fake systems worth attacking, and fake credentials that raise an alert the moment anyone uses them. Microsoft recommends both against agentic frameworks like ARTEX, along with tarpits that consume the agent's time and budget and fake wins that convince it the job is done (C230). A honeytoken firing is about as clear a signal as detection gets. Our [decoy credential rules](indicators.md#decoy-credentials) cover AWS keys, Google Cloud service accounts and Microsoft Entra accounts, with steps for setting the decoys up.
 - **Plan them from your own code.** The decoys that worked in the study above were built from each application's source, so they looked like the real thing to an agent reading it (C229).
-- **Stay on your own systems.** Deception on systems you own is defence. Running code on an attacker's machine, even one attacking you, is a crime almost everywhere, and the US Computer Fraud and Abuse Act has no self-defence exemption (C232). A public decoy that caught two real ARTEX operators on 30 November shows how close the two can sit (C228).
+- **Stay on your own systems.** Deception on systems you own is defence. Running code on an attacker's machine, even one attacking you, is a crime in many countries, and the US Computer Fraud and Abuse Act has no self-defence exemption (C232). A public decoy that caught two real ARTEX operators on 30 November shows how close the two can sit (C228).
 
 ## Where to go next
 
@@ -92,4 +92,4 @@ An agent that trusts what it finds can be misled, and the evidence for doing so 
 
 **Check yourself:** you should now be able to explain why single events rarely look like an agent-run attack, which ARTEX fingerprints still work and which no longer do, which four layers of telemetry together show what an agent was trying to do, and why decoys on your own systems work against it when hacking back would be a crime.
 
-<small>Written in November 2026 and reviewed on 7 December 2026 (study version 1.7). Tools and reporting change quickly, so check the date before relying on a detail.</small>
+<small>Written in November 2026 and reviewed on 7 December 2026 (study version 1.7.1). Tools and reporting change quickly, so check the date before relying on a detail.</small>

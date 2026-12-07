@@ -54,6 +54,9 @@ extra:
       link: https://github.com/cafesecurity/research
       name: The research repository on GitHub
 
+hooks:
+  - hooks/table_cards.py
+
 extra_css:
   - assets/stylesheets/extra.css
 extra_javascript:

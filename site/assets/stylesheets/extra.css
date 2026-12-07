@@ -81,7 +81,9 @@
   display: block; width: 100%; max-width: 100%; margin: 1rem 0; overflow-x: auto;
   background: #FFFFFF; border-radius: .3rem; padding: .8rem; box-sizing: border-box;
 }
-.md-typeset figure.diagram svg { display: block; width: 100%; min-width: 34rem; max-width: 46rem !important; height: auto; margin: 0 auto; }
+.md-typeset figure.diagram svg { display: block; width: 100%; max-width: 46rem !important; height: auto; margin: 0 auto; }
+/* On phones a diagram keeps a readable size and scrolls sideways, with a hint below it. */
+@media (max-width: 44.9375em) { .md-typeset figure.diagram svg { min-width: 34rem; } }
 
 /* FAQ */
 .faq-evidence { font-size: .8em; color: var(--md-default-fg-color--light); }
@@ -221,6 +223,8 @@
   background: var(--md-default-bg-color); border: 1px solid var(--md-default-fg-color--lighter); border-radius: .25rem; }
 .cs-planner textarea { resize: vertical; min-height: 2.1rem; }
 .pl-pace { grid-column: 1 / -1; }
+.pl-check { grid-column: 1 / -1; display: flex; gap: .55rem; align-items: flex-start; font-size: .78rem; line-height: 1.5; cursor: pointer; }
+.pl-check input { width: 1.1rem; height: 1.1rem; margin-top: .15rem; flex: none; accent-color: var(--cs-teal); }
 .pl-summary { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; margin: 1rem 0; align-items: start; }
 @media (max-width: 45em) { .pl-summary { grid-template-columns: 1fr; } }
 .pl-progress { padding: 1rem; border-radius: .4rem; background: var(--cs-navy); color: #fff; font-weight: 600; }
@@ -1014,3 +1018,23 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
 .md-typeset .cs-fit table:not([class]) { display: table; width: 100%; font-size: .72rem; }
 .md-typeset .cs-fit table:not([class]) th, .md-typeset .cs-fit table:not([class]) td { min-width: 0; vertical-align: top; padding: .5em .6em; overflow-wrap: break-word; hyphens: auto; }
 .md-typeset .cs-fit table:not([class]) td:first-child { font-weight: 600; min-width: 5.2rem; }
+
+/* --- v1.7: wide tables become labelled cards on phones -------------------- */
+/* hooks/table_cards.py marks tables of three or more columns and labels each cell. */
+@media (max-width: 44.9375em) {
+  .md-typeset table[data-cards] { display: block; border: 0; box-shadow: none; background: none; font-size: .8rem; }
+  .md-typeset table[data-cards] thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .md-typeset table[data-cards] tbody, .md-typeset table[data-cards] tr, .md-typeset table[data-cards] td { display: block; width: auto; }
+  .md-typeset table[data-cards] tr {
+    margin: 0 0 .8rem; padding: .5rem .8rem; border-radius: .35rem;
+    border: 1px solid var(--md-default-fg-color--lightest); border-left: 4px solid var(--cs-teal);
+  }
+  .md-typeset table[data-cards] td { border: 0; padding: .3rem 0; overflow-wrap: anywhere; }
+  .md-typeset table[data-cards] td[data-label]::before {
+    content: attr(data-label); display: block; font-weight: 700; font-size: .72rem;
+    letter-spacing: .02em; color: var(--md-default-fg-color--light);
+  }
+  .md-typeset table[data-cards] td:first-child { font-weight: 600; }
+  .md-typeset table[data-cards] td:first-child::before { font-weight: 700; }
+  .md-typeset__scrollwrap:has(table[data-cards]), .md-typeset__table:has(table[data-cards]) { overflow: visible; margin: 0; padding: 0; }
+}

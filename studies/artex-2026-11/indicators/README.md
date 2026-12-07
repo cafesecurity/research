@@ -14,10 +14,10 @@ Part of the study [ARTEX: what the code says](../README.md). These files turn th
 
 | Path | What it is |
 | --- | --- |
-| [`sigma/`](sigma/) | Detection rules in [Sigma](https://sigmahq.io/), a vendor-neutral format. One rule per alert below, written for Google Cloud, AWS, Microsoft Entra ID (Azure) and web server logs. |
+| [`sigma/`](sigma/) | Detection rules in [Sigma](https://sigmahq.io/), a vendor-neutral format. One or more rules per alert below, written for Google Cloud, AWS, Microsoft Entra ID (Azure) and web server logs. |
 | [`queries/splunk/`](queries/splunk/) | Splunk searches, generated from the Sigma rules by [`scripts/convert_sigma.py`](../../../scripts/convert_sigma.py). |
 | [`queries/sentinel-kql/`](queries/sentinel-kql/) | Microsoft Sentinel (KQL) queries. One is generated; the others are hand-written for the named tables. |
-| [`queries/google-cloud-logging/`](queries/google-cloud-logging/) | A Google Cloud Logging query for the service-account rule. |
+| [`queries/google-cloud-logging/`](queries/google-cloud-logging/) | Google Cloud Logging queries for the two service-account rules. |
 | [`indicators.csv`](indicators.csv) | Names seen in incidents and console fingerprints, each with its source, the claims behind it and a caveat. |
 | [`yara/artex.yar`](yara/artex.yar) | YARA rules for finding a copy of ARTEX on systems you manage. |
 | [`attack/navigator-layer.json`](attack/navigator-layer.json) | The study's behaviours as a MITRE ATT&CK Navigator layer. See the [mapping report](../reports/attack-mapping.md) for the reasoning, the detections and how to use the layer. |
@@ -36,12 +36,12 @@ Whatever you run, do two things first. Replace the placeholder address ranges (`
 ### Microsoft Sentinel
 
 1. Open **Logs** in Sentinel, paste a query from [`queries/sentinel-kql/`](queries/sentinel-kql/) and run it.
-2. Each query starts with the table it reads: `AWSCloudTrail`, `SigninLogs`, `AADServicePrincipalSignInLogs` or `W3CIISLog`. If Sentinel says the table doesn't exist, turn on the matching data connector.
+2. Each query starts with the table it reads: `AWSCloudTrail`, `SigninLogs`, `AADServicePrincipalSignInLogs`, `GCPAuditLogs` or `W3CIISLog`. If Sentinel says the table doesn't exist, turn on the matching data connector.
 3. To alert on it, go to **Analytics**, create a **scheduled query rule** and paste the query in.
 
 ### Google Cloud
 
-1. Open **Logs Explorer** in the project you want to check, or in a log scope that covers several, and paste [the query](queries/google-cloud-logging/gcp_service_account_key_unexpected_source.txt). Lines starting `--` are comments.
+1. Open **Logs Explorer** in the project you want to check, or in a log scope that covers several, and paste a query from [`queries/google-cloud-logging/`](queries/google-cloud-logging/). Lines starting `--` are comments.
 2. The query reads Cloud Audit Logs. Admin Activity logs are always on, but Data Access logs are off by default for most services. Turn them on for the services that hold your data, or the search will only see configuration changes.
 3. To alert on it, choose **Actions → Create log alert**.
 
@@ -71,7 +71,7 @@ yara -r yara/artex.yar /path/to/scan
 
 Each match prints the rule name and the file. A match means a copy of ARTEX is on that system. It doesn't mean you've been attacked (see below).
 
-## The four alerts
+## The five alerts
 
 | Alert | Rules | Notes |
 | --- | --- | --- |
@@ -79,6 +79,19 @@ Each match prints the rule name and the file. A match means a copy of ARTEX is o
 | 2. A secret exposed, then any credential used from a new address within the hour | No rule file | This needs two signals joined in your own tooling: a secret-exposure event (a secret-scanning alert, a revealed CI secret, a leaked key notice) and credential use from an address that credential hasn't used before. "New address" needs a baseline of where each credential normally comes from. |
 | 3. A burst of failed sign-ins, then a success | `signin_failure_burst` | The Sigma file holds a base rule and a correlation (ten failures in five minutes). The Sentinel version also looks for a success within 30 minutes. |
 | 4. Traffic calling itself an authorised test you didn't book | `web_request_claims_authorised_test` | Check every hit against the tests you booked. The tool names in it mainly find older copies and past visits. |
+| 5. A decoy credential used | `honeytoken_aws_key_used`, `honeytoken_gcp_service_account_used`, `honeytoken_entra_signin` | Any use of a decoy key or account, successful or not and from anywhere. See [Decoy credentials](#decoy-credentials) below. |
+
+## Decoy credentials
+
+A decoy credential (a honeytoken) is a key or account that nothing legitimate uses, planted where an intruder or an agent would find it: a backup, a configuration file, a repository, an old CI variable. Because nobody has a reason to use it, any use at all is worth waking someone for, and the alert needs no tuning to your address ranges. Microsoft recommends decoys and honeytokens against agentic attack frameworks like ARTEX (C230), and in one lab study an agent reported a planted fake secret as genuine in 30 of 120 tasks (C229).
+
+1. **Create the decoy in a real account, with no permissions.** An AWS access key for a user with no policies, a Google Cloud service account with no roles, or a Microsoft Entra user or app with no roles or group memberships. A key that is merely made up never reaches your logs.
+2. **Keep it out of clean-up.** Exclude it from key rotation, dormant-account sweeps and lockout policies, or your own housekeeping will delete it or set off the alert.
+3. **Plant it where it would look real,** with a believable name. Record where each decoy is, so an alert tells you which place was read.
+4. **Turn on the logs.** CloudTrail and Entra sign-in logs record use by default. On Google Cloud, turn on Data Access audit logs for the services the decoy could be tried against.
+5. **Put your decoys into the rules,** in place of the placeholders, and **use each decoy once yourself** to check that the alert fires.
+
+Decoys belong on systems you own. Running anything against the systems of whoever took the bait is a crime in many countries, even when they attacked you first (C232).
 
 ## YARA: what it can and can't do
 

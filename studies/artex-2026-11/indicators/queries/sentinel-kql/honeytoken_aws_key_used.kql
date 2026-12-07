@@ -1,0 +1,7 @@
+// Hand-written from sigma/honeytoken_aws_key_used.yml for the AWSCloudTrail table.
+// Any call with a decoy key is an alert, whether it succeeded or was denied.
+// A starting point: replace the placeholder with your own decoy key IDs.
+let DecoyKeys = dynamic(["AKIAIOSFODNN7EXAMPLE"]);
+AWSCloudTrail
+| where UserIdentityAccessKeyId in (DecoyKeys)
+| project TimeGenerated, UserIdentityAccessKeyId, UserIdentityArn, SourceIpAddress, UserAgent, EventSource, EventName, ErrorCode

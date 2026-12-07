@@ -70,4 +70,4 @@ The work now is collective: share indicators, push detection towards behaviour a
 
 **Check yourself:** you should now be able to explain where ARTEX's capability comes from, why its defaults favour theft over damage, why its scope limits are soft, why a target can turn it against its operator, and why the failures seen so far are ones we know how to fix.
 
-<small>Written in November 2026 and reviewed on 7 December 2026 (study version 1.7). Tools and reporting change quickly, so check the date before relying on a detail.</small>
+<small>Written in November 2026 and reviewed on 7 December 2026 (study version 1.7.1). Tools and reporting change quickly, so check the date before relying on a detail.</small>
