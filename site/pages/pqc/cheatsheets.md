@@ -20,7 +20,7 @@ Cryptography does four jobs. A quantum computer would leave two of them alone an
 
 **Why symmetric cryptography is safe.** The quantum search algorithm (Grover's) is often said to halve a key's strength, so that 128-bit keys need doubling. In practice its speed-up mostly disappears when the work is shared across many machines, and breaking AES-128 that way would cost vastly more than breaking an elliptic curve with Shor's algorithm. NIST, the NCSC and the BSI all keep AES-128 ([sources](sources.md#valsorda-128)); France's ANSSI is a little more conservative ([source](sources.md#anssi-hybrid)).
 
-**Other symmetric algorithms follow the same rule.** Any modern cipher with a key of at least 128 bits, any MAC built on one, and any hash with an output of at least 256 bits stays. That covers ChaCha20 and Salsa20, Poly1305, BLAKE2 and BLAKE3, SHA-3 and SHAKE, KMAC and CMAC, Camellia, national ciphers such as ARIA and SM4, and password hashing such as Argon2, scrypt and bcrypt. What should go has nothing to do with quantum computers: 3DES and other 64-bit block ciphers, RC4, MD5 and SHA-1 are weak against ordinary computers, and if your inventory finds them, retire them as part of the same work.
+**Other symmetric algorithms follow the same rule.** Any modern cipher with a key of at least 128 bits, any MAC built on one, and any hash with an output of at least 256 bits stays. That covers ChaCha20 and Salsa20, Poly1305, BLAKE2 and BLAKE3, SHA-3 and SHAKE, KMAC and CMAC, Camellia, national ciphers such as ARIA and SM4, and password hashing such as Argon2, scrypt and bcrypt. What should go has nothing to do with quantum computers: 3DES and other 64-bit block ciphers, RC4, MD5 and SHA-1 are weak against classical computers, and if your inventory finds them, retire them as part of the same work.
 
 Key exchange is also called key agreement. In the new standards the mechanism is a KEM, a key encapsulation mechanism, which does the same job.
 
@@ -112,7 +112,7 @@ From the list published by Australia's ASD with CISA and the NSA ([source](sourc
 | Term | Meaning |
 | --- | --- |
 | **Post-quantum cryptography (PQC)** | Ordinary software that runs on classical computers and is designed to resist a quantum one. Nothing about it is quantum. |
-| **Classical computer** | What physicists call an ordinary computer. |
+| **Classical computer** | The kind of computer in use today, as opposed to a quantum one. |
 | **Harvest now, decrypt later** | Recording encrypted traffic today to decrypt once a suitable machine exists. |
 | **Hybrid** | An old algorithm and a new one used together, so an attacker has to break both. |
 | **KEM** | Key encapsulation mechanism: how the new standards do key exchange. |

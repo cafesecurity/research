@@ -9,7 +9,7 @@ description: "A short glossary for our guide to blockchains and post-quantum cry
 
 **BLS.** A signature scheme on a pairing curve, used by Ethereum's validators because many signatures can be combined into one.
 
-**Classical computer, classical attack.** An ordinary computer, as opposed to a quantum one; and an attack that runs on one.
+**Classical computer, classical attack.** The kind of computer in use today, as opposed to a quantum one; and an attack that runs on one.
 
 **Consensus.** How the network agrees on the next block: proof of work on Bitcoin, proof of stake on Ethereum and Solana.
 
@@ -37,7 +37,7 @@ description: "A short glossary for our guide to blockchains and post-quantum cry
 
 **Node, miner, validator.** A node keeps a copy of the ledger and checks it. Miners (Bitcoin) and validators (Ethereum, Solana) also propose new blocks.
 
-**Post-quantum.** Designed to resist a quantum computer. It runs on ordinary computers.
+**Post-quantum.** Designed to resist a quantum computer. It runs on classical computers.
 
 **Private key, public key.** A secret number, and the value worked out from it that others use to check your signatures.
 

@@ -10,7 +10,7 @@ hide:
 !!! abstract "Key takeaways"
     - Blockchains prove ownership with elliptic-curve signatures.
     - A large quantum computer would break them. None exists in public yet.
-    - A faster attack on classical computers, the ordinary kind, has been claimed since 2 December. It is unverified.
+    - A faster attack on classical computers, the kind in use today, has been claimed since 2 December. It is unverified.
     - Holders need not move anything. Beware fake "migrations".
 
 Every large blockchain proves ownership with the same kind of cryptography, elliptic-curve signatures, and two ways of breaking it are now being taken seriously. This guide explains how that cryptography works, what is at risk and what is not, what each chain is doing about it, and what to do in your role. It assumes you know roughly what encryption and a password are, and nothing about blockchains.

@@ -28,7 +28,8 @@
   "sigstore-agility",
   "us-joint",
   "valsorda-nsa",
-  "yubikey-pqc"
+  "yubikey-pqc",
+  "zk-419"
  ],
  "meters": [
   {
@@ -46,7 +47,7 @@
   },
   {
    "id": "ec-classical",
-   "name": "Elliptic-curve signatures, against ordinary computers",
+   "name": "Elliptic-curve signatures, against classical computers",
    "detail": "256-bit curves: secp256k1, Ed25519, P-256",
    "zone": 0,
    "needle": 0.8,
@@ -313,14 +314,15 @@
    "id": "ethereum",
    "name": "Ethereum",
    "family": "evm",
-   "accounts": "Gradual, opt-in move through smart accounts, with no cut-off day. The account signature has not been chosen.",
+   "accounts": "Gradual, opt-in move through smart accounts, with no cut-off day. The account signature has not been formally chosen. On 1 December Justin Drake said the Foundation is moving towards a hash-based one, leanSPHINCS, with signatures combined in bulk to cut their cost, a few months from being offered to users.",
    "consensus": "Validators move from BLS to a hash-based signature (leanXMSS), with proofs to keep them compact. Data commitments move to hash-based ones.",
-   "dates": "The roadmap lists its forks in order without calendar dates. The Foundation's internal deadline is 2029, Justin Drake has proposed December 2028, and a review of the timetable is planned for January 2027. Accounts will take years longer.",
+   "dates": "The roadmap lists its forks in order without calendar dates. On 1 December Justin Drake said the post-quantum work had been brought forward to the I* fork, which he expects in mid-2028, after forks in early and late 2027; the Foundation's earlier internal deadline was 2029. A review of the timetable is planned for January 2027. Moving every account will take years longer.",
    "standing": "Targets",
    "read": "primary",
    "sources": [
     "ef-pq-hub",
-    "ef-pqai"
+    "ef-pqai",
+    "zk-419"
    ]
   },
   {
@@ -813,7 +815,7 @@
      "c": [
       "Prerequisites",
       "A quantum computer far larger than any publicly known",
-      "Ordinary computers, and the method"
+      "Classical computers, and the method"
      ]
     },
     {

@@ -51,7 +51,7 @@ The link between the two keys is the important part. Going from private key to p
 
     The strength of each is counted as the number of steps reversal would take, written as a power of two, and each extra power doubles the work. Finding an input for a given SHA-256 fingerprint takes about 2^256 guesses. Recovering a private key from a public key on a 256-bit curve takes about 2^128 steps with the best published method. Both are treated as out of reach for anyone.
 
-    There is a caveat. These functions count as one-way because decades of public effort have found no faster way to reverse them, and nobody has proved that no faster way exists. Both threats in this guide are ways those numbers could shrink: a quantum computer running Shor's algorithm would make the curve step easy to undo, and a better method on ordinary computers could cut the 2^128 without one ([step 3](threats.md)).
+    There is a caveat. These functions count as one-way because decades of public effort have found no faster way to reverse them, and nobody has proved that no faster way exists. Both threats in this guide are ways those numbers could shrink: a quantum computer running Shor's algorithm would make the curve step easy to undo, and a better method on classical computers could cut the 2^128 without one ([step 3](threats.md)).
 
 A third tool is newer. **A proof** lets one computer convince the others that a long calculation was done correctly without their repeating it. Ethereum's rollups depend on these, and [step 7](beyond.md) covers them.
 

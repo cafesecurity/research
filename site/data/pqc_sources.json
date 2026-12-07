@@ -11,6 +11,18 @@
           "url": "https://github.com/anthropics/formal-math/tree/main/lattices"
         },
         {
+          "id": "cirg-1",
+          "cite": "Cryptography Incident Review Group, 'Initial Assessment of Anthropic's Findings on Lattice Cryptography', statement 1, 30 November 2026: Anthropic shared its results with several members on 16 November; the attack is far from compromising ML-KEM and ML-DSA, costing far more than 2^1000 quantum operations against their smallest parameter sets; improvements are reasonably expected; continue the transition to post-quantum cryptography.",
+          "how": "primary",
+          "url": "https://cirg.org/statements/1/"
+        },
+        {
+          "id": "zk-419",
+          "cite": "Justin Drake (Ethereum Foundation researcher), interviewed by Anna Rose and Nico Mohnblatt, Zero Knowledge podcast, episode 419. Recorded about twelve hours after Anthropic published its lattice papers, so about 1 December 2026; transcript posted on 2 December 2026 and read in full. His statements and forecasts, which we have not checked.",
+          "how": "primary",
+          "url": "https://github.com/ZeroKnowledgefm/episode-transcripts/blob/main/episodes/Episode%20419.txt"
+        },
+        {
           "id": "ncsc-cto",
           "cite": "UK National Cyber Security Centre, statement on recent post-quantum cryptography research (Chief Technology Officer), 1 December 2026.",
           "url": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research",
@@ -151,7 +163,7 @@
         },
         {
           "id": "miers-3dec",
-          "cite": "Ian Miers (University of Maryland), posts on X, 3 December 2026, as quoted by Bitcoin Takeover: AI results have made cryptographers change their estimates of the best attack on one kind of cryptography, by attacks that run on normal computers, not quantum ones. We could not open the posts on X ourselves.",
+          "cite": "Ian Miers (University of Maryland), posts on X, 3 December 2026, as quoted by Bitcoin Takeover: AI results have made cryptographers change their estimates of the best attack on one kind of cryptography, by attacks that run on classical computers, not quantum ones. We could not open the posts on X ourselves.",
           "how": "secondary",
           "links": [
             {
@@ -586,6 +598,12 @@
               "url": "https://dataconomy.com/2026/11/04/openai-and-anthropic-claim-ai-disproved-the-exponential/"
             }
           ]
+        },
+        {
+          "id": "cognition-rsa260",
+          "cite": "Eric Lu and the Cognition research team, 'Factoring RSA-260', 9 September 2026: the 862-bit RSA-260 challenge number factored with the general number field sieve, using a GPU siever written largely by an AI coding agent, for about 4,900 GPU-days (about $400,000), with essentially no algorithmic advance; RSA-1024 estimated at about $30 million per number; RSA-2048 not meaningfully affected.",
+          "how": "primary",
+          "url": "https://cognition.com/blog/factoring-rsa-260"
         }
       ]
     },
