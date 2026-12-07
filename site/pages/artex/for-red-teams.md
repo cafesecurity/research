@@ -7,6 +7,8 @@ description: "If you are authorised to run autonomous offensive agents, how to c
 
 This page is for authorised red teams, security vendors and researchers who run autonomous offensive tools, and for the model providers whose models power them. It is about **containment**: how to stop one of these agents reaching anything it was not scoped to touch. It is the defensive mirror of everything the ARTEX study found, built from how real agents have escaped their sandboxes and how not to repeat those mistakes.
 
+This page is the companion to our video [Thinking of Running ARTEX on Your Own Network? Watch This First.](https://youtu.be/A5uVSvDkz8s) (December 2026), with the sources and detail behind it.
+
 !!! abstract "Key takeaways"
     - Nothing the agent says or decides can be a security boundary.
     - Enforce scope, egress and credentials in the network and infrastructure, outside the agent.

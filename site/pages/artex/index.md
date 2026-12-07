@@ -11,6 +11,8 @@ hide:
 
 A study of the source code of **ARTEX**, the open-source AI hacking tool the FBI warned about in November 2026<!--if-named:, by **{name}**-->. Every finding is a numbered claim with its evidence, so you can check it, challenge it, or build on it.
 
+Thinking of running ARTEX yourself? Our 12-minute video, [Thinking of Running ARTEX on Your Own Network? Watch This First.](https://youtu.be/A5uVSvDkz8s), covers the risks and the containment, and the [guide for red teams](for-red-teams.md) has the detail.
+
 </div>
 
 ## Start where you fit
