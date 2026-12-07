@@ -20,7 +20,9 @@ Open, reproducible research and practical guides on AI and cybersecurity<!--if-n
 
 [**ARTEX: what the code says**<br>A study of the source code of the AI hacking tool the FBI warned about in November 2026: how it works, its safety features, and how to defend against tools like it. With guides for leaders, security teams, red teams and policy makers.<br><span class="track-meta">Study · version 1.3, 23 November 2026</span>](artex/index.md){ .track-card }
 
-[**Post-quantum migration**<br>What a quantum computer would break, how close it is, and an eight-step plan for moving your organisation. With a one-page plan builder, cheat sheets, a board brief, interactive demos and dated threat meters.<br><span class="track-meta">Guide and tools · 3 December 2026</span>](pqc/index.md){ .track-card }
+[**Post-quantum migration**<br>What a quantum computer would break, how close it is, and an eight-step plan for moving your organisation. With a plan builder, cheat sheets, a board brief, dated threat meters, the mathematics of the new algorithms with interactive demos, and a reading of the December 2026 announcements.<br><span class="track-meta">Guide and tools · updated 7 December 2026</span>](pqc/index.md){ .track-card }
+
+[**Blockchain cryptography**<br>How Bitcoin, Ethereum and other chains prove ownership with elliptic-curve signatures, the quantum and faster classical attacks now taken seriously, which funds are exposed, what each chain is doing, and what to do in your role. Assumes no knowledge of blockchains.<br><span class="track-meta">Guide · 4 December 2026</span>](pq-blockchain/index.md){ .track-card }
 
 [**MCP Security Guide**<br>How to build a Model Context Protocol server that won't become someone's case study, from the decision to build one to the day you switch it off. Written for developers who work with coding agents, with one page for the security lead who approves the server.<br><span class="track-meta">Guide · {{MCP_GUIDE_DATE}}</span>](mcp/index.md){ .track-card }
 
