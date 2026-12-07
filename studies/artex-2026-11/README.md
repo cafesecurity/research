@@ -1,6 +1,6 @@
 # ARTEX: what the code says
 
-<!--if-brand-->**Café Security Research**<!--/if-brand--><!--if-named:**{name}** · Café Security Research--> · Study `artex-2026-11` · Version 1.6, 27 November 2026
+<!--if-brand-->**Café Security Research**<!--/if-brand--><!--if-named:**{name}** · Café Security Research--> · Study `artex-2026-11` · Version 1.6.1, 7 December 2026
 
 A static review of the source code of ARTEX, the open-source AI hacking tool the FBI warned about on 13 November 2026, and of the agent engine it runs on. Nothing was built or run.
 
@@ -12,7 +12,7 @@ This folder holds the raw material: the claims and their evidence, the method, a
 - **Its safety catch is off.** ARTEX bypasses its engine's approval step for every agent. What's left is a small fixed floor in the engine and ARTEX's own deletable rules (C033, C013, C015, C084).
 - **Built not to break things, not to stop data leaving.** Rules against destructive commands are on; the rule against piping data out ships switched off (C085).
 - **Scope limits are soft.** They're checked against ARTEX's own records, never against the commands its agents run (C081, C082, C083).
-- **It's exposing its operators too.** By default, every command its agents run can read the operator's AI model keys and database password, and nothing tells the agents to distrust what targets send back (C106, C093). Whether a target could exploit that is untested (C094).
+- **It's exposing its operators too.** In the code we reviewed, every command its agents run can read the operator's AI model keys and database password, and nothing tells the agents to distrust what targets send back (C106, C093). Others have since shown that a target can take over the tool: decoy files gave root code execution inside ARTEX in 33 of 36 lab runs, and a single planted sentence was enough in another test (C220, C221). BaaRai/ARTEX 0.7.1 moves agent commands into a separate sandbox without the keys, which its own maintainer calls containment, not immunity (C222, C223).
 - **Its instructions are a setting, and they assume permission.** Every agent's prompt can be rewritten from the console, the rule to stay in scope is in the editable part, and the prompts call every engagement authorised without anything checking it. A report writer saves exploit code with each finding (C170, C171, C184, C180).
 - **Easy to fingerprint.** An unauthenticated health check names the service and its version, on port 8787 by default (C104, C100).
 
@@ -24,7 +24,7 @@ ARTEX is one of many. Google's threat intelligence team has reported attackers u
 
 | File | What it is |
 | --- | --- |
-| [`claims.yaml`](claims.yaml) | Every finding as a numbered claim (C001-C207) with its evidence and status. The source of truth. |
+| [`claims.yaml`](claims.yaml) | Every finding as a numbered claim (C001-C226) with its evidence and status. The source of truth. |
 | [`METHODOLOGY.md`](METHODOLOGY.md) | What was reviewed, how, and how to check the claims yourself. |
 | [`CORRECTIONS.md`](CORRECTIONS.md) | Every correction made during the review, kept in public. |
 | [`reports/teardown.md`](reports/teardown.md) | The teardown report for CISOs, business leaders and defenders. |
@@ -43,7 +43,7 @@ python3 ../../scripts/check_claims.py claims.yaml \
   --source failsafe=PATH --source norma-v0.4.3=PATH
 ```
 
-At version 1.5, all 86 automatically checked claims pass; 60 more are checked by hand against public sources or by reading.
+At version 1.6.1, all 86 automatically checked claims pass; 67 more are checked by hand against public sources or by reading.
 
 ## Disagree, or found something?
 
@@ -51,6 +51,7 @@ Open an issue with the claim ID: [challenge a claim](../../.github/ISSUE_TEMPLAT
 
 ## Changes
 
+- **1.6.1, 7 December 2026.** Corrections after outside tests. C094, whether a target can take over ARTEX, is no longer open: NebuSec's decoys and Endor Labs' advisory both showed it can (new claims C220, C221). C093 and C106 now say they describe the v0.3.x code reviewed, because BaaRai/ARTEX 0.7.1 changes the defaults (C222, C223, C224). Added India's and Australia's computer-misuse laws (C225, C226). See [corrections](CORRECTIONS.md).
 - **1.6, 27 November 2026.** Added a [MITRE ATT&CK mapping](reports/attack-mapping.md): the study's behaviours lined up against the framework, each with the claims behind it, a detection (pointing at the shipped Sigma, YARA and query files where one exists) and a mitigation, plus an [ATT&CK Navigator layer](indicators/attack/navigator-layer.json). No new claims; the mapping cites existing ones, and the detection-first framing follows the indicators' order (behaviour over fingerprints). The mapping includes steps for loading the layer, comparing it with your own coverage and deciding what to fix first.
 - **1.5, 26 November 2026.** Added [indicators and detections](indicators/README.md): Sigma rules for four behavioural alerts with Splunk, Microsoft Sentinel and Google Cloud versions, names seen in incidents and console fingerprints with their sources, and YARA rules for finding ARTEX on your own systems, with steps for using each; all marked as starting points. Added the readiness planner on the site. New claims C218 (names chosen at run time) and C219 (Bitrise's account).
 - **1.4, 26 November 2026.** v0.3.30 (14 November) sends ordinary browser user agents and tells its agents to copy the target's headers, the first stealth feature found, so tool names such as "norma/0.4" now only identify older builds (C208-C210). Checked Bitrise's, WorkOS's and a detection engineer's accounts against the code (C211-C213). Added v0.3.30's escaped-command fix and its optional agent control endpoint (C214, C215), and the size and language of the code (C216, C217). Corrected one row of the public-reporting table (see [corrections](CORRECTIONS.md)).

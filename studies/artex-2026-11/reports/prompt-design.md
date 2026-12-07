@@ -48,7 +48,7 @@ Two choices show the designers optimising for cost and reliability. The planner'
 | Record findings only with proof from the agent's own run (C177) | Findings are real, tested access, not scanner noise | Treat signs of ARTEX activity as a possible real compromise, not routine scanning |
 | Write an exploit report for every finding (C180, C181) | A seized or exposed ARTEX instance holds exploit code for each victim | In an investigation, preserve the database as evidence; notify the organisations it lists |
 | Rely on prompt text for scope and authorisation (C171, C174, C184) | Changing behaviour needs no code change | Don't take a vendor's or operator's prompt-level safeguards as assurance; enforce limits outside the tool (C185) |
-| Don't tell the agents to distrust target content (C093, C182) | Content on your systems may influence the agents | Untested here (C094); a candidate for controlled defensive research |
+| Don't tell the agents to distrust target content (C093, C182) | Content on your systems may influence the agents | Not tested here; shown since, by others, to work, though in NebuSec's lab planted text failed where booby-trapped files succeeded (C094, C220, C221) |
 
 **For AI providers.** The prompts assert that every engagement is authorised (C184), and nothing in ARTEX checks it. A claim of authorisation in a system prompt says nothing about whether one exists. Signals at the provider's end, such as sustained tool-driven activity against third-party systems, carry more weight than what the prompt says.
 

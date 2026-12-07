@@ -6,6 +6,9 @@ Part of the study [ARTEX: what the code says](../README.md). Every finding here 
 
 Current as of 22 November 2026. Tools, forks and reporting change quickly; re-check before relying on this.
 
+!!! note "Update, 7 December 2026"
+    Two things have changed since this report. A target can take over ARTEX: decoy files gave root code execution inside it in 33 of 36 lab runs, and one planted sentence was enough in another test (C220, C221). And the most active community copy, BaaRai/ARTEX, moved agent commands into a sandbox without the keys in version 0.7.1, which its maintainer calls containment, not immunity (C222, C223). The code findings below describe v0.3.15 and v0.3.30, as reviewed.
+
 ARTEX is the free, open-source AI hacking tool that the FBI warned about on 13 November 2026 [1]. This report is a review of its source code, written for **CISOs, business leaders and the security teams who defend their organisations**. The first two sections are a short briefing and an action list. The rest is the evidence: how it works, which safety features it has and what they leave out, how to spot it, and where each claim comes from.
 
 Nothing was built, installed or run. The review read the code only. Every statement about the code points to a file and line, so anyone with the source can check it, and a script in this repository re-checks them all automatically. This report deliberately leaves out operating detail (prompts, settings for attacking, ways around defences); it covers what defenders need.
@@ -267,11 +270,11 @@ Each finding maps to one or more claims in [`claims.yaml`](../claims.yaml), whic
 | Human approval and the AI judge | C088 |
 | Retries after blocks; the "blocked" tally | C089, C090, C091 |
 | Audit log | C092 |
-| Prompt injection: no defence found; not tested | C020, C093, C094 |
+| Prompt injection: no defence found in the code reviewed; shown since, by others, to work (see the update at the top) | C020, C093, C094, C220, C221 |
 | Console address and FailSafe's binding | C100, C101 |
 | First-visitor admin set-up; unauthenticated endpoints; sessions | C102, C103, C105 |
 | Health check fingerprint | C104 |
-| Secrets in the agents' environment | C018, C106 |
+| Secrets in the agents' environment (v0.3.x; moved out in BaaRai/ARTEX 0.7.1) | C018, C106, C222 |
 | Web fetch has no internal-address block | C019 |
 | No hard-coded C2 in ARTEX; no phoning home in the engine | C107, C022 |
 | Findings still hold in v0.3.30 | C110 |
