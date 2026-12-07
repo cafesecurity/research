@@ -99,6 +99,36 @@ questions:
     Yes. We didn't test it, but others have since. In NebuSec's lab, decoy websites took over an unmodified ARTEX in 33 of 36 runs, mostly with files that run code when they're opened rather than with planted instructions. Endor Labs then showed that one sentence on a web page was enough to make one of ARTEX's workers run a command, read another client's results and leave code behind. In the version we reviewed, the operator's keys were within reach of every agent command; version 0.7.1 of the main community copy moves those commands into a sandbox without them, and its maintainer calls that containment, not immunity.
   claims: [C094, C220, C221, C106, C222, C223]
 
+- id: run-it-ourselves
+  question: Should we run ARTEX against our own network to see what an attacker would find?
+  answer: |
+    Only with care, and our assessment is that most organisations are better served by a managed testing service. Get written authorisation and a clear scope, check your cloud providers' testing rules, and build from a source you've checked. Then treat the tool as untrusted code: a throwaway sandbox per task, outbound traffic only to approved hosts, the model key behind a gateway with a spending cap and logs, and a person approving only commands built from what the target sent back. Afterwards, tear it all down and rotate everything it touched. Its targets can take it over, so a mistake here exposes you, not just the target.
+  claims: [C236, C231, C220, C221, C222]
+
+- id: is-071-safe
+  question: Is ARTEX 0.7.1 safe to run?
+  answer: |
+    Safer, not safe. Version 0.7.1 of the main community copy runs agent commands in a throwaway container without the keys or the database, and only lets them reach hosts the operator has approved. Its own maintainer calls that containment, not immunity: workers still open whatever the target hands them, and an approved target can still talk back. The component that starts the sandboxes also needs root-level control of the host, so it needs isolating too.
+  claims: [C222, C223]
+
+- id: who-maintains
+  question: Who maintains ARTEX now, and can we trust them?
+  answer: |
+    The original author withdrew it in October 2026. The most active copy, BaaRai/ARTEX, calls itself a community continuation and is run by a pseudonymous account that says nothing about who is behind it. Its releases come with checksums, a software bill of materials and a build provenance attestation, which show that a release was built from that repository. They don't show that the people behind it can be trusted, so treat the code as untrusted whichever copy you use.
+  claims: [C003, C224]
+
+- id: which-copy
+  question: How do we know our copy of ARTEX is genuine?
+  answer: |
+    There is no single genuine copy any more, which is the problem. One popular prebuilt image carried a backdoor that gave anyone who knew the trigger a root shell, and it was pulled about 9,000 times. Build from the source of the copy you've chosen, at a tagged release, verify its checksums and provenance where they exist, and pin images by digest rather than a tag such as latest. If you ever ran one of the backdoored images, treat that system as fully compromised and rebuild it.
+  claims: [C004, C006, C224]
+
+- id: hack-back
+  question: Can we hack back at an ARTEX operator who attacks us?
+  answer: |
+    No. Decoys, honeytokens and tarpits on your own systems are lawful defence, and they work: in one lab study, decoys planned from source code cut ARTEX's real break-ins from 20 of 40 to none. Running code on the attacker's systems is a crime almost everywhere, even when they attacked you first, and the US Computer Fraud and Abuse Act has no self-defence exemption. General information, not legal advice.
+  claims: [C229, C230, C232]
+
 - id: prompts
   question: Will you publish ARTEX's prompts?
   answer: |

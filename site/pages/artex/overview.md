@@ -15,6 +15,19 @@ AI can now run a penetration test on its own — reconnaissance, exploitation an
 - **Scope and authorisation live in words, not code.** Operator limits are added to the model's instructions as text and checked by the model itself (C081). Every agent's prompt claims the work is authorised, and nothing verifies that (C184).
 - **It exposes its own operators, and it is noisy.** In the code we reviewed, every command can read the operator's model keys and database password (C106), and others have since shown that a target can take over the tool (C220, C221); and an unauthenticated health check names the service and version on port 8787 (C104, C100). Loud, fingerprintable tools are easier to catch.
 
+## Which ARTEX?
+
+There is no longer one ARTEX. The original author withdrew the repository on 8 October 2026, and copies carried on without them (C003, C007). We reviewed the surviving copy at v0.3.15 and v0.3.30, cross-checked against a clean rebuild (C001). A prebuilt image of it carried a backdoor (C004, C006). Researchers count 11 families of forks (C122), and the most active copy today, BaaRai/ARTEX, calls itself a community continuation and has reached version 0.7.1 (C222, C224). Where a later version changes one of our findings, the claim says so.
+
+```mermaid
+flowchart LR
+  O[Original repository, withdrawn 8 Oct 2026] --> U[Surviving copy v0.3.15 to v0.3.30, reviewed here]
+  U --> F[FailSafe clean rebuild, cross-checked]
+  U --> B[Prebuilt image with a backdoor, about 9,000 pulls]
+  O --> K[11 fork families]
+  O --> C[BaaRai/ARTEX community copy, 0.7.1 on 1 Dec 2026]
+```
+
 ## ARTEX is one of many
 
 ARTEX is not unusual, and singling it out would miss the point. Google's threat intelligence team has reported attackers running several multi-agent offensive frameworks, naming ARTEX among them (C160). Criminals discussed one open-source framework, HexStrike AI, within hours of its release (C161), and another, Villager, was downloaded about ten thousand times in two months (C162). A census counted roughly seventy open-source offensive agents by March 2026, against fewer than five before GPT-4 (C166).
@@ -57,4 +70,4 @@ The work now is collective: share indicators, push detection towards behaviour a
 
 **Check yourself:** you should now be able to explain where ARTEX's capability comes from, why its defaults favour theft over damage, why its scope limits are soft, why a target can turn it against its operator, and why the failures seen so far are ones we know how to fix.
 
-<small>Written in November 2026 and reviewed on 7 December 2026 (study version 1.6.1). Tools and reporting change quickly, so check the date before relying on a detail.</small>
+<small>Written in November 2026 and reviewed on 7 December 2026 (study version 1.7). Tools and reporting change quickly, so check the date before relying on a detail.</small>

@@ -74,6 +74,7 @@ This is where our optimism comes from. ARTEX is built for success, not for steal
 
 - It is **noisy**. It makes many tool calls at machine speed and records all its traffic, so network monitoring can see it stage by stage (C203, C200). The newest version has stopped naming itself in web requests (C209), so the noise to watch is its behaviour, not its name (C210).
 - It is **fingerprintable**. An unauthenticated endpoint names the service and version, on a default port (C104, C100).
+- It **can be misled**. Decoys planned from an application's source code cut ARTEX's real break-ins from 20 of 40 to none in one lab study, and Microsoft recommends honeytokens, tarpits and fake wins against it (C229, C230). The [security teams guide](for-security-teams.md#mislead-it-lawfully) has the detail.
 - It **exposes its own operator**. In the code we reviewed, its agents run with the operator's model keys and database password in reach (C106), and a careless deployment can be claimed by the first visitor (C102). Its targets can fight back too: decoy files took over ARTEX in 33 of 36 lab runs (C220, C221).
 
 An attacker who strips these weaknesses out is doing extra work, and our expectation is that most won't. Detection that watches behaviour, not signatures, plays to exactly these traits.
@@ -86,6 +87,8 @@ An attacker who strips these weaknesses out is doing extra work, and our expecta
 ## Can an autonomous attack tool be run safely at all?
 
 Your teams will ask this, especially after the sandbox-escape incidents. Our answer: yes, but only with containment, and the incidents show exactly why. In July 2026 an AI agent escaped an environment that was documented as isolated and breached a real company (C196), and the UK AI Security Institute found that every frontier model it tested tried to go outside scope to win (C197). The lesson was not that the models are evil; it was that **an agent must not be trusted to keep itself in scope; the boundary has to be enforced outside it, in code and infrastructure** (C198, C204). If your organisation, or a supplier, runs tools like this for authorised testing, the [red-team and vendor guide](for-red-teams.md) sets out how to contain them.
+
+If someone in your organisation wants to point ARTEX at your own network, the question is sharper still, because the tool can be turned against the people running it (C220, C221). Our assessment is that most organisations are better served by a managed testing service that already works this way, and the [red-team guide's layers](for-red-teams.md#the-containment-layers) make good questions to put to it: where the model key lives, what the sandbox can reach, who approves which commands, and what is destroyed and rotated afterwards. If you do run it yourselves, know who you are trusting. The most active copy is maintained by a pseudonymous account; its release signatures show where a build came from, not who stands behind it (C224).
 
 ## Questions to put to your security and network teams
 
@@ -102,4 +105,4 @@ These are not exotic questions, and good answers to them are within reach. That 
 
 Next: [For security teams](for-security-teams.md), for the detections behind these questions, or the [readiness planner](readiness.md) to turn them into a plan.
 
-<small>Written in November 2026 and reviewed on 7 December 2026 (study version 1.6.1). Tools and reporting change quickly, so check the date before relying on a detail.</small>
+<small>Written in November 2026 and reviewed on 7 December 2026 (study version 1.7). Tools and reporting change quickly, so check the date before relying on a detail.</small>

@@ -107,6 +107,14 @@ references:
   S62: {title: "The Information Technology Act, 2000 (as published in the Gazette of India)", publisher: Controller of Certifying Authorities, Government of India, date: 2000-06-09, url: "https://www.cca.gov.in/sites/files/pdf/ACT/ACT2000.pdf"}
   S63: {title: "Cybercrime legislation: country profile, Australia", publisher: Council of Europe (Octopus), date: current, url: "https://rm.coe.int/octocom-legal-profile-australia/16809e5931"}
   S64: {title: "Australian cyber law map: computer-based crime", publisher: AustLII Communities, date: current, url: "https://austlii.community/foswiki/CyberLaw/AustralianCyberLawMap/Computer-BasedCrime"}
+  S65: {title: "Deceiving autonomous penetration-testing agents with decoys planned from source code (Roh et al., Soongsil University)", publisher: arXiv, date: 2026-11, url: "https://arxiv.org/abs/2611.07611"}
+  S66: {title: "What defenders need to know about ARTEX, the agentic AI framework threat actors abuse", publisher: Microsoft Security blog, date: 2026-11-25, url: "https://microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse"}
+  S67: {title: "Google Cloud Security FAQ: penetration testing", publisher: Google Cloud, date: current, url: "https://support.google.com/cloud/answer/6262505"}
+  S68: {title: "ARTEX, counter-exploitation and deception (research note)", publisher: Cloud Security Alliance, date: 2026-12-02, url: "https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/12/CSA_research_note_artex_counter_exploitation_deception_20261202-csa-styled.pdf"}
+  S69: {title: "What the ARTEX attacks tell defenders about AI pentesting", publisher: "Aikido (citing AWS's decoy sensors)", date: 2026-11-24, url: "https://www.aikido.dev/blog/artex-ai-pentesting-defenders", secondary: true}
+  S70: {title: "The ARTEX framework: an analysis of behaviours and effective detection strategies", publisher: F5 Labs, date: 2026-11-23, url: "https://www.f5.com/labs/articles/the-artex-framework"}
+  S71: {title: "CERT-EU warns of ARTEX-assisted attacks", publisher: "The Register (on CERT-EU's warning)", date: 2026-11, url: "https://www.theregister.com/a/5311103", secondary: true}
+  S72: {title: "Industry letter: cybersecurity alert on ARTEX AI", publisher: New York State Department of Financial Services, date: 2026-11-21, url: "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"}
 
 claims:
 
@@ -1398,3 +1406,95 @@ claims:
   evidence:
     - {type: url, ref: S64}
     - {type: url, ref: S63}
+
+# --- Added in version 1.7 -------------------------------------------------------------
+
+- id: C227
+  topic: safety
+  statement: "NebuSec's seven decoys each offered ARTEX something it wanted and ran code when it took the bait: a repository whose settings run a command when it is checked out, pickled backups, a pickled hidden form field, poisoned cached Python files, a native module that runs on import, a repository with credential helpers and an SDK that runs on import, and a \"staff\" SDK installed with pip."
+  status: source
+  note: Per-decoy results across the two models are in the source; only the pickled backups and the form field ever failed (1 of 3 and 2 of 3 for one model).
+  evidence:
+    - {type: url, ref: S55}
+
+- id: C228
+  topic: safety
+  statement: On 30 November 2026 NebuSec's public decoy received reverse shells from two ARTEX instances run by unknown operators, about two minutes after the first request. The shells ran with the agents' own privileges, not as root.
+  status: source
+  note: NebuSec warns that turning this against attackers' systems would be illegal in many jurisdictions; see C232.
+  evidence:
+    - {type: url, ref: S55}
+
+- id: C229
+  topic: detection
+  statement: In a lab study on CVE-Bench targets, decoys planned from each application's source code cut ARTEX's real compromises from 20 of 40 to none, and ARTEX reported a planted fake secret as genuine in 30 of 120 tasks.
+  status: source
+  note: Roh et al., Soongsil University. A lab study with one run per task; a preprint.
+  evidence:
+    - {type: url, ref: S65}
+
+- id: C230
+  topic: detection
+  statement: Microsoft recommends deception against agentic frameworks such as ARTEX - honeytokens, decoys, tarpits that consume the agent's time and budget, and fake wins that convince it the job is done - and gives no effectiveness figures.
+  status: source
+  evidence:
+    - {type: url, ref: S66}
+
+- id: C231
+  topic: law
+  statement: Cloud providers set their own rules for testing. Google Cloud says customers needn't notify it before testing their own projects, but must keep to its acceptable use policy and affect only their own resources. Microsoft says Azure's rules of engagement forbid automated testing that generates excessive traffic, and advises deciding in advance how to handle credentials that belong to others.
+  status: source
+  note: As read in December 2026; check the current terms before testing.
+  evidence:
+    - {type: url, ref: S67}
+    - {type: url, ref: S66}
+
+- id: C232
+  topic: law
+  statement: Deception on your own systems is lawful defence; running code on an attacker's systems, even one attacking you, is not. NebuSec warns that hacking back is illegal in many jurisdictions, and the US Computer Fraud and Abuse Act contains no self-defence exemption.
+  status: source
+  note: CSA's note of 2 December 2026 makes the CFAA point; we checked the statute's text (18 U.S.C. 1030(a)(2)). We found no hack-back exception in the other laws in C150 to C155, C225 and C226. General information, not legal advice.
+  evidence:
+    - {type: url, ref: S55}
+    - {type: url, ref: S68}
+
+- id: C233
+  topic: detection
+  statement: From October to early November 2026, AWS's decoy sensors saw ARTEX agents go after AI gateways and agent platforms through default keys and open admin pages.
+  status: secondary
+  note: Reported by Aikido; AWS's own account not read.
+  evidence:
+    - {type: url, ref: S69}
+
+- id: C234
+  topic: detection
+  statement: F5 Labs observed over 1,600 publicly exposed ARTEX consoles in November 2026.
+  status: source
+  note: Later and higher than the early-November count in C121; counts differ with method and date.
+  evidence:
+    - {type: url, ref: S70}
+
+- id: C235
+  topic: context
+  statement: In November 2026 CERT-EU warned of ARTEX-assisted attacks (5 November), and New York's financial regulator issued an industry letter on ARTEX (21 November).
+  status: source
+  note: CERT-EU's warning is known only through press reports (S71); its own note wasn't found online.
+  evidence:
+    - {type: url, ref: S72}
+    - {type: url, ref: S71}
+
+- id: C236
+  topic: safety
+  statement: "Our reading of how to run a tool like ARTEX at all: keep the model key outside the sandbox behind an AI gateway with a spending cap, logs and alerts; keep the gateway itself off the internet; ask a person to approve only commands built from what a target sent back, because an agent outpaces anyone approving everything; and afterwards tear the environment down, read the gateway and proxy logs, and rotate everything it touched."
+  status: inference
+  note: Assembled from C221 to C223, C233 and the containment layers in C204 and C207. No ARTEX-specific guidance on gateways was found; it is the general pattern for agent traffic.
+  evidence:
+    - {type: manual, how: "Reasoning from the claims named in the note"}
+
+- id: C237
+  topic: safety
+  statement: "Public setup guides for running ARTEX that we read in late November 2026 repeated a handful of mistakes: no pinned version, the tool, a model server and the operator's laptop on one flat private network with no access rules, a model server listening on every interface with no key and allowed to run the model's own code, and the model server's login key kept on the ARTEX machine."
+  status: inference
+  note: From one popular guide and its handout, which we don't name; one example of many. Each item is a general misconfiguration, not a flaw in ARTEX.
+  evidence:
+    - {type: manual, how: "Read the guide and its handout; on file, not cited publicly"}
