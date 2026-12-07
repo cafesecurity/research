@@ -23,7 +23,7 @@ Each post-quantum standard has a classical counterpart that does the same job, a
 |---|---|---|
 | Agree a key | ECDH and RSA key transport, then **ML-KEM** ([FIPS 203](sources.md#fips-203)) | Built like ElGamal encryption; module learning with errors (MLWE) |
 | Sign | ECDSA and Ed25519, then **ML-DSA** ([FIPS 204](sources.md#fips-204)) | Built like a Schnorr signature; MLWE, and finding short solutions to module equations (MSIS) |
-| Sign, compactly | RSA-PSS, then **FN-DSA** ([draft FIPS 206](sources.md#fips-206)) | RSA's hash-and-sign with a lattice trapdoor; short solutions on NTRU lattices |
+| Sign, compactly | RSA-PSS, then **FN-DSA** ([FIPS 206, not yet published](sources.md#fips-206)) | RSA's hash-and-sign with a lattice trapdoor; short solutions on NTRU lattices |
 | Sign, conservatively | **SLH-DSA** ([FIPS 205](sources.md#fips-205)); LMS and XMSS ([SP 800-208](sources.md#sp-800-208)) | Lamport's and Merkle's hash-based designs; only the hash function's security |
 | Backup key agreement | **HQC** (FIPS 207 to come); **Classic McEliece** and **FrodoKEM** (ISO) | Codes with deliberate errors, or plain learning with errors; decoding random codes, or LWE without structure |
 
@@ -154,11 +154,11 @@ In Schnorr, k is uniform modulo the group order, so k + c·x is uniform too and 
 
 ## FN-DSA: hash-and-sign with a trapdoor
 
-FN-DSA, the draft standard built from Falcon, follows RSA's pattern instead of Schnorr's: hash the message to a target and use a private trapdoor to produce something only the key holder could ([draft FIPS 206](sources.md#fips-206)). The public key is a polynomial h. To sign, hash the message with a random salt to a target c, and find short polynomials s₁ and s₂ with s₁ + s₂·h = c, modulo q = 12,289. Only s₂ and the salt are sent; the verifier recomputes s₁ and checks that both are short. Anyone can find some solution; finding a short one needs the private key, a short basis of the lattice, which is the tidy basis of the demo in [How it works](how-it-works.md#the-new-mathematics-lattices).
+FN-DSA, the standard NIST is preparing from Falcon, follows RSA's pattern instead of Schnorr's: hash the message to a target and use a private trapdoor to produce something only the key holder could ([source](sources.md#fips-206)). The public key is a polynomial h. To sign, hash the message with a random salt to a target c, and find short polynomials s₁ and s₂ with s₁ + s₂·h = c, modulo q = 12,289. Only s₂ and the salt are sent; the verifier recomputes s₁ and checks that both are short. Anyone can find some solution; finding a short one needs the private key, a short basis of the lattice, which is the tidy basis of the demo in [How it works](how-it-works.md#the-new-mathematics-lattices).
 
 There is a trap in that picture. If the signer simply rounds with the tidy basis, as that demo does, each signature's offset from the target lies inside a box whose shape is the private basis. Collect enough signatures and the box, and with it the key, can be reconstructed. That is how the early schemes GGH and NTRUSign were broken ([source](sources.md#nguyen-regev)). Gentry, Peikert and Vaikuntanathan showed the fix in 2008: sample the signature at random from a discrete Gaussian distribution centred on the target, whose shape reveals nothing about the basis used ([source](sources.md#gpv)). Falcon does this with a fast Fourier sampler.
 
-The result is the smallest of the lattice signatures: 666 bytes, with an 897-byte public key, at FN-DSA-512 ([source](sources.md#fips-206)). The cost is implementation difficulty. The sampler uses floating-point arithmetic that must run in constant time, which is hard to guarantee across processors, and the standard was still a draft when this page was written.
+The result is the smallest of the lattice signatures: 666 bytes, with an 897-byte public key, at FN-DSA-512 ([source](sources.md#fips-206)). The cost is implementation difficulty. The sampler uses floating-point arithmetic that must run in constant time, which is hard to guarantee across processors, and when we last checked, on 7 December 2026, NIST had not yet published its standard, FIPS 206, even as a draft for comment ([source](sources.md#nist-pqc-status)).
 
 ## SLH-DSA: signatures from a hash function
 
@@ -183,7 +183,7 @@ LMS and XMSS, in [SP 800-208](sources.md#sp-800-208), use the same chains and tr
 
 ## The backups
 
-NIST selected **HQC** in March 2025 as a backup to ML-KEM built on different mathematics ([source](sources.md#nist-hqc)), and an IETF draft of October 2026 still describes its standard, FIPS 207, as forthcoming ([source](sources.md#hqc-tls-draft)). HQC hides a message in a codeword of a public error-correcting code and adds random errors that only the key holder can strip off, which is the coding-theory counterpart of adding small noise; its security rests on decoding quasi-cyclic codes. At the lowest level its 2025 specification gives a 2,241-byte public key and a 4,433-byte ciphertext, against ML-KEM-512's 800 and 768 ([source](sources.md#hqc-spec)).
+NIST selected **HQC** in March 2025 as a backup to ML-KEM built on different mathematics ([source](sources.md#nist-hqc)). Its standard, FIPS 207, had not been published even as a draft for comment when we last checked, on 7 December 2026: NIST's project page lists HQC only as selected, and an IETF draft notes the same ([sources](sources.md#nist-pqc-status)). HQC hides a message in a codeword of a public error-correcting code and adds random errors that only the key holder can strip off, which is the coding-theory counterpart of adding small noise; its security rests on decoding quasi-cyclic codes. At the lowest level its 2025 specification gives a 2,241-byte public key and a 4,433-byte ciphertext, against ML-KEM-512's 800 and 768 ([source](sources.md#hqc-spec)).
 
 Two older designs were standardised by ISO in June 2026, in an amendment to ISO/IEC 18033-2 ([source](sources.md#iso-18033-2-amd2)).
 

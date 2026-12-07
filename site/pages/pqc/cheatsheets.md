@@ -31,18 +31,18 @@ Key exchange is also called key agreement. In the new standards the mechanism is
 | **ML-KEM** (was Kyber) | FIPS 203, final | Key exchange: ECDH, X25519, RSA key transport | Lattices | ML-KEM-768 key 1,184 bytes, against 32 for X25519 |
 | **ML-DSA** (was Dilithium) | FIPS 204, final | General-purpose signatures: RSA, ECDSA, Ed25519 | Lattices | ML-DSA-44 signature 2,420 bytes, against 64 for Ed25519 |
 | **SLH-DSA** (was SPHINCS+) | FIPS 205, final | Signatures, where you want the most conservative assumption | Hash functions only | Smallest signature 7,856 bytes |
-| **FN-DSA** (was Falcon) | FIPS 206, draft | Signatures, where size matters | Lattices | About 666 bytes (draft) |
-| **HQC** | In development; expected 2027 | A backup for ML-KEM | Error-correcting codes | To be set |
+| **FN-DSA** (was Falcon) | FIPS 206, not yet published | Signatures, where size matters | Lattices | About 666 bytes (Falcon specification) |
+| **HQC** | FIPS 207, not yet published; final expected 2027 | A backup for ML-KEM | Error-correcting codes | To be set |
 
 Three families on purpose: lattices, hash functions and codes. New mathematics has had less time to be attacked than the old, so nobody sensible wants to depend on one idea alone. SIKE, a candidate from a fourth family, reached the fourth round of NIST's process and was then broken in about an hour on a single core ([source](sources.md#castryck-decru)).
 
 ## Which signature? { #which-signature }
 
-There are three new signature standards, and most organisations will use more than one.
+There are three new signature standards, two of them final, and most organisations will use more than one.
 
 | | ML-DSA | SLH-DSA | FN-DSA |
 | --- | --- | --- | --- |
-| **Standard** | FIPS 204, final | FIPS 205, final | FIPS 206, draft |
+| **Standard** | FIPS 204, final | FIPS 205, final | FIPS 206, not yet published |
 | **Built on** | Lattices | Hash functions only | Lattices (it is Falcon) |
 | **Signature, smallest version** | 2,420 bytes | 7,856 bytes | 666 bytes |
 | **Public key, smallest version** | 1,312 bytes | 32 bytes | 897 bytes |

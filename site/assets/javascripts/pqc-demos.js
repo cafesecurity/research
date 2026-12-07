@@ -54,7 +54,7 @@
   var TIDY = [[29, 4], [-7, 26]];
   var SKEWED = [[73, 64], [95, 94]];
 
-  // Bytes on the wire. Sources: RFC 7748 and 8032; FIPS 203, 204 and 205; FN-DSA is still a draft.
+  // Bytes on the wire. Sources: RFC 7748 and 8032; FIPS 203, 204 and 205; FN-DSA's standard (FIPS 206) is not yet published; its sizes come from the Falcon specification.
   var KEX = [
     { id: "x25519", name: "X25519 (elliptic curve)", bytes: 32, old: true },
     { id: "mlkem512", name: "ML-KEM-512", bytes: 800 },
@@ -70,7 +70,7 @@
     { id: "mldsa87", name: "ML-DSA-87", bytes: 4627 },
     { id: "slh128s", name: "SLH-DSA-SHA2-128s", bytes: 7856 },
     { id: "slh128f", name: "SLH-DSA-SHA2-128f", bytes: 17088 },
-    { id: "fndsa512", name: "FN-DSA-512 (draft)", bytes: 666 }
+    { id: "fndsa512", name: "FN-DSA-512 (standard not yet published)", bytes: 666 }
   ];
   // Rough strength in bits of work, before and after a large quantum computer.
   var GAIN = [
