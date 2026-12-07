@@ -8,7 +8,7 @@ description: "What Bitcoin, Ethereum, Solana, BNB Chain and others have proposed
 !!! abstract "Key takeaways"
     - No large chain yet runs post-quantum signatures for users.
     - Bitcoin: drafts due by the end of January 2027, no activation date.
-    - Ethereum: hash-based signatures for validators, now aimed at mid-2028 according to Justin Drake; a hash-based account signature is favoured but not yet agreed.
+    - Ethereum: the Foundation aims for post-quantum security before the end of 2027, with no upgrade date set. Validators move to hash-based signatures; a hash-based account signature is favoured but not yet agreed.
     - Solana: backup keys targeted for 31 March 2027.
 
 This page covers the signatures that would replace today's, what they cost in size and speed, and where each chain's plans stand, dated and sourced. It is the page most likely to change.

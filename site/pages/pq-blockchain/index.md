@@ -13,6 +13,8 @@ hide:
     - A faster attack on classical computers, the kind in use today, has been claimed since 2 December. It is unverified.
     - Holders need not move anything. Beware fake "migrations".
 
+*Chain plans and the latest claims reviewed <!--pqb:reviewed-->. Every figure and statement below carries its own date.*
+
 Every large blockchain proves ownership with the same kind of cryptography, elliptic-curve signatures, and two ways of breaking it are now being taken seriously. This guide explains how that cryptography works, what is at risk and what is not, what each chain is doing about it, and what to do in your role. It assumes you know roughly what encryption and a password are, and nothing about blockchains.
 
 !!! warning cs-compact "The likeliest attack now is a fake migration"

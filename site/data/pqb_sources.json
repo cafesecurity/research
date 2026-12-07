@@ -337,6 +337,21 @@
      "url": "https://pq.ethereum.org/"
     },
     {
+     "id": "ef-2dec",
+     "cite": "Ethereum Foundation statement of 2 December 2026, as reported by The Defiant the same day: the Foundation aims to help Ethereum reach post-quantum security before the end of 2027, without compromising security, liveness or decentralisation, and without setting a network activation date. The Foundation's post-quantum page now repeats the aim (seen 7 December 2026 in a search extract; our fetch of the page returned an older copy). We have not found the statement itself.",
+     "how": "secondary",
+     "links": [
+      {
+       "text": "The Defiant's report",
+       "url": "https://thedefiant.io/news/blockchains/ethereum-foundation-backs-2027-post-quantum-security-goal"
+      },
+      {
+       "text": "pq.ethereum.org",
+       "url": "https://pq.ethereum.org/"
+      }
+     ]
+    },
+    {
      "id": "solana-pq",
      "cite": "Solana Foundation, 'Solana Is Going Post-Quantum: Lands on Mainnet by March 2027', 3 December 2026.",
      "how": "primary",

@@ -1,6 +1,6 @@
 {
  "_about": "Dated facts for the /pq-blockchain/ pages. Rendered by scripts/pqc_site.py (markers <!--pqb:NAME-->). 'shared' names sources held in pqc_sources.json.",
- "reviewed": "2026-12-04",
+ "reviewed": "2026-12-07",
  "zones": [
   "NO ATTACK",
   "ON PAPER",
@@ -52,7 +52,7 @@
    "zone": 0,
    "needle": 0.8,
    "unverified": 2,
-   "reviewed": "2026-12-06",
+   "reviewed": "2026-12-07",
    "summary": "Nothing better than the long-known attacks has been published. On 5 December Anthropic and OpenAI said their models had found weaknesses in the mathematics of some cryptography in use, without naming an algorithm. Since 2 December cryptographers and researchers including Filippo Valsorda, Justin Drake, Ian Miers, Bruce Schneier and Alfred Menezes have said or relayed that a faster attack on 256-bit curves exists or may exist: most infer it from the official wording or pass on what they have heard. None has shown one, and the NSA's own earlier guidance offers a plainer reading. The dashed needle shows that unverified claim.",
    "sources": [
     "valsorda-nsa",
@@ -316,10 +316,11 @@
    "family": "evm",
    "accounts": "Gradual, opt-in move through smart accounts, with no cut-off day. The account signature has not been formally chosen. On 1 December Justin Drake said the Foundation is moving towards a hash-based one, leanSPHINCS, with signatures combined in bulk to cut their cost, a few months from being offered to users.",
    "consensus": "Validators move from BLS to a hash-based signature (leanXMSS), with proofs to keep them compact. Data commitments move to hash-based ones.",
-   "dates": "The roadmap lists its forks in order without calendar dates. On 1 December Justin Drake said the post-quantum work had been brought forward to the I* fork, which he expects in mid-2028, after forks in early and late 2027; the Foundation's earlier internal deadline was 2029. A review of the timetable is planned for January 2027. Moving every account will take years longer.",
+   "dates": "On 2 December the Ethereum Foundation said it aims to help Ethereum reach post-quantum security before the end of 2027. That is a goal, not an agreed upgrade schedule: no network upgrade date has been set. The roadmap lists its forks in order without calendar dates. On 1 December Justin Drake said the post-quantum work had been brought forward to the I* fork, which he expected in mid-2028, after forks in early and late 2027; the Foundation's earlier internal deadline was 2029. A review of the timetable is planned for January 2027. Moving every account will take years longer.",
    "standing": "Targets",
    "read": "primary",
    "sources": [
+    "ef-2dec",
     "ef-pq-hub",
     "ef-pqai",
     "zk-419"
