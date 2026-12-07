@@ -1,0 +1,12 @@
+// Hand-written from sigma/honeytoken_entra_signin.yml. Reads user sign-ins (SigninLogs) and
+// service principal sign-ins (AADServicePrincipalSignInLogs); every attempt counts, successful or not.
+// A starting point: replace the placeholders with your own decoy users and apps.
+let DecoyUsers = dynamic(["decoy-backup@example.com"]);
+let DecoyApps = dynamic(["00000000-0000-0000-0000-000000000000"]);
+union
+    (SigninLogs
+     | where UserPrincipalName in~ (DecoyUsers)
+     | project TimeGenerated, Decoy = UserPrincipalName, IPAddress, AppDisplayName, ResultType, ResultDescription),
+    (AADServicePrincipalSignInLogs
+     | where ServicePrincipalId in (DecoyApps)
+     | project TimeGenerated, Decoy = ServicePrincipalName, IPAddress, AppDisplayName = ResourceDisplayName, ResultType, ResultDescription)

@@ -118,4 +118,4 @@ Autonomous offensive tools can be run responsibly, and legitimate teams do. But 
 
 **Check yourself:** you should now be able to explain why nothing the agent says or decides can be a security boundary, which layers enforce scope, egress and credentials from outside it, why what the target sends back has to be treated as hostile and how files on a target can run code, what ARTEX 0.7.1 fixed and what it left open, and where the kill switch and the logs belong.
 
-<small>Written in November 2026 and reviewed on 7 December 2026 (study version 1.7). Tools and reporting change quickly, so check the date before relying on a detail.</small>
+<small>Written in November 2026 and reviewed on 7 December 2026 (study version 1.7.1). Tools and reporting change quickly, so check the date before relying on a detail.</small>

@@ -45,7 +45,7 @@ The guides above sit on top of a full, checkable evidence base:
 
 ## How this study works
 
-- **Dated.** This is study version 1.7, reviewed on 7 December 2026.
+- **Dated.** This is study version 1.7.1, reviewed on 7 December 2026.
 - **Evidence first.** Every finding has a status (`code`, `source`, `secondary`, `inference` or `open`) and its evidence: a file, line range and commit for code, or a public source.
 - **Reproducible.** A script re-checks every code claim against your own copies of the sources. The repository never contains or downloads the tools under review.
 - **Open to scrutiny.** Anyone can [challenge a claim, add evidence or report a mistake](../about/contributing.md).

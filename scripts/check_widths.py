@@ -6,7 +6,8 @@ Needs Playwright for Python and a Chromium or Chrome (set BROWSER to its path if
 
 At phone, tablet and desktop widths it reports tables, diagrams, charts and similar blocks
 that stick out past the right edge of the text column or scroll sideways. Code blocks are
-left out: scrolling sideways is normal for code.
+left out: scrolling sideways is normal for code. So is a diagram on a phone that shows its
+"scroll sideways" hint, as long as the diagram itself stays inside the column.
 Exits 1 if anything is found.
 """
 import asyncio, os, pathlib, socket, subprocess, sys, time
@@ -18,10 +19,16 @@ JS = r"""
   const col = document.querySelector('.md-content__inner');
   if (!col) return [];
   const right = col.getBoundingClientRect().right + 2;
+  // A diagram may scroll sideways on purpose when it shows a visible "scroll" hint.
+  const hintedScroll = e => {
+    const h = e.matches('figure.diagram') && e.querySelector('.diagram-hint');
+    return !!h && getComputedStyle(h).display !== 'none';
+  };
   const sel = 'table, figure, .cs-tabs, .cs-chain, .cs-mk, .cs-sign, .cs-flow, .cs-cards, .cs-panels, .cs-eco, .cs-charts, .cs-fast, .track-grid';
   return Array.from(col.querySelectorAll(sel))
     .filter(e => e.offsetParent && !e.closest('[hidden]'))
-    .filter(e => e.getBoundingClientRect().right > right || e.scrollWidth > e.clientWidth + 8)
+    .filter(e => e.getBoundingClientRect().right > right ||
+                 (e.scrollWidth > e.clientWidth + 8 && !hintedScroll(e)))
     .slice(0, 5)
     .map(e => e.tagName.toLowerCase() + '.' + String(e.className).split(' ').slice(0, 2).join('.') +
          ' (right edge ' + Math.round(e.getBoundingClientRect().right) + ' of ' + Math.round(right) + ')');

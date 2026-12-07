@@ -126,7 +126,7 @@ questions:
 - id: hack-back
   question: Can we hack back at an ARTEX operator who attacks us?
   answer: |
-    No. Decoys, honeytokens and tarpits on your own systems are lawful defence, and they work: in one lab study, decoys planned from source code cut ARTEX's real break-ins from 20 of 40 to none. Running code on the attacker's systems is a crime almost everywhere, even when they attacked you first, and the US Computer Fraud and Abuse Act has no self-defence exemption. General information, not legal advice.
+    No. Decoys, honeytokens and tarpits on your own systems are lawful defence, and they work: in one lab study, decoys planned from source code cut ARTEX's real break-ins from 20 of 40 to none. Running code on the attacker's systems is a crime in many countries, even when they attacked you first, and the US Computer Fraud and Abuse Act has no self-defence exemption. General information, not legal advice.
   claims: [C229, C230, C232]
 
 - id: prompts

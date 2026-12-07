@@ -1,0 +1,2 @@
+``` Generated from sigma/honeytoken_aws_key_used.yml by scripts/convert_sigma.py. A starting point: tune before use. ```
+userIdentity.accessKeyId="AKIAIOSFODNN7EXAMPLE"

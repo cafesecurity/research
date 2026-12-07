@@ -1,0 +1,2 @@
+``` Generated from sigma/honeytoken_entra_signin.yml by scripts/convert_sigma.py. A starting point: tune before use. ```
+UserPrincipalName="decoy-backup@example.com" OR ServicePrincipalId="00000000-0000-0000-0000-000000000000"
