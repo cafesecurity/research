@@ -953,3 +953,64 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
   .md-typeset .cs-claims table:not([class]) td { border: 0; padding: .2rem .6rem; }
   .md-typeset .cs-claims table:not([class]) td:nth-child(2)::before { content: "What it rests on: "; font-weight: 600; }
 }
+
+/* ---- /pqc/inside/ and /pqc/from-classical/: demos and figures ---- */
+.md-typeset .cs-pqc-mono { font-family: var(--md-code-font), monospace; font-size: .74rem; }
+.cs-pqc-inline { display: inline-flex; margin: 0; }
+.cs-pqc-tablewrap { overflow-x: auto; }
+.md-typeset table.cs-pqc-eqs { display: table; width: 100%; font-size: .74rem; border: 1px solid var(--md-default-fg-color--lighter); }
+.md-typeset table.cs-pqc-eqs th { background: var(--cs-navy); color: #fff; font-size: .7rem; padding: .4rem .6rem; }
+[data-md-color-scheme="slate"] .md-typeset table.cs-pqc-eqs th { background: var(--cs-navy-2); }
+.md-typeset table.cs-pqc-eqs td { padding: .3rem .6rem; border-top: 1px solid var(--md-default-fg-color--lightest); }
+.md-typeset table.cs-pqc-eqs tr.is-used td { background: var(--md-code-bg-color); }
+.md-typeset table.cs-pqc-eqs td.is-good { color: var(--cs-ink-teal); font-weight: 700; }
+.md-typeset table.cs-pqc-eqs td.is-off { color: var(--cs-ink-red); font-weight: 700; }
+.cs-pqc-matrix { display: grid; grid-template-columns: repeat(var(--cols), minmax(1.9rem, 1fr)); gap: 2px; max-width: 26rem; margin: .5rem 0; }
+.cs-pqc-cell { padding: .25rem 0; text-align: center; font-family: var(--md-code-font), monospace; font-size: .72rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 3px; }
+.cs-pqc-cell.is-first { border-color: var(--cs-teal); border-width: 2px; font-weight: 700; }
+.cs-pqc-cell.is-neg { background: var(--md-code-bg-color); color: var(--cs-ink-amber); font-weight: 700; border-style: dashed; border-color: var(--cs-amber); }
+.cs-pqc-chains { margin: .6rem 0; }
+.cs-pqc-chainrow { display: grid; grid-template-columns: 11rem 1fr; gap: .6rem; align-items: center; margin: .25rem 0; }
+.cs-pqc-chainlabel { font-family: var(--md-code-font), monospace; font-size: .72rem; }
+.cs-pqc-chain { display: grid; grid-template-columns: repeat(16, 1fr); gap: 3px; }
+.cs-pqc-link { height: 1.1rem; border-radius: 3px; background: var(--md-default-fg-color--lightest); position: relative; }
+.cs-pqc-link.is-secret { background: var(--cs-navy); }
+[data-md-color-scheme="slate"] .cs-pqc-link.is-secret { background: #8FB8E8; }
+.cs-pqc-link.is-public { background: var(--cs-teal); }
+.cs-pqc-link.is-sig { outline: 3px solid var(--md-default-fg-color); outline-offset: 1px; }
+.cs-pqc-link.is-reach, [data-md-color-scheme] .cs-pqc-link.is-reach { background: var(--cs-teal); background-image: repeating-linear-gradient(45deg, transparent 0 4px, rgba(255,255,255,.45) 4px 7px); }
+.cs-pqc-link.is-blocked, [data-md-color-scheme] .cs-pqc-link.is-blocked { background: var(--cs-red); }
+@media (max-width: 45em) { .cs-pqc-chainrow { grid-template-columns: 1fr; gap: .15rem; } }
+
+/* Static figures: three message flows side by side, and the SLH-DSA tree. */
+.cs-flows { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 1rem 0 1.5rem; max-width: 40rem; }
+.cs-flow { border: 1px solid var(--md-default-fg-color--lighter); border-top: 4px solid var(--cs-blue); border-radius: .4rem; padding: .7rem .9rem; font-size: .76rem; }
+.cs-flow.is-old { border-top-color: var(--cs-red); }
+.cs-flow.is-pq { border-top-color: var(--cs-teal); }
+.md-typeset .cs-flow h4 { margin: 0 0 .5rem; font-size: .82rem; }
+.cs-flow-step { display: grid; grid-template-columns: 1fr 2rem 1fr; gap: .3rem; align-items: center; margin: .35rem 0; }
+.cs-flow-step .cs-flow-l, .cs-flow-step .cs-flow-r { padding: .3rem .4rem; border-radius: .25rem; background: var(--md-code-bg-color); line-height: 1.35; }
+.cs-flow-step .cs-flow-r { text-align: right; }
+.cs-flow-step .cs-flow-l:empty, .cs-flow-step .cs-flow-r:empty { background: none; }
+.cs-flow-step .cs-flow-arrow { text-align: center; font-weight: 700; color: var(--cs-ink-blue); }
+.cs-flow-step.is-local .cs-flow-arrow { color: var(--cs-muted); }
+.md-typeset .cs-flow p.cs-flow-note { margin: .5rem 0 0; color: var(--cs-muted); font-size: .72rem; }
+.cs-flow-who { display: grid; grid-template-columns: 1fr 2rem 1fr; font-weight: 700; font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; color: var(--cs-muted); }
+.cs-flow-who span:last-child { text-align: right; }
+.cs-tree { margin: 1rem 0 1.5rem; padding: .8rem 1rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: .4rem; font-size: .76rem; }
+.cs-tree-layer { display: grid; grid-template-columns: 9rem 1fr; gap: .8rem; align-items: center; padding: .45rem 0; border-top: 1px dashed var(--md-default-fg-color--lighter); }
+.cs-tree-layer:first-child { border-top: 0; }
+.cs-tree-what { font-weight: 700; }
+.cs-tree-nodes { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+.cs-tree-node { padding: .15rem .45rem; border-radius: .25rem; border: 2px solid var(--cs-teal); font-family: var(--md-code-font), monospace; font-size: .7rem; }
+.cs-tree-node.is-path { background: var(--cs-fill-teal); color: #fff; border-color: var(--cs-fill-teal); }
+.cs-tree-node.is-wots { border-color: var(--cs-blue); }
+.cs-tree-node.is-fors { border-color: var(--cs-amber); }
+@media (max-width: 45em) { .cs-tree-layer { grid-template-columns: 1fr; gap: .3rem; } }
+
+/* Tables that must fit the column at every width: they wrap instead of scrolling. */
+.md-typeset .cs-fit .md-typeset__table { display: block; width: 100%; padding: 0; }
+.md-typeset .cs-fit .md-typeset__scrollwrap { margin: 1em 0; }
+.md-typeset .cs-fit table:not([class]) { display: table; width: 100%; font-size: .72rem; }
+.md-typeset .cs-fit table:not([class]) th, .md-typeset .cs-fit table:not([class]) td { min-width: 0; vertical-align: top; padding: .5em .6em; overflow-wrap: break-word; hyphens: auto; }
+.md-typeset .cs-fit table:not([class]) td:first-child { font-weight: 600; min-width: 5.2rem; }

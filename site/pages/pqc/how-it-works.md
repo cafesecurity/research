@@ -87,4 +87,6 @@ The other decision is whether to use a new algorithm on its own or in a hybrid w
 
 For most organisations the practical answer for key exchange today is the hybrid, because that is what your browser and your cloud provider already offer.
 
+Want the mathematics one level down? [Inside the algorithms](inside.md) shows how ML-KEM, ML-DSA, FN-DSA and SLH-DSA work, with five more demos, and [Coming from RSA and elliptic curves](from-classical.md) explains why key exchange became key encapsulation.
+
 <small>The demos' code is in the [research repository](repo:site/assets/javascripts/pqc-demos.js) (MIT licence). Their arithmetic is tested, and the worked examples match the video's.</small>
