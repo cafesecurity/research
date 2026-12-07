@@ -27,7 +27,7 @@ description: "A short glossary for our guide to blockchains and post-quantum cry
 
 **Hash-based signature.** A signature built only from hash functions. SLH-DSA is the standard; SHRINCS and leanXMSS are proposals for blockchains.
 
-**Lattice-based signature.** A signature built on a different hard problem. ML-DSA and FN-DSA (Falcon) are the standards.
+**Lattice-based signature.** A signature built on a different hard problem. ML-DSA is the standard; FN-DSA, based on Falcon, is still being written ([source](../pqc/sources.md#fips-206)).
 
 **Long and short exposure.** A public key with long exposure sits on the chain while funds stay put (visible at rest). One with short exposure appears only while a transaction is being confirmed (visible at spend). The terms come from BIP 360.
 
