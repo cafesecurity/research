@@ -78,8 +78,8 @@ questions:
 - id: legal
   question: Is it legal to use ARTEX?
   answer: |
-    Only with permission. Across the UK, the EU, the US and Canada, using it against computers you aren't authorised to access is a crime: under the Computer Misuse Act 1990 in the UK, national laws implementing an EU directive in each member state, the Computer Fraud and Abuse Act in the US, and the Criminal Code in Canada. Authorised testing is not. The UK, EU and Canada also make supplying such a tool for misuse an offence, each with its own test, and Canada's covers possessing one. Elsewhere, the Council of Europe's cybercrime convention sets the same baseline for its 84 parties, which include Australia, Japan and the Philippines. In the US, federal prosecutors are told not to charge good-faith security research. This is general information, not legal advice: check your local law and get written authorisation before any test.
-  claims: [C150, C151, C152, C153, C154, C155]
+    Only with permission. Across the UK, the EU, the US, Canada and Australia, using it against computers you aren't authorised to access is a crime: under the Computer Misuse Act 1990 in the UK, national laws implementing an EU directive in each member state, the Computer Fraud and Abuse Act in the US, the Criminal Code in Canada and the Commonwealth Criminal Code in Australia. In India, the Information Technology Act 2000 makes it a wrong that carries compensation, and a crime when done dishonestly or fraudulently. Authorised testing is not. The UK, EU and Canada also make supplying such a tool for misuse an offence, each with its own test, and Canada's covers possessing one. Elsewhere, the Council of Europe's cybercrime convention sets the same baseline for its 84 parties, which include Australia, Japan and the Philippines. In the US, federal prosecutors are told not to charge good-faith security research. This is general information, not legal advice: check your local law and get written authorisation before any test.
+  claims: [C150, C151, C152, C153, C154, C155, C225, C226]
 
 - id: not-the-only-one
   question: Is ARTEX the only AI hacking tool like this?
@@ -96,8 +96,8 @@ questions:
 - id: turn-against-operator
   question: Could a target turn ARTEX against the person running it?
   answer: |
-    Possibly, but nobody has shown it yet. Its agents read web pages and responses the target controls, and we found no instruction, in ARTEX or its engine, to treat that content as data rather than instructions. Its agents can also read the operator's keys. Whether a target can actually steer it hasn't been tested.
-  claims: [C093, C020, C106, C094]
+    Yes. We didn't test it, but others have since. In NebuSec's lab, decoy websites took over an unmodified ARTEX in 33 of 36 runs, mostly with files that run code when they're opened rather than with planted instructions. Endor Labs then showed that one sentence on a web page was enough to make one of ARTEX's workers run a command, read another client's results and leave code behind. In the version we reviewed, the operator's keys were within reach of every agent command; version 0.7.1 of the main community copy moves those commands into a sandbox without them, and its maintainer calls that containment, not immunity.
+  claims: [C094, C220, C221, C106, C222, C223]
 
 - id: prompts
   question: Will you publish ARTEX's prompts?
@@ -114,5 +114,5 @@ questions:
 - id: unknowns
   question: What don't we know yet?
   answer: |
-    Whether a target can steer ARTEX's agents, how far the 11 fork families differ from the version reviewed, and how ARTEX behaves when actually running, since this study only read the code.
-  claims: [C094, C122]
+    How far the 11 fork families and the later 0.7.x releases differ from the version reviewed, and how ARTEX behaves when actually running, since this study only read the code. Whether a target can steer it was on this list until others tested it.
+  claims: [C122, C222, C094]

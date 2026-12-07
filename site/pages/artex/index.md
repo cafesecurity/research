@@ -33,19 +33,20 @@ A study of the source code of **ARTEX**, the open-source AI hacking tool the FBI
 
 The guides above sit on top of a full, checkable evidence base:
 
-- **[The study summary](study.md)** — the key findings, what the study contains, and how to cite it.
-- **[The teardown report](teardown.md)** — how ARTEX works, its safety features and what they leave out.
-- **[How the prompts are designed](prompt-design.md)** — where the attack behaviour actually comes from.
-- **[The claims explorer](../claims.md)** — every finding as a numbered claim with its evidence. Search and filter.
+- **[The study summary](study.md)**: the key findings, what the study contains, and how to cite it.
+- **[The teardown report](teardown.md)**: how ARTEX works, its safety features and what they leave out.
+- **[How the prompts are designed](prompt-design.md)**: where the attack behaviour actually comes from.
+- **[The claims explorer](../claims.md)**: every finding as a numbered claim with its evidence. Search and filter.
 - **[Questions and answers](faq.md)** and the **[methodology](methodology.md)**.
-- **[The glossary](../glossary/index.md#ai-used-for-attack)** — plain-English definitions of the terms used here, such as offensive AI agent, dual use and uplift.
+- **[The glossary](../glossary/index.md#ai-used-for-attack)**: plain-English definitions of the terms used here, such as offensive AI agent, dual use and uplift.
 
 !!! info "Which code we read, and why you can trust it"
-    This review is **not** based on the original author's repository — they withdrew it in October 2026 — and the one dangerous version of ARTEX was a backdoor planted in a **Docker image, not in the public source code**. So we read the public source at a pinned commit that predates that image, and cross-checked it against **FailSafe**, a supply-chain-clean rebuild that keeps the tool's full capability rather than defanging it. Every finding is pinned to an exact commit that anyone can re-check. The [methodology](methodology.md) sets this out in full.
+    This review is **not** based on the original author's repository, which they withdrew in October 2026, and the one dangerous version of ARTEX was a backdoor planted in a **Docker image, not in the public source code**. So we read the public source at a pinned commit that predates that image, and cross-checked it against **FailSafe**, a supply-chain-clean rebuild that keeps the tool's full capability rather than defanging it. Every finding is pinned to an exact commit that anyone can re-check. The [methodology](methodology.md) sets this out in full. Later copies have moved on since: the most active, BaaRai/ARTEX, reached version 0.7.1 on 1 December 2026, and the claims say where that changes a finding (C222, C224).
 
 ## How this study works
 
-- **Evidence first.** Every finding has a status — `code`, `source`, `secondary`, `inference` or `open` — and its evidence: a file, line range and commit for code, or a public source.
+- **Dated.** This is study version 1.6.1, reviewed on 7 December 2026.
+- **Evidence first.** Every finding has a status (`code`, `source`, `secondary`, `inference` or `open`) and its evidence: a file, line range and commit for code, or a public source.
 - **Reproducible.** A script re-checks every code claim against your own copies of the sources. The repository never contains or downloads the tools under review.
 - **Open to scrutiny.** Anyone can [challenge a claim, add evidence or report a mistake](../about/contributing.md).
 - **Corrections in public.** Each study keeps a list of every correction, including those made before publication.

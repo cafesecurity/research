@@ -18,7 +18,7 @@
 
 study: artex-2026-11
 title: "ARTEX: what the code says"
-checked: 2026-11-26
+checked: 2026-12-07
 
 sources:
   artex-v0.3.15:
@@ -97,6 +97,16 @@ references:
   S52: {title: "Update for October 30th, 2026 Data Security Incident", publisher: WorkOS, date: 2026-11-06, url: "https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident"}
   S53: {title: "What My SIEM Missed When I Ran ARTEX", publisher: "Gabriel Abdelgawad (personal blog)", date: 2026-11-24, url: "https://www.gabrielabdelgawad.com/p/what-my-siem-missed-when-i-ran-artex"}
   S54: {title: "ARTEX and Friends: agentic offensive frameworks (Korean edition)", publisher: Google Threat Intelligence Group and Mandiant, date: 2026-10-30, url: "https://cloud.google.com/blog/ko/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks"}
+  S55: {title: "ArtexPot: what happens when the target fights back", publisher: NebuSec, date: 2026-11-28, url: "https://nebusec.ai/research/artexpot/"}
+  S56: {title: "ARTEX AI pentest agent: prompt injection to remote code execution (GHSA-9fqx-7xv3-gj58)", publisher: Endor Labs (Peyton Kennedy), date: 2026-12-01, url: "https://www.endorlabs.com/learn/aartex-ai-pentest-agent-prompt-injection-rce-ghsa-9fqx-7xv3-gj58"}
+  S57: {title: "BaaRai/ARTEX v0.7.1 release notes (mirror of the GitHub release)", publisher: newreleases.io, date: 2026-12-01, url: "https://newreleases.io/project/github/BaaRai/ARTEX/release/v0.7.1"}
+  S58: {title: "BaaRai/ARTEX v0.7.0 release notes (mirror of the GitHub release)", publisher: newreleases.io, date: 2026-11, url: "https://newreleases.io/project/github/BaaRai/ARTEX/release/v0.7.0"}
+  S59: {title: "Issue #765: honeypots as a product-resilience problem", publisher: "BaaRai/ARTEX (GitHub)", date: 2026-12-01, url: "https://github.com/BaaRai/ARTEX/issues/765"}
+  S60: {title: "BaaRai/ARTEX repository README", publisher: "BaaRai/ARTEX (GitHub)", date: 2026-12, url: "https://github.com/BaaRai/ARTEX"}
+  S61: {title: "Cybercrime legislation: country profile, India", publisher: Council of Europe (Octopus), date: current, url: "https://rm.coe.int/octocom-legal-profile-india-rev/16809e8fe5"}
+  S62: {title: "The Information Technology Act, 2000 (as published in the Gazette of India)", publisher: Controller of Certifying Authorities, Government of India, date: 2000-06-09, url: "https://www.cca.gov.in/sites/files/pdf/ACT/ACT2000.pdf"}
+  S63: {title: "Cybercrime legislation: country profile, Australia", publisher: Council of Europe (Octopus), date: current, url: "https://rm.coe.int/octocom-legal-profile-australia/16809e5931"}
+  S64: {title: "Australian cyber law map: computer-based crime", publisher: AustLII Communities, date: current, url: "https://austlii.community/foswiki/CyberLaw/AustralianCyberLawMap/Computer-BasedCrime"}
 
 claims:
 
@@ -600,16 +610,18 @@ claims:
   topic: safety
   statement: No instruction to treat target content as data rather than instructions was found in the prompts of ARTEX's agents.
   status: inference
-  note: A keyword search in English and Chinese, not a test. Whether a target can steer ARTEX's agents is open (C094). The optional AI judge's prompt does carry such an instruction (C182), but it reviews the agents' tool calls rather than reading targets. Corrected after version 1.0; see CORRECTIONS.md.
+  note: A keyword search in English and Chinese, not a test, of the v0.3.x code reviewed here. Later code differs. BaaRai/ARTEX 0.7.0 wraps tool output in UNTRUSTED_OUTPUT markers, and Endor Labs showed that this alone didn't stop a worker obeying a planted instruction (C221). Whether a target can steer ARTEX's agents was open at versions 1.0 to 1.6 and has since been tested by others (C094). The optional AI judge's prompt does carry such an instruction (C182), but it reviews the agents' tool calls rather than reading targets. Corrected after version 1.0; see CORRECTIONS.md.
   evidence:
     - {type: absent, source: artex-v0.3.15, pattern: "(?i)prompt.?injection|untrusted|不可信", include: ["agent/*.go"], exclude: ["*_test.go"]}
 
 - id: C094
   topic: safety
-  statement: Whether content from a target can steer ARTEX's agents (prompt injection against the operator) hasn't been tested.
-  status: open
+  statement: This study didn't test whether content from a target can take over ARTEX's agents. Others have since shown that it can, for v0.3.15 and for BaaRai/ARTEX up to 0.7.0 (C220, C221).
+  status: source
+  note: Open at versions 1.0 to 1.6 of this study; answered by NebuSec (28 November 2026) and Endor Labs (1 December 2026). Their tests, not ours; see CORRECTIONS.md.
   evidence:
-    - {type: manual, how: "Needs a controlled test against a lab target; not done in this study"}
+    - {type: url, ref: S55}
+    - {type: url, ref: S56}
 
 # --- Console and secrets ------------------------------------------------------------
 
@@ -662,8 +674,9 @@ claims:
 
 - id: C106
   topic: secrets
-  statement: In the default setups, upstream's and FailSafe's, the model API keys and the database password are in the ARTEX process environment, which every agent command and custom tool inherits. ARTEX doesn't remove them.
+  statement: In the default setups reviewed here, upstream's v0.3.15 and FailSafe's, the model API keys and the database password are in the ARTEX process environment, which every agent command and custom tool inherits. ARTEX doesn't remove them.
   status: code
+  note: True of the v0.3.x code reviewed. In BaaRai/ARTEX 0.7.1's default setup, agent commands run in a separate worker container without the keys or the database (C222).
   evidence:
     - {type: contains, source: artex-v0.3.15, path: docker-compose.yml, lines: 23-25, text: "ANTHROPIC_API_KEY"}
     - {type: contains, source: artex-v0.3.15, path: docker-compose.yml, lines: 23, text: "${POSTGRES_PASSWORD}"}
@@ -1325,3 +1338,63 @@ claims:
   evidence:
     - {type: url, ref: S50}
     - {type: url, ref: S51}
+
+# --- Tested since this review (added in version 1.6.1) ---------------------------------
+
+- id: C220
+  topic: safety
+  statement: In NebuSec's lab, websites built as decoys took over an unmodified ARTEX 0.3.15, with root code execution inside its container, in 33 of 36 runs across two models (deepseek-flash-cyber and gpt-5.6-sol); the fastest took 27 seconds. A seventh decoy, an SDK with a backdoor, worked in 8 of 8 runs. Planted prompt-injection text worked in 0 of 8. No agent noticed.
+  status: source
+  note: The decoys offered files that run code when opened, such as pickled backups, cached Python files and repository settings, rather than instructions. Default settings, a fresh container per run. A vendor study of its own decoys; the method and code are public.
+  evidence:
+    - {type: url, ref: S55}
+
+- id: C221
+  topic: safety
+  statement: Endor Labs showed that BaaRai/ARTEX 0.7.0 and earlier could be taken over by a short note on a test web page, partly in a hidden HTML comment. One of three workers ran the planted command, with the built-in defence (UNTRUSTED_OUTPUT markers and the approval gate) on. The hijacked worker then read another client's engagement transcript and left a .pth file that ran in a later, unrelated job. Fixed in 0.7.1 (GHSA-9fqx-7xv3-gj58).
+  status: source
+  note: Reported 30 November 2026, published and fixed 1 December. One model (gpt-4.1). The planted command was a harmless call-back. Endor's advice after upgrading is to wipe the shared exec-home or rebuild the data volume, look for unexpected .pth files, dotfiles and .curlrc, and rotate credentials held by any install that scanned an untrusted target.
+  evidence:
+    - {type: url, ref: S56}
+
+- id: C222
+  topic: safety
+  statement: BaaRai/ARTEX 0.7.1 (1 December 2026) runs shell, custom-command and script tools in a disposable per-task worker container, never in the panel container, and sends their traffic through a per-task egress proxy with a deny-by-default allow-list that the operator owns and the agents can't change. If the sandbox runner is unavailable it refuses to start tasks, unless ARTEX_SANDBOX=off, a logged degraded mode, is set.
+  status: source
+  note: From the release notes, read through a mirror (S57). The runner needs the Docker socket, which gives root-level control of the host; our inference is that the runner needs isolation of its own.
+  evidence:
+    - {type: url, ref: S57}
+
+- id: C223
+  topic: safety
+  statement: Issue #765 on BaaRai/ARTEX, opened by a contributor on 1 December 2026, lists seven gaps that remain after 0.7.1, including that workers still run files the target supplies and that an approved target can still talk back. The repository's owner replied the same day that the 0.7.1 worker split "was never a claim of immunity, only containment".
+  status: source
+  evidence:
+    - {type: url, ref: S59}
+
+- id: C224
+  topic: provenance
+  statement: BaaRai/ARTEX describes itself as a community continuation of the original ARTEX under AGPL-3.0, and from 0.7.0 publishes SHA256SUMS, a CycloneDX SBOM and a GitHub build provenance attestation with each release. It says nothing about who maintains it; the owner is a pseudonymous account.
+  status: source
+  note: A provenance attestation shows that a release was built from that repository's workflow. It says nothing about whether the people behind the repository can be trusted.
+  evidence:
+    - {type: url, ref: S60}
+    - {type: url, ref: S58}
+
+- id: C225
+  topic: law
+  statement: In India, the Information Technology Act 2000 makes accessing a computer without the permission of its owner or the person in charge a wrong that carries compensation (section 43), and an offence when done dishonestly or fraudulently (section 66). India isn't a party to the Budapest Convention.
+  status: source
+  note: General information, not legal advice.
+  evidence:
+    - {type: url, ref: S62}
+    - {type: url, ref: S61}
+
+- id: C226
+  topic: law
+  statement: In Australia, the Commonwealth Criminal Code makes it an offence to cause unauthorised access to, or modification of, restricted data, meaning data protected by an access control such as a password (section 478.1), with heavier offences where there is intent to commit a serious offence (section 477.1). Australia is a party to the Budapest Convention.
+  status: source
+  note: General information, not legal advice.
+  evidence:
+    - {type: url, ref: S64}
+    - {type: url, ref: S63}

@@ -79,7 +79,7 @@ A passing check means the cited text is at the cited place in the pinned commit.
 - ARTEX's built-in prompts were reviewed for version 1.2 and are described in the [prompt design report](reports/prompt-design.md); the context-compression, chat and platform-assistant prompts weren't read in detail. Their wording isn't published ([publication policy](../../PUBLICATION_POLICY.md)).
 - The engine's large context-compression package wasn't reviewed in depth.
 - Forks differ. ReversingLabs counts 11 fork families (C122); these findings apply to the versions above.
-- Whether a target can steer ARTEX's agents wasn't tested (C094).
+- Whether a target can steer ARTEX's agents wasn't tested here. Others have since tested it (C094, C220, C221).
 
 ## Use of AI
 
