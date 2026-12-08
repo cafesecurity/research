@@ -43,7 +43,7 @@ Because traffic recorded today can be decrypted later, so data that must stay se
 Nobody can say before the inventory is done. The US government's estimate for its civilian systems is about $7 billion over ten years, a rough order of magnitude, much of it for hardware that can't be upgraded ([source](sources.md#omb-cost)). We will price the first year now and the rest once we have the inventory. The cost multiplies when equipment is replaced early to meet a deadline, which is the argument for starting.
 
 **Is anyone making us do this?**
-It depends on who you supply and who regulates you. The dates are on the [cheat sheets](cheatsheets.md#deadlines).
+It depends on who you supply and who regulates you. The dates are on the [cheat sheet](cheatsheets.md#deadlines), with every source on the [status page](status.md#deadlines).
 
 **Our systems are in the cloud. Isn't this the provider's job?**
 Mostly, and the change arrives in their updates. Your own settings and certificates still need checking, because a provider's upgrade doesn't change those for you. Ask each provider for dates.

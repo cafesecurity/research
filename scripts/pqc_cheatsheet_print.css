@@ -1,0 +1,94 @@
+/* Print layout for the post-quantum cheat sheet (scripts/pqc_cheatsheet_pdf.py).
+   One A4 landscape page per side. White paper; the brand colours mark shapes and headings, and
+   the tick, half and cross icons carry the meaning too, so a black-and-white print still reads. */
+@font-face { font-family: "Plex"; src: url("FONT_DIR/IBMPlexSans-Regular-Latin1.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Plex"; src: url("FONT_DIR/IBMPlexSans-Italic-Latin1.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Plex"; src: url("FONT_DIR/IBMPlexSans-SemiBold-Latin1.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Plex"; src: url("FONT_DIR/IBMPlexSans-Bold-Latin1.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "PlexMono"; src: url("FONT_DIR/IBMPlexMono-Regular-Latin1.woff2") format("woff2"); font-weight: 400; }
+
+@page { size: A4 landscape; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: "Plex", sans-serif; color: #1B2333; font-size: 8.2pt; line-height: 1.25;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.page { width: 297mm; height: 210mm; padding: 6mm 7mm 5mm; display: flex; flex-direction: column;
+  page-break-after: always; break-after: page; overflow: hidden; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 6mm;
+  background: #0E2A4E; color: #fff; padding: 2.2mm 4mm; border-radius: 1.5mm; margin-bottom: 3mm; }
+header .brand { font-weight: 700; font-size: 13pt; letter-spacing: .01em; }
+header .side { font-size: 8.6pt; color: #DCE6F2; }
+header .side strong { color: #fff; font-weight: 600; }
+
+.cs-sheet { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.2mm; }
+.cs-sheet-col { display: flex; flex-direction: column; gap: 2.2mm; min-height: 0; overflow: hidden; }
+
+.cs-sheet-box { border: .5pt solid #C9D2DE; border-top: 2.2pt solid var(--tone); border-radius: 1.2mm;
+  padding: 1.4mm 2.2mm 1.6mm; break-inside: avoid; }
+.cs-sheet-box h3 { margin: 0 0 .8mm; font-size: 9.6pt; font-weight: 700; color: var(--ink); }
+.tone-red { --tone: #C8323C; --ink: #A3222B; }
+.tone-teal { --tone: #1F8A8A; --ink: #156F6F; }
+.tone-amber { --tone: #B7791F; --ink: #7D5110; }
+.tone-blue { --tone: #2F6FDB; --ink: #1F55B0; }
+.tone-grey { --tone: #6B7686; --ink: #3E4757; }
+
+ul, ol { margin: 0; padding-left: 3.6mm; }
+li { margin: 0 0 .7mm; }
+li:last-child { margin-bottom: 0; }
+ol li::marker { font-weight: 700; color: var(--ink); }
+ul li::marker { color: var(--tone); }
+strong { font-weight: 600; color: #0E2A4E; }
+em { font-style: italic; }
+code { font-family: "PlexMono", monospace; font-size: .92em; background: #EEF2F7; padding: 0 .5mm; border-radius: .6mm; }
+
+.cs-ico { width: 1.05em; height: 1.05em; vertical-align: -.17em; margin-right: .6mm; }
+
+table { width: 100%; border-collapse: collapse; font-size: 7.7pt; line-height: 1.24; }
+th, td { text-align: left; vertical-align: top; padding: .55mm 1mm .55mm 0; border-bottom: .4pt solid #DDE3EB; }
+thead th, tr.is-head th { font-weight: 600; color: var(--ink); font-size: 7.2pt; border-bottom: .8pt solid var(--tone); }
+tr.is-head th { padding-top: 1.6mm; }
+tbody th { font-weight: 400; }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+tr.is-dim th, tr.is-dim td { color: #5A6576; }
+.cs-sheet-sizes td:nth-child(n+2), .cs-sheet-sizes th:nth-child(n+2) { text-align: right; padding-right: 0; padding-left: 1mm; white-space: nowrap; }
+.cs-sheet-sizes td:nth-child(2), .cs-sheet-sizes th:nth-child(2) { text-align: center; }
+.cs-sheet-meters td { text-align: center; width: 12%; padding-right: 0; }
+.cs-sheet-meters thead th:nth-child(n+2) { text-align: center; font-size: 6.6pt; padding-right: 0; white-space: nowrap; }
+.cs-dot { display: inline-block; width: 2.4mm; height: 2.4mm; border-radius: 50%; border: .5pt solid #C3CBD6; vertical-align: -.2mm; }
+.cs-dot.is-on { border: 0; width: 2.9mm; height: 2.9mm; }
+.cs-dot.is-unverified { border: .9pt dashed; width: 2.9mm; height: 2.9mm; }
+.cs-sheet-deadlines th[scope="row"] { white-space: nowrap; font-weight: 600; color: #0E2A4E; }
+.cs-sheet-deadlines td:last-child { white-space: nowrap; color: #4A5568; }
+
+.cs-sheet-note { margin: 1.2mm 0 0; font-size: 7.6pt; color: #3E4757; }
+.cs-sheet-terms { display: grid; grid-template-columns: 19mm 1fr; gap: .5mm 1.5mm; margin: 0; }
+.cs-sheet-terms dt { font-weight: 600; color: #0E2A4E; }
+.cs-sheet-terms dd { margin: 0; }
+
+footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 4mm; margin-top: 2.4mm;
+  border-top: .5pt solid #C9D2DE; padding-top: 1.4mm; }
+footer .foot { font-size: 7.2pt; color: #4A5568; }
+footer .foot strong { color: #0E2A4E; }
+footer .qr svg { width: 13mm; height: 13mm; display: block; }
+.cs-ico-sm { width: .9em; height: .9em; vertical-align: -.1em; margin-right: .5mm; color: #0E2A4E; }
+.cs-sheet-deadlines th[scope="row"] { width: 9mm; }
+.cs-dl { white-space: normal; }
+.cs-sheet-algorithms th[scope="row"] { width: 33%; }
+.cs-sheet-algorithms td:last-child { white-space: nowrap; }
+.cs-sheet-jobs th[scope="row"] { width: 21%; }
+.cs-sheet-jobs td:nth-child(2) { width: 25%; }
+.cs-sheet-jobs td:nth-child(3) { width: 21%; white-space: nowrap; }
+.cs-nw { white-space: nowrap; }
+.cs-sheet-bars { width: 100%; height: auto; display: block; margin-top: .4mm; }
+.cs-sheet-bars text { font-family: "Plex", sans-serif; fill: #1B2333; }
+.cs-bars-label { font-size: 7.4px; }
+.cs-bars-value { font-size: 7px; font-weight: 600; }
+.cs-bars-axis { font-size: 6px; fill: #5A6576 !important; }
+.cs-bars-grid { stroke: #DDE3EB; stroke-width: .5; }
+.cs-bars-bar { fill: #2F6FDB; }
+.cs-bars-bar.is-dim { fill: #A9B4C4; }
+.cs-bars-line { stroke: #C8323C; stroke-width: 1; stroke-dasharray: 3 2; }
+.cs-bars-linelabel { font-size: 6.2px; fill: #A3222B !important; }

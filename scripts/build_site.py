@@ -645,6 +645,10 @@ def build_guide(key, g):
     return m.group(1) if m else ""
 
 
+# Files under site/pages/ copied unchanged instead of read as text.
+BINARY_PAGES = (".pdf", ".png", ".jpg", ".webp")
+
+
 def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -666,6 +670,10 @@ def main():
         for name in files:
             src = os.path.join(base, name)
             rel = os.path.relpath(src, os.path.join(SITE, "pages")).replace(os.sep, "/")
+            if name.endswith(BINARY_PAGES):  # published as they are, such as the cheat sheet PDF
+                os.makedirs(os.path.dirname(os.path.join(OUT, rel)), exist_ok=True)
+                shutil.copyfile(src, os.path.join(OUT, rel))
+                continue
             text = personalise(open(src, encoding="utf-8").read(), f"site/pages/{rel}")
             for k, d in guide_dates.items():
                 text = text.replace("{{" + f"{k.upper()}_GUIDE_DATE" + "}}", f"as of {d}" if d else "")

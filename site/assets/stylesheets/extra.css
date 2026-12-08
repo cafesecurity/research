@@ -1038,3 +1038,62 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
   .md-typeset table[data-cards] td:first-child::before { font-weight: 700; }
   .md-typeset__scrollwrap:has(table[data-cards]), .md-typeset__table:has(table[data-cards]) { overflow: visible; margin: 0; padding: 0; }
 }
+
+/* ---- Post-quantum cheat sheet (/pqc/cheatsheets/), rendered by scripts/pqc_cheatsheet.py ----
+   The same boxes as the printed sheet: three columns on a wide screen, one on a phone. The
+   brand colours mark the box edges; titles use the ink colours, which change with the scheme. */
+.md-typeset .cs-sheet { columns: 3 19rem; column-gap: .8rem; margin: 1rem 0 1.6rem; }
+/* The print columns don't apply on screen: boxes flow down as many columns as fit, in order. */
+.md-typeset .cs-sheet-col { display: contents; }
+.md-typeset .cs-sheet-box { border: 1px solid var(--md-default-fg-color--lightest); border-top: 3px solid var(--cs-tone);
+  border-radius: .3rem; padding: .55rem .7rem .65rem; font-size: .72rem; line-height: 1.5; scroll-margin-top: 4rem;
+  break-inside: avoid; margin: 0 0 .8rem; display: block; }
+.md-typeset .cs-sheet-box h3 { margin: 0 0 .35rem; font-size: .84rem; font-weight: 700; color: var(--cs-tone-ink); }
+.md-typeset .cs-sheet-box.tone-red { --cs-tone: var(--cs-red); --cs-tone-ink: var(--cs-ink-red); }
+.md-typeset .cs-sheet-box.tone-teal { --cs-tone: var(--cs-teal); --cs-tone-ink: var(--cs-ink-teal); }
+.md-typeset .cs-sheet-box.tone-amber { --cs-tone: var(--cs-amber); --cs-tone-ink: var(--cs-ink-amber); }
+.md-typeset .cs-sheet-box.tone-blue { --cs-tone: var(--cs-blue); --cs-tone-ink: var(--cs-ink-blue); }
+.md-typeset .cs-sheet-box.tone-grey { --cs-tone: var(--md-default-fg-color--light); --cs-tone-ink: var(--md-default-fg-color); }
+.md-typeset .cs-sheet-box:target { box-shadow: 0 0 0 2px var(--cs-tone); }
+.md-typeset .cs-sheet-box ul, .md-typeset .cs-sheet-box ol { margin: 0 0 0 1rem; padding: 0; }
+.md-typeset .cs-sheet-box li { margin: 0 0 .3em; }
+.md-typeset .cs-sheet-box li:last-child { margin-bottom: 0; }
+.md-typeset .cs-sheet-box code { font-size: .92em; padding: 0 .2em; word-break: break-word; }
+.md-typeset .cs-sheet-box .cs-sheet-note { margin: .45rem 0 0; font-size: .68rem; color: var(--cs-muted); }
+.md-typeset .cs-sheet-src { font-size: .62rem; white-space: normal; }
+.md-typeset .cs-sheet-src a { color: var(--cs-muted); text-decoration: underline dotted; margin-right: .25em; }
+.md-typeset .cs-sheet-src a:hover, .md-typeset .cs-sheet-src a:focus { color: var(--md-typeset-a-color); }
+.md-typeset .cs-nw { white-space: nowrap; }
+.md-typeset .cs-ico { width: 1.05em; height: 1.05em; vertical-align: -.17em; margin-right: .2em; }
+.md-typeset .cs-ico-sm { width: .9em; height: .9em; vertical-align: -.1em; margin-right: .15em; }
+.md-typeset table.cs-sheet-table { display: table; width: 100%; border-collapse: collapse; font-size: .68rem; line-height: 1.4;
+  border: 0; border-bottom: 1px solid var(--md-default-fg-color--lightest); box-shadow: none; margin: 0; }
+.md-typeset table.cs-sheet-table th, .md-typeset table.cs-sheet-table td { text-align: left; vertical-align: top; padding: .3em .45em .3em 0;
+  border: 0; border-bottom: 1px solid var(--md-default-fg-color--lightest); background: none; color: inherit; min-width: 0; }
+.md-typeset table.cs-sheet-table thead th, .md-typeset table.cs-sheet-table tr.is-head th { color: var(--cs-tone-ink); font-weight: 600;
+  border-bottom: 2px solid var(--cs-tone); background: none; }
+.md-typeset table.cs-sheet-table tbody th { font-weight: 400; }
+.md-typeset table.cs-sheet-table tr.is-dim th, .md-typeset table.cs-sheet-table tr.is-dim td { color: var(--cs-muted, var(--md-default-fg-color--light)); }
+.md-typeset table.cs-sheet-sizes td:nth-child(n+2), .md-typeset table.cs-sheet-sizes th:nth-child(n+2) { text-align: right; white-space: nowrap; padding-left: .45em; padding-right: 0; }
+.md-typeset table.cs-sheet-sizes td:nth-child(2), .md-typeset table.cs-sheet-sizes th:nth-child(2) { text-align: center; }
+.md-typeset table.cs-sheet-meters td { text-align: center; padding-right: 0; width: 12%; }
+.md-typeset table.cs-sheet-meters thead th:nth-child(n+2) { text-align: center; font-size: .6rem; padding-right: 0; }
+.md-typeset table.cs-sheet-deadlines th[scope="row"] { width: 2.6rem; font-weight: 700; }
+.md-typeset .cs-dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; border: 1px solid var(--md-default-fg-color--lighter); vertical-align: -.05rem; }
+.md-typeset .cs-dot.is-on { border: 0; width: .72rem; height: .72rem; }
+.md-typeset .cs-dot.is-unverified { border: 2px dashed; width: .72rem; height: .72rem; }
+.md-typeset .cs-sheet-terms { display: grid; grid-template-columns: auto 1fr; gap: .15rem .6rem; margin: 0; }
+.md-typeset .cs-sheet-terms dt { font-weight: 600; }
+.md-typeset .cs-sheet-terms dd { margin: 0; }
+.md-typeset .cs-sheet-bars { width: 100%; height: auto; display: block; }
+.md-typeset .cs-sheet-bars text { fill: currentColor; font-family: var(--md-text-font-family); }
+.md-typeset .cs-bars-label { font-size: 7.4px; }
+.md-typeset .cs-bars-value { font-size: 7px; font-weight: 600; }
+.md-typeset .cs-bars-axis { font-size: 6px; }
+.md-typeset .cs-bars-linelabel { font-size: 6.2px; }
+.md-typeset .cs-bars-grid { stroke: var(--md-default-fg-color--lightest); stroke-width: .5; }
+.md-typeset .cs-bars-bar { fill: var(--cs-blue); }
+.md-typeset .cs-bars-bar.is-dim { fill: var(--md-default-fg-color--lighter); }
+.md-typeset .cs-bars-line { stroke: var(--cs-red); stroke-width: 1; stroke-dasharray: 3 2; }
+.md-typeset .cs-sheet-src a { white-space: nowrap; }
+.md-typeset table.cs-sheet-sizes .cs-sheet-src { display: block; }

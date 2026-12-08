@@ -1,2 +1,4 @@
 # Pinned for the readability check (scripts/check_contrast.py).
 playwright==1.63.0
+# Pinned for the cheat sheet PDF check (scripts/check_cheatsheet_pdf.py).
+pypdf==6.17.0

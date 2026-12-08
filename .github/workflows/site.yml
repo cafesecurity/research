@@ -42,3 +42,5 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Check every page is readable in light and dark mode
         run: python3 scripts/check_contrast.py _site
+      - name: Check the cheat sheet PDF matches its data
+        run: python3 scripts/check_cheatsheet_pdf.py

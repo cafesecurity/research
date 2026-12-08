@@ -49,6 +49,27 @@ One caveat on the order. It assumes the threat is a quantum one. If a weakness t
 
 A second quantum algorithm, published by Lov Grover in 1996, speeds up searching. It applies to symmetric encryption such as AES, where the only general attack is to try keys until one works. The speed-up is real but modest: you need roughly the square root of the number of tries, which for a 128-bit key is still around 2^64 quantum operations carried out one after another, and the work can't be shared out efficiently across machines ([sources](sources.md#zalka)). NIST does not expect to move away from its symmetric standards during this migration ([source](sources.md#nist-ir-8547)).
 
+**In practice.** Grover's algorithm is often said to halve a key's strength, so that 128-bit keys need doubling. Because its speed-up mostly disappears when the work is shared across many machines, breaking AES-128 that way would cost vastly more than breaking an elliptic curve with Shor's algorithm. NIST, the NCSC and the BSI all keep AES-128 ([sources](sources.md#valsorda-128)); France's ANSSI is a little more conservative ([source](sources.md#anssi-hybrid)).
+
+**Other symmetric algorithms follow the same rule.** Any modern cipher with a key of at least 128 bits, any MAC built on one, and any hash with an output of at least 256 bits stays. That covers ChaCha20 and Salsa20, Poly1305, BLAKE2 and BLAKE3, SHA-3 and SHAKE, KMAC and CMAC, Camellia, national ciphers such as ARIA and SM4, and password hashing such as Argon2, scrypt and bcrypt. What should go has nothing to do with quantum computers: 3DES and other 64-bit block ciphers, RC4, MD5 and SHA-1 are weak against classical computers, and if your inventory finds them, retire them as part of the same work.
+
+## The four jobs { #the-four-jobs }
+
+Cryptography does four jobs. A quantum computer would leave two of them alone and break the other two. This is where each job is used, what does it today and what replaces it.
+
+<div class="cs-fit" markdown="1">
+
+| Job | Uses in | Today | Migrate to | Priority |
+| --- | --- | --- | --- | --- |
+| **Encrypting data** | The data in every secure connection once its key is agreed: TLS (HTTPS, QUIC), IPsec, SSH, WireGuard. Disk and file encryption, and cloud key management. Usually in an AEAD mode, which encrypts and checks integrity in one step | AES-128, AES-192 and AES-256, including in AEAD modes such as AES-GCM and AES-CCM; ChaCha20-Poly1305 | **Nothing; AES-128 stays secure.** AES-256 where a rule requires it (the NSA's; ANSSI encourages it in France), and a sensible default for new systems. | None, unless a rule applies |
+| **Hashing** | Message authentication with a shared key (HMAC) in IPsec, SSH and JSON Web Tokens; turning an agreed secret into session keys (key derivation, such as HKDF in TLS 1.3); file and software checksums; and inside every signature and X.509 certificate | SHA-2, SHA-3, and HMAC and HKDF built on them | **Nothing; SHA-256 stays secure.** SHA-384 or longer where a rule requires it (the NSA's; ANSSI encourages it in France). | None, unless a rule applies |
+| **Key exchange** (agreeing a secret key) | TLS (HTTPS, QUIC), IPsec and IKEv2 VPNs, SSH, WireGuard, and encrypted email (S/MIME, OpenPGP) | Diffie-Hellman, ECDH, X25519, RSA key transport | **ML-KEM**, normally in a hybrid with X25519 | **First.** Exposed today: traffic recorded now can be decrypted later. |
+| **Signatures** (proving who sent something) | X.509 certificates and the PKI behind them, code and firmware signing (including secure boot), Git commit and tag signing, SSH keys, passkeys (FIDO2), JSON Web Tokens, DNSSEC, and signed email and documents | RSA, ECDSA, Ed25519 | **ML-DSA** for most uses; [which signature](from-classical.md#which-signature) | **Second, but plan now.** The lead times are years. |
+
+</div>
+
+Key exchange is also called key agreement. In the new standards the mechanism is a KEM, a key encapsulation mechanism, which does the same job.
+
 ## The new mathematics: lattices
 
 Most of the new standards are built on lattices, and the idea is simpler than the name. Solving a set of equations is easy; you did it at school. If someone adds a small random error to every answer, working back to the original values becomes extraordinarily hard, and as far as anyone knows that stays true for a quantum computer ([source](sources.md#regev)).
@@ -71,6 +92,8 @@ This describes the attacks known today. It is not a proof, and results keep arri
 
 **Code-based schemes** send a message with deliberate errors that only the key holder can correct. NIST is standardising one, HQC, as a backup that rests on different mathematics from the lattices.
 
+Three families on purpose: lattices, hash functions and codes. New mathematics has had less time to be attacked than the old, so nobody sensible wants to depend on one idea alone.
+
 The reason for a backup is SIKE. It had advanced to the fourth round of NIST's process when, in 2022, it was broken in about an hour on a single core of a classical computer ([source](sources.md#castryck-decru)).
 
 ## The cost is size
@@ -86,6 +109,29 @@ The other decision is whether to use a new algorithm on its own or in a hybrid w
 <div class="cs-pqc-demo" data-demo="hybrid" markdown="0"><noscript><p>This demo needs JavaScript. A hybrid combines the secrets from an old algorithm and a new one. The session key stays safe unless both are broken.</p></noscript></div>
 
 For most organisations the practical answer for key exchange today is the hybrid, because that is what your browser and your cloud provider already offer.
+
+## Words you will meet
+
+<div class="cs-fit" markdown="1">
+
+| Term | Meaning |
+| --- | --- |
+| **Post-quantum cryptography (PQC)** | Ordinary software that runs on classical computers and is designed to resist a quantum one. Nothing about it is quantum. |
+| **Classical computer** | The kind of computer in use today, as opposed to a quantum one. |
+| **Harvest now, decrypt later** | Recording encrypted traffic today to decrypt once a suitable machine exists. |
+| **Hybrid** | An old algorithm and a new one used together, so an attacker has to break both. |
+| **KEM** | Key encapsulation mechanism: how the new standards do key exchange. |
+| **AEAD** | Authenticated encryption with associated data: a mode that encrypts data and proves it hasn't been altered in one step, such as AES-GCM or ChaCha20-Poly1305. TLS 1.3 uses only AEAD modes. |
+| **Cryptographic agility** | Being able to change an algorithm as a setting and not as a project. |
+| **Logical qubit** | One reliable qubit built from many fragile physical ones. Code-breaking designs need hundreds of physical qubits for each. |
+| **CRQC** | A cryptographically relevant quantum computer: one large and reliable enough to break today's public-key cryptography. |
+| **CNSA 2.0** | The NSA's list of algorithms for US national security systems. |
+| **Shor's algorithm** | The quantum method that breaks RSA, Diffie-Hellman and elliptic curves. |
+| **Grover's algorithm** | The quantum method that speeds up key search by a square root. The reason AES-128 is sometimes called weakened, and why that is an overreaction. |
+
+</div>
+
+More plain-English definitions are in our [AI glossary](../glossary/index.md).
 
 Want the mathematics one level down? [Inside the algorithms](inside.md) shows how ML-KEM, ML-DSA, FN-DSA and SLH-DSA work, with five more demos, and [Coming from RSA and elliptic curves](from-classical.md) explains why key exchange became key encapsulation.
 

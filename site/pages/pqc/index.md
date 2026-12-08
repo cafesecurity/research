@@ -1,6 +1,6 @@
 ---
 title: "Post-quantum migration: a guide and a plan"
-description: "What a quantum computer would break, how close it is, and an eight-step plan for moving your organisation to post-quantum cryptography. With a one-page plan builder, cheat sheets, a board brief, interactive demos and dated threat meters."
+description: "What a quantum computer would break, how close it is, and an eight-step plan for moving your organisation to post-quantum cryptography. With a one-page plan builder, a two-sided cheat sheet, a board brief, interactive demos and dated threat meters."
 hide:
   - toc
 ---
@@ -18,7 +18,7 @@ This guide is the companion to [our video on the subject](https://youtu.be/AueWC
 
 [**Build your plan**<br>Answer three questions about your organisation and get the eight steps tailored to it, with your dates, your vendor questions and your board brief, on one page you can print.<br><span class="track-meta">Tool · two minutes</span>](plan.md){ .track-card }
 
-[**Cheat sheets**<br>What stays and what goes, the new algorithm names, the deadlines by country, what to switch on first, and the three questions for every vendor.<br><span class="track-meta">Reference</span>](cheatsheets.md){ .track-card }
+[**Cheat sheet**<br>One A4 sheet, two sides, as a page and a PDF: the essentials for everyone, and a reference for engineers.<br><span class="track-meta">Reference</span>](cheatsheets.md){ .track-card }
 
 [**For your board**<br>Four sentences that brief a board, five numbers to report every quarter, and short answers to the questions directors ask.<br><span class="track-meta">For CISOs and leaders</span>](board.md){ .track-card }
 

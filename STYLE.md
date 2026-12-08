@@ -62,6 +62,18 @@ These read as filler or as machine-written text. Cut them or use the plain word.
 - **Guides read in order** with previous and next links, and end each page with a "Check yourself" line saying what the reader should now be able to explain.
 - Practical advice puts Google Workspace before Microsoft 365, and notes the month the details were checked.
 
+## Cheat sheets
+
+A cheat sheet is a reference people scan, not prose they read, so it is the one place where rule 7 under Voice gives way. The [post-quantum cheat sheet](site/data/pqc_cheatsheet.json) follows these rules instead:
+
+- **Fragments are fine.** Lead each item with its subject in bold, then the fact: "**Hybrid:** old and new algorithms together; an attacker must break both."
+- **One idea per item,** and no item over 32 words (the build counts them). Cut adjectives first, then qualifiers that the linked page carries.
+- **Figures as digits and dates in full,** so they can be found by eye: "15 Mar 2027", "1,184 bytes".
+- **Every line still has its source,** shown on the web page; the printed sheet points to the page.
+- **Words the font can't print are refused by the build.** Use the tick, half and cross marks for status, and "to" or "or more" for arrows and inequalities.
+- **Nothing is lost by cutting.** What doesn't fit on the sheet lives on another page of the guide, and the sheet page links to it.
+- **The monthly review covers the sheet.** Update its `checked` date and run `scripts/pqc_cheatsheet_pdf.py`; the build fails if the dated data changed and the sheet wasn't revisited, and the pull-request check fails if the PDF is out of date.
+
 ## Diagrams, charts and other visuals
 
 Use a picture whenever it explains faster than text: architectures, processes, comparisons and anything dense with data. A diagram is part of the argument, not decoration.
