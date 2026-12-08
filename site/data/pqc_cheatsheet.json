@@ -1,0 +1,1064 @@
+{
+  "_about": "The post-quantum cheat sheet: one A4 sheet, two sides, also shown as the page /pqc/cheatsheets/. scripts/pqc_cheatsheet.py renders it for the web (markers <!--pqc:sheet-front--> and <!--pqc:sheet-back-->) and for print; scripts/pqc_cheatsheet_pdf.py makes the PDF. Text marks: **bold**, `code`, and {ok} {part} {no} for the tick, half and cross icons. Every item lists its sources by id from pqc_sources.json. Dated parts (meters, deadlines, figures) come from pqc.json; 'short' versions here carry a fingerprint ('of') of the pqc.json text they summarise, and the build fails when that text changes, so the summary gets revisited. 'checked' is the date this file was last reviewed: the build fails if pqc.json has a later review date. Cheat-sheet writing rules are in STYLE.md.",
+  "version": 1,
+  "checked": "2026-12-07",
+  "title": "Post-quantum cryptography cheat sheet",
+  "url": "https://research.cafesecurity.com/pqc/cheatsheets/",
+  "pdf": "pqc-cheat-sheet.pdf",
+  "meters_short": {
+    "pk-quantum": "RSA, DH, ECC: quantum attack",
+    "ecc-classical": "Elliptic curves: classical attack",
+    "rsa-classical": "RSA and DH: classical attack",
+    "lattices": "Lattices: ML-KEM, ML-DSA",
+    "hash-sigs": "Hash-based signatures",
+    "symmetric": "AES, SHA-2, SHA-3",
+    "mceliece": "Classic McEliece",
+    "sike": "SIKE (withdrawn)"
+  },
+  "deadlines_short": {
+    "eu": {
+      "milestones": [
+        [
+          2026,
+          "**EU:** start"
+        ],
+        [
+          2030,
+          "**EU:** high-risk uses done"
+        ],
+        [
+          2035,
+          "**EU:** medium-risk done"
+        ]
+      ],
+      "of": "a4750fd987"
+    },
+    "au": {
+      "milestones": [
+        [
+          2026,
+          "**Australia:** refined plan"
+        ],
+        [
+          2030,
+          "**Australia:** classical public-key cryptography stops"
+        ]
+      ],
+      "of": "de83d9f8f5"
+    },
+    "us-nss": {
+      "milestones": [
+        [
+          2027,
+          "**US national security systems:** new acquisitions, 1 Jan"
+        ]
+      ],
+      "of": "b3743f8f8a"
+    },
+    "fr": {
+      "milestones": [
+        [
+          2027,
+          "**France:** ANSSI certifies only post-quantum products"
+        ]
+      ],
+      "of": "9a2f79eeee"
+    },
+    "windows-p256": {
+      "milestones": [
+        [
+          2027,
+          "**Windows:** P-256 roots distrusted, 23 Feb"
+        ]
+      ],
+      "of": "49f1bd29cc"
+    },
+    "browsers-p256": {
+      "milestones": [
+        [
+          2027,
+          "**Chrome, Edge:** P-256 certificate authorities distrusted, 15 Mar"
+        ]
+      ],
+      "of": "cd0660910f"
+    },
+    "sg": {
+      "milestones": [
+        [
+          2027,
+          "**Singapore finance:** plan"
+        ],
+        [
+          2030,
+          "**Singapore finance:** critical systems"
+        ],
+        [
+          2034,
+          "**Singapore finance:** all systems"
+        ]
+      ],
+      "of": "e06dedfbde"
+    },
+    "uk": {
+      "milestones": [
+        [
+          2028,
+          "**UK:** discovery and plan"
+        ],
+        [
+          2031,
+          "**UK:** top priorities"
+        ],
+        [
+          2035,
+          "**UK:** complete"
+        ]
+      ],
+      "of": "928a52f7c4"
+    },
+    "us-fed": {
+      "milestones": [
+        [
+          2030,
+          "**US federal:** key exchange"
+        ],
+        [
+          2031,
+          "**US federal:** signatures"
+        ]
+      ],
+      "of": "477258e8e1"
+    },
+    "nist": {
+      "milestones": [
+        [
+          2030,
+          "**NIST:** RSA, DH, ECC deprecated after"
+        ],
+        [
+          2035,
+          "**NIST:** disallowed after"
+        ]
+      ],
+      "of": "de88c8ed74"
+    }
+  },
+  "standing": {
+    "requirement": "enforced",
+    "standard": "enforced",
+    "platform policy": "enforced",
+    "browser policy": "enforced",
+    "guidance": "guidance",
+    "recommendation": "guidance",
+    "reported": "tentative",
+    "consultation": "tentative"
+  },
+  "sides": [
+    {
+      "id": "front",
+      "title": "The essentials",
+      "for": "For everyone: what changes, why, and what to do first",
+      "columns": [
+        [
+          {
+            "id": "threat",
+            "title": "The threat",
+            "tone": "red",
+            "kind": "list",
+            "items": [
+              {
+                "t": "**Shor's algorithm** on a big enough quantum computer breaks RSA, Diffie-Hellman and elliptic curves.",
+                "src": [
+                  "shor"
+                ]
+              },
+              {
+                "t": "**Harvest now, decrypt later:** traffic recorded today can be read once that machine exists.",
+                "src": []
+              },
+              {
+                "t": "**Mosca's rule:** if years your data must stay secret + years to migrate > years until the machine, you are late.",
+                "src": [
+                  "mosca"
+                ]
+              },
+              {
+                "t": "**Not built yet:** {fig:logical_qubits.value} error-corrected qubits exist. RSA-2048 estimates fell from 20 million physical qubits (2019) to under 100,000 (2026, harder design).",
+                "src": [
+                  "quera-nature",
+                  "google-rsa-2025",
+                  "arxiv-2602-11457"
+                ],
+                "watch": {
+                  "figures.logical_qubits": "6cce42293c",
+                  "figures.rsa_estimates": "03bd775bea"
+                }
+              }
+            ]
+          },
+          {
+            "id": "jobs",
+            "title": "What breaks, what stays",
+            "tone": "teal",
+            "kind": "table",
+            "cols": [
+              "Job",
+              "Today",
+              "Becomes",
+              "Note"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "**Encrypting**",
+                  "AES, ChaCha20",
+                  "{ok} Stays",
+                  "AES-256 where required"
+                ],
+                "src": [
+                  "valsorda-128",
+                  "cnsa-faq"
+                ]
+              },
+              {
+                "cells": [
+                  "**Hashing**",
+                  "SHA-2, SHA-3",
+                  "{ok} Stays",
+                  "SHA-384 where required"
+                ],
+                "src": [
+                  "valsorda-128",
+                  "cnsa-faq"
+                ]
+              },
+              {
+                "cells": [
+                  "**Key exchange**",
+                  "ECDH, RSA",
+                  "{no} ML-KEM",
+                  "**First:** exposed today"
+                ],
+                "src": [
+                  "fips-203",
+                  "nist-ir-8547"
+                ]
+              },
+              {
+                "cells": [
+                  "**Signatures**",
+                  "RSA, ECDSA",
+                  "{no} ML-DSA",
+                  "**Second:** lead times are years"
+                ],
+                "src": [
+                  "fips-204",
+                  "nist-ir-8547"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ideas",
+            "title": "Core ideas",
+            "tone": "blue",
+            "kind": "list",
+            "items": [
+              {
+                "t": "**Ordinary software:** post-quantum cryptography runs on classical computers; nothing about it is quantum.",
+                "src": []
+              },
+              {
+                "t": "**Hybrid:** old and new algorithms together; an attacker must break both. Already on {fig:cloudflare_share.value} of human HTTPS requests to Cloudflare.",
+                "src": [
+                  "anssi-hybrid",
+                  "cloudflare-radar"
+                ],
+                "watch": {
+                  "figures.cloudflare_share": "6d56d9a3f8"
+                }
+              },
+              {
+                "t": "**Three families of maths, on purpose:** lattices, hashes, codes. SIKE, from a fourth, fell in 2022 in an hour on one core.",
+                "src": [
+                  "castryck-decru"
+                ]
+              },
+              {
+                "t": "**Bigger:** a key share grows from 32 to 1,184 bytes; old network equipment breaks first.",
+                "src": [
+                  "fips-203",
+                  "chromium-clienthello"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "jargon",
+            "title": "Jargon",
+            "tone": "grey",
+            "kind": "terms",
+            "items": [
+              {
+                "term": "CRQC",
+                "t": "A quantum computer that can break today's public-key cryptography.",
+                "src": []
+              },
+              {
+                "term": "KEM",
+                "t": "Key encapsulation mechanism: how ML-KEM agrees a key.",
+                "src": [
+                  "fips-203"
+                ]
+              },
+              {
+                "term": "Logical qubit",
+                "t": "One reliable qubit made from many physical ones.",
+                "src": []
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "id": "algorithms",
+            "anchor": "nicknames",
+            "title": "The new algorithms",
+            "tone": "blue",
+            "kind": "table",
+            "cols": [
+              "Name (old name)",
+              "Nickname: job (maths)",
+              "Standard"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "**ML-KEM** (Kyber)",
+                  "*Workhorse:* key exchange (lattices)",
+                  "{ok} FIPS 203"
+                ],
+                "src": [
+                  "fips-203"
+                ]
+              },
+              {
+                "cells": [
+                  "**ML-DSA** (Dilithium)",
+                  "*All-rounder:* most signatures (lattices)",
+                  "{ok} FIPS 204"
+                ],
+                "src": [
+                  "fips-204"
+                ]
+              },
+              {
+                "cells": [
+                  "**SLH-DSA** (SPHINCS+)",
+                  "*Hedge:* safest signatures (hashes)",
+                  "{ok} FIPS 205"
+                ],
+                "src": [
+                  "fips-205"
+                ]
+              },
+              {
+                "cells": [
+                  "**FN-DSA** (Falcon)",
+                  "*Compact one:* small signatures (lattices)",
+                  "{part} FIPS 206, pending"
+                ],
+                "src": [
+                  "fips-206",
+                  "nist-pqc-status"
+                ]
+              },
+              {
+                "cells": [
+                  "**HQC**",
+                  "*Understudy:* backup key exchange (codes)",
+                  "{part} FIPS 207, due 2027"
+                ],
+                "src": [
+                  "nist-hqc",
+                  "nist-pqc-status"
+                ]
+              },
+              {
+                "cells": [
+                  "**LMS, XMSS**",
+                  "*Bookkeepers:* firmware; signer counts signatures (hashes)",
+                  "{ok} SP 800-208"
+                ],
+                "src": [
+                  "sp-800-208"
+                ]
+              }
+            ],
+            "note": {
+              "t": "**Also heard of:** Classic McEliece (1978; 261,120-byte keys) and FrodoKEM (plain lattices), ISO 2026 backups; SIKE, broken 2022.",
+              "src": [
+                "iso-18033-2-amd2",
+                "mceliece-impl",
+                "frodokem",
+                "castryck-decru"
+              ]
+            }
+          },
+          {
+            "id": "meters",
+            "title": "Threat status",
+            "tone": "amber",
+            "kind": "meters",
+            "order": [
+              "pk-quantum",
+              "ecc-classical",
+              "rsa-classical",
+              "lattices",
+              "hash-sigs",
+              "symmetric",
+              "mceliece",
+              "sike"
+            ]
+          }
+        ],
+        [
+          {
+            "id": "deadlines",
+            "anchor": "deadlines",
+            "title": "Deadlines",
+            "tone": "amber",
+            "kind": "deadlines",
+            "note": {
+              "t": "{dot-enforced} required or enforced  {dot-guidance} guidance or advice  {dot-tentative} reported or proposed. Guidance binds nobody until a regulator or customer adopts it.",
+              "src": []
+            }
+          },
+          {
+            "id": "steps",
+            "title": "Eight steps",
+            "tone": "red",
+            "kind": "list",
+            "ordered": true,
+            "items": [
+              {
+                "t": "**Own it:** an owner, a board sponsor, a budget.",
+                "src": []
+              },
+              {
+                "t": "**Stop new exposure:** post-quantum or hybrid in every new system and purchase.",
+                "src": []
+              },
+              {
+                "t": "**Find your cryptography:** web, VPN, certificates, code signing, AI agents.",
+                "src": [
+                  "nsa-advisory"
+                ]
+              },
+              {
+                "t": "**Rank** by how long secrecy or trust must last, and time to fix.",
+                "src": [
+                  "europol"
+                ]
+              },
+              {
+                "t": "**Quick wins:** hybrid key exchange where it is a setting; test end to end.",
+                "src": [
+                  "lgt"
+                ]
+              },
+              {
+                "t": "**Vendors:** the three questions, every renewal.",
+                "src": [
+                  "asd-vendors"
+                ]
+              },
+              {
+                "t": "**Signatures:** follow hardware refreshes; firmware first.",
+                "src": [
+                  "cnsa-faq"
+                ]
+              },
+              {
+                "t": "**Make it swappable;** report five numbers to the board quarterly.",
+                "src": [
+                  "bsi-tr-02102"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "vendors",
+            "title": "Ask every vendor, at every renewal",
+            "tone": "amber",
+            "kind": "list",
+            "ordered": true,
+            "items": [
+              {
+                "t": "Which post-quantum algorithms will you support, and when?",
+                "src": [
+                  "asd-vendors"
+                ]
+              },
+              {
+                "t": "Can your firmware be updated to post-quantum signatures?",
+                "src": [
+                  "asd-vendors"
+                ]
+              },
+              {
+                "t": "Which of our data flows still depend on the old algorithms?",
+                "src": [
+                  "asd-vendors"
+                ]
+              }
+            ],
+            "note": {
+              "t": "**Red flags:** no dates; “we're waiting for the standards” (three are final); firmware that can't be updated. **Not ready?** Get a dated, written commitment.",
+              "src": [
+                "asd-vendors",
+                "cnsa-faq"
+              ]
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "id": "back",
+      "title": "The engineer's reference",
+      "for": "For engineers and architects: sizes, settings and status",
+      "columns": [
+        [
+          {
+            "id": "sizes",
+            "title": "Sizes in bytes",
+            "tone": "blue",
+            "kind": "table",
+            "cols": [
+              "Key exchange",
+              "Cat.",
+              "Public key",
+              "Ciphertext"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "X25519 (today)",
+                  "",
+                  "32",
+                  "32"
+                ],
+                "src": [
+                  "rfc-7748"
+                ],
+                "dim": true
+              },
+              {
+                "cells": [
+                  "ML-KEM-512",
+                  "1",
+                  "800",
+                  "768"
+                ],
+                "src": [
+                  "fips-203"
+                ]
+              },
+              {
+                "cells": [
+                  "**ML-KEM-768**",
+                  "3",
+                  "1,184",
+                  "1,088"
+                ],
+                "src": [
+                  "fips-203"
+                ]
+              },
+              {
+                "cells": [
+                  "ML-KEM-1024",
+                  "5",
+                  "1,568",
+                  "1,568"
+                ],
+                "src": [
+                  "fips-203"
+                ]
+              },
+              {
+                "cells": [
+                  "HQC-1 (2025 specification)",
+                  "1",
+                  "2,241",
+                  "4,433"
+                ],
+                "src": [
+                  "hqc-spec"
+                ]
+              },
+              {
+                "cells": [
+                  "Classic McEliece, smallest",
+                  "1",
+                  "261,120",
+                  "96"
+                ],
+                "src": [
+                  "mceliece-impl"
+                ]
+              },
+              {
+                "head": [
+                  "Signatures",
+                  "Cat.",
+                  "Public key",
+                  "Signature"
+                ]
+              },
+              {
+                "cells": [
+                  "Ed25519 (today)",
+                  "",
+                  "32",
+                  "64"
+                ],
+                "src": [
+                  "rfc-8032"
+                ],
+                "dim": true
+              },
+              {
+                "cells": [
+                  "RSA-2048 (today)",
+                  "",
+                  "256",
+                  "256"
+                ],
+                "src": [
+                  "fips-186-5"
+                ],
+                "dim": true
+              },
+              {
+                "cells": [
+                  "**ML-DSA-44**",
+                  "2",
+                  "1,312",
+                  "2,420"
+                ],
+                "src": [
+                  "fips-204"
+                ]
+              },
+              {
+                "cells": [
+                  "ML-DSA-65",
+                  "3",
+                  "1,952",
+                  "3,309"
+                ],
+                "src": [
+                  "fips-204"
+                ]
+              },
+              {
+                "cells": [
+                  "ML-DSA-87",
+                  "5",
+                  "2,592",
+                  "4,627"
+                ],
+                "src": [
+                  "fips-204"
+                ]
+              },
+              {
+                "cells": [
+                  "FN-DSA-512 (Falcon figures)",
+                  "1",
+                  "897",
+                  "666"
+                ],
+                "src": [
+                  "falcon-site"
+                ]
+              },
+              {
+                "cells": [
+                  "FN-DSA-1024 (Falcon figures)",
+                  "5",
+                  "1,793",
+                  "1,280"
+                ],
+                "src": [
+                  "falcon-site"
+                ]
+              },
+              {
+                "cells": [
+                  "SLH-DSA-128 s / f",
+                  "1",
+                  "32",
+                  "7,856 / 17,088"
+                ],
+                "src": [
+                  "fips-205"
+                ]
+              },
+              {
+                "cells": [
+                  "SLH-DSA-192 s / f",
+                  "3",
+                  "48",
+                  "16,224 / 35,664"
+                ],
+                "src": [
+                  "fips-205"
+                ]
+              },
+              {
+                "cells": [
+                  "SLH-DSA-256 s / f",
+                  "5",
+                  "64",
+                  "29,792 / 49,856"
+                ],
+                "src": [
+                  "fips-205"
+                ]
+              }
+            ],
+            "note": {
+              "t": "**Cat.** (NIST category) 1, 3, 5: as hard as finding an AES-128, AES-192, AES-256 key; 2: a SHA-256 collision. **s** small, slow to sign; **f** fast, larger. A network packet holds about 1,500 bytes.",
+              "src": [
+                "nist-cfp-2016",
+                "fips-205"
+              ]
+            }
+          },
+          {
+            "id": "bars",
+            "title": "Why size matters",
+            "tone": "blue",
+            "kind": "bars",
+            "items": [
+              {
+                "label": "X25519 key share",
+                "value": 32,
+                "dim": true,
+                "src": [
+                  "rfc-7748"
+                ]
+              },
+              {
+                "label": "X25519MLKEM768 key share",
+                "value": 1216,
+                "src": [
+                  "fips-203",
+                  "rfc-7748"
+                ]
+              },
+              {
+                "label": "Ed25519 signature",
+                "value": 64,
+                "dim": true,
+                "src": [
+                  "rfc-8032"
+                ]
+              },
+              {
+                "label": "ML-DSA-44 signature",
+                "value": 2420,
+                "src": [
+                  "fips-204"
+                ]
+              },
+              {
+                "label": "SLH-DSA-128s signature",
+                "value": 7856,
+                "src": [
+                  "fips-205"
+                ]
+              }
+            ],
+            "line": {
+              "value": 1500,
+              "label": "one network packet, about 1,500 bytes"
+            },
+            "note": {
+              "t": "Bytes, on a log scale. The hybrid key share is ML-KEM-768's 1,184 bytes plus X25519's 32.",
+              "src": [
+                "fips-203",
+                "rfc-7748"
+              ]
+            }
+          }
+        ],
+        [
+          {
+            "id": "pick",
+            "anchor": "which-signature",
+            "title": "Pick a signature",
+            "tone": "teal",
+            "kind": "list",
+            "items": [
+              {
+                "t": "**Most things** (certificates, code signing, logins): **ML-DSA**. CNSA 2.0 uses ML-DSA-87.",
+                "src": [
+                  "fips-204",
+                  "cnsa-faq"
+                ]
+              },
+              {
+                "t": "**Roots of trust** signed rarely and trusted for decades: **SLH-DSA**. Not in CNSA 2.0.",
+                "src": [
+                  "fips-205",
+                  "cnsa-faq"
+                ]
+              },
+              {
+                "t": "**Firmware** from a tightly controlled build system: **LMS or XMSS**. Never reuse a one-time key.",
+                "src": [
+                  "sp-800-208",
+                  "cnsa-faq"
+                ]
+              },
+              {
+                "t": "**Smallest** (for certificate chains): **FN-DSA**, once FIPS 206 is final.",
+                "src": [
+                  "fips-206"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "settings",
+            "title": "Hybrids and settings",
+            "tone": "teal",
+            "kind": "list",
+            "items": [
+              {
+                "t": "**TLS:** `X25519MLKEM768` pairs X25519 with ML-KEM-768; browsers show it in connection details.",
+                "src": [
+                  "cloudflare-defaults"
+                ]
+              },
+              {
+                "t": "**On by default:** Chrome and Edge 131+, Firefox 132+ on desktop, Safari 26+.",
+                "src": [
+                  "cloudflare-defaults"
+                ]
+              },
+              {
+                "t": "**nginx with OpenSSL 3.5+:** `ssl_ecdh_curve X25519MLKEM768:X25519;` hybrid first; drop the fallback once all works.",
+                "src": [
+                  "nginx-pqc"
+                ]
+              },
+              {
+                "t": "**OpenSSH 10.0+:** `mlkem768x25519-sha256` is the default.",
+                "src": [
+                  "openssh-10"
+                ]
+              },
+              {
+                "t": "**A hybrid key exchange doesn't protect signatures.** Certificates need their own move.",
+                "src": []
+              }
+            ]
+          },
+          {
+            "id": "pitfalls",
+            "title": "Pitfalls",
+            "tone": "red",
+            "kind": "list",
+            "items": [
+              {
+                "t": "**First message over one packet:** old load balancers, firewalls and CDN settings reject it. Test end to end.",
+                "src": [
+                  "chromium-clienthello",
+                  "tldr-fail",
+                  "lgt"
+                ]
+              },
+              {
+                "t": "**Certificate chains grow:** about 2.4 KB per ML-DSA-44 signature, several per handshake.",
+                "src": [
+                  "fips-204"
+                ]
+              },
+              {
+                "t": "**Hardware:** many security keys can't take firmware updates (YubiKey, for one); check HSMs and smart cards too.",
+                "src": [
+                  "yubikey-pqc"
+                ]
+              },
+              {
+                "t": "**Stateful signatures:** reusing a one-time key breaks LMS and XMSS. Beware backups and cloned machines.",
+                "src": [
+                  "sp-800-208"
+                ]
+              },
+              {
+                "t": "**Side channels:** use maintained, constant-time libraries (KyberSlash, 2024). FN-DSA signing uses floating point.",
+                "src": [
+                  "kyberslash",
+                  "fips-206"
+                ]
+              },
+              {
+                "t": "**Keep the classical half** of a hybrid until the new code has matured.",
+                "src": [
+                  "anssi-hybrid"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "cnsa",
+            "title": "CNSA 2.0: US national security systems",
+            "tone": "blue",
+            "kind": "list",
+            "items": [
+              {
+                "t": "AES-256; SHA-384 or SHA-512; ML-KEM-1024; ML-DSA-87; LMS or XMSS for firmware and software signing.",
+                "src": [
+                  "cnsa-faq"
+                ]
+              },
+              {
+                "t": "Required in new acquisitions from 1 January 2027.",
+                "src": [
+                  "cnsa-faq"
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "id": "protocols",
+            "anchor": "protocol-status",
+            "title": "Protocol status",
+            "tone": "amber",
+            "kind": "table",
+            "dated": true,
+            "cols": [
+              "Protocol",
+              "Key exchange",
+              "Signatures"
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "**TLS, HTTPS**",
+                  "{ok} Hybrid by default in browsers",
+                  "{part} ML-DSA certificates standardised; none publicly trusted yet"
+                ],
+                "src": [
+                  "cloudflare-defaults",
+                  "chrome-mtc"
+                ]
+              },
+              {
+                "cells": [
+                  "**SSH**",
+                  "{ok} OpenSSH 10 default",
+                  "{no} Drafts only"
+                ],
+                "src": [
+                  "openssh-10",
+                  "ssh-composite"
+                ]
+              },
+              {
+                "cells": [
+                  "**OpenPGP** (email, Git)",
+                  "{ok} RFC 9980 hybrid; GnuPG follows LibrePGP",
+                  "{part} RFC 9980; GnuPG can't sign yet"
+                ],
+                "src": [
+                  "rfc-9980",
+                  "gnupg-pqc"
+                ]
+              },
+              {
+                "cells": [
+                  "**Git** via SSH or Sigstore",
+                  "Not applicable",
+                  "{no} Waits on SSH; Sigstore preparing"
+                ],
+                "src": [
+                  "sigstore-agility"
+                ]
+              },
+              {
+                "cells": [
+                  "**Passkeys** (FIDO2)",
+                  "Not applicable",
+                  "{part} Format in RFC 9964; first ML-DSA passkeys October 2026"
+                ],
+                "src": [
+                  "passkeys-mldsa"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "symmetric",
+            "title": "Symmetric: keep or retire",
+            "tone": "teal",
+            "kind": "list",
+            "items": [
+              {
+                "t": "**Keep:** AES-128 and up (GCM, CCM), ChaCha20-Poly1305, SHA-256 and up, SHA-3, SHAKE, HMAC, HKDF, KMAC, CMAC, BLAKE2, BLAKE3, Argon2, scrypt, bcrypt.",
+                "src": [
+                  "valsorda-128",
+                  "nist-ir-8547"
+                ]
+              },
+              {
+                "t": "**Why:** Grover's square-root speed-up mostly vanishes when the search is split across machines. NIST, NCSC and BSI keep AES-128; ANSSI is a little stricter.",
+                "src": [
+                  "zalka",
+                  "valsorda-128",
+                  "anssi-hybrid"
+                ]
+              },
+              {
+                "t": "**Retire** (weak on classical computers): 3DES and other 64-bit block ciphers, RC4, MD5, SHA-1.",
+                "src": []
+              }
+            ]
+          },
+          {
+            "id": "where",
+            "title": "Where to look in your inventory",
+            "tone": "grey",
+            "kind": "list",
+            "items": [
+              {
+                "t": "**Key exchange:** TLS (HTTPS, QUIC), IPsec and IKEv2 VPNs, SSH, WireGuard, S/MIME, OpenPGP.",
+                "src": []
+              },
+              {
+                "t": "**Signatures:** X.509 certificates and PKI, code and firmware signing (secure boot), Git, SSH keys, passkeys, JSON Web Tokens, DNSSEC, signed documents.",
+                "src": []
+              },
+              {
+                "t": "**AI systems:** agent identities, signed tool calls, model downloads, and the prompts you send.",
+                "src": []
+              },
+              {
+                "t": "**Stays as it is:** disk, file and cloud encryption; HMAC, HKDF and checksums.",
+                "src": []
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

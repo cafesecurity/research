@@ -63,6 +63,14 @@ python3 scripts/build_site.py && mkdocs build --strict   # output in _site/
 node --test tests/pqc.test.mjs tests/pqb.test.mjs   # tested with Node 22
 ```
 
+The cheat sheet at `/pqc/cheatsheets/` and its A4 PDF are made from one file, `site/data/pqc_cheatsheet.json`, by `scripts/pqc_cheatsheet.py`. The PDF is committed, because the hosting build has no browser; after changing the sheet or the dated data, remake it and commit it:
+
+```sh
+pip install -r scripts/requirements.txt && python -m playwright install chromium
+python3 scripts/pqc_cheatsheet_pdf.py        # writes site/pages/pqc/pqc-cheat-sheet.pdf
+python3 scripts/check_cheatsheet_pdf.py      # what the GitHub check runs
+```
+
 The plan builder runs entirely in the browser. A profile is saved in the browser's local storage, and a shared link carries it after `#p=` in the address, a part that browsers don't send to the server.
 
 Each study has a short address on the site (`/artex/` for `studies/artex-2026-11/`), set in `STUDY_PATHS` in the build script. Old addresses are redirected in `site/pages/_redirects`.

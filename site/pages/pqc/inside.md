@@ -15,7 +15,7 @@ This page is the follow-on to [How it works](how-it-works.md), for readers who k
 
 ## The map
 
-Each post-quantum standard has a classical counterpart that does the same job, and most follow its design. The nicknames in italics are ours, to help tell them apart ([all of them](cheatsheets.md#nicknames)).
+Each post-quantum standard has a classical counterpart that does the same job, and most follow its design. The nicknames in italics are ours, to help tell them apart ([all nine, and why they fit](#nicknames)).
 
 <div class="cs-fit" markdown="1">
 
@@ -26,6 +26,26 @@ Each post-quantum standard has a classical counterpart that does the same job, a
 | Sign, compactly | RSA-PSS, then **FN-DSA**, *the compact one* ([FIPS 206, not yet published](sources.md#fips-206)) | RSA's hash-and-sign with a lattice trapdoor; short solutions on NTRU lattices |
 | Sign, conservatively | **SLH-DSA**, *the hedge* ([FIPS 205](sources.md#fips-205)); LMS and XMSS, *the bookkeepers* ([SP 800-208](sources.md#sp-800-208)) | Lamport's and Merkle's hash-based designs; only the hash function's security |
 | Backup key agreement | **HQC**, *the understudy* (FIPS 207 to come); **Classic McEliece**, *the veteran*, and **FrodoKEM**, *the plain one* (ISO) | Codes with deliberate errors, or plain learning with errors; decoding random codes, or LWE without structure |
+
+</div>
+
+## Nicknames { #nicknames }
+
+Each algorithm has a job and a character, and a label makes them easier to tell apart. The labels are ours, not official names.
+
+<div class="cs-fit" markdown="1">
+
+| Nickname | Algorithm | Why it fits |
+| --- | --- | --- |
+| **The workhorse** | ML-KEM | The key exchange nearly everyone will use; in a hybrid with X25519 it already protects most browser traffic that Cloudflare sees ([source](sources.md#cloudflare-radar)) |
+| **The all-rounder** | ML-DSA | The signature for most jobs: certificates, code signing, logins |
+| **The hedge** | SLH-DSA | Rests only on a hash function, so it still stands if lattices prove weaker than thought; the price is size and slow signing ([source](sources.md#fips-205)) |
+| **The compact one** | FN-DSA | The smallest signatures of the three, 666 bytes, but intricate to implement, and its standard is not out yet ([source](sources.md#fips-206)) |
+| **The bookkeepers** | LMS and XMSS | Small and fast hash-based signatures, provided the signer counts every signature and never reuses a one-time key ([source](sources.md#sp-800-208)) |
+| **The understudy** | HQC | NIST's backup for ML-KEM, built on error-correcting codes, ready in case a weakness turns up in the lattices ([source](sources.md#nist-hqc)) |
+| **The veteran** | Classic McEliece | Proposed in 1978 and still standing; a public key of a quarter of a megabyte, a ciphertext of 96 bytes ([source](sources.md#mceliece-impl)) |
+| **The plain one** | FrodoKEM | Lattices without the ring structure that makes ML-KEM compact: more conservative, and about twelve times larger at the lowest level ([source](sources.md#frodokem)) |
+| **The cautionary tale** | SIKE | Reached the fourth round of NIST's process, then was broken in about an hour on a single core ([source](sources.md#castryck-decru)) |
 
 </div>
 

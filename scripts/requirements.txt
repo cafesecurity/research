@@ -1,1 +1,5 @@
 PyYAML>=6.0
+# Only for making the cheat sheet PDF (scripts/pqc_cheatsheet_pdf.py), with Playwright and pypdf.
+segno>=1.6
+pypdf>=6.0
+playwright>=1.42

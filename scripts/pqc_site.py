@@ -10,13 +10,15 @@ Pages hold markers such as <!--pqc:meters--> which are replaced with static HTML
 so the meters, deadlines and sources work without JavaScript and have one source of truth.
 
 Markers: meters, meters-brief, deadlines, changes, reviewed, sources, figures (pqc only: deadlines,
-figures, crosswalk; pqb only: outputs, families, audiences, chains).
+figures, crosswalk, sheet-front, sheet-back; pqb only: outputs, families, audiences, chains).
 """
 import html
 import json
 import math
 import os
 import re
+
+import pqc_cheatsheet
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "site", "data", "pqc.json")
@@ -736,6 +738,13 @@ STEP_TITLES = [(1, "Own it"), (2, "Stop creating new exposure"), (3, "Find where
                (7, "Plan the slow part: signatures"), (8, "Make it swappable, and measure")]
 
 
+def sheet(side, prefix, problems):
+    """One side of the cheat sheet (scripts/pqc_cheatsheet.py), with its problems added once."""
+    out, probs = pqc_cheatsheet.render(side, web=True, prefix=prefix)
+    problems.extend(p for p in probs if p not in problems)
+    return out
+
+
 def expand(text, rel):
     """Replace <!--pqc:NAME--> markers in a page under pqc/. rel is the page's site path."""
     if "<!--pqc:" not in text:
@@ -752,6 +761,8 @@ def expand(text, rel):
         "reviewed": lambda: long_date(data["reviewed"]),
         "sources": lambda: sources_html(sources),
         "clues": lambda: clues(data, prefix),
+        "sheet-front": lambda: sheet("front", prefix, problems),
+        "sheet-back": lambda: sheet("back", prefix, problems),
     }
 
     def sub(m):

@@ -15,7 +15,7 @@ This page covers the signatures that would replace today's, what they cost in si
 
 ## The replacement signatures
 
-The fix for both threats is a signature that does not depend on elliptic curves. Two families have been standardised by NIST ([which is which, in our migration guide](../pqc/cheatsheets.md#which-signature)).
+The fix for both threats is a signature that does not depend on elliptic curves. Two families have been standardised by NIST ([which is which, in our migration guide](../pqc/from-classical.md#which-signature)).
 
 - **Hash-based signatures** rest on nothing but a hash function, the tool that came out best in [step 3](threats.md#what-each-threat-hits). They are large.
 - **Lattice-based signatures** rest on a different hard problem. They are smaller and faster, and their underlying problem has been studied for less time.

@@ -44,7 +44,7 @@ This is the plan from the video in full, for reading or for copying into your ow
 
 **4. Rank what you've found.** Score each system on how serious and long-lived the exposure is, and on how long the fix will take. Europol's Quantum Safe Financial Forum has published a method for exactly this. In its worked examples, payment terminals come out as high priority because they are replaced only every five to seven years, while public websites come out as an easy early win ([source](sources.md#europol)).
 
-**5. Take the quick wins.** Turn on hybrid key exchange wherever it is just a setting, such as websites, load balancers and remote access. Hybrid means the old algorithm and the new one are used together, so an attacker has to break both. The NSA and the NCSC both put this first. Then test the whole path from end to end: when LGT switched its online banking, the cryptography itself worked, and the failures turned up in load balancers and content delivery networks. Once everything works, switch the old defaults off.
+**5. Take the quick wins.** Turn on hybrid key exchange wherever it is just a setting, such as websites, load balancers and remote access. Hybrid means the old algorithm and the new one are used together, so an attacker has to break both. The NSA and the NCSC both put this first. Then test the whole path from end to end: when LGT switched its online banking, the cryptography itself worked, and the failures turned up in load balancers and content delivery networks. Once everything works, switch the old defaults off. The setting names are on side 2 of the [cheat sheet](cheatsheets.md#side-2).
 
 **6. Bring your vendors with you.** Much of your cryptography belongs to your suppliers. Australia and the United States have published a list of questions to ask them ([source](sources.md#asd-vendors)), and three are worth using at every renewal:
 
@@ -52,7 +52,7 @@ This is the plan from the video in full, for reading or for copying into your ow
 2. Can your firmware be updated to post-quantum signatures?
 3. Which of our data flows still depend on the old algorithms?
 
-If the answer has no dates in it, treat that as a red flag. Where a supplier isn't ready yet, do what the NSA allows its own buyers to do and get a written commitment to deliver the update, with a date.
+Treat three answers as red flags: one with no dates in it, “we're waiting for the standards” (three are final), and firmware that can't be updated. Where a supplier isn't ready yet, do what the NSA allows its own buyers to do and get a written commitment to deliver the update, with a date.
 
 **7. Plan the slow part, which is signatures.** Certificates, code signing, firmware and the hardware that protects your keys take the longest, because some of it can only change when the hardware does, so line these up with your refresh cycles. Start with firmware signing: the NSA points out that it is often fixed for the life of a device and has to be right on the day you buy it. If you sell products that are already in your customers' hands, publish a dated roadmap and an upgrade path. For anything that cannot be upgraded, the NSA's advice is to contain it and watch it: isolate the system, and monitor live traffic for old cryptography still in use.
 

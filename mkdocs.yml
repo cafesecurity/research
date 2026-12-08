@@ -154,7 +154,7 @@ nav:
   - Post-quantum:
       - pqc/index.md
       - Build your plan: pqc/plan.md
-      - Cheat sheets: pqc/cheatsheets.md
+      - Cheat sheet: pqc/cheatsheets.md
       - For your board: pqc/board.md
       - How it works: pqc/how-it-works.md
       - Inside the algorithms: pqc/inside.md

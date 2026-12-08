@@ -455,6 +455,30 @@
           "cite": "Core-SVP hardness estimates for Kyber (the basis of ML-KEM): 118, 183 and 256 bits against classical attacks and 107, 166 and 232 against quantum ones, from NIST's status report on the third round of its process; see also the Kyber round 3 specification.",
           "how": "secondary: the figures as quoted in NIST correspondence about its report's table",
           "url": "https://www.pq-crystals.org/kyber/data/kyber-specification-round3-20210131.pdf"
+        },
+        {
+          "id": "rfc-7748",
+          "cite": "RFC 7748, Elliptic Curves for Security (X25519 and X448), January 2016: X25519 public values and shared secrets are 32 bytes.",
+          "url": "https://www.rfc-editor.org/rfc/rfc7748",
+          "how": "textbook"
+        },
+        {
+          "id": "rfc-8032",
+          "cite": "RFC 8032, Edwards-Curve Digital Signature Algorithm (EdDSA), January 2017: Ed25519 public keys are 32 bytes and signatures 64 bytes.",
+          "url": "https://www.rfc-editor.org/rfc/rfc8032",
+          "how": "textbook"
+        },
+        {
+          "id": "fips-186-5",
+          "cite": "NIST FIPS 186-5, Digital Signature Standard, February 2023: an RSA-2048 modulus, and so an RSA-2048 signature, is 256 bytes.",
+          "url": "https://doi.org/10.6028/NIST.FIPS.186-5",
+          "how": "textbook"
+        },
+        {
+          "id": "falcon-site",
+          "cite": "Falcon team, falcon-sign.info: Falcon-512 has an 897-byte public key and a 666-byte signature; Falcon-1024 a 1,793-byte public key and a 1,280-byte signature. FN-DSA (FIPS 206) is based on Falcon; its final sizes may differ.",
+          "url": "https://falcon-sign.info/",
+          "how": "primary"
         }
       ]
     },

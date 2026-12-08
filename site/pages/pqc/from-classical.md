@@ -78,6 +78,27 @@ Some protocols combine two parties' long-term Diffie-Hellman keys with no messag
 - **Authenticated handshakes** that use static Diffie-Hellman keys, such as many Noise protocol patterns and WireGuard, need redesigning around KEMs and signatures. One research proposal, KEMTLS, authenticates the server with a KEM instead of a signature ([source](sources.md#kemtls)).
 - **TLS** is unaffected, because its key exchange was already ephemeral and authentication comes from signatures.
 
+## Which signature { #which-signature }
+
+There are three new signature standards, two of them final, and most organisations will use more than one.
+
+| | ML-DSA | SLH-DSA | FN-DSA |
+| --- | --- | --- | --- |
+| **Standard** | FIPS 204, final | FIPS 205, final | FIPS 206, not yet published |
+| **Built on** | Lattices | Hash functions only | Lattices (it is Falcon) |
+| **Signature, smallest version** | 2,420 bytes | 7,856 bytes | 666 bytes |
+| **Public key, smallest version** | 1,312 bytes | 32 bytes | 897 bytes |
+| **Speed** | Fast to sign and verify | Slow to sign; verifying is fine | Fast, but signing is intricate |
+| **Main drawback** | Rests on newer mathematics | Size and signing speed | Hard to implement safely |
+| **Use it for** | Most things: certificates, code signing, logins | Things signed rarely and trusted for decades, such as root certificates and firmware roots of trust | Where size matters most, such as certificate chains, once the standard is final |
+
+- **ML-DSA is the all-rounder.** It is the one most products will ship first, and the NSA's suite for national security systems uses it (ML-DSA-87) ([source](sources.md#cnsa-faq)).
+- **SLH-DSA is the hedge.** It relies only on the hash function, about as safe an assumption as exists, so it still stands if lattices turn out weaker than thought. The NSA has not approved it for national security systems ([source](sources.md#cnsa-faq)).
+- **FN-DSA is the compact one.** Its signatures are under a third the size of ML-DSA's. Signing uses floating-point arithmetic, which is hard to make constant-time and so exposed to side-channel attacks; verifying carries no such risk. Wait for the final standard before using it in production ([source](sources.md#fips-206)).
+- **For firmware, consider LMS or XMSS, the bookkeepers.** These stateful hash-based signatures are smaller and faster than SLH-DSA and are what the NSA prefers for firmware. The catch is that the signer must never reuse a one-time key, so they suit a tightly controlled build system and nothing else ([sources](sources.md#sp-800-208): NIST SP 800-208 and the [NSA's FAQ](sources.md#cnsa-faq)).
+
+Sizes are for the smallest version of each, from FIPS 204, FIPS 205 and the Falcon specification ([sources](sources.md#fips-204)).
+
 ## Habits that catch classical cryptographers out
 
 1. **Decryption can fail.** ML-KEM-768 fails to decrypt with a probability of about 2⁻¹⁶⁵ per ciphertext ([source](sources.md#fips-203)). That will never happen by chance in practice, but the possibility matters in the security proofs and some attacks, and it is why implementations must not reveal whether a decryption "worked".
