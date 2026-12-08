@@ -23,6 +23,8 @@ description: "The NSA, the White House, nine technology companies, the NCSC, Ant
 
 Between 30 November and 5 December 2026 more than a dozen organisations said something about cryptography. By the end of the week we knew who had found the weaknesses, but still not what they are. This page sets out who said what, clears up four common confusions, and then reasons from the public evidence: it lists fifteen observations and asks which explanations are consistent with them. That last part is our reasoning, labelled as such, and it will be wrong in places. We will update it when the facts come out.
 
+This page is the companion to [our ten-minute video on the same evidence](https://youtu.be/eWTUqyXaGKI), which walks through it in the order it appeared and gives our verdict in words; the percentages are here.
+
 ## What to do now
 
 None of this changes the plan, which works whichever explanation below turns out to be right.

@@ -7,7 +7,7 @@ hide:
 
 # Post-quantum migration: a guide and a plan
 
-In the first week of December 2026 two governments told organisations to move to post-quantum cryptography, in very different words. The NSA told the people who run America's most sensitive systems to move immediately. Britain's NCSC told most organisations to take a measured approach. Both are right, because they were written for different readers ([sources](sources.md)). Anthropic and OpenAI have since said their researchers found weaknesses in the mathematics of some cryptography in use, but not which algorithms; [our reading of the public evidence](december-2026.md) sets out what probably was found, and how sure we are.
+In the first week of December 2026 two governments told organisations to move to post-quantum cryptography, in very different words. The NSA told the people who run America's most sensitive systems to move immediately. Britain's NCSC told most organisations to take a measured approach. Both are right, because they were written for different readers ([sources](sources.md)). Anthropic and OpenAI have since said their researchers found weaknesses in the mathematics of some cryptography in use, but not which algorithms; [our reading of the public evidence](december-2026.md) sets out what probably was found, and how sure we are. [Our video on it](https://youtu.be/eWTUqyXaGKI) walks through the same evidence in ten minutes.
 
 This guide is the companion to [our video on the subject](https://youtu.be/AueWCHQIm6o). It holds everything the video promises: the whole plan, the migration table, the questions for vendors, the brief for your board, and every source.
 
