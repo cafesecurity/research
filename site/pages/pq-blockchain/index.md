@@ -17,6 +17,8 @@ hide:
 
 Every large blockchain proves ownership with the same kind of cryptography, elliptic-curve signatures, and two ways of breaking it are now being taken seriously. This guide explains how that cryptography works, what is at risk and what is not, what each chain is doing about it, and what to do in your role. It assumes you know roughly what encryption and a password are, and nothing about blockchains.
 
+This guide is the companion to our video, [Can Quantum Computers Steal Your Bitcoin?](https://youtu.be/U5nZyVKcBIE) It holds what the video points to: the [address checker](check.md), [what to do in your role](plan.md), and [every source](sources.md).
+
 !!! warning cs-compact "The likeliest attack now is a fake migration"
     No chain has asked holders to move coins to a "quantum-safe" address. Treat any website, message or app that asks as a scam until the chain's own developers ship it, and never type a seed phrase into a web page.
 
