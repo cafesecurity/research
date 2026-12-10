@@ -1,11 +1,11 @@
 ---
-title: "Coming from RSA and elliptic curves, with TLS as the example: key encapsulation, certificates, and the habits that catch classical cryptographers out"
-description: "What changes when you move from RSA and elliptic curves to post-quantum algorithms, using TLS as the worked example: why key exchange becomes a key encapsulation mechanism and how RSA key transport, ECDHE and ML-KEM compare, how the hybrid X25519MLKEM768 works, what post-quantum signatures do to certificates and certification authorities, why there is no practical post-quantum Diffie-Hellman, and twelve differences that surprise people who know RSA, ECDH and ECDSA."
+title: "Protocol migration, a TLS case study: moving from RSA and elliptic curves to key encapsulation and post-quantum certificates"
+description: "Protocol migration with TLS as the case study: what changes when a protocol moves from RSA and elliptic curves to post-quantum algorithms, why key exchange becomes a key encapsulation mechanism and how RSA key transport, ECDHE and ML-KEM compare, how the hybrid X25519MLKEM768 works, what post-quantum signatures do to certificates and certification authorities, why there is no practical post-quantum Diffie-Hellman, and twelve differences that surprise people who know RSA, ECDH and ECDSA."
 ---
 
-# Coming from RSA and elliptic curves
+# Protocol migration: TLS case study
 
-This page is for readers who know classical public-key cryptography well and are meeting the post-quantum algorithms for the first time. It uses TLS, the protocol behind HTTPS, as the worked example, because one TLS connection uses public-key cryptography for both of its jobs: agreeing a key and proving who the server is. It follows each job through the move, then looks beyond TLS and lists the differences that most often catch people out. [Inside the algorithms](inside.md) explains how the algorithms themselves work.
+This page is for readers who know RSA and elliptic-curve cryptography well and are meeting the post-quantum algorithms for the first time. It follows one protocol through the migration, TLS, the protocol behind HTTPS. TLS makes a good case study because one connection uses public-key cryptography for both of its jobs, agreeing a key and proving who the server is. The page takes each job in turn, then looks beyond TLS and lists the differences that most often catch people out. [Inside the algorithms](inside.md) explains how the algorithms themselves work.
 
 !!! abstract "Key takeaways"
     - TLS uses public-key cryptography to agree a key and to prove who the server is. The two jobs move separately: key exchange first, because recorded traffic can be decrypted later, and certificates before a quantum computer exists, starting with the keys of certification authorities.
@@ -15,7 +15,25 @@ This page is for readers who know classical public-key cryptography well and are
 
 ## One TLS connection, two jobs { #tls-two-jobs }
 
-When a browser opens an HTTPS connection with TLS 1.3, public-key cryptography appears in several places. They do one of two jobs: agreeing a fresh key to encrypt the connection, or proving that the server is the one named in the address bar.
+When a browser opens an HTTPS connection with TLS 1.3, public-key cryptography appears in several places, and involves keys held by four kinds of party. They do one of two jobs: agreeing a fresh key to encrypt the connection, or proving that the server is the one named in the address bar. The diagram shows who holds which key; the table below it says what each key's loss would mean.
+
+<figure class="cs-tlsmap" role="group" aria-labelledby="tlsmap-cap">
+<div class="cs-tlsmap-auth">
+<div class="cs-tlsmap-box is-sign"><p class="cs-tlsmap-name">Root certification authority</p><p><strong>Root key</strong>, the longest-lived key here. The root's certificate is already in the browser's trust store.</p><p class="cs-tlsmap-act">Signs the intermediate's certificate</p></div>
+<div class="cs-tlsmap-box is-sign"><p class="cs-tlsmap-name">Intermediate certification authority</p><p><strong>Intermediate key</strong>, relied on for years.</p><p class="cs-tlsmap-act">Signs the website's certificate</p></div>
+<div class="cs-tlsmap-box is-sign"><p class="cs-tlsmap-name">Certificate transparency logs</p><p><strong>A key for each log.</strong></p><p class="cs-tlsmap-act">Each signs a timestamp (SCT) promising to publish the certificate; two or three usually go inside it</p></div>
+</div>
+<p class="cs-tlsmap-issue">Before any connection, the website obtains its certificate with the SCTs inside and installs it on its server, together with the intermediate's certificate.</p>
+<div class="cs-tlsmap-conn">
+<div class="cs-tlsmap-end"><p class="cs-tlsmap-name">Client (browser)</p><p>Holds the root certificates it trusts, but no long-term key of its own for this.</p></div>
+<div class="cs-tlsmap-lanes">
+<div class="cs-tlsmap-lane is-kex"><p class="cs-tlsmap-job">Job 1: agree a key</p><p><span class="cs-tlsmap-dir">Both ways:</span> <strong>key shares</strong>, X25519 and ML-KEM-768 in the hybrid. They are made fresh for this handshake and thrown away after it.</p></div>
+<div class="cs-tlsmap-lane is-sign"><p class="cs-tlsmap-job">Job 2: prove who the server is</p><p><span class="cs-tlsmap-dir">Server to client:</span> the website's certificate, with its SCTs, and the intermediate's certificate.</p><p><span class="cs-tlsmap-dir">Server to client:</span> a signature over the whole handshake, made with the <strong>website key</strong> (CertificateVerify).</p><p><span class="cs-tlsmap-dir">The client checks</span> each signature in the chain up to a root it trusts, the SCTs, and the handshake signature.</p></div>
+</div>
+<div class="cs-tlsmap-end"><p class="cs-tlsmap-name">Server (website)</p><p><strong>Website key</strong>, relied on while its certificate is valid: at most 200 days now.</p></div>
+</div>
+<figcaption id="tlsmap-cap">Who holds which key in one HTTPS connection over TLS 1.3. Red marks signing keys, which do job 2; blue marks the fresh key-exchange keys of job 1. Simplified: the server can also send SCTs separately from the certificate, and a chain can have more than one intermediate. Sources: RFC 8446 (<a href="../sources/#rfc-8446">source</a>), RFC 10024 (<a href="../sources/#rfc-10024">source</a>), Chrome's certificate transparency policy (<a href="../sources/#chrome-ct">source</a>) and the CA/Browser Forum (<a href="../sources/#cabf-sc081">source</a>).</figcaption>
+</figure>
 
 <div class="cs-fit" markdown="1">
 

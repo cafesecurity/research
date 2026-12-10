@@ -133,6 +133,6 @@ For most organisations the practical answer for key exchange today is the hybrid
 
 More plain-English definitions are in our [AI glossary](../glossary/index.md).
 
-Want the mathematics one level down? [Inside the algorithms](inside.md) shows how ML-KEM, ML-DSA, FN-DSA and SLH-DSA work, with five more demos, and [Coming from RSA and elliptic curves](from-classical.md) explains why key exchange became key encapsulation.
+Want the mathematics one level down? [Inside the algorithms](inside.md) shows how ML-KEM, ML-DSA, FN-DSA and SLH-DSA work, with five more demos, and [Protocol migration: TLS case study](from-classical.md) explains why key exchange became key encapsulation and what post-quantum signatures do to certificates.
 
 <small>The demos' code is in the [research repository](repo:site/assets/javascripts/pqc-demos.js) (MIT licence). Their arithmetic is tested, and the worked examples match the video's.</small>

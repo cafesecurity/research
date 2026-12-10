@@ -5,7 +5,7 @@ description: "How the post-quantum standards work, for readers who know RSA, ECD
 
 # Inside the algorithms
 
-This page is the follow-on to [How it works](how-it-works.md), for readers who know how RSA, elliptic-curve Diffie-Hellman and ECDSA work and want the same picture of their replacements. It goes one level deeper into the mathematics, and five demos let you run the key ideas with real numbers. The next page, [Coming from RSA and elliptic curves](from-classical.md), covers what changes in protocols and the habits that catch out classical cryptographers.
+This page is the follow-on to [How it works](how-it-works.md), for readers who know how RSA, elliptic-curve Diffie-Hellman and ECDSA work and want the same picture of their replacements. It goes one level deeper into the mathematics, and five demos let you run the key ideas with real numbers. The next page, [Protocol migration: TLS case study](from-classical.md), covers what changes in protocols and the habits that catch out classical cryptographers.
 
 !!! abstract "Key takeaways"
     - ML-KEM and ML-DSA rest on one problem: linear equations with small errors added, over polynomial rings that keep keys to about a kilobyte.
@@ -99,7 +99,7 @@ K-PKE on its own is secure only against an eavesdropper. An attacker who can sen
 - **Encapsulate.** Pick a random 32-byte m. Hash it with the public key to get both the shared key K and all the randomness for encryption. Encrypt m with that randomness and send the ciphertext. Encryption is now a deterministic function of m.
 - **Decapsulate.** Decrypt to get m′, re-derive the key and the randomness from it, and encrypt m′ again. If the result matches the ciphertext received, output the key. If it doesn't, output a key derived by hashing the ciphertext with a secret value z kept in the private key.
 
-That last step is called implicit rejection. A tampered ciphertext gets no error message, only a key that looks like any other and will not match the sender's, so the connection fails later in the protocol and the attacker learns nothing from the timing or the reply. This is why ML-KEM keys can safely be reused, although in TLS they are generated fresh for each connection. The page [Coming from RSA and elliptic curves](from-classical.md#why-a-kem-and-not-key-agreement) explains why this design returns to encapsulation without bringing back the weaknesses of RSA key transport.
+That last step is called implicit rejection. A tampered ciphertext gets no error message, only a key that looks like any other and will not match the sender's, so the connection fails later in the protocol and the attacker learns nothing from the timing or the reply. This is why ML-KEM keys can safely be reused, although in TLS they are generated fresh for each connection. The page [Protocol migration: TLS case study](from-classical.md#why-a-kem-and-not-key-agreement) explains why this design returns to encapsulation without bringing back the weaknesses of RSA key transport.
 
 <div class="cs-fit" markdown="1">
 
@@ -218,6 +218,6 @@ The figures you may see quoted in bits for lattice schemes, such as about 183 bi
 
 **Check yourself:** you should now be able to explain why adding small errors turns easy algebra into a hard problem, why one polynomial can stand for a whole matrix, how ML-KEM's decryption tolerates noise and why it re-encrypts, why ML-DSA throws some signatures away, and why SLH-DSA can be stateless while LMS cannot.
 
-Next: [Coming from RSA and elliptic curves](from-classical.md), on key encapsulation versus key agreement and the habits that catch out classical cryptographers.
+Next: [Protocol migration: TLS case study](from-classical.md), which follows TLS from RSA and elliptic curves to key encapsulation and post-quantum certificates, and lists the habits that catch out classical cryptographers.
 
 <small>The demos' code is in the [research repository](repo:site/assets/javascripts/pqc-inside.js) (MIT licence), with tests that check the arithmetic against an independent method.</small>
