@@ -7,7 +7,7 @@ hide:
 
 # Post-quantum migration: a guide and a plan
 
-In the first week of December 2026 two governments told organisations to move to post-quantum cryptography, in very different words. The NSA told the people who run America's most sensitive systems to move immediately. Britain's NCSC told most organisations to take a measured approach. Both are right, because they were written for different readers ([sources](sources.md)). Anthropic and OpenAI have since said their researchers found weaknesses in the mathematics of some cryptography in use, but not which algorithms; [our reading of the public evidence](december-2026.md) sets out what probably was found, and how sure we are. [Our video on it](https://youtu.be/eWTUqyXaGKI) walks through the same evidence in ten minutes.
+In the first week of December 2026 two governments told organisations to move to post-quantum cryptography, in very different words. The NSA told the people who run America's most sensitive systems to move immediately{src:nsa-press}. Britain's NCSC told most organisations to take a measured approach{src:ncsc-statement}. Both are right, because they were written for different readers. Anthropic and OpenAI have since said their researchers found weaknesses in the mathematics of some cryptography in use, but not which algorithms; [our reading of the public evidence](december-2026.md) sets out what probably was found, and how sure we are. [Our video on it](https://youtu.be/eWTUqyXaGKI) walks through the same evidence in ten minutes.
 
 This guide is the companion to [our video on the subject](https://youtu.be/AueWCHQIm6o). It holds everything the video promises: the whole plan, the migration table, the questions for vendors, the brief for your board, and every source.
 
@@ -37,7 +37,7 @@ This guide is the companion to [our video on the subject](https://youtu.be/AueWC
 - **Signatures follow, with long lead times.** A signature can't be forged in the past, so that risk starts when the machine exists. But signing keys are built into certificate authorities, firmware and hardware that take years to replace.
 - **Symmetric encryption and hash functions are fine.** AES and SHA-2 stay. The whole problem sits in the public-key half: RSA, Diffie-Hellman and elliptic curves.
 - **The replacements exist and are standardised.** ML-KEM for key exchange, normally in a hybrid with an elliptic curve; ML-DSA or SLH-DSA for signatures.
-- **The experts disagree about when and agree about what to do.** As Bruce Schneier put it, the reason to do this now is that there is no emergency ([source](sources.md#schneier)).
+- **The experts disagree about when and agree about what to do.** As Bruce Schneier put it, the reason to do this now is that there is no emergency{src:schneier}.
 
 ## The three steps to start on Monday
 

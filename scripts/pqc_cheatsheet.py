@@ -198,10 +198,11 @@ def fmt(text, data):
 
 
 def _src(ids, web, prefix):
+    """On the web page, each line's sources as {src:ID} tokens, which hooks/source_refs.py turns
+    into small numbered circles. The printed sheet points to the web page instead."""
     if not web or not ids:
         return ""
-    links = " ".join(f'<a href="{prefix}sources/#{esc(i)}">{esc(i)}</a>' for i in ids)
-    return f' <span class="cs-sheet-src">{links}</span>'
+    return "".join("{src:" + esc(i) + "}" for i in ids)
 
 
 def _box_body(box, data, sheet, web, prefix):
@@ -315,7 +316,7 @@ def bars_svg(box, web, prefix):
     out.append("</svg>")
     if web:
         srcs = sorted({s for it in items for s in it.get("src", [])})
-        out.append(f'<p class="cs-sheet-note">{_src(srcs, web, prefix).strip()}</p>')
+        out.append(f'<p class="cs-sheet-note">Sources for the chart{_src(srcs, web, prefix)}</p>')
     return "".join(out)
 
 

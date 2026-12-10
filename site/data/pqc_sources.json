@@ -240,7 +240,7 @@
       "items": [
         {
           "id": "cnsa-faq",
-          "cite": "US National Security Agency, Commercial National Security Algorithm Suite 2.0 FAQ, version 2.2, October 2026.",
+          "cite": "US National Security Agency, Commercial National Security Algorithm Suite 2.0 FAQ, version 2.2, October 2026. Version 2.1 (December 2024), read in the original, says firmware-signing algorithms are frequently locked in for the life of a system, and that the NSA will not require hybrid products for national security systems.",
           "how": "primary",
           "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF"
         },
@@ -279,6 +279,12 @@
           "cite": "Australian Signals Directorate with CISA and the NSA, Post-quantum questions to ask your vendors.",
           "url": "https://www.cyber.gov.au/business-government/secure-design/quantum/post-quantum-questions-to-ask-your-vendors",
           "how": "primary"
+        },
+        {
+          "id": "kpqc",
+          "cite": "ANSSI, news item on the Korean post-quantum competition (KpqC): four algorithms selected on 16 January 2025, the signature schemes HAETAE and AIMer and the encryption and key-establishment schemes NTRU+ and SMAUG-T.",
+          "how": "secondary (ANSSI's report of the Korean selection)",
+          "url": "https://cyber.gouv.fr/actualites/lalgorithme-haetae-laureat-de-la-competition-coreenne-de-cryptographie-post-quantique/"
         },
         {
           "id": "reuters-anssi",
@@ -624,7 +630,7 @@
       "items": [
         {
           "id": "eprint-2026-2266",
-          "cite": "Markku-Juhani O. Saarinen, ePrint 2026/2266, 29 September 2026: 191 findings on 89 of China's 119 candidate algorithms within seven days.",
+          "cite": "Markku-Juhani O. Saarinen, 'Chinese NGCC Algorithms: The First Week of AI Cryptanalysis', ePrint 2026/2266, 29 September 2026: China's Institute of Commercial Cryptography Standards runs the Next-generation Commercial Cryptographic Algorithms programme and published 119 first-round candidates on 20 September 2026; 191 findings on 89 of them within seven days.",
           "url": "https://eprint.iacr.org/2026/2266",
           "how": "primary"
         },
