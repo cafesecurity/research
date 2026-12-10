@@ -61,6 +61,10 @@ Two cautions apply. Encrypted data published to a chain is recorded for good, so
 
 A token inherits the weaknesses of every chain it lives on, and adds its own. A stablecoin concentrates value behind a handful of keys: those that mint, freeze, upgrade the contract, feed it prices and bridge it between chains ([source](sources.md#sok-stablecoins)). The same study points to a gap worth remembering: whoever is able to migrate a component is often not whoever bears the loss if it fails.
 
+Google's researchers have counted how many contracts sit behind such keys. They looked at the 500 contracts holding the most ether, about 2.5 million ETH between them, and found roughly 70 whose admin keys could be derived by a large enough quantum computer. They identified these from the contracts' public event logs alone, using the events that the common upgradeable-proxy and ownership patterns record when an admin or owner changes ([source](sources.md#oz-quantum)). By their estimate, about $200 billion of stablecoins and tokenised assets depends on admin keys of this kind, including those that mint USDT and USDC ([source](sources.md#coindesk-google-eth)). Project Eleven reports finding USDC's admin roles held by single-key accounts, or by multisigs whose public keys were already on view ([source](sources.md#p11-usdc)), and our [address check](check.md#tokens-whose-keys-you-depend-on) names the powers those keys hold.
+
+The paper's practical point is the one issuers need. Upgrading the chain does not upgrade a deployed contract: each has to change its own code and rotate its own keys ([source](sources.md#coindesk-google-eth)). We have read the paper's Ethereum figures in two reports of it, not in the paper itself ([source](sources.md#google-ecc-paper)).
+
 ## What regulators have said
 
 Financial regulators have begun to name the risk, and have not yet set rules for digital assets.

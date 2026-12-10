@@ -40,8 +40,8 @@
     go.textContent = "Go to this observation in the list";
     go.addEventListener("click", function () { hide(true); });
     c.appendChild(go);
-    c.addEventListener("mouseenter", function () { clearTimeout(hideTimer); });
-    c.addEventListener("mouseleave", function () { hide(); });
+    c.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") clearTimeout(hideTimer); });
+    c.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch") hide(); });
     return c;
   }
 
@@ -88,8 +88,10 @@
       a.setAttribute("data-clue-ready", "1");
       a.classList.add("cs-clue-ref");
       a.setAttribute("aria-expanded", "false");
-      a.addEventListener("mouseenter", function () { show(a); });
-      a.addEventListener("mouseleave", function () { hide(); });
+      // Hover is for mice and pens only. A touch fires its own enter and leave events around
+      // the tap, and the leave would close the card the tap has just opened.
+      a.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") show(a); });
+      a.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch") hide(); });
       a.addEventListener("focus", function () { show(a); });
       a.addEventListener("blur", function (e) {
         if (card && e.relatedTarget && card.contains(e.relatedTarget)) return;
@@ -99,7 +101,7 @@
       // link in the card, goes to the clue.
       a.addEventListener("pointerup", function (e) { a._touch = e.pointerType === "touch"; });
       a.addEventListener("click", function (e) {
-        // A touch also fires mouseenter and focus, which may already have opened the card.
+        // A touch also focuses the link, which may already have opened the card.
         var fresh = owner === a && Date.now() - (a._openedAt || 0) < 800;
         if (a._touch && (owner !== a || fresh)) { e.preventDefault(); show(a); }
         else hide(true);

@@ -1088,6 +1088,196 @@
      ]
     }
    ]
+  },
+  "trackers": {
+   "class": "cs-pqb-tools",
+   "cols": [
+    "Tool",
+    "Run by",
+    "What it shows",
+    "What to bear in mind"
+   ],
+   "rows": [
+    {
+     "c": [
+      "Bitcoin Quantum Resistance Score",
+      "BitGo",
+      "The share of a balance, across one or several Bitcoin addresses, held at addresses whose public key is already on view.",
+      "Bitcoin only. Free, from public chain data, with no account or wallet connection; BitGo says it keeps no addresses. It counts Taproot and the earliest outputs as exposed from creation, as step 4 does."
+     ],
+     "href": "https://www.bitgo.com/btc-quantum-resistance-score/",
+     "sources": [
+      "bitgo-qrs"
+     ]
+    },
+    {
+     "c": [
+      "Bitcoin Risq List and an Ethereum dashboard",
+      "Project Eleven",
+      "Whether a Bitcoin address is exposed; and for Ethereum, how much ether sits behind visible keys, address by address.",
+      "On 3 December 2026 the Ethereum dashboard flagged about 89 million ETH. It counts an account without code as exposed once it has sent a transaction; the report we read does not say how contracts are counted."
+     ],
+     "href": "https://www.projecteleven.com/",
+     "sources": [
+      "p11-site",
+      "p11-eth-dashboard"
+     ]
+    },
+    {
+     "c": [
+      "PQBeat",
+      "ZKNox",
+      "Stages of post-quantum readiness for five Ethereum chains, seven wallets and nine protocols.",
+      "A short list kept by hand on GitHub, with no licence or review date shown. ZKNox also helps build one of the wallets it rates."
+     ],
+     "href": "https://github.com/ZKNoxHQ/PQbeat",
+     "sources": [
+      "pqbeat",
+      "kohaku-roadmap"
+     ]
+    },
+    {
+     "c": [
+      "Post-quantum Ethereum",
+      "Ethereum Foundation",
+      "The Foundation's roadmap, research, code and answers to common questions on the protocol's move.",
+      "Covers the chain itself. It cannot tell you about a particular application's keys."
+     ],
+     "href": "https://pq.ethereum.org/",
+     "sources": [
+      "ef-pq-hub"
+     ]
+    }
+   ]
+  },
+  "pqwallets": {
+   "class": "cs-pqb-tools",
+   "cols": [
+    "Wallet or account",
+    "Kind",
+    "Signature",
+    "Status and caveats"
+   ],
+   "rows": [
+    {
+     "c": [
+      "PQ1",
+      "Hardware wallet",
+      "SPHINCS+C10, hash-based",
+      "Announced 28 July 2026 at $179, signing inside an ERC-4337 smart account. Pre-orders open; shipping from the fourth quarter of 2026. Firmware and schematics are open source."
+     ],
+     "href": "https://www.prnewswire.com/news-releases/freedom-factory-launches-the-worlds-first-hardware-wallet-that-solves-the-quantum-computing-threat-302836634.html",
+     "sources": [
+      "pq1"
+     ]
+    },
+    {
+     "c": [
+      "PQ Wallet",
+      "Browser extension",
+      "Falcon-512, lattice-based",
+      "Announced 19 February 2026 by Tectonic Labs for Chrome and Firefox, with a command-line tool. Early access, with a wider release planned for later in 2026. Tectonic says Halborn audited it."
+     ],
+     "href": "https://tectonic-web.vercel.app/blog/tectonic-labs-announces-pq-wallet-pq-audits-as-web3-prepares-for-post-quantum-signature-migration",
+     "sources": [
+      "tectonic"
+     ]
+    },
+    {
+     "c": [
+      "Kohaku post-quantum accounts",
+      "Smart account",
+      "Falcon or ML-DSA, lattice-based",
+      "Part of the Ethereum Foundation's Kohaku wallet project, with ZKNox among its contributors. Its lead put the cost of deploying one on a test network at about $0.07. Test networks only, as far as we have read."
+     ],
+     "href": "https://notes.ethereum.org/@niard/KohakuRoadmap",
+     "sources": [
+      "kohaku-roadmap",
+      "kohaku-007"
+     ]
+    },
+    {
+     "c": [
+      "Winternitz vault",
+      "Solana program",
+      "Winternitz one-time signatures, hash-based",
+      "An opt-in vault from January 2025 that moves to a fresh key at every spend. The library it was built on left out a checksum in versions 0.1.0 and 0.1.1, so one observed signature could be turned into a forgery. The fixed versions of November 2026 are unaudited."
+     ],
+     "href": "https://decrypt.co/299511/solana-quantum-resistant-what-mean",
+     "sources": [
+      "winternitz-2025",
+      "winternitz-flaw"
+     ]
+    },
+    {
+     "c": [
+      "libqc and quantum-vault",
+      "Code libraries",
+      "Not stated on the page we read",
+      "Open-source reference code from Project Eleven for crypto-agile wallets, ERC-4337 accounts and Bitcoin vaults, which the company describes as audited."
+     ],
+     "href": "https://www.projecteleven.com/",
+     "sources": [
+      "p11-site"
+     ]
+    }
+   ]
+  },
+  "pqservices": {
+   "class": "cs-pqb-tools",
+   "cols": [
+    "Service",
+    "Run by",
+    "What it offers",
+    "Status"
+   ],
+   "rows": [
+    {
+     "c": [
+      "Strongpoint",
+      "Project Eleven",
+      "Custody for institutions, designed so that key management, approvals and audit stay the same when the signature scheme changes.",
+      "Production targeted for the fourth quarter of 2026. Development partners: the Zcash Foundation, and Relm Insurance, which is to study how post-quantum controls might count in underwriting. No change to premiums has been announced."
+     ],
+     "sources": [
+      "p11-strongpoint",
+      "p11-relm"
+     ]
+    },
+    {
+     "c": [
+      "Quantum-risk tools for custody clients",
+      "BitGo",
+      "A risk score across a client's Bitcoin wallets, a guided move of funds off exposed addresses, and coin selection that limits exposure.",
+      "For institutional clients since July 2026. As reported, addresses exposed from creation, such as Taproot, fall outside the guided move."
+     ],
+     "sources": [
+      "bitgo-jul"
+     ]
+    },
+    {
+     "c": [
+      "PQ Audits",
+      "Tectonic Labs",
+      "A one-day review of a team's documents, or a full review of documents and code that produces a cryptographic inventory, a readiness score and a migration plan.",
+      "Offered since February 2026, aligned by the company to NIST's standards and the NSA's CNSA 2.0."
+     ],
+     "sources": [
+      "tectonic"
+     ]
+    },
+    {
+     "c": [
+      "Readiness work for chains",
+      "Project Eleven",
+      "Threat assessments and test networks for chains and their foundations.",
+      "Its published work includes a threat assessment for the Solana Foundation in December 2025, with post-quantum signatures run on a Solana test network."
+     ],
+     "sources": [
+      "p11-solana"
+     ]
+    }
+   ]
   }
  },
  "visuals": {
