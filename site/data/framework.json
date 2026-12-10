@@ -93,7 +93,11 @@
    "line": "Jennifer DeStefano, in Arizona, took a call in which a voice that sounded exactly like her daughter's sobbed for help, and a man demanded a ransom. Her daughter was safe. She told the US Senate the voice was an AI clone.",
    "sources": [
     "destefano-senate"
-   ]
+   ],
+   "video": {
+    "t": "AI Security Is Bigger Than You Think. Here's the Whole Map.",
+    "url": "https://youtu.be/HEgLciprpy0"
+   }
   },
   {
    "id": "w-ic3",
@@ -122,7 +126,11 @@
    "sources": [
     "arup-cnn",
     "arup-fortune"
-   ]
+   ],
+   "video": {
+    "t": "AI Security Is Bigger Than You Think. Here's the Whole Map.",
+    "url": "https://youtu.be/HEgLciprpy0"
+   }
   },
   {
    "id": "w-artex-flash",
@@ -239,7 +247,11 @@
    "line": "Anthropic disrupted a group it assessed with high confidence to be Chinese state-sponsored, which used its Claude Code tool to attack about 30 targets, including government agencies. Anthropic says the AI did most of the hands-on work itself.",
    "sources": [
     "anthropic-gtg"
-   ]
+   ],
+   "video": {
+    "t": "AI Security Is Bigger Than You Think. Here's the Whole Map.",
+    "url": "https://youtu.be/HEgLciprpy0"
+   }
   },
   {
    "id": "w-robocall",
@@ -253,7 +265,11 @@
    "sources": [
     "fcc-kramer",
     "nhpr-kramer"
-   ]
+   ],
+   "video": {
+    "t": "AI Security Is Bigger Than You Think. Here's the Whole Map.",
+    "url": "https://youtu.be/HEgLciprpy0"
+   }
   },
   {
    "id": "w-eu-commission",
@@ -341,7 +357,11 @@
    ],
    "fbi": [
     "F"
-   ]
+   ],
+   "video": {
+    "t": "AI Security Is Bigger Than You Think. Here's the Whole Map.",
+    "url": "https://youtu.be/HEgLciprpy0"
+   }
   },
   {
    "id": "t-near",
@@ -436,7 +456,11 @@
    ],
    "fbi": [
     "F"
-   ]
+   ],
+   "video": {
+    "t": "AI Security Is Bigger Than You Think. Here's the Whole Map.",
+    "url": "https://youtu.be/HEgLciprpy0"
+   }
   },
   {
    "id": "t-weights",
@@ -463,7 +487,11 @@
    "line": "In four Polish endoscopy centres, experienced doctors who had grown used to AI help found precancerous growths less often when working without it: their detection rate fell from 28.4% to 22.4%. The study is observational, and its authors call for randomised trials.",
    "sources": [
     "lancet-deskill"
-   ]
+   ],
+   "video": {
+    "t": "AI Security Is Bigger Than You Think. Here's the Whole Map.",
+    "url": "https://youtu.be/HEgLciprpy0"
+   }
   },
   {
    "id": "c-php2shell",
@@ -550,7 +578,11 @@
    ],
    "fbi": [
     "B"
-   ]
+   ],
+   "video": {
+    "t": "AI Security Is Bigger Than You Think. Here's the Whole Map.",
+    "url": "https://youtu.be/HEgLciprpy0"
+   }
   },
   {
    "id": "g-muse",
@@ -588,7 +620,11 @@
    "fbi": [
     "B",
     "I"
-   ]
+   ],
+   "video": {
+    "t": "AI Security Is Bigger Than You Think. Here's the Whole Map.",
+    "url": "https://youtu.be/HEgLciprpy0"
+   }
   },
   {
    "id": "g-dpd",
@@ -627,7 +663,11 @@
    "fbi": [
     "B",
     "I"
-   ]
+   ],
+   "video": {
+    "t": "AI Security Is Bigger Than You Think. Here's the Whole Map.",
+    "url": "https://youtu.be/HEgLciprpy0"
+   }
   },
   {
    "id": "g-deepseek",
