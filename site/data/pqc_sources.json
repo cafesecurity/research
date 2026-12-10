@@ -389,9 +389,27 @@
         },
         {
           "id": "chrome-mtc",
-          "cite": "Google Security Blog, Cultivating a robust and efficient quantum-safe HTTPS, 27 February 2026: no immediate plan to add X.509 certificates with post-quantum cryptography to the Chrome Root Store; Merkle Tree Certificates instead; traditional X.509 certificates with quantum-resistant algorithms expected to be supported for private PKIs later in 2026.",
-          "url": "https://security.googleblog.com/2026/02/cultivating-robust-and-efficient.html",
+          "cite": "Google, 'Cultivating a robust and efficient quantum-safe HTTPS', 27 February 2026: no immediate plan to add X.509 certificates with post-quantum cryptography to the Chrome Root Store; Merkle Tree Certificates instead, in which a certification authority signs one tree head covering many certificates and the browser receives a short proof that a certificate is in the tree, replacing the chain of signatures; a feasibility study with Cloudflare under way, public Merkle Tree Certificates bootstrapped with certificate transparency log operators from the first quarter of 2027, and a quantum-resistant root store that accepts only them from the third quarter of 2027; traditional X.509 certificates with quantum-resistant algorithms expected to be supported for private PKIs later in 2026.",
+          "url": "https://blog.google/security/cultivating-a-robust-and-efficient-quantum-safe-https/",
           "how": "primary"
+        },
+        {
+          "id": "rfc-9881",
+          "cite": "RFC 9881, Algorithm Identifiers for ML-DSA in X.509 certificates and certificate revocation lists, October 2025: ML-DSA signatures and public keys in certificates; ML-DSA-44 public keys are 1,312 bytes and signatures 2,420 bytes.",
+          "how": "primary",
+          "url": "https://www.rfc-editor.org/rfc/rfc9881"
+        },
+        {
+          "id": "chrome-ct",
+          "cite": "Chrome Certificate Transparency policy (undated, read 10 December 2026): every publicly trusted TLS certificate must be CT compliant to validate in Chrome; a certificate valid for 180 days or less needs embedded signed certificate timestamps from two distinct logs, and a longer one from three.",
+          "how": "primary",
+          "url": "https://googlechrome.github.io/CertificateTransparency/ct_policy.html"
+        },
+        {
+          "id": "cabf-sc081",
+          "cite": "CA/Browser Forum, Ballot SC-081v3, Introduce Schedule of Reducing Validity and Data Reuse Periods, passed 11 April 2025: the maximum validity of publicly trusted TLS certificates falls in steps from 398 days to 47 days, starting in March 2026 (200 days from 15 March 2026) and ending in March 2029.",
+          "how": "primary",
+          "url": "https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/"
         },
         {
           "id": "openssh-10",
@@ -473,6 +491,18 @@
           "cite": "RFC 7748, Elliptic Curves for Security (X25519 and X448), January 2016: X25519 public values and shared secrets are 32 bytes.",
           "url": "https://www.rfc-editor.org/rfc/rfc7748",
           "how": "textbook"
+        },
+        {
+          "id": "sec1",
+          "cite": "SEC 1, Elliptic Curve Cryptography, version 2.0, Standards for Efficient Cryptography Group, 2009: an uncompressed P-256 public key is 65 bytes, and an ECDSA signature is two integers of the curve's size, 64 bytes for P-256 before encoding.",
+          "how": "textbook",
+          "url": "https://www.secg.org/sec1-v2.pdf"
+        },
+        {
+          "id": "rfc-6928",
+          "cite": "RFC 6928, Increasing TCP's Initial Window, April 2013: a TCP sender may start with up to ten segments in flight, about 14 kilobytes with typical segment sizes, before waiting for an acknowledgement.",
+          "how": "textbook",
+          "url": "https://www.rfc-editor.org/rfc/rfc6928"
         },
         {
           "id": "rfc-8032",

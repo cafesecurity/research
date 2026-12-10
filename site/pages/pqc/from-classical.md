@@ -1,19 +1,39 @@
 ---
-title: "Coming from RSA and elliptic curves: key encapsulation, and the habits that catch classical cryptographers out"
-description: "Why post-quantum key establishment uses a key encapsulation mechanism rather than Diffie-Hellman-style key agreement, why that doesn't bring back the problems of RSA key transport that TLS 1.3 removed, how RSA key transport, ECDHE and ML-KEM compare, how hybrid key exchange such as X25519MLKEM768 works, why there is no practical post-quantum Diffie-Hellman, and twelve differences that surprise people who know RSA, ECDH and ECDSA."
+title: "Coming from RSA and elliptic curves, with TLS as the example: key encapsulation, certificates, and the habits that catch classical cryptographers out"
+description: "What changes when you move from RSA and elliptic curves to post-quantum algorithms, using TLS as the worked example: why key exchange becomes a key encapsulation mechanism and how RSA key transport, ECDHE and ML-KEM compare, how the hybrid X25519MLKEM768 works, what post-quantum signatures do to certificates and certification authorities, why there is no practical post-quantum Diffie-Hellman, and twelve differences that surprise people who know RSA, ECDH and ECDSA."
 ---
 
 # Coming from RSA and elliptic curves
 
-This page is for readers who know classical public-key cryptography well and are meeting the post-quantum algorithms for the first time. It explains the biggest structural change, from key agreement to key encapsulation, compares the three ways TLS has established keys, describes the hybrid key exchange that browsers use today, and then lists the differences that most often catch people out. [Inside the algorithms](inside.md) explains how the algorithms themselves work.
+This page is for readers who know classical public-key cryptography well and are meeting the post-quantum algorithms for the first time. It uses TLS, the protocol behind HTTPS, as the worked example, because one TLS connection uses public-key cryptography for both of its jobs: agreeing a key and proving who the server is. It follows each job through the move, then looks beyond TLS and lists the differences that most often catch people out. [Inside the algorithms](inside.md) explains how the algorithms themselves work.
 
 !!! abstract "Key takeaways"
-    - TLS 1.3 dropped *static* RSA key transport so that every session has forward secrecy. The same long-lived key protected every session, and its padding had leaked for years. Encapsulation itself was never the problem.
-    - Ephemeral Diffie-Hellman in TLS 1.3 already works like a key encapsulation mechanism, so ML-KEM fits the same two messages, with a fresh key pair each time. Browsers run it alongside X25519 in a hybrid, so an attacker has to break both.
-    - Lattices give only approximate agreement, and no practical post-quantum Diffie-Hellman exists, so designs that combine two parties' long-term keys without messages need rethinking.
-    - Expect decryption that can fail, signing that retries, bigger messages, keys stored as seeds and side channels in new places.
+    - TLS uses public-key cryptography to agree a key and to prove who the server is. The two jobs move separately: key exchange first, because recorded traffic can be decrypted later, and certificates before a quantum computer exists, starting with the keys of certification authorities.
+    - Ephemeral Diffie-Hellman in TLS 1.3 already works like a key encapsulation mechanism, so ML-KEM fits the same two messages, and browsers already run it in a hybrid with X25519. Static RSA key transport was dropped for forward secrecy; encapsulation itself was never the problem.
+    - Post-quantum signatures would make the certificates and signatures in a handshake more than 30 times bigger, so for the public web Chrome plans a new certificate format rather than post-quantum X.509.
+    - Lattices give only approximate agreement and no practical post-quantum Diffie-Hellman exists, so protocols that combine long-term Diffie-Hellman keys without messages need redesigning. Expect decryption that can fail, signing that retries, keys stored as seeds and side channels in new places.
 
-## Why a KEM and not key agreement { #why-a-kem-and-not-key-agreement }
+## One TLS connection, two jobs { #tls-two-jobs }
+
+When a browser opens an HTTPS connection with TLS 1.3, public-key cryptography appears in several places. They do one of two jobs: agreeing a fresh key to encrypt the connection, or proving that the server is the one named in the address bar.
+
+<div class="cs-fit" markdown="1">
+
+| What | Job | Whose private key | How long it is relied on | Can traffic recorded today be read later? |
+| --- | --- | --- | --- | --- |
+| **The key shares** each side sends | Agreeing the key | The client's and the server's, made fresh | One handshake | Yes, once the key exchange is broken. This is why it moves first. |
+| **The server's signature over the handshake** (CertificateVerify) | Proving who the server is | The website's | As long as the certificate is valid: at most 200 days now, falling to 47 days by March 2029 | No. A forgery helps only an attacker who is in the middle of the connection at the time. |
+| **The signature on the website's certificate** | Proving who the server is | An intermediate certification authority's | Years | No, but a recovered key lets an attacker issue a certificate for any website. |
+| **The signature on the intermediate's certificate** | Proving who the server is | A root certification authority's, trusted by the browser | The longest of any key here | No, and the same applies, for every intermediate under that root. |
+| **Signed certificate timestamps** (two or three) | Proving who the server is, by showing the certificate was publicly logged | Certificate transparency logs' | The life of the log | No. |
+
+</div>
+
+Sources: RFC 8446 for the handshake ([source](sources.md#rfc-8446)), the CA/Browser Forum for certificate lifetimes ([source](sources.md#cabf-sc081)) and Chrome's policy for certificate transparency ([source](sources.md#chrome-ct)). The last column is our reading.
+
+The two jobs have different deadlines. Anything recorded today can be decrypted once the key exchange falls, so the key exchange has to be post-quantum before a quantum computer that can break it exists, which is the [harvest now, decrypt later](how-it-works.md#what-is-at-risk-first-harvest-now-decrypt-later) problem. A signature only has to resist forgery while it is being checked, so the certificates can move later, but not much later: root and intermediate keys live for years, and changing them takes certification authorities, browsers and operating systems years too. The rest of this page takes the two jobs in turn.
+
+## Agreeing the key: why a KEM and not key agreement { #why-a-kem-and-not-key-agreement }
 
 ### Three ways to establish a key
 
@@ -54,7 +74,7 @@ The flows follow RFC 5246 for TLS 1.2 ([source](sources.md#rfc-5246)), RFC 8446 
 
 | | RSA key transport (TLS 1.2) | ECDHE with X25519 (TLS 1.3) | ML-KEM-768 (TLS 1.3, in the hybrid) |
 | --- | --- | --- | --- |
-| **Who chooses the secret** | The client alone | Both sides; neither can choose it | The side that encapsulates (the server in TLS), from its own randomness and a hash of the public key |
+| **Who chooses the secret** | The client alone | Both sides; neither can choose it | The side that encapsulates (the server in TLS), from its own randomness and a hash of the client's ML-KEM public key, so the secret is bound to that key |
 | **Whose public key is used** | The server's long-term key, from its certificate | A fresh key from each side | A fresh key pair made by the client |
 | **Sent by the client** | The encrypted secret: 256 bytes with RSA-2048 | 32 bytes | The public key: 1,184 bytes |
 | **Sent by the server** | Its certificate | 32 bytes, and a signature | The ciphertext: 1,088 bytes, and a signature |
@@ -87,23 +107,7 @@ ML-KEM as TLS 1.3 uses it avoids both. The first fix comes from how TLS uses it,
 
 TLS 1.3 was already organised this way. Ephemeral Diffie-Hellman can itself be written as a KEM: the encapsulation key is one party's public value and the "ciphertext" is the other party's fresh public value, a construction NIST's KEM guidance sets out in section 5.1.1 ([source](sources.md#sp-800-227)). TLS 1.3 sends one value each way in a single round trip, so ML-KEM fits into the same messages. In the [hybrid](#hybrid) that browsers use, the client's share is an ML-KEM-768 public key followed by an X25519 value, and the server's share is the ML-KEM ciphertext followed by its X25519 value ([source](sources.md#rfc-10024)). What changes is that the two sides no longer do the same thing: the client must generate the key pair and the server must encapsulate.
 
-### Why there is no post-quantum Diffie-Hellman
-
-Diffie-Hellman works because the operation commutes exactly: a·(b·G) and b·(a·G) are the same point. The lattice version doesn't. Take a public matrix A and small secret vectors s, e, r and e′. Alice publishes A·s + e and Bob publishes Aᵀ·r + e′. Alice multiplies Bob's value by her secret s, and Bob multiplies Alice's value by his secret r. Both get rᵀ·A·s plus a small error, but the errors differ (e′ᵀ·s for Alice, eᵀ·r for Bob), so their results agree only approximately.
-
-To turn approximate agreement into exact agreement, one side has to send a hint saying which side of a rounding boundary its value fell, a technique called reconciliation, due to Jintai Ding (2012) and Chris Peikert (2014) ([source](sources.md#reconciliation)). That hint can only be computed after seeing the other side's value, so the exchange stops being two independent messages and becomes a request and a reply, which is a KEM. The NewHope designers then showed it is simpler to have one side encrypt a random key to the other ([source](sources.md#newhope-simple)), and that is what ML-KEM does.
-
-A genuinely commutative post-quantum candidate does exist. CSIDH, from 2018, uses isogenies between elliptic curves ([source](sources.md#csidh)), but it is slow, its security against quantum attacks has been disputed ([source](sources.md#csidh-quantum)), and no standards body has adopted it. SIDH, a different isogeny scheme, was broken on a classical computer in 2022 ([source](sources.md#castryck-decru)).
-
-### What that means for protocols
-
-Some protocols combine two parties' long-term Diffie-Hellman keys without exchanging any messages (a non-interactive key exchange), or mix long-term and ephemeral keys to get authentication for free. Those designs can't be translated one for one, because a KEM needs the recipient's public key before anything can be encapsulated to it, and possession of a KEM key proves nothing until someone has sent you a ciphertext.
-
-- **Signal** moved from X3DH to PQXDH, which keeps the elliptic-curve Diffie-Hellman steps and adds a KEM shared secret to the mix. Signal's specification says plainly that its authentication still relies on the discrete logarithm problem, so it is not yet quantum-secure ([source](sources.md#pqxdh)).
-- **Authenticated handshakes** that use static Diffie-Hellman keys, such as many Noise protocol patterns and WireGuard, need redesigning, usually around KEMs and sometimes signatures. One research proposal, KEMTLS, authenticates the server with a KEM instead of a signature ([source](sources.md#kemtls)).
-- **TLS 1.3** needs no redesign of its key exchange, because that was already ephemeral and authentication comes from signatures. Its certificates and signatures need their own move to post-quantum algorithms, covered [below](#which-signature).
-
-## Hybrid key exchange { #hybrid }
+### Hybrid key exchange { #hybrid }
 
 A hybrid key exchange runs a classical key exchange and a post-quantum KEM side by side, in the same messages, and derives the session keys from both shared secrets. NIST's guidance puts the aim plainly: a well-designed scheme of this kind is secure if at least one of its components is ([source](sources.md#sp-800-227)). X25519 has had two decades of study but falls to a large quantum computer; ML-KEM resists the quantum attacks we know of, but its mathematics and its implementations are younger. A hybrid covers each against the other's weakness. France's ANSSI and Germany's BSI both recommend combining post-quantum with classical algorithms ([ANSSI](sources.md#anssi-hybrid), [BSI](sources.md#bsi-tr-02102)).
 
@@ -119,19 +123,43 @@ In TLS 1.3 the hybrid is simply another key-exchange group. RFC 10024 defines th
 - **The order is ML-KEM first** in X25519MLKEM768, and the elliptic-curve part first in the other two groups, SecP256r1MLKEM768 and SecP384r1MLKEM1024. RFC 10024 puts this down to historical reasons and to which component a FIPS-validated implementation needs to certify ([source](sources.md#rfc-10024)). Implementations must follow the order exactly.
 - **The two secrets are concatenated,** not hashed with the ciphertexts as NIST's generic combiner recommends. Habit 9 [below](#habits-that-catch-classical-cryptographers-out) explains why that is sound inside TLS.
 - **It falls back cleanly.** A client normally offers the hybrid and plain X25519; a server that doesn't support the hybrid picks X25519, as TLS 1.3's group negotiation allows ([source](sources.md#rfc-8446)). The cost is size: about 1.2 kilobytes each way, enough to push the browser's first message past one packet ([habit 3](#habits-that-catch-classical-cryptographers-out)).
-- **It protects only the key exchange.** Certificates and handshake signatures are still classical, so a hybrid key exchange stops recorded traffic being decrypted later but does nothing against an attacker who can forge signatures at the time of the connection.
+- **It protects only the key exchange.** Certificates and handshake signatures are still classical, so a hybrid key exchange stops recorded traffic being decrypted later but does nothing against an attacker who can forge signatures at the time of the connection. The [next section](#certificates) covers those.
 - **It hedges against classical surprises too.** If a faster classical attack on elliptic curves were confirmed, a hybrid connection would still be as strong as ML-KEM. That is our reading, and it is why the [December 2026 page](december-2026.md) advises turning it on under each explanation of that month's warnings that it considers.
 
 The [hybrid demo](how-it-works.md#on-its-own-or-in-a-hybrid) lets you break one component or both and see what happens to the session key.
 
-## Which signature { #which-signature }
+## Proving who the server is: certificates and certification authorities { #certificates }
 
-NIST has chosen three new signature algorithms. Two are final standards and the third is still being written, and most organisations will use more than one.
+### What a quantum computer would do to them
+
+Every public key in the chain is published: in the certificate the server sends, and in the certificate transparency logs that anyone can read. Shor's algorithm recovers a private key from its public key ([source](sources.md#shor)), so the target is whichever key gives the most for one recovery. Recovering a website's key lets an attacker impersonate that one website. Recovering an intermediate or root key lets them issue a certificate for any website, which browsers would accept until that key is distrusted. Certificate transparency would make such certificates visible afterwards, but only if the attacker logs them and someone is watching. That ranking is our reading, and it is why the keys of certification authorities matter most.
+
+### The size problem { #certificate-sizes }
+
+A typical TLS 1.3 server sends two certificates, its own and an intermediate's, so a handshake carries two public keys and six signatures: the handshake signature, two certificate signatures and the three signed certificate timestamps that a certificate valid for more than 180 days needs ([source](sources.md#chrome-ct)). Here is what that costs if every one of them used the same algorithm, by our arithmetic and ignoring encoding overhead.
+
+<div class="cs-fit" markdown="1">
+
+| Algorithm | Each signature | Each public key | Six signatures and two public keys |
+| --- | --- | --- | --- |
+| **ECDSA P-256** | 64 bytes | 65 bytes | about 500 bytes |
+| **RSA-2048** | 256 bytes | about 256 bytes | about 2,000 bytes |
+| **ML-DSA-44** | 2,420 bytes | 1,312 bytes | about 17,100 bytes |
+
+</div>
+
+Sources: SEC 1 for P-256 ([source](sources.md#sec1)), FIPS 186-5 for RSA ([source](sources.md#fips-186-5)), RFC 9881 for ML-DSA in certificates ([source](sources.md#rfc-9881)).
+
+More than 30 times the bytes of P-256 matters more than it looks. Over TCP, a server may send only about 14 kilobytes before it must wait for the client to acknowledge ([source](sources.md#rfc-6928)), so a post-quantum chain together with the rest of the server's reply can cost an extra round trip on every new connection. The key exchange is cheap by comparison: about 1.2 kilobytes each way.
+
+### Which signature { #which-signature }
+
+For certificates and every other use of signatures, NIST has chosen three new algorithms. Two are final standards and the third is still being written, and most organisations will use more than one.
 
 | | ML-DSA | SLH-DSA | FN-DSA |
 | --- | --- | --- | --- |
-| **Standard** | FIPS 204, final | FIPS 205, final | FIPS 206, not yet published |
-| **Built on** | Lattices | Hash functions only | Lattices (it is Falcon) |
+| **Standard** | FIPS 204, final | FIPS 205, final | FIPS 206, not yet published; it is NIST's version of Falcon, a scheme entered in its competition |
+| **Built on** | Module lattices, as ML-KEM is | Hash functions only | NTRU lattices, a different structure from ML-DSA's |
 | **Signature, smallest version** | 2,420 bytes | 7,856 bytes | 666 bytes |
 | **Public key, smallest version** | 1,312 bytes | 32 bytes | 897 bytes |
 | **Speed** | Fast to sign and verify | Slow to sign; verifying is fine | Fast, but signing is intricate |
@@ -144,6 +172,42 @@ NIST has chosen three new signature algorithms. Two are final standards and the 
 - **For firmware, consider LMS or XMSS, the bookkeepers.** These stateful hash-based signatures are smaller and faster than SLH-DSA and are what the NSA prefers for firmware. The catch is that the signer must never reuse a one-time key, so they suit a tightly controlled build system and nothing else (sources: [NIST SP 800-208](sources.md#sp-800-208) and the [NSA's FAQ](sources.md#cnsa-faq)).
 
 Sizes are for the smallest version of each, from [FIPS 204](sources.md#fips-204), [FIPS 205](sources.md#fips-205) and the [Falcon specification](sources.md#falcon-site); FN-DSA's final sizes may differ.
+
+### What the web is doing about it
+
+- **ML-DSA in X.509 certificates is standardised** in RFC 9881 (October 2025) ([source](sources.md#rfc-9881)). Chrome expects to accept such certificates from private certification authorities, such as a company's own, but has no immediate plan to admit them to its root store for the public web ([source](sources.md#chrome-mtc)).
+- **Chrome plans Merkle Tree Certificates instead.** A certification authority signs one tree head that covers many certificates, and the server sends a short proof that its certificate is in the tree rather than a chain of signatures. Chrome plans to start public Merkle Tree Certificates in the first quarter of 2027 and a quantum-resistant root store that accepts only them from the third quarter ([source](sources.md#chrome-mtc)). Microsoft Edge plans to support them in early 2027 ([source](sources.md#edge-p256)), and Let's Encrypt tells its users to prepare for them ([source](sources.md#letsencrypt-dec)).
+- **Certificates are getting shorter-lived.** The maximum life of a publicly trusted certificate falls in steps to 47 days by March 2029 ([source](sources.md#cabf-sc081)). Renewing that often forces automation, which on our reading is what will make a change of algorithm routine rather than a project.
+
+### Case in point: P-256 certification authorities, December 2026
+
+In the first week of December 2026, Chrome and Edge said they will stop trusting certification authority keys on the P-256 curve from 15 March 2027, and Windows will remove trust in P-256 root certificates on 23 February 2027 ([Chrome](sources.md#chrome-p256), [Edge](sources.md#edge-p256), [Microsoft](sources.md#ms-trp-p256)). Chrome gave no reason beyond increased urgency; Edge cites the NSA's advisory of 2 December. Let's Encrypt now advises its users to default to P-384 or RSA-3072 keys ([source](sources.md#letsencrypt-dec)). It is the ranking above in practice: the first keys to go are the authorities', not the websites'. [What did the AI labs find?](december-2026.md) weighs the evidence for why.
+
+### What to do
+
+- **Find out which authority your certificates chain to,** and what key it uses. If it is P-256, plan the replacement for the February 2027 date ([our December 2026 advice](december-2026.md#what-to-do-now)).
+- **Automate renewal** with ACME, the protocol that Let's Encrypt and many other authorities support, if you haven't already. Short lifetimes and a change of algorithm both depend on it.
+- **For your own internal certification authority,** test ML-DSA certificates now (RFC 9881), starting with test systems, and check that every client and middlebox accepts the larger handshake.
+- **For public websites,** there is nothing post-quantum to buy yet. Turn on the [hybrid key exchange](#hybrid) and follow your authority's plans for Merkle Tree Certificates.
+
+## Beyond TLS { #beyond-tls }
+
+TLS 1.3 needed no redesign of its key exchange, because it was already ephemeral and its authentication comes from signatures. Other protocols depend on a property of Diffie-Hellman that has no post-quantum equivalent.
+
+### Why there is no post-quantum Diffie-Hellman
+
+Diffie-Hellman works because the operation commutes exactly: a·(b·G) and b·(a·G) are the same point. The lattice version doesn't. Take a public matrix A and small secret vectors s, e, r and e′. Alice publishes A·s + e and Bob publishes Aᵀ·r + e′. Alice multiplies Bob's value by her secret s, and Bob multiplies Alice's value by his secret r. Both get rᵀ·A·s plus a small error, but the errors differ (e′ᵀ·s for Alice, eᵀ·r for Bob), so their results agree only approximately.
+
+To turn approximate agreement into exact agreement, one side has to send a hint saying which side of a rounding boundary its value fell, a technique called reconciliation, due to Jintai Ding (2012) and Chris Peikert (2014) ([source](sources.md#reconciliation)). That hint can only be computed after seeing the other side's value, so the exchange stops being two independent messages and becomes a request and a reply, which is a KEM. The NewHope designers then showed it is simpler to have one side encrypt a random key to the other ([source](sources.md#newhope-simple)), and that is what ML-KEM does.
+
+A genuinely commutative post-quantum candidate does exist. CSIDH, from 2018, uses isogenies between elliptic curves ([source](sources.md#csidh)), but it is slow, its security against quantum attacks has been disputed ([source](sources.md#csidh-quantum)), and no standards body has adopted it. SIDH, a different isogeny scheme, was broken in 2022 on a classical computer, the kind in use today, ([source](sources.md#castryck-decru)).
+
+### What that means for other protocols
+
+Some protocols combine two parties' long-term Diffie-Hellman keys without exchanging any messages (a non-interactive key exchange), or mix long-term and ephemeral keys to get authentication for free. Those designs can't be translated one for one, because a KEM needs the recipient's public key before anything can be encapsulated to it, and possession of a KEM key proves nothing until someone has sent you a ciphertext.
+
+- **Signal** moved from X3DH to PQXDH, which keeps the elliptic-curve Diffie-Hellman steps and adds a KEM shared secret to the mix. Signal's specification says plainly that its authentication still relies on the discrete logarithm problem, so it is not yet quantum-secure ([source](sources.md#pqxdh)).
+- **Authenticated handshakes** that use static Diffie-Hellman keys, such as many Noise protocol patterns and WireGuard, need redesigning, usually around KEMs and sometimes signatures. One research proposal, KEMTLS, authenticates the server with a KEM instead of a signature ([source](sources.md#kemtls)).
 
 ## Habits that catch classical cryptographers out
 
@@ -160,6 +224,6 @@ Sizes are for the smallest version of each, from [FIPS 204](sources.md#fips-204)
 11. **A KEM doesn't authenticate.** With static Diffie-Hellman, being able to compute the shared secret proved who you were. With a KEM, authentication usually comes from signatures and certificates, as NIST's guidance notes ([source](sources.md#sp-800-227)).
 12. **Post-quantum is not quantum.** Post-quantum algorithms run on the classical computers and networks you already have. Quantum key distribution is a different technology that needs special hardware, and nothing on these pages depends on it.
 
-**Check yourself:** you should now be able to explain which two properties TLS 1.3 gained by dropping RSA key transport, why ML-KEM keeps both, what X25519MLKEM768 sends and why it combines two algorithms, why lattices can't give a Diffie-Hellman exchange, and which protocols that matters for.
+**Check yourself:** you should now be able to explain the two jobs public-key cryptography does in TLS and why they move on different timetables, which two properties TLS 1.3 gained by dropping RSA key transport and why ML-KEM keeps both, what X25519MLKEM768 sends, why the keys of certification authorities matter most and why post-quantum certificates are a size problem, and why lattices can't give a Diffie-Hellman exchange.
 
 Previous: [Inside the algorithms](inside.md). Next: [Where things stand](status.md).
