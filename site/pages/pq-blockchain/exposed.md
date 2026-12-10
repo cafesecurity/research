@@ -91,6 +91,15 @@ Two cautions come from Glassnode itself. "Not visible" means only that, and is n
 
 The larger share is the fixable one. Coins exposed through reuse become hidden again when they move to a fresh address. Coins exposed by design do not, and about a tenth of all bitcoin (9.6% in May 2026) is in that group, much of it untouched since Bitcoin's first years.
 
+## How much ether is behind visible keys
+
+Two counts have been published, and they measure different things.
+
+- **The largest accounts.** Google's researchers put about 20.5 million ETH in the 1,000 largest accounts whose keys are on view ([source](sources.md#coindesk-google-eth)).
+- **Every account that has sent a transaction.** Project Eleven's dashboard counts an account without code as exposed once it has sent one, and on 3 December 2026 flagged about 89 million ETH, or 72.77% of total supply. Its largest entry is Lido's withdrawal vault, a contract, and the report we read does not say how contracts are counted ([source](sources.md#p11-eth-dashboard)).
+
+We have read reports of both, not the paper's Ethereum section or the dashboard itself. Either way the order of size is the point: on Ethereum most ether sits behind a visible key, because any account in use shows its key. Ether leaves these counts only by moving to a fresh account that never sends, or to a smart account that checks a post-quantum signature ([above](#is-reusing-an-address-bad-on-bitcoin-but-fine-on-ethereum)). [Tools and services](tools.md#measuring-exposure) lists the tools behind these counts.
+
 ## What this means in practice
 
 - **A fresh address for every receipt** keeps a hashed Bitcoin address hidden until its one spend. This is ordinary good practice, and most wallets do it already.

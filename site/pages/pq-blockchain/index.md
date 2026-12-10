@@ -50,6 +50,8 @@ Read in order the first time; each page builds on the one before.
 
 [**8. What to do, by role**<br>Ten roles, from a holder with a hardware wallet to a chain developer, with questions for a custodian.<br><span class="track-meta">Plan · pick your role</span>](plan.md){ .track-card }
 
+[**Tools and services**<br>Trackers that measure exposure, post-quantum wallets you can already try, and custody and audit services, with each one's limits.<br><span class="track-meta">Reference · checked 10 December 2026</span>](tools.md){ .track-card }
+
 [**Terms and sources**<br>A short glossary, and every source marked by how we know it.<br><span class="track-meta">Reference</span>](terms.md){ .track-card }
 
 </div>

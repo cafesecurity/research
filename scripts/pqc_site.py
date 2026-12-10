@@ -74,10 +74,14 @@ def load_pqb():
         for row in data.get(key, []):
             cited += row.get("sources", [])
     for t in data.get("tables", {}).values():
+        if "class" in t and not re.fullmatch(r"cs-pqb-[a-z]+", str(t["class"])):
+            problems.append(f"pqb.json table class must look like cs-pqb-name: {t['class']}")
         for row in t["rows"]:
             cited += row.get("sources", [])
             if len(row["c"]) != len(t["cols"]):
                 problems.append(f"pqb.json table row has {len(row['c'])} cells for {len(t['cols'])} columns: {row['c'][0]}")
+            if "href" in row and not str(row["href"]).startswith("https://"):
+                problems.append(f"pqb.json table row link must start with https://: {row['c'][0]}")
     v = data.get("visuals", {})
     for part in ("blocks", "txs"):
         for side in v.get(part, {}).values():
@@ -209,10 +213,14 @@ def panels(data, name):
 
 def gen_table(data, name, prefix=""):
     t = data["tables"][name]
-    out = ['<table class="cs-pqc-deadlines cs-pqb-gen"><thead><tr>' + "".join(f"<th>{esc(c)}</th>" for c in t["cols"]) + "</tr></thead><tbody>"]
+    extra = f' {esc(t["class"])}' if t.get("class") else ""
+    out = [f'<table class="cs-pqc-deadlines cs-pqb-gen{extra}"><thead><tr>' + "".join(f"<th>{esc(c)}</th>" for c in t["cols"]) + "</tr></thead><tbody>"]
     for r in t["rows"]:
         cells = [esc(c) for c in r["c"]]
         cells[0] = f"<strong>{cells[0]}</strong>"
+        if r.get("href"):
+            # An optional outside link for the row's subject (the tools page names products).
+            cells[0] = f'<a href="{esc(r["href"])}" rel="noopener">{cells[0]}</a>'
         if r.get("sources"):
             cells[-1] += " " + cites(r["sources"], prefix)
         out.append("<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>")

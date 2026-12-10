@@ -574,6 +574,184 @@
    ]
   },
   {
+   "title": "Tools, trackers and services (checked 10 December 2026)",
+   "items": [
+    {
+     "id": "bitgo-qrs",
+     "cite": "BitGo, 'Bitcoin Quantum Resistance Score': a free check of one or more Bitcoin addresses for public keys already revealed on the chain, with the share of the balance held at exposed addresses. Uses public chain data, needs no account or wallet connection, and says submitted addresses are not saved. Counts Taproot and pay-to-public-key addresses as exposed from creation. Read December 2026.",
+     "how": "primary",
+     "url": "https://www.bitgo.com/btc-quantum-resistance-score/"
+    },
+    {
+     "id": "bitgo-jul",
+     "cite": "BitGo's quantum-risk tools for institutional Bitcoin wallets, announced 9 July 2026: a quantum risk score across a client's wallets, a guided workflow to move funds off exposed addresses, a coin-selection method that limits exposure, and controls on default address types. Bitcoin Magazine reports that funds in address types exposed from creation, such as Taproot, fall outside the workflow's scope. The public checker of August 2026 builds on these tools (Bankless). Read in these reports.",
+     "how": "secondary",
+     "links": [
+      {
+       "text": "The Block, 9 July 2026",
+       "url": "https://www.theblock.co/amp/post/407661/bitgo-quantum-protection-institutional-bitcoin-wallets"
+      },
+      {
+       "text": "Bitcoin Magazine",
+       "url": "https://bitcoinmagazine.com/news/bitgo-adds-quantum-risk-controls-bitcoin"
+      },
+      {
+       "text": "Bankless, 12 August 2026",
+       "url": "https://www.bankless.com/bitgo-launches-public-bitcoin-quantum-risk-checker"
+      }
+     ]
+    },
+    {
+     "id": "p11-site",
+     "cite": "Project Eleven, home page: the Bitcoin Risq List (whether a Bitcoin address is exposed), libqc and quantum-vault (open-source code the company describes as audited reference implementations for crypto-agile wallets, ERC-4337 accounts and Bitcoin vaults), its 2026 report and consulting for enterprises. Read December 2026.",
+     "how": "primary",
+     "url": "https://www.projecteleven.com/"
+    },
+    {
+     "id": "p11-eth-dashboard",
+     "cite": "TokenPost (Simon Yoon), 3 December 2026, on Project Eleven's Ethereum dashboard: 88,974,972.61 ETH, about 72.77% of total supply, flagged as potentially exposed as of 9:05 p.m. ET that day; an account with no code counts as exposed once its nonce is at least one; the largest entry is labelled Lido WithdrawalVault, with 9,676,592.81 ETH. The report does not say how contracts are counted. We have not read the dashboard itself.",
+     "how": "secondary",
+     "url": "https://www.tokenpost.com/news/technology/68016"
+    },
+    {
+     "id": "p11-usdc",
+     "cite": "Project Eleven, Bulletin #14: its earlier research on USDC's Ethereum contracts found admin roles held by single-key accounts or by multisigs whose public keys were already exposed. The bulletin is undated and does not link the research itself.",
+     "how": "primary",
+     "url": "https://blog.projecteleven.com/posts/bulletin-14--arc-and-the-seeds-of-quantum-security"
+    },
+    {
+     "id": "p11-strongpoint",
+     "cite": "Project Eleven, press release of 7 October 2026 introducing Strongpoint, a custody platform for institutions designed so that key management, approvals and audit stay the same while the signature scheme changes; production deployment targeted for the fourth quarter of 2026, with the Zcash Foundation as first development partner; the acquisition of Riva Labs. Also its count, made on 25 September 2026, that 10 of the 20 largest layer-1 chains have published a migration path for transaction or account signatures, spanning at least six signature schemes. Read as published by The Quantum Insider.",
+     "how": "primary",
+     "url": "https://thequantuminsider.com/2026/10/07/project-eleven-strongpoint-post-quantum-digital-asset-custody/"
+    },
+    {
+     "id": "p11-relm",
+     "cite": "Project Eleven and Relm Insurance, press release of 20 October 2026: Relm becomes a development partner for Strongpoint, to explore how an institution's post-quantum controls could be assessed in digital-asset insurance underwriting. Any effect on underwriting or premiums is left to further evaluation.",
+     "how": "primary",
+     "url": "https://chainwire.org/2026/10/20/project-eleven-and-relm-insurance-partner-to-explore-quantum-risk-in-digital-asset-insurance/"
+    },
+    {
+     "id": "p11-solana",
+     "cite": "Project Eleven, press release of 16 December 2025: a threat assessment for the Solana Foundation, and post-quantum signatures run on a Solana test network.",
+     "how": "primary",
+     "url": "https://www.aap.com.au/aapreleases/cision20251216ae47843"
+    },
+    {
+     "id": "p11-qday",
+     "cite": "Project Eleven, press release of 24 April 2026: the 1 BTC Q-Day Prize awarded to Giancarlo Lelli for deriving a 15-bit elliptic-curve private key from its public key (a search space of 32,767) on cloud-accessible quantum hardware, with a variant of Shor's algorithm. The company calls it the largest public demonstration of this attack to date, and plans a next challenge on frontier AI models and quantum cryptanalysis.",
+     "how": "primary",
+     "url": "https://aapnews.aap.com.au/news/cision20260424AE42535"
+    },
+    {
+     "id": "p11-report",
+     "cite": "The Block, 6 May 2026, on Project Eleven's 'The Quantum Threat to Blockchains: 2026 Report': Q-Day as early as 2030 and more likely than not by 2033, and about 6.9 million BTC exposed under certain conditions. Read in this report of it, not the report itself.",
+     "how": "secondary",
+     "url": "https://www.theblock.co/news/ecosystems/2026-05-06-project-eleven-warns-quantum-moment-all-at-once-q-day-early-2030-400274"
+    },
+    {
+     "id": "pqbeat",
+     "cite": "ZKNox, 'PQBeat: Post-Quantum Readiness Tracker' (GitHub): stages for five Ethereum chains, seven wallets and nine protocols. A protocol reaches stage 1 by accepting smart-account wallets and stage 2 only if its governance uses post-quantum accounts or it is fully immutable; Safe sits at stage 0 because its signers must use ECDSA. No licence or review date is given. Read December 2026.",
+     "how": "primary",
+     "url": "https://github.com/ZKNoxHQ/PQbeat"
+    },
+    {
+     "id": "tectonic",
+     "cite": "Tectonic Labs, announcement of 19 February 2026: PQ Wallet, an EVM wallet extension for Chrome and Firefox, with a command-line tool, that signs with Falcon-512 at the application layer, in early access with a wider release planned for later in 2026 and, the company says, audited by Halborn; and PQ Audits, either a one-day review of documentation or a full review of documentation and code producing a cryptographic inventory, a readiness score aligned to NIST and CNSA 2.0, and a migration plan.",
+     "how": "primary",
+     "links": [
+      {
+       "text": "The announcement",
+       "url": "https://tectonic-web.vercel.app/blog/tectonic-labs-announces-pq-wallet-pq-audits-as-web3-prepares-for-post-quantum-signature-migration"
+      },
+      {
+       "text": "PQ Audits page",
+       "url": "https://tectonic-26-web.vercel.app/pq-audits/"
+      },
+      {
+       "text": "The Quantum Insider, 23 February 2026",
+       "url": "https://thequantuminsider.com/2026/02/23/tectonic-labs-pq-wallet-post-quantum-evm-audits/"
+      }
+     ]
+    },
+    {
+     "id": "kohaku-roadmap",
+     "cite": "Ethereum Foundation, Kohaku roadmap (HackMD note): lists a 'post-quantum killswitch' with an option to enable post-quantum accounts using optimised Falcon and Dilithium verifiers written in Solidity, and names ZKNox among its collaborators. No date is given for this feature. Read December 2026.",
+     "how": "primary",
+     "url": "https://notes.ethereum.org/@niard/KohakuRoadmap"
+    },
+    {
+     "id": "kohaku-007",
+     "cite": "Kohaku's post-quantum accounts as reported: the project's lead, Nicolas Consigny, put the cost of deploying a post-quantum ERC-4337 account on an Ethereum test network at about $0.07 (Crypto Briefing, from his post on X); the Kohaku reference wallet lists the Sepolia test network as supported (crypto.news). We have not read the post.",
+     "how": "secondary",
+     "links": [
+      {
+       "text": "Crypto Briefing",
+       "url": "https://cryptobriefing.com/ethereum-kohaku-post-quantum-account-protection/"
+      },
+      {
+       "text": "crypto.news",
+       "url": "https://crypto.news/ethereum-foundation-default-wallet-privacy-kohaku/"
+      }
+     ]
+    },
+    {
+     "id": "eip-8051-8052",
+     "cite": "Ethereum Foundation post-quantum team, 'Post-Quantum Precompiles: EIP-8051 and EIP-8052 Explained': EIP-8051 would verify ML-DSA and EIP-8052 Falcon, and smart accounts could switch their signature check to them without changes to how the protocol validates transactions. Undated; read December 2026.",
+     "how": "primary",
+     "url": "https://pq.ethereum.org/blog/pq-precompiles-eip-8051-8052/"
+    },
+    {
+     "id": "eth-7702",
+     "cite": "ethereum.org, 'Pectra EIP-7702': after an ordinary account delegates to contract code, its private key retains full control of the account.",
+     "how": "primary",
+     "url": "https://ethereum.org/roadmap/pectra/7702/"
+    },
+    {
+     "id": "pq1",
+     "cite": "Freedom Factory, press release of 28 July 2026: the PQ1 hardware wallet, signing with hash-based SPHINCS+C10 signatures inside an ERC-4337 smart account; $179; pre-orders open, shipping from the fourth quarter of 2026; firmware and hardware schematics open source.",
+     "how": "primary",
+     "url": "https://www.prnewswire.com/news-releases/freedom-factory-launches-the-worlds-first-hardware-wallet-that-solves-the-quantum-computing-threat-302836634.html"
+    },
+    {
+     "id": "sphincs-c",
+     "cite": "Andreas Hülsing, Mikhail Kudinov, Eyal Ronen and Eylon Yogev, 'SPHINCS+C: Compressing SPHINCS+ With (Almost) No Cost', IEEE Symposium on Security and Privacy 2023 (IACR ePrint 2022/778): a variant of SPHINCS+ with smaller signatures, which signs a hash of the message with a counter chosen by search.",
+     "how": "textbook",
+     "url": "https://eprint.iacr.org/2022/778"
+    },
+    {
+     "id": "winternitz-2025",
+     "cite": "Decrypt, January 2025: Dean Little's Solana Winternitz Vault, an opt-in program using Winternitz one-time signatures that closes the vault and opens a new one with fresh keys at every spend. Read in this report.",
+     "how": "secondary",
+     "url": "https://decrypt.co/299511/solana-quantum-resistant-what-mean"
+    },
+    {
+     "id": "winternitz-flaw",
+     "cite": "Solana Compass, December 2026, on 'winternitz-shield': solana-winternitz 0.1.0 and 0.1.1 omit the checksum Winternitz signatures depend on, so one observed signature can be reworked into a valid signature on another message; Blueshift's solana-winternitz-vault example is built on that design. Found by Quentin Kniep of the Solana Foundation, who published winternitz-shield on 1 December 2026 to protect existing signatures. Versions 0.2.0 and 0.3.0 (14 November 2026) use a different construction and are unaudited; the README says 0.1.x must not be used. The article finds no funded vault on the main network running 0.1.x.",
+     "how": "secondary",
+     "url": "https://solanacompass.com/news/winternitz-shield-solana-foundation-researcher-releases-tool-for-the-missing-checksum-in-solana-winternitz-v01"
+    },
+    {
+     "id": "google-ecc-paper",
+     "cite": "Ryan Babbush, Adam Zalcman, Craig Gidney and others, including Justin Drake and Dan Boneh, 'Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations', arXiv 2603.28846, 30 March 2026 (revised 15 April 2026). We have read the abstract; its Ethereum figures are cited here from the two reports below.",
+     "how": "primary",
+     "url": "https://arxiv.org/abs/2603.28846"
+    },
+    {
+     "id": "coindesk-google-eth",
+     "cite": "CoinDesk, 31 March 2026, on the Ethereum section of Google's paper: about 20.5 million ETH in the 1,000 largest exposed accounts; at least 70 major contracts whose admin keys are exposed, holding about 2.5 million ETH; about $200 billion of stablecoins and tokenised assets depending on vulnerable admin keys, including the minting authority for USDT and USDC; and the point that upgrading the chain does not fix deployed contracts, which must change their own code and rotate their own keys.",
+     "how": "secondary",
+     "url": "https://www.coindesk.com/tech/2026/03/31/google-warns-five-quantum-attack-paths-could-put-usd100-billion-on-ethereum-at-risk"
+    },
+    {
+     "id": "oz-quantum",
+     "cite": "OpenZeppelin (Yuguang Ipsen), 'A Practical Guide to Quantum Risk in Blockchain', 27 April 2026: the paper examined the 500 contracts with the largest ETH balances, about 2.5 million ETH, and identified roughly 70 as vulnerable through their admin keys, flagging contracts whose event logs hold ERC-1967 AdminChanged or Upgraded events, or OwnershipTransferred events from OpenZeppelin's Ownable pattern.",
+     "how": "secondary",
+     "url": "https://www.openzeppelin.com/news/a-practical-guide-to-quantum-risk-in-blockchain"
+    }
+   ]
+  },
+  {
    "title": "Keys and backups",
    "items": [
     {

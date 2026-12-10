@@ -26,6 +26,7 @@ Nothing here asks an ordinary holder to move funds today, and nothing here is fi
 - **Keep your seed phrase offline.** It may become your proof of ownership later. See [wallets and backups](wallets.md).
 - **Keep your wallet software and device up to date,** from the maker's own site.
 - **Treat every migration message as a scam** until your wallet's maker and the chain's developers both say otherwise.
+- **If you try a post-quantum wallet, treat it as an experiment,** with a small sum and software from the maker's own site. Some early tools have had serious flaws ([tools and services](tools.md#wallets-and-accounts)).
 
 ## A holder through an exchange, broker or fund { #account }
 
@@ -70,6 +71,7 @@ Nothing here asks an ordinary holder to move funds today, and nothing here is fi
 <!--pqb:glance-project-->
 
 - **List your privileged keys:** admin, upgrade, treasury, governance. Move each behind a smart account or multisig that can change its signature scheme later.
+- **Look at your contracts as an outsider would.** Researchers found exposed admin keys in about 70 of the 500 contracts holding the most ether, from public event logs alone ([step 7](beyond.md#stablecoins-and-tokenised-assets)). The same logs show which of your keys are on view.
 - **Check how votes and permits are signed.** A signed message that stays valid for a long time gives a future forger a long window to exploit.
 - **Write down what you depend on,** chain, bridges, oracles, and read their plans.
 - **Protect your front end and build pipeline** as any business would ([the table](beyond.md#the-ordinary-systems-around-a-chain)).
@@ -79,6 +81,7 @@ Nothing here asks an ordinary holder to move funds today, and nothing here is fi
 <!--pqb:glance-issuer-->
 
 - **Guard mint, freeze and upgrade keys as a custodian would,** and be able to rotate them quickly.
+- **Publish how you will move your admin keys.** Researchers have already counted such keys from public data ([step 7](beyond.md#stablecoins-and-tokenised-assets)), and holders cannot change them for you.
 - **Decide how you would act if one chain or bridge you use were at risk:** pause, migrate, or redeem. Decide who is entitled to make that call.
 - **Tell holders which chains you consider supported,** and review the list as the chains' plans firm up.
 
@@ -110,6 +113,7 @@ Nothing here asks an ordinary holder to move funds today, and nothing here is fi
 - **Ask for dates and who owns them.**
 - **Ask what happens if a chain's migration is late.**
 - **Tell a plan from an announcement** by whether it names schemes, sizes, costs and a test.
+- **Ask which measure a firm is quoting.** The free tools count exposure in different ways ([tools and services](tools.md#measuring-exposure)).
 
 ## Questions for a custodian { #questions-for-a-custodian data-for="account institution custodian oversight" }
 
@@ -124,5 +128,5 @@ Any custodian or exchange holding your assets should be able to answer these in 
 7. What protects the systems around the keys: logins, update channels, cloud accounts?
 8. How will you tell us that a migration is genuine, so that we can tell it from a fraud?
 
-**Previous:** [7. Beyond transaction signatures](beyond.md) · **Reference:** [Terms](terms.md) and [sources](sources.md)
+**Previous:** [7. Beyond transaction signatures](beyond.md) · **Next:** [Tools and services](tools.md) · **Reference:** [Terms](terms.md) and [sources](sources.md)
 {: .cs-page-nav }
