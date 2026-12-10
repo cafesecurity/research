@@ -56,6 +56,7 @@ extra:
 
 hooks:
   - hooks/table_cards.py
+  - hooks/source_refs.py
 
 extra_css:
   - assets/stylesheets/extra.css

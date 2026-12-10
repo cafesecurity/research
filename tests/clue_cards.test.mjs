@@ -1,13 +1,37 @@
 // Static checks on the clue cards script. Run: node --test tests/clue_cards.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 
 test("clue cards build the DOM without HTML strings and store nothing", () => {
   const js = readFileSync(new URL("../site/assets/javascripts/clue-cards.js", import.meta.url), "utf8");
   assert.ok(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function/.test(js));
   assert.ok(!/localStorage|sessionStorage|document\.cookie|fetch\(/.test(js));
   assert.match(js, /\^#obs-\\d\{1,3\}\$/);
+  assert.match(js, /\^#src-\\d\{1,3\}\$/);
+});
+
+test("pages that cite with {src:...} name only sources we hold, and don't mix link styles", () => {
+  const src = JSON.parse(readFileSync(new URL("../site/data/pqc_sources.json", import.meta.url), "utf8"));
+  const ids = new Set(src.groups.flatMap(g => g.items.map(i => i.id)));
+  const dir = new URL("../site/pages/pqc/", import.meta.url);
+  let pages = 0;
+  for (const name of readdirSync(dir).filter(n => n.endsWith(".md"))) {
+    const md = readFileSync(new URL(name, dir), "utf8");
+    const refs = [...md.matchAll(/\{src:([^}]*)\}/g)].map(m => m[1]);
+    if (!refs.length) continue;
+    pages++;
+    refs.forEach(id => assert.ok(ids.has(id), `${name}: {src:${id}}`));
+    assert.ok(!/\]\(sources\.md#|\/sources\/#/.test(md), `${name} mixes {src:...} with links to the sources page`);
+  }
+  assert.ok(pages >= 1);
+});
+
+test("the source hook escapes what it writes and emits only https links", () => {
+  const py = readFileSync(new URL("../hooks/source_refs.py", import.meta.url), "utf8");
+  assert.match(py, /html\.escape/);
+  assert.match(py, /startswith\("https:\/\/"\)/);
+  assert.match(py, /raise PluginError/);
 });
 
 test("every clue is numbered in order, cites sources and keeps quotations short", () => {
