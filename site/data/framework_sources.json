@@ -5,6 +5,12 @@
    "title": "The models and related frameworks",
    "items": [
     {
+     "id": "map-video",
+     "cite": "Café Security, \"AI Security Is Bigger Than You Think. Here's the Whole Map.\" (video), 28 October 2026. Introduces the AI risk map.",
+     "how": "primary",
+     "url": "https://youtu.be/HEgLciprpy0"
+    },
+    {
      "id": "cia-fbi-video",
      "cite": "Café Security, \"Why the CIA Triad Fails AI Security\" (video), 19 October 2026. Introduces Feed, Behaviour and Impact.",
      "how": "primary",

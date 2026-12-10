@@ -58,7 +58,7 @@ Turn each dial and watch the blast radius, the area that damage could reach, gro
 
 ### What to do for each letter { #controls }
 
-For each letter there is something to do before anything goes wrong, something to watch for, and something to do when it happens. The headings come from our video on prompt injection; the examples under them are our own.
+For each letter there is something to do before anything goes wrong, something to watch for, and something to do when it happens. The headings come from our video [How Attackers Trick AI Into Giving Away Secrets (and The Fix)](https://youtu.be/czC20LJRUOo); the examples under them are our own.
 
 <!--fw:fbi-matrix-->
 

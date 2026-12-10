@@ -62,7 +62,7 @@ Pick the path closest to your job. Each one links to the rest.
 
 ## The videos
 
-The map comes from our video on the whole range of AI risks, and Feed, Behaviour and Impact from [Why the CIA Triad Fails AI Security](https://youtu.be/kyFyf-6hko4). The guide holds what the videos point to: the definitions, the rules for placing a case, the controls and every source.
+The map comes from our video [AI Security Is Bigger Than You Think. Here's the Whole Map.](https://youtu.be/HEgLciprpy0), and Feed, Behaviour and Impact from [Why the CIA Triad Fails AI Security](https://youtu.be/kyFyf-6hko4). The guide holds what the videos point to: the definitions, the rules for placing a case, the controls and every source.
 
 ## Versions
 

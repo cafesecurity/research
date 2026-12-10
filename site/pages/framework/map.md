@@ -11,7 +11,7 @@ description: "Any AI risk, from a cloned voice to an agent deleting a database, 
     - Place a case by the first act that was meant to cause harm.
     - The map sorts risks. It does not score or rank them.
 
-Any AI risk, from a cloned voice on the phone to an agent deleting a database, can be placed by answering two questions. This page defines the four answers to each, gives the rules for placing a case, and shows the <!--fw:count-cases--> cases our videos and this guide use, each with its sources and a grade for how well the AI's part is shown.
+Any AI risk, from a cloned voice on the phone to an agent deleting a database, can be placed by answering two questions. We introduced the map in [a video](https://youtu.be/HEgLciprpy0) ([source](sources.md#map-video)). This page defines the four answers to each, gives the rules for placing a case, and shows the <!--fw:count-cases--> cases our videos and this guide use, each with its sources and a grade for how well the AI's part is shown.
 
 ## Two questions
 
