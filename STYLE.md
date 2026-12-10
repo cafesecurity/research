@@ -51,6 +51,8 @@ These read as filler or as machine-written text. Cut them or use the plain word.
 - **Label our own judgement** ("our reading", "this is our assessment") and keep it apart from what sources say.
 - **No attribution of attacks** to specific groups or nations unless it is well sourced.
 - **Word choices we have settled:** "regulators", not "supervisors"; "classical computer", never "ordinary computer" or "normal computer", for the kind of computer in use today as opposed to a quantum one (define it once per page, as "a classical computer, the kind in use today"); "a faster classical attack" for a better attack on one (AI-assisted cryptanalysis is how one may be found).
+- **Point to numbered evidence with a small numbered circle,** not an inline text link such as "(observation 5)". The circle sits straight after the words it supports, before the full stop; several sit side by side (④⑤⑬), and a run is written ④–⑦. Hovering over a circle, tabbing to it or tapping it shows the item as a card, and a second tap or the card's link goes to it in the list. Keep the word in the sentence only where the sentence needs it ("the reports in observation ⑬"). Row titles in tables stay as text links.
+  - **Markup:** `[5](#obs-5){.cs-obs aria-label="Observation 5"}`. The `aria-label` gives screen readers the full name. The target is an `li.cs-clue` with `id="obs-5"`; `clue-cards.js` builds the card and the `.cs-obs` rules in `extra.css` draw the circle in both colour schemes.
 - **Brand only.** Pages credit Café Security Research; no personal names unless the author opts in.
 - Where readers might act with money, say plainly that the page is general security information and not financial advice.
 
