@@ -301,11 +301,19 @@
   "standards_in_progress": [
    {
     "name": "FN-DSA (FIPS 206)",
-    "status": "In development: NIST had not published even a draft for comment when last checked (7 December 2026)."
+    "status": "In development: NIST had not published even a draft for comment when last checked (7 December 2026).",
+    "sources": [
+     "nist-pqc-status",
+     "fips-206"
+    ]
    },
    {
     "name": "HQC",
-    "status": "Selected by NIST in March 2025 as a backup to ML-KEM. Its standard, FIPS 207, had not been published even as a draft when last checked (7 December 2026); NIST expects a final standard in 2027."
+    "status": "Selected by NIST in March 2025 as a backup to ML-KEM. Its standard, FIPS 207, had not been published even as a draft when last checked (7 December 2026); NIST expects a final standard in 2027.",
+    "sources": [
+     "nist-hqc",
+     "nist-pqc-status"
+    ]
    }
   ]
  },

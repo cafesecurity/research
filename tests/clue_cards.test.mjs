@@ -13,18 +13,20 @@ test("clue cards build the DOM without HTML strings and store nothing", () => {
 
 test("pages that cite with {src:...} name only sources we hold, and don't mix link styles", () => {
   const src = JSON.parse(readFileSync(new URL("../site/data/pqc_sources.json", import.meta.url), "utf8"));
-  const ids = new Set(src.groups.flatMap(g => g.items.map(i => i.id)));
+  const pqb = JSON.parse(readFileSync(new URL("../site/data/pqb_sources.json", import.meta.url), "utf8"));
+  const ids = new Set([...src.groups, ...pqb.groups].flatMap(g => (g.items || []).map(i => i.id)));
   const dir = new URL("../site/pages/pqc/", import.meta.url);
   let pages = 0;
   for (const name of readdirSync(dir).filter(n => n.endsWith(".md"))) {
     const md = readFileSync(new URL(name, dir), "utf8");
+    assert.ok(!/\]\((\.\.\/pq-blockchain\/)?sources\.md#|href="(\.\.\/pq-blockchain\/)?sources\.md#/.test(md), `${name} still links to a sources page entry; use {src:...}`);
     const refs = [...md.matchAll(/\{src:([^}]*)\}/g)].map(m => m[1]);
     if (!refs.length) continue;
     pages++;
     refs.forEach(id => assert.ok(ids.has(id), `${name}: {src:${id}}`));
     assert.ok(!/\]\(sources\.md#|\/sources\/#/.test(md), `${name} mixes {src:...} with links to the sources page`);
   }
-  assert.ok(pages >= 1);
+  assert.ok(pages >= 7);
 });
 
 test("the source hook escapes what it writes and emits only https links", () => {

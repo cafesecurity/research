@@ -23,7 +23,7 @@ Qubits are fragile, and the slightest disturbance introduces errors. The answer 
 
 Most encryption on the internet relies on arithmetic that is easy in one direction and extremely hard to undo. Multiplying two large primes takes a moment; working back from the result to the primes would take a classical computer longer than the age of the universe. RSA depends on that, and elliptic curves depend on a different problem of the same one-way kind.
 
-In 1994 Peter Shor noticed that both problems can be turned into a question about repetition ([source](sources.md#shor)). Take a number, keep multiplying it by itself, and each time keep only the remainder after dividing by the number you want to factor. The results eventually repeat in a cycle, and the length of that cycle is the period. Once you know the period, a few lines of school arithmetic give you the factors.
+In 1994 Peter Shor noticed that both problems can be turned into a question about repetition{src:shor}. Take a number, keep multiplying it by itself, and each time keep only the remainder after dividing by the number you want to factor. The results eventually repeat in a cycle, and the length of that cycle is the period. Once you know the period, a few lines of school arithmetic give you the factors.
 
 <div class="cs-pqc-demo" data-demo="period" markdown="0"><noscript><p>This demo needs JavaScript. The worked example: the remainders of 7, 7², 7³… divided by 15 are 7, 4, 13, 1 and then repeat, so the period is 4. Half-way round the remainder is 4; the numbers either side, 3 and 5, are the factors of 15.</p></noscript></div>
 
@@ -31,9 +31,9 @@ Finding the period is hopeless for a classical computer at real key sizes. For a
 
 ## How close is the machine
 
-Two numbers are worth watching. One is the size of machine you would need: for the common size of RSA key the best estimate was about 20 million physical qubits in 2019 and about one million by 2025, and one estimate in 2026 goes below 100,000 for a design that is harder to build ([sources](sources.md#google-rsa-2025)). All of that is on paper. The other number is what exists: the largest error-corrected machines reported so far have fewer than 100 logical qubits, with much weaker error correction than code-breaking would need ([source](sources.md#quera-nature)). The gap is wide and has been closing from both ends.
+Two numbers are worth watching. One is the size of machine you would need: for the common size of RSA key the best estimate was about 20 million physical qubits in 2019 and about one million by 2025, and one estimate in 2026 goes below 100,000 for a design that is harder to build{src:google-rsa-2025}. All of that is on paper. The other number is what exists: the largest error-corrected machines reported so far have fewer than 100 logical qubits, with much weaker error correction than code-breaking would need{src:quera-nature}. The gap is wide and has been closing from both ends.
 
-The experts read that gap differently. Peter Gutmann points out that the largest number factored with Shor's algorithm is still 21 ([source](sources.md#gutmann)). Matthew Green would bet heavily against a relevant machine by 2029 or even 2035, and Bruce Schneier doesn't expect one anywhere near 2029. Filippo Valsorda asks whether you are 100% sure none will exist by 2030, and Scott Aaronson reports that hardware experts he trusts think one ought to be possible by about 2029, while adding that they may be overoptimistic. That grouping is our own reading of what each has written. They disagree about when and agree about what to do.
+The experts read that gap differently. Peter Gutmann points out that the largest number factored with Shor's algorithm is still 21{src:gutmann}. Matthew Green would bet heavily against a relevant machine by 2029 or even 2035, and Bruce Schneier doesn't expect one anywhere near 2029. Filippo Valsorda asks whether you are 100% sure none will exist by 2030, and Scott Aaronson reports that hardware experts he trusts think one ought to be possible by about 2029, while adding that they may be overoptimistic. That grouping is our own reading of what each has written. They disagree about when and agree about what to do.
 
 ## What is at risk first: harvest now, decrypt later
 
@@ -47,9 +47,9 @@ One caveat on the order. It assumes the threat is a quantum one. If a weakness t
 
 ## What stays safe: Grover and AES
 
-A second quantum algorithm, published by Lov Grover in 1996, speeds up searching. It applies to symmetric encryption such as AES, where the only general attack is to try keys until one works. The speed-up is real but modest: you need roughly the square root of the number of tries, which for a 128-bit key is still around 2^64 quantum operations carried out one after another, and the work can't be shared out efficiently across machines ([sources](sources.md#zalka)). NIST does not expect to move away from its symmetric standards during this migration ([source](sources.md#nist-ir-8547)).
+A second quantum algorithm, published by Lov Grover in 1996, speeds up searching. It applies to symmetric encryption such as AES, where the only general attack is to try keys until one works. The speed-up is real but modest: you need roughly the square root of the number of tries, which for a 128-bit key is still around 2^64 quantum operations carried out one after another, and the work can't be shared out efficiently across machines{src:zalka}. NIST does not expect to move away from its symmetric standards during this migration{src:nist-ir-8547}.
 
-**In practice.** Grover's algorithm is often said to halve a key's strength, so that 128-bit keys need doubling. Because its speed-up mostly disappears when the work is shared across many machines, breaking AES-128 that way would cost vastly more than breaking an elliptic curve with Shor's algorithm. NIST, the NCSC and the BSI all keep AES-128 ([sources](sources.md#valsorda-128)); France's ANSSI is a little more conservative ([source](sources.md#anssi-hybrid)).
+**In practice.** Grover's algorithm is often said to halve a key's strength, so that 128-bit keys need doubling. Because its speed-up mostly disappears when the work is shared across many machines, breaking AES-128 that way would cost vastly more than breaking an elliptic curve with Shor's algorithm. NIST, the NCSC and the BSI all keep AES-128{src:valsorda-128}; France's ANSSI is a little more conservative{src:anssi-hybrid}.
 
 **Other symmetric algorithms follow the same rule.** Any modern cipher with a key of at least 128 bits, any MAC built on one, and any hash with an output of at least 256 bits stays. That covers ChaCha20 and Salsa20, Poly1305, BLAKE2 and BLAKE3, SHA-3 and SHAKE, KMAC and CMAC, Camellia, national ciphers such as ARIA and SM4, and password hashing such as Argon2, scrypt and bcrypt. What should go has nothing to do with quantum computers: 3DES and other 64-bit block ciphers, RC4, MD5 and SHA-1 are weak against classical computers, and if your inventory finds them, retire them as part of the same work.
 
@@ -72,7 +72,7 @@ Key exchange is also called key agreement. In the new standards the mechanism is
 
 ## The new mathematics: lattices
 
-Most of the new standards are built on lattices, and the idea is simpler than the name. Solving a set of equations is easy; you did it at school. If someone adds a small random error to every answer, working back to the original values becomes extraordinarily hard, and as far as anyone knows that stays true for a quantum computer ([source](sources.md#regev)).
+Most of the new standards are built on lattices, and the idea is simpler than the name. Solving a set of equations is easy; you did it at school. If someone adds a small random error to every answer, working back to the original values becomes extraordinarily hard, and as far as anyone knows that stays true for a quantum computer{src:regev}.
 
 A picture helps. A lattice is a regular grid of points. Given a target just off the grid, which grid point is nearest? With a tidy description of the grid you can find it by rounding. With a skewed description of the same grid, the same rounding goes wrong. Your private key is the tidy description, and your public key is the awkward one.
 
@@ -88,17 +88,17 @@ This describes the attacks known today. It is not a proof, and results keep arri
 
 ## The other families
 
-**Hash-based signatures** trust nothing except a hash function. You publish the hashes of a large set of secret values, and to sign a message you reveal the selection of secrets that the message itself determines. Anyone can check them against the published hashes, and nobody can forge a signature without reversing the hash ([source](sources.md#lamport)). The signatures are large, and the assumption behind them is about the most conservative one available.
+**Hash-based signatures** trust nothing except a hash function. You publish the hashes of a large set of secret values, and to sign a message you reveal the selection of secrets that the message itself determines. Anyone can check them against the published hashes, and nobody can forge a signature without reversing the hash{src:lamport}. The signatures are large, and the assumption behind them is about the most conservative one available.
 
-**Code-based schemes** send a message with deliberate errors that only the key holder can correct. NIST is standardising one, HQC, as a backup that rests on different mathematics from the lattices.
+**Code-based schemes** send a message with deliberate errors that only the key holder can correct. NIST is standardising one, HQC, as a backup that rests on different mathematics from the lattices{src:nist-hqc}.
 
 Three families on purpose: lattices, hash functions and codes. New mathematics has had less time to be attacked than the old, so nobody sensible wants to depend on one idea alone.
 
-The reason for a backup is SIKE. It had advanced to the fourth round of NIST's process when, in 2022, it was broken in about an hour on a single core of a classical computer ([source](sources.md#castryck-decru)).
+The reason for a backup is SIKE. It had advanced to the fourth round of NIST's process when, in 2022, it was broken in about an hour on a single core of a classical computer{src:castryck-decru}.
 
 ## The cost is size
 
-A key exchange message grows from 32 bytes to more than a thousand, and a signature from 64 bytes to about two and a half thousand. On a modern network you would hardly notice. It is exactly what trips up older equipment built around small messages.
+A key exchange message grows from 32 bytes to more than a thousand{src:rfc-7748}{src:fips-203}, and a signature from 64 bytes to about two and a half thousand{src:rfc-8032}{src:fips-204}. On a modern network you would hardly notice. It is exactly what trips up older equipment built around small messages.
 
 <div class="cs-pqc-demo" data-demo="sizes" markdown="0"><noscript><p>This demo needs JavaScript. The figures: X25519 sends 32 bytes and ML-KEM-768 sends 1,184; an Ed25519 signature is 64 bytes, an ML-DSA-44 signature 2,420 and the smallest SLH-DSA signature 7,856. A network packet carries about 1,500 bytes.</p></noscript></div>
 

@@ -23,9 +23,19 @@ import re
 from mkdocs.exceptions import PluginError
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# Guide folder -> its sources file. A page outside these folders can't use {src:...}.
-GUIDES = {"pqc/": os.path.join(ROOT, "site", "data", "pqc_sources.json")}
+DATA = os.path.join(ROOT, "site", "data")
+# Guide folder -> the sources it may cite, as (sources file, folder of the sources page that
+# lists them), searched in order. The /pqc/ pages may also cite the blockchain guide's own
+# sources; build_site.py already refuses an id that is in both files. A page outside these
+# folders can't use {src:...}.
+GUIDES = {
+    "pqc/": [(os.path.join(DATA, "pqc_sources.json"), "pqc/"),
+             (os.path.join(DATA, "pqb_sources.json"), "pq-blockchain/")],
+}
 TOKEN = re.compile(r"[ \t]*\{src:([a-z0-9][a-z0-9-]{0,63})\}")
+# A run of circles written after a full stop moves in front of it, so generated lines that
+# end "...is the default.{src:x}" follow the house rule (circle before the full stop).
+AFTER_STOP = re.compile(r"\.((?:[ \t]*\{src:[a-z0-9][a-z0-9-]{0,63}\})+)")
 MARK = "<!--page-sources-->"
 _cache = {}
 
@@ -34,12 +44,18 @@ def _esc(text):
     return html.escape(str(text), quote=True)
 
 
-def _index(path):
-    if path not in _cache:
-        with open(path, encoding="utf-8") as f:
-            data = json.load(f)
-        _cache[path] = {it["id"]: it for g in data["groups"] for it in g["items"]}
-    return _cache[path]
+def _index(guide):
+    """id -> (item, folder of the sources page that lists it), for one guide."""
+    if guide not in _cache:
+        index = {}
+        for path, folder in GUIDES[guide]:
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+            for g in data["groups"]:
+                for it in g.get("items", []):
+                    index.setdefault(it["id"], (it, folder))
+        _cache[guide] = index
+    return _cache[guide]
 
 
 def _links(item, full):
@@ -61,27 +77,33 @@ def on_page_markdown(markdown, page, **kwargs):
     guide = next((g for g in GUIDES if src.startswith(g)), None)
     if guide is None:
         raise PluginError(f"{src}: {{src:...}} is only available in {', '.join(GUIDES)}")
-    index = _index(GUIDES[guide])
+    index = _index(guide)
     order = []
 
     def ref(match):
         sid = match.group(1)
         if sid not in index:
-            raise PluginError(f"{src}: {{src:{sid}}} is not in {os.path.basename(GUIDES[guide])}")
+            names = " or ".join(os.path.basename(path) for path, _ in GUIDES[guide])
+            raise PluginError(f"{src}: {{src:{sid}}} is not in {names}")
         if sid not in order:
             order.append(sid)
         n = order.index(sid) + 1
         return f'<a class="cs-src" href="#src-{n}" aria-label="Source {n}">{n}</a>'
 
-    body = TOKEN.sub(ref, markdown)
-    base = posixpath.relpath(guide + "sources", page.url or guide) + "/"
+    body = TOKEN.sub(ref, AFTER_STOP.sub(lambda m: m.group(1) + ".", markdown))
+    here = page.url or guide
+
+    def sources_page(folder):
+        return posixpath.relpath(folder + "sources", here) + "/"
+
+    base = sources_page(guide)
     rows = []
     for n, sid in enumerate(order, 1):
-        it = index[sid]
+        it, folder = index[sid]
         rows.append(
             f'<li id="src-{n}" class="cs-srcitem"><p>{_esc(it["cite"])} '
             f'<span class="cs-pqc-how">{_esc(it.get("how", ""))}</span></p>'
-            f'<p class="cs-src-links">{_links(it, base + "#" + sid)}</p></li>'
+            f'<p class="cs-src-links">{_links(it, sources_page(folder) + "#" + sid)}</p></li>'
         )
     block = (
         "## Sources on this page { #page-sources }\n\n"

@@ -26,7 +26,7 @@ A dashed needle marks a reading that is unverified: reported or inferred, but no
 
 <!--pqc:deadlines-->
 
-Nearly all of these adopt the NIST standards. South Korea has selected algorithms of its own (HAETAE, AIMer, SMAUG-T and NTRU+), and China is running its own open competition. If you operate in several countries, that means one migration with regional settings.
+Nearly all of these adopt the NIST standards. South Korea has selected algorithms of its own (HAETAE, AIMer, SMAUG-T and NTRU+){src:kpqc}, and China is running its own open competition, whose first-round candidates were published in September 2026{src:eprint-2026-2266}. If you operate in several countries, that means one migration with regional settings.
 
 "Standing" says how binding each line is. A requirement applies to those it names; guidance and recommendations do not bind you, though a regulator or a customer may make them binding.
 
@@ -40,11 +40,11 @@ The algorithms are standardised; the protocols that use them are at different st
 
 | Protocol | Key exchange | Signatures |
 | --- | --- | --- |
-| **TLS and HTTPS** | Hybrid ML-KEM on by default in the main browsers ([source](sources.md#cloudflare-defaults)) | ML-DSA in X.509 certificates is standardised (RFC 9881), but publicly trusted certificates with it don't exist yet. Chrome plans to use Merkle Tree Certificates instead, and has said it expects to accept ML-DSA certificates in private PKIs from late 2026 ([source](sources.md#chrome-mtc)). |
-| **SSH** | Hybrid ML-KEM is the default in OpenSSH since version 10.0, April 2025 ([source](sources.md#openssh-10)) | ML-DSA and hybrid signatures are still drafts ([source](sources.md#ssh-composite)) |
-| **Email and Git with OpenPGP** | Standardised: ML-KEM in a hybrid with elliptic curves (RFC 9980, May 2026) ([source](sources.md#rfc-9980)). Proton's libraries and Sequoia follow it. GnuPG 2.5 encrypts with ML-KEM under its own specification, LibrePGP, which may not interoperate ([sources](sources.md#gnupg-pqc)). | Standardised: ML-DSA in a hybrid, or SLH-DSA alone (RFC 9980). GnuPG, Git's default tool for OpenPGP signing, can't sign with post-quantum algorithms yet. |
-| **Git with SSH or Sigstore keys** | Not applicable | Waits on SSH signatures, or on Sigstore, which has made room for ML-DSA and LMS but not yet switched ([source](sources.md#sigstore-agility)) |
-| **Passkeys (WebAuthn, FIDO2)** | Not applicable | The format is standardised (ML-DSA in COSE, RFC 9964, May 2026), and the first ML-DSA passkeys shipped in October 2026 ([source](sources.md#passkeys-mldsa)). Hardware keys such as YubiKeys will need replacing: their firmware can't be updated after manufacture, and Yubico's first post-quantum key went into beta in November 2026 ([sources](sources.md#yubikey-pqc)). |
+| **TLS and HTTPS** | Hybrid ML-KEM on by default in the main browsers{src:cloudflare-defaults} | ML-DSA in X.509 certificates is standardised (RFC 9881), but publicly trusted certificates with it don't exist yet. Chrome plans to use Merkle Tree Certificates instead, and has said it expects to accept ML-DSA certificates in private PKIs from late 2026{src:chrome-mtc}. |
+| **SSH** | Hybrid ML-KEM is the default in OpenSSH since version 10.0, April 2025{src:openssh-10} | ML-DSA and hybrid signatures are still drafts{src:ssh-composite} |
+| **Email and Git with OpenPGP** | Standardised: ML-KEM in a hybrid with elliptic curves (RFC 9980, May 2026){src:rfc-9980}. Proton's libraries and Sequoia follow it. GnuPG 2.5 encrypts with ML-KEM under its own specification, LibrePGP, which may not interoperate{src:gnupg-pqc}. | Standardised: ML-DSA in a hybrid, or SLH-DSA alone (RFC 9980). GnuPG, Git's default tool for OpenPGP signing, can't sign with post-quantum algorithms yet. |
+| **Git with SSH or Sigstore keys** | Not applicable | Waits on SSH signatures, or on Sigstore, which has made room for ML-DSA and LMS but not yet switched{src:sigstore-agility} |
+| **Passkeys (WebAuthn, FIDO2)** | Not applicable | The format is standardised (ML-DSA in COSE, RFC 9964, May 2026), and the first ML-DSA passkeys shipped in October 2026{src:passkeys-mldsa}. Hardware keys such as YubiKeys will need replacing: their firmware can't be updated after manufacture, and Yubico's first post-quantum key went into beta in November 2026{src:yubikey-pqc}. |
 
 **What this means in practice.** Passkeys and Git signatures carry nothing secret, so there is nothing to harvest today. The risk arrives with the machine: anyone holding your public key could then forge a login or a signed commit. A passkey's public key sits in the website's user database, so a stolen database is the way in; signed Git history stays trustworthy only if it is also timestamped somewhere independent, such as a transparency log. Plan both with the rest of your signatures, in [step 7 of the plan](plan.md#the-eight-steps).
 

@@ -31,16 +31,16 @@ Report the same five each time. A number that moves the wrong way is more useful
 ## Questions directors ask
 
 **Has our encryption been broken?**
-No. Nothing in use has been shown broken in public. In December 2026 three US agencies said recent discoveries by AI labs do not present an immediate and widespread threat ([source](sources.md#us-joint)).
+No. Nothing in use has been shown broken in public. In December 2026 three US agencies said recent discoveries by AI labs do not present an immediate and widespread threat{src:us-joint}.
 
 **When will a quantum computer be able to break it?**
-Nobody knows, and the NSA says so itself: expert assessments disagree significantly ([source](sources.md#cnsa-faq)). Some respected cryptographers doubt it will happen by 2035; others won't rule out 2030. They agree on what to do, which is to migrate.
+Nobody knows, and the NSA says so itself: expert assessments disagree significantly{src:cnsa-faq}. Some respected cryptographers doubt it will happen by 2035; others won't rule out 2030. They agree on what to do, which is to migrate.
 
 **If nobody knows, why act now?**
-Because traffic recorded today can be decrypted later, so data that must stay secret for ten years is already exposed. And because the replacements take years to roll out through hardware and suppliers. Bruce Schneier's way of putting it is that the reason to do this now is that there is no emergency ([source](sources.md#schneier)).
+Because traffic recorded today can be decrypted later, so data that must stay secret for ten years is already exposed. And because the replacements take years to roll out through hardware and suppliers. Bruce Schneier's way of putting it is that the reason to do this now is that there is no emergency{src:schneier}.
 
 **What will it cost?**
-Nobody can say before the inventory is done. The US government's estimate for its civilian systems is about $7 billion over ten years, a rough order of magnitude, much of it for hardware that can't be upgraded ([source](sources.md#omb-cost)). We will price the first year now and the rest once we have the inventory. The cost multiplies when equipment is replaced early to meet a deadline, which is the argument for starting.
+Nobody can say before the inventory is done. The US government's estimate for its civilian systems is about $7 billion over ten years, a rough order of magnitude, much of it for hardware that can't be upgraded{src:omb-cost}. We will price the first year now and the rest once we have the inventory. The cost multiplies when equipment is replaced early to meet a deadline, which is the argument for starting.
 
 **Is anyone making us do this?**
 It depends on who you supply and who regulates you. The dates are on the [cheat sheet](cheatsheets.md#deadlines), with every source on the [status page](status.md#deadlines).

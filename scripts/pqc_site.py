@@ -603,6 +603,12 @@ def cites(ids, prefix=""):
     return f'<span class="cs-pqc-cite">Sources: {links}</span>'
 
 
+def refs(ids):
+    """Source references for the /pqc/ pages, as {src:ID} tokens. hooks/source_refs.py turns
+    each into a small numbered circle and lists the sources at the foot of the page."""
+    return "".join("{src:" + esc(i) + "}" for i in ids or [])
+
+
 def gauge(zone, unverified=None, label="", within=0.5):
     """A half-dial with four fixed zones. zone 0..3; within (0..1) places the needle inside its zone."""
     cx, cy, r, w = 110, 108, 84, 22
@@ -632,7 +638,7 @@ def gauge(zone, unverified=None, label="", within=0.5):
             + "".join(parts) + "</svg>")
 
 
-def meters(data, brief=False, prefix=""):
+def meters(data, brief=False, prefix="", circles=False):
     zones = data["zones"]
     out = ['<div class="cs-pqc-meters">']
     for m in data["meters"]:
@@ -646,7 +652,10 @@ def meters(data, brief=False, prefix=""):
         out.append(f'<p class="cs-pqc-meter-name"><strong>{esc(m["name"])}</strong><br><span>{esc(m["detail"])}</span></p>')
         if not brief:
             out.append(f'<p class="cs-pqc-meter-text">{esc(m["summary"])}</p>')
-            out.append(f'<p class="cs-pqc-meter-foot">Reviewed {esc(long_date(m["reviewed"]))}. {cites(m.get("sources"), prefix)}</p>')
+            if circles:
+                out.append(f'<p class="cs-pqc-meter-foot">Reviewed {esc(long_date(m["reviewed"]))}. Sources{refs(m.get("sources"))}</p>')
+            else:
+                out.append(f'<p class="cs-pqc-meter-foot">Reviewed {esc(long_date(m["reviewed"]))}. {cites(m.get("sources"), prefix)}</p>')
         out.append("</div>")
     out.append("</div>")
     return "\n".join(out)
@@ -657,7 +666,7 @@ def deadlines(data, prefix=""):
     out = ['<table class="cs-pqc-deadlines"><thead><tr><th>Who</th><th>When</th><th>What</th><th>Standing</th></tr></thead><tbody>']
     for d in rows:
         out.append(f'<tr id="deadline-{esc(d["id"])}"><td><strong>{esc(d["who"])}</strong></td><td>{esc(d["date"])}</td>'
-                   f'<td>{esc(d["what"])} {cites(d.get("sources"), prefix)}</td><td>{esc(d["kind"].capitalize())}</td></tr>')
+                   f'<td>{esc(d["what"])}{refs(d.get("sources"))}</td><td>{esc(d["kind"].capitalize())}</td></tr>')
     out.append("</tbody></table>")
     return "\n".join(out)
 
@@ -669,13 +678,15 @@ def changes(data):
 
 def figures(data):
     f = data["figures"]
-    est = "; ".join(f"{e['label']} ({e['year']})" for e in f["rsa_estimates"])
-    prog = "".join(f"<li><strong>{esc(s['name'])}:</strong> {esc(s['status'])}</li>" for s in f["standards_in_progress"])
+    est = "; ".join(f"{esc(e['label'])} ({esc(e['year'])}){refs(e.get('sources'))}" for e in f["rsa_estimates"])
+    prog = "".join(f"<li><strong>{esc(s['name'])}:</strong> {esc(s['status'])}{refs(s.get('sources'))}</li>"
+                   for s in f["standards_in_progress"])
+    cf, lq = f["cloudflare_share"], f["logical_qubits"]
     return ("<ul>"
-            f"<li><strong>Post-quantum key exchange on the web:</strong> {esc(f['cloudflare_share']['value'])} "
-            f"({esc(f['cloudflare_share']['as_of'])}). {esc(f['cloudflare_share']['note'])}</li>"
-            f"<li><strong>Physical qubits estimated to break RSA-2048:</strong> {esc(est)}. All on paper.</li>"
-            f"<li><strong>Logical qubits that exist:</strong> {esc(f['logical_qubits']['value'])}. {esc(f['logical_qubits']['note'])}</li>"
+            f"<li><strong>Post-quantum key exchange on the web:</strong> {esc(cf['value'])} "
+            f"({esc(cf['as_of'])}). {esc(cf['note'])}{refs(cf.get('sources'))}</li>"
+            f"<li><strong>Physical qubits estimated to break RSA-2048:</strong> {est}. All on paper.</li>"
+            f"<li><strong>Logical qubits that exist:</strong> {esc(lq['value'])}. {esc(lq['note'])}{refs(lq.get('sources'))}</li>"
             f"{prog}</ul>")
 
 
@@ -699,7 +710,7 @@ def crosswalk(data, prefix=""):
     gs = data.get("guidance", [])
     out = ['<div class="cs-pqc-crosswalk-wrap"><table class="cs-pqc-crosswalk">', "<thead><tr><th scope=\"col\">Step</th>"]
     for g in gs:
-        out.append(f'<th scope="col"><a href="{prefix}sources/#{esc(g["source"])}">{esc(g["name"])}</a></th>')
+        out.append(f'<th scope="col">{esc(g["name"])}{refs([g["source"]])}</th>')
     out.append("</tr></thead><tbody>")
     for n, title in STEP_TITLES:
         out.append(f'<tr><th scope="row">{n}. {esc(title)}</th>')
@@ -720,14 +731,22 @@ def crosswalk(data, prefix=""):
 CLUE_KINDS = {"record": "On the record", "action": "Action", "relayed": "Relayed", "background": "Background"}
 
 
+SOURCE_HREF = re.compile(r"sources/#([a-z0-9-]+)$")
+
+
 def clues(data, prefix=""):
     """The numbered clues on /pqc/december-2026/. Each item has id obs-N, which the page's
     links point at; clue-cards.js shows the item as a card when a reader hovers over or taps a link."""
     out = ['<ol class="cs-clues-list">']
     for c in data.get("clues", []):
-        srcs = ", ".join(f'<a href="{prefix}sources/#{esc(i)}">{esc(i)}</a>' for i in c.get("sources", []))
-        for text, href in c.get("also", []):
-            srcs += f', <a href="{esc(href)}">{esc(text)}</a>'
+        srcs = refs(c.get("sources", []))
+        # An "also" link to an entry on a sources page becomes a circle too; others stay links.
+        also_src = [m.group(1) for _, href in c.get("also", []) if (m := SOURCE_HREF.search(href))]
+        srcs += refs(also_src)
+        also = ", ".join(f'<a href="{esc(href)}">{esc(text)}</a>' for text, href in c.get("also", [])
+                         if not SOURCE_HREF.search(href))
+        if also:
+            srcs += f"; see also {also}"
         if c.get("quote"):
             q = (f'<blockquote class="cs-clue-quote"><p>"{esc(c["quote"])}"</p>'
                  f'<p class="cs-clue-who">{esc(c["who"])}</p></blockquote>')
@@ -736,7 +755,7 @@ def clues(data, prefix=""):
         kind = c.get("kind", "")
         tag = f'<span class="cs-clue-kind cs-kind-{esc(kind)}">{esc(CLUE_KINDS.get(kind, kind))}</span> '
         out.append(f'<li id="obs-{c["n"]}" class="cs-clue"><p>{tag}<strong>{esc(c["title"])}</strong> {esc(c["text"])}</p>{q}'
-                   f'<p class="cs-clue-src">Sources: {srcs} <span class="cs-pqc-how">{esc(c["how"])}</span></p></li>')
+                   f'<p class="cs-clue-src">Sources{srcs} <span class="cs-pqc-how">{esc(c["how"])}</span></p></li>')
     out.append("</ol>")
     return "\n".join(out)
 
@@ -760,8 +779,8 @@ def expand(text, rel):
     data, sources, _, problems = load()
     prefix = "" if rel.endswith("index.md") else "../"
     table = {
-        "meters": lambda: meters(data, False, prefix),
-        "meters-brief": lambda: meters(data, True, prefix),
+        "meters": lambda: meters(data, False, prefix, circles=True),
+        "meters-brief": lambda: meters(data, True, prefix, circles=True),
         "deadlines": lambda: deadlines(data, prefix),
         "changes": lambda: changes(data),
         "crosswalk": lambda: crosswalk(data, prefix),

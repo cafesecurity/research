@@ -21,10 +21,10 @@ Each post-quantum standard has a classical counterpart that does the same job, a
 
 | Job | Classical, then post-quantum | How it works, and what an attacker must solve |
 |---|---|---|
-| Agree a key | ECDH and RSA key transport, then **ML-KEM**, *the workhorse* ([FIPS 203](sources.md#fips-203)) | Built like ElGamal encryption; module learning with errors (MLWE) |
-| Sign | ECDSA and Ed25519, then **ML-DSA**, *the all-rounder* ([FIPS 204](sources.md#fips-204)) | Built like a Schnorr signature; MLWE, and finding short solutions to module equations (MSIS) |
-| Sign, compactly | RSA-PSS, then **FN-DSA**, *the compact one* ([FIPS 206, not yet published](sources.md#fips-206)) | RSA's hash-and-sign with a lattice trapdoor; short solutions on NTRU lattices |
-| Sign, conservatively | **SLH-DSA**, *the hedge* ([FIPS 205](sources.md#fips-205)); LMS and XMSS, *the bookkeepers* ([SP 800-208](sources.md#sp-800-208)) | Lamport's and Merkle's hash-based designs; only the hash function's security |
+| Agree a key | ECDH and RSA key transport, then **ML-KEM**, *the workhorse* (FIPS 203{src:fips-203}) | Built like ElGamal encryption; module learning with errors (MLWE) |
+| Sign | ECDSA and Ed25519, then **ML-DSA**, *the all-rounder* (FIPS 204{src:fips-204}) | Built like a Schnorr signature; MLWE, and finding short solutions to module equations (MSIS) |
+| Sign, compactly | RSA-PSS, then **FN-DSA**, *the compact one* (FIPS 206, not yet published{src:fips-206}) | RSA's hash-and-sign with a lattice trapdoor; short solutions on NTRU lattices |
+| Sign, conservatively | **SLH-DSA**, *the hedge* (FIPS 205{src:fips-205}); LMS and XMSS, *the bookkeepers* (SP 800-208{src:sp-800-208}) | Lamport's and Merkle's hash-based designs; only the hash function's security |
 | Backup key agreement | **HQC**, *the understudy* (FIPS 207 to come); **Classic McEliece**, *the veteran*, and **FrodoKEM**, *the plain one* (ISO) | Codes with deliberate errors, or plain learning with errors; decoding random codes, or LWE without structure |
 
 </div>
@@ -37,15 +37,15 @@ Each algorithm has a job and a character, and a label makes them easier to tell 
 
 | Nickname | Algorithm | Why it fits |
 | --- | --- | --- |
-| **The workhorse** | ML-KEM | The key exchange nearly everyone will use; in a hybrid with X25519 it already protects most browser traffic that Cloudflare sees ([source](sources.md#cloudflare-radar)) |
+| **The workhorse** | ML-KEM | The key exchange nearly everyone will use; in a hybrid with X25519 it already protects most browser traffic that Cloudflare sees{src:cloudflare-radar} |
 | **The all-rounder** | ML-DSA | The signature for most jobs: certificates, code signing, logins |
-| **The hedge** | SLH-DSA | Rests only on a hash function, so it still stands if lattices prove weaker than thought; the price is size and slow signing ([source](sources.md#fips-205)) |
-| **The compact one** | FN-DSA | The smallest signatures of the three, 666 bytes, but intricate to implement, and its standard is not out yet ([source](sources.md#fips-206)) |
-| **The bookkeepers** | LMS and XMSS | Small and fast hash-based signatures, provided the signer counts every signature and never reuses a one-time key ([source](sources.md#sp-800-208)) |
-| **The understudy** | HQC | NIST's backup for ML-KEM, built on error-correcting codes, ready in case a weakness turns up in the lattices ([source](sources.md#nist-hqc)) |
-| **The veteran** | Classic McEliece | Proposed in 1978 and still standing; a public key of a quarter of a megabyte, a ciphertext of 96 bytes ([source](sources.md#mceliece-impl)) |
-| **The plain one** | FrodoKEM | Lattices without the ring structure that makes ML-KEM compact: more conservative, and about twelve times larger at the lowest level ([source](sources.md#frodokem)) |
-| **The cautionary tale** | SIKE | Reached the fourth round of NIST's process, then was broken in about an hour on a single core ([source](sources.md#castryck-decru)) |
+| **The hedge** | SLH-DSA | Rests only on a hash function, so it still stands if lattices prove weaker than thought; the price is size and slow signing{src:fips-205} |
+| **The compact one** | FN-DSA | The smallest signatures of the three, 666 bytes, but intricate to implement, and its standard is not out yet{src:fips-206} |
+| **The bookkeepers** | LMS and XMSS | Small and fast hash-based signatures, provided the signer counts every signature and never reuses a one-time key{src:sp-800-208} |
+| **The understudy** | HQC | NIST's backup for ML-KEM, built on error-correcting codes, ready in case a weakness turns up in the lattices{src:nist-hqc} |
+| **The veteran** | Classic McEliece | Proposed in 1978 and still standing; a public key of a quarter of a megabyte, a ciphertext of 96 bytes{src:mceliece-impl} |
+| **The plain one** | FrodoKEM | Lattices without the ring structure that makes ML-KEM compact: more conservative, and about twelve times larger at the lowest level{src:frodokem} |
+| **The cautionary tale** | SIKE | Reached the fourth round of NIST's process, then was broken in about an hour on a single core{src:castryck-decru} |
 
 </div>
 
@@ -53,7 +53,7 @@ Each algorithm has a job and a character, and a label makes them easier to tell 
 
 An elliptic-curve public key is a point Q = d·G that hides a number d. A lattice public key is a vector t = A·s + e that hides a short vector s. A is a public random matrix, s is the secret, and e is a small error, all worked modulo a number q.
 
-Without the error this would be school algebra. With n unknowns, n equations and Gaussian elimination give you s. The error is what changes everything: elimination multiplies and adds the equations together, so the small errors grow into large ones and the answer comes out wrong, with no sign of which small errors would have put it right. Oded Regev named this learning with errors (LWE) in 2005 and showed that solving random instances is at least as hard, for a quantum computer, as certain lattice problems in their worst case ([source](sources.md#regev)). The best known attacks, classical or quantum, take time exponential in the number of unknowns.
+Without the error this would be school algebra. With n unknowns, n equations and Gaussian elimination give you s. The error is what changes everything: elimination multiplies and adds the equations together, so the small errors grow into large ones and the answer comes out wrong, with no sign of which small errors would have put it right. Oded Regev named this learning with errors (LWE) in 2005 and showed that solving random instances is at least as hard, for a quantum computer, as certain lattice problems in their worst case{src:regev}. The best known attacks, classical or quantum, take time exponential in the number of unknowns.
 
 Try it below with four unknowns and eight equations. Turn the errors off and the attack succeeds; turn them on and it fails, while the key holder, who knows s, sees only small leftovers.
 
@@ -67,12 +67,12 @@ A random 768 × 768 matrix has 589,824 entries, which would make a public key hu
 
 <div class="cs-pqc-demo" data-demo="ring" markdown="0"><noscript><p>This demo needs JavaScript. It builds the 8 × 8 matrix that multiplies by a polynomial a in the ring of polynomials modulo X⁸ + 1: each column is the one before shifted down a place, with the entry that wraps round negated. Multiplying by the matrix and multiplying the polynomials give the same answer.</p></noscript></div>
 
-ML-KEM and ML-DSA use small matrices of these polynomials, k × k for ML-KEM with k = 2, 3 or 4, which is why they are called module lattices. The middle setting, ML-KEM-768, works in 3 × 256 = 768 dimensions. The public matrix isn't even transmitted: both sides expand it from a 32-byte seed ([FIPS 203](sources.md#fips-203)).
+ML-KEM and ML-DSA use small matrices of these polynomials, k × k for ML-KEM with k = 2, 3 or 4, which is why they are called module lattices. The middle setting, ML-KEM-768, works in 3 × 256 = 768 dimensions. The public matrix isn't even transmitted: both sides expand it from a 32-byte seed (FIPS 203{src:fips-203}).
 
 ??? note "For the curious: why q = 3329, and what the structure costs"
-    The ring is Z_q[X]/(X²⁵⁶ + 1). The prime 3329 is chosen so that 3328 = 2⁸ × 13, which means 256th roots of unity exist modulo q. That lets multiplication be done with a number-theoretic transform, a fast Fourier transform over the integers modulo q, in about n log n steps instead of n². ML-DSA uses q = 8,380,417 for the same reason ([FIPS 204](sources.md#fips-204)).
+    The ring is Z_q[X]/(X²⁵⁶ + 1). The prime 3329 is chosen so that 3328 = 2⁸ × 13, which means 256th roots of unity exist modulo q. That lets multiplication be done with a number-theoretic transform, a fast Fourier transform over the integers modulo q, in about n log n steps instead of n². ML-DSA uses q = 8,380,417 for the same reason (FIPS 204{src:fips-204}).
 
-    Structure is a trade. It shrinks keys and speeds everything up, and it gives an attacker more to work with. On 30 November 2026 Anthropic published a quantum algorithm, found by an AI model, that exploits exactly this kind of structure; an independent review group judged that it is far from threatening ML-KEM or ML-DSA at their real sizes and expects it to be improved ([sources](sources.md#cirg-1)). FrodoKEM, below, avoids the ring altogether and pays for it in size.
+    Structure is a trade. It shrinks keys and speeds everything up, and it gives an attacker more to work with. On 30 November 2026 Anthropic published a quantum algorithm, found by an AI model, that exploits exactly this kind of structure; an independent review group judged that it is far from threatening ML-KEM or ML-DSA at their real sizes and expects it to be improved{src:cirg-1}. FrodoKEM, below, avoids the ring altogether and pays for it in size.
 
 ## ML-KEM: noisy ElGamal, made safe
 
@@ -90,11 +90,11 @@ The mask is shared only approximately, because each side's copy carries differen
 
 <div class="cs-pqc-demo" data-demo="noise" markdown="0"><noscript><p>This demo needs JavaScript. At ML-KEM's real parameters the noise in each decrypted coefficient stays within a few hundred of its target, well inside the margin of 832 at which a bit would flip. Widen the noise and some of the 256 bits decrypt wrongly.</p></noscript></div>
 
-Rounding can, very rarely, go wrong. FIPS 203 puts the chance that a ciphertext fails to decrypt at about 2⁻¹³⁹ for ML-KEM-512, 2⁻¹⁶⁵ for ML-KEM-768 and 2⁻¹⁷⁵ for ML-KEM-1024 ([source](sources.md#fips-203)). Correctness is a probability, chosen to be negligible.
+Rounding can, very rarely, go wrong. FIPS 203 puts the chance that a ciphertext fails to decrypt at about 2⁻¹³⁹ for ML-KEM-512, 2⁻¹⁶⁵ for ML-KEM-768 and 2⁻¹⁷⁵ for ML-KEM-1024{src:fips-203}. Correctness is a probability, chosen to be negligible.
 
 ### Step 2: from encryption to a key encapsulation mechanism
 
-K-PKE on its own is secure only against an eavesdropper. An attacker who can send altered ciphertexts and watch whether the result decrypts properly can learn the secret a coefficient at a time, because each answer reveals whether the noise crossed a boundary. ML-KEM closes this with the Fujisaki-Okamoto transform, in a modular form analysed by Hofheinz, Hövelmanns and Kiltz ([source](sources.md#fo-hhk)).
+K-PKE on its own is secure only against an eavesdropper. An attacker who can send altered ciphertexts and watch whether the result decrypts properly can learn the secret a coefficient at a time, because each answer reveals whether the noise crossed a boundary. ML-KEM closes this with the Fujisaki-Okamoto transform, in a modular form analysed by Hofheinz, Hövelmanns and Kiltz{src:fo-hhk}.
 
 - **Encapsulate.** Pick a random 32-byte m. Hash it with the public key to get both the shared key K and all the randomness for encryption. Encrypt m with that randomness and send the ciphertext. Encryption is now a deterministic function of m.
 - **Decapsulate.** Decrypt to get m′, re-derive the key and the randomness from it, and encrypt m′ again. If the result matches the ciphertext received, output the key. If it doesn't, output a key derived by hashing the ciphertext with a secret value z kept in the private key.
@@ -116,19 +116,19 @@ That last step is called implicit rejection. A tampered ciphertext gets no error
 
 </div>
 
-<small>Source: [FIPS 203](sources.md#fips-203), Tables 1 to 3. All three share n = 256 and q = 3329.</small>
+<small>Source: FIPS 203{src:fips-203}, Tables 1 to 3. All three share n = 256 and q = 3329.</small>
 
 ??? note "For the curious: the details an implementer meets"
-    - **Hashes.** H is SHA3-256, G is SHA3-512 (split into the key and the randomness) and J is SHAKE256, used for the implicit-rejection key. The matrix A is expanded from its seed with SHAKE128 ([FIPS 203](sources.md#fips-203)).
+    - **Hashes.** H is SHA3-256, G is SHA3-512 (split into the key and the randomness) and J is SHAKE256, used for the implicit-rejection key. The matrix A is expanded from its seed with SHAKE128 (FIPS 203{src:fips-203}).
     - **Input checks.** An encapsulation key must re-encode to itself, which rules out coefficients at or above q. A ciphertext must have exactly the right length, and that check runs on every decapsulation. A private key carries a hash of its public key, which can be checked.
     - **Keys as seeds.** The whole key pair can be regenerated from 64 bytes of seed (d and z), and FIPS 203 allows storing the seed instead of the expanded private key, with the same safeguards as the key itself.
-    - **Timing.** Decapsulation must run in constant time, including the comparison and the choice between the two keys. A division by q whose duration depended on secret data was enough to recover keys from several early implementations ([KyberSlash](sources.md#kyberslash)).
+    - **Timing.** Decapsulation must run in constant time, including the comparison and the choice between the two keys. A division by q whose duration depended on secret data was enough to recover keys from several early implementations (KyberSlash{src:kyberslash}).
 
 ## ML-DSA: Schnorr with aborts
 
 ### Schnorr, step by step
 
-A Schnorr signature commits to a random value, derives a challenge by hashing the commitment with the message, and responds with the random value plus the challenge times the private key. ML-DSA does the same with short vectors ([FIPS 204](sources.md#fips-204)).
+A Schnorr signature commits to a random value, derives a challenge by hashing the commitment with the message, and responds with the random value plus the challenge times the private key. ML-DSA does the same with short vectors (FIPS 204{src:fips-204}).
 
 <div class="cs-fit" markdown="1">
 
@@ -147,7 +147,7 @@ Verification works because A·z − c·t = A·y + c·A·s₁ − c·(A·s₁ + s
 
 ### Why it has to abort
 
-In Schnorr, k is uniform modulo the group order, so k + c·x is uniform too and says nothing about x. Lattices don't allow that. The response z must be short, because shortness is what makes forgery hard, so y must be drawn from a limited range, and then z = y + c·s₁ is that range shifted by an amount that depends on the secret. Each signature would leak a little. Vadim Lyubashevsky's fix is to reject any attempt whose z falls near the edge of the range, and start again ([source](sources.md#lyubashevsky)). What survives is distributed identically whatever the secret. The demo shows one coefficient.
+In Schnorr, k is uniform modulo the group order, so k + c·x is uniform too and says nothing about x. Lattices don't allow that. The response z must be short, because shortness is what makes forgery hard, so y must be drawn from a limited range, and then z = y + c·s₁ is that range shifted by an amount that depends on the secret. Each signature would leak a little. Vadim Lyubashevsky's fix is to reject any attempt whose z falls near the edge of the range, and start again{src:lyubashevsky}. What survives is distributed identically whatever the secret. The demo shows one coefficient.
 
 <div class="cs-pqc-demo" data-demo="abort" markdown="0"><noscript><p>This demo needs JavaScript. With y uniform between −12 and 12 and a secret-dependent shift of ±4, the values of z = y + shift reveal the secret about a third of the time. Rejecting every z outside −8 to 8 makes the two distributions identical, at the cost of discarding about a third of attempts.</p></noscript></div>
 
@@ -165,7 +165,7 @@ In Schnorr, k is uniform modulo the group order, so k + c·x is uniform too and 
 
 </div>
 
-<small>Source: [FIPS 204](sources.md#fips-204), Tables 1 and 2. All three share n = 256, q = 8,380,417 and d = 13.</small>
+<small>Source: FIPS 204{src:fips-204}, Tables 1 and 2. All three share n = 256, q = 8,380,417 and d = 13.</small>
 
 ??? note "For the curious: randomness, pre-hashing and contexts"
     - **Hedged by default.** The random y is derived by hashing a private seed, the message representative μ and 32 fresh random bytes. With the random bytes set to zero you get the deterministic variant, which FIPS 204 advises against where side-channel attacks are a concern. Because y always depends on the private seed and the message, a failed random number generator degrades to deterministic signing rather than revealing the key, unlike ECDSA's nonce. That last point is our reading of the algorithm.
@@ -174,20 +174,20 @@ In Schnorr, k is uniform modulo the group order, so k + c·x is uniform too and 
 
 ## FN-DSA: hash-and-sign with a trapdoor
 
-FN-DSA, the standard NIST is preparing from Falcon, follows RSA's pattern instead of Schnorr's: hash the message to a target and use a private trapdoor to produce something only the key holder could ([source](sources.md#fips-206)). The public key is a polynomial h. To sign, hash the message with a random salt to a target c, and find short polynomials s₁ and s₂ with s₁ + s₂·h = c, modulo q = 12,289. Only s₂ and the salt are sent; the verifier recomputes s₁ and checks that both are short. Anyone can find some solution; finding a short one needs the private key, a short basis of the lattice, which is the tidy basis of the demo in [How it works](how-it-works.md#the-new-mathematics-lattices).
+FN-DSA, the standard NIST is preparing from Falcon, follows RSA's pattern instead of Schnorr's: hash the message to a target and use a private trapdoor to produce something only the key holder could{src:fips-206}. The public key is a polynomial h. To sign, hash the message with a random salt to a target c, and find short polynomials s₁ and s₂ with s₁ + s₂·h = c, modulo q = 12,289. Only s₂ and the salt are sent; the verifier recomputes s₁ and checks that both are short. Anyone can find some solution; finding a short one needs the private key, a short basis of the lattice, which is the tidy basis of the demo in [How it works](how-it-works.md#the-new-mathematics-lattices).
 
-There is a trap in that picture. If the signer simply rounds with the tidy basis, as that demo does, each signature's offset from the target lies inside a box whose shape is the private basis. Collect enough signatures and the box, and with it the key, can be reconstructed. That is how the early schemes GGH and NTRUSign were broken ([source](sources.md#nguyen-regev)). Gentry, Peikert and Vaikuntanathan showed the fix in 2008: sample the signature at random from a discrete Gaussian distribution centred on the target, whose shape reveals nothing about the basis used ([source](sources.md#gpv)). Falcon does this with a fast Fourier sampler.
+There is a trap in that picture. If the signer simply rounds with the tidy basis, as that demo does, each signature's offset from the target lies inside a box whose shape is the private basis. Collect enough signatures and the box, and with it the key, can be reconstructed. That is how the early schemes GGH and NTRUSign were broken{src:nguyen-regev}. Gentry, Peikert and Vaikuntanathan showed the fix in 2008: sample the signature at random from a discrete Gaussian distribution centred on the target, whose shape reveals nothing about the basis used{src:gpv}. Falcon does this with a fast Fourier sampler.
 
-The result is the smallest of the lattice signatures: 666 bytes, with an 897-byte public key, at FN-DSA-512 ([source](sources.md#fips-206)). The cost is implementation difficulty. The sampler uses floating-point arithmetic that must run in constant time, which is hard to guarantee across processors, and when we last checked, on 7 December 2026, NIST had not yet published its standard, FIPS 206, even as a draft for comment ([source](sources.md#nist-pqc-status)).
+The result is the smallest of the lattice signatures: 666 bytes, with an 897-byte public key, at FN-DSA-512{src:fips-206}. The cost is implementation difficulty. The sampler uses floating-point arithmetic that must run in constant time, which is hard to guarantee across processors, and when we last checked, on 7 December 2026, NIST had not yet published its standard, FIPS 206, even as a draft for comment{src:nist-pqc-status}.
 
 ## SLH-DSA: signatures from a hash function
 
-SLH-DSA trusts nothing but its hash function. It is built in four layers, each fixing a limit of the one below ([FIPS 205](sources.md#fips-205)).
+SLH-DSA trusts nothing but its hash function. It is built in four layers, each fixing a limit of the one below (FIPS 205{src:fips-205}).
 
-1. **Lamport's one-time signature** (1979). Publish the hashes of two secrets for each bit of a message digest, and sign by revealing one secret per bit ([source](sources.md#lamport)). It is safe for one message and very large.
-2. **Winternitz chains.** Sign four bits at once: hash a secret up to 15 times, publish the end of the chain, and sign a digit by revealing the point that many steps along. A checksum stops a forger walking chains forwards to raise digits ([source](sources.md#wots-plus)). Try forging below.
-3. **Merkle trees.** Hash many one-time public keys together in a binary tree, and publish only the root. A signature includes the path from its one-time key to the root ([source](sources.md#merkle)).
-4. **A hypertree with a few-time signature at the bottom.** Trees are stacked, each signing the root of the tree below, and the bottom signs a key for FORS, a scheme safe for a few messages. The signer picks the leaf pseudorandomly from the message and a secret, and the tree is large enough that reusing one does little harm. That makes the scheme stateless ([source](sources.md#sphincs-plus)).
+1. **Lamport's one-time signature** (1979). Publish the hashes of two secrets for each bit of a message digest, and sign by revealing one secret per bit{src:lamport}. It is safe for one message and very large.
+2. **Winternitz chains.** Sign four bits at once: hash a secret up to 15 times, publish the end of the chain, and sign a digit by revealing the point that many steps along. A checksum stops a forger walking chains forwards to raise digits{src:wots-plus}. Try forging below.
+3. **Merkle trees.** Hash many one-time public keys together in a binary tree, and publish only the root. A signature includes the path from its one-time key to the root{src:merkle}.
+4. **A hypertree with a few-time signature at the bottom.** Trees are stacked, each signing the root of the tree below, and the bottom signs a key for FORS, a scheme safe for a few messages. The signer picks the leaf pseudorandomly from the message and a secret, and the tree is large enough that reusing one does little harm. That makes the scheme stateless{src:sphincs-plus}.
 
 <div class="cs-pqc-demo" data-demo="wots" markdown="0"><noscript><p>This demo needs JavaScript. It signs a message with six Winternitz chains of 15 hashes each: four for digits of the message's hash and two for a checksum. A forger can hash forwards from a signature but not backwards, and the checksum guarantees that any different message needs at least one chain walked backwards.</p></noscript></div>
 
@@ -197,24 +197,24 @@ SLH-DSA trusts nothing but its hash function. It is built in four layers, each f
 <div class="cs-tree-layer"><span class="cs-tree-what">Bottom</span><span class="cs-tree-nodes"><span class="cs-tree-node is-fors">FORS signature</span> on the message digest, under a key the bottom tree signs</span></div>
 </div>
 
-The two 128-bit parameter sets show the trade. SLH-DSA-128s, for small, stacks 7 layers over a total height of 63 and signs in 7,856 bytes, slowly. SLH-DSA-128f, for fast, stacks 22 layers over a height of 66 and signs in 17,088 bytes, much faster. Both have a 32-byte public key ([FIPS 205](sources.md#fips-205)).
+The two 128-bit parameter sets show the trade. SLH-DSA-128s, for small, stacks 7 layers over a total height of 63 and signs in 7,856 bytes, slowly. SLH-DSA-128f, for fast, stacks 22 layers over a height of 66 and signs in 17,088 bytes, much faster. Both have a 32-byte public key (FIPS 205{src:fips-205}).
 
-LMS and XMSS, in [SP 800-208](sources.md#sp-800-208), use the same chains and trees without the few-time layer or the pseudorandom choice of leaf. Instead the signer keeps a counter and uses each one-time key exactly once, in order. They are smaller and faster, and catastrophic if the counter is ever reused, for instance by restoring a backup or cloning a virtual machine. The NSA specifies them for signing software and firmware in national security systems ([source](sources.md#cnsa-faq)), where one well-controlled device holds the key.
+LMS and XMSS, in SP 800-208{src:sp-800-208}, use the same chains and trees without the few-time layer or the pseudorandom choice of leaf. Instead the signer keeps a counter and uses each one-time key exactly once, in order. They are smaller and faster, and catastrophic if the counter is ever reused, for instance by restoring a backup or cloning a virtual machine. The NSA specifies them for signing software and firmware in national security systems{src:cnsa-faq}, where one well-controlled device holds the key.
 
 ## The backups
 
-NIST selected **HQC** in March 2025 as a backup to ML-KEM built on different mathematics ([source](sources.md#nist-hqc)). Its standard, FIPS 207, had not been published even as a draft for comment when we last checked, on 7 December 2026: NIST's project page lists HQC only as selected, and an IETF draft notes the same ([sources](sources.md#nist-pqc-status)). HQC hides a message in a codeword of a public error-correcting code and adds random errors that only the key holder can strip off, which is the coding-theory counterpart of adding small noise; its security rests on decoding quasi-cyclic codes. At the lowest level its 2025 specification gives a 2,241-byte public key and a 4,433-byte ciphertext, against ML-KEM-512's 800 and 768 ([source](sources.md#hqc-spec)).
+NIST selected **HQC** in March 2025 as a backup to ML-KEM built on different mathematics{src:nist-hqc}. Its standard, FIPS 207, had not been published even as a draft for comment when we last checked, on 7 December 2026: NIST's project page lists HQC only as selected, and an IETF draft notes the same{src:nist-pqc-status}. HQC hides a message in a codeword of a public error-correcting code and adds random errors that only the key holder can strip off, which is the coding-theory counterpart of adding small noise; its security rests on decoding quasi-cyclic codes. At the lowest level its 2025 specification gives a 2,241-byte public key and a 4,433-byte ciphertext, against ML-KEM-512's 800 and 768{src:hqc-spec}.
 
-Two older designs were standardised by ISO in June 2026, in an amendment to ISO/IEC 18033-2 ([source](sources.md#iso-18033-2-amd2)).
+Two older designs were standardised by ISO in June 2026, in an amendment to ISO/IEC 18033-2{src:iso-18033-2-amd2}.
 
-- **Classic McEliece** dates from 1978 and hides a binary Goppa code behind a scrambled public description. Its public keys are enormous and its ciphertexts tiny: 261,120 bytes and 96 bytes at the lowest level ([source](sources.md#mceliece-impl)). That suits a key published once and used for many messages. Germany's BSI advised in 2026 against using it for new developments, while saying no practical attack exists ([status page](status.md#the-meters)).
-- **FrodoKEM** is learning with errors without the ring: plain random matrices, the most conservative kind of lattice, at the cost of keys and ciphertexts of about 10 kilobytes at the lowest level. It is not a NIST standard, and Germany's BSI recommends it at its higher security levels ([source](sources.md#frodokem)).
+- **Classic McEliece** dates from 1978 and hides a binary Goppa code behind a scrambled public description. Its public keys are enormous and its ciphertexts tiny: 261,120 bytes and 96 bytes at the lowest level{src:mceliece-impl}. That suits a key published once and used for many messages. Germany's BSI advised in 2026 against using it for new developments, while saying no practical attack exists ([status page](status.md#the-meters)).
+- **FrodoKEM** is learning with errors without the ring: plain random matrices, the most conservative kind of lattice, at the cost of keys and ciphertexts of about 10 kilobytes at the lowest level. It is not a NIST standard, and Germany's BSI recommends it at its higher security levels{src:frodokem}.
 
 ## What the security levels mean
 
-NIST asked for parameter sets in five categories, each defined by a symmetric task that is easier to reason about: category 1 is at least as hard to break as finding an AES-128 key, category 3 an AES-192 key and category 5 an AES-256 key, with categories 2 and 4 matched to finding collisions in SHA-256 and SHA-384 ([source](sources.md#nist-cfp-2016)). So ML-KEM-768 is category 3, and ML-DSA-44 is category 2.
+NIST asked for parameter sets in five categories, each defined by a symmetric task that is easier to reason about: category 1 is at least as hard to break as finding an AES-128 key, category 3 an AES-192 key and category 5 an AES-256 key, with categories 2 and 4 matched to finding collisions in SHA-256 and SHA-384{src:nist-cfp-2016}. So ML-KEM-768 is category 3, and ML-DSA-44 is category 2.
 
-The figures you may see quoted in bits for lattice schemes, such as about 183 bits for ML-KEM-768 against classical attacks, are estimates of the best known attack under a cost model ([source](sources.md#kyber-spec)). They are not directly comparable with the security strengths quoted for RSA and elliptic curves, and the category, not the bit estimate, is what the standards promise.
+The figures you may see quoted in bits for lattice schemes, such as about 183 bits for ML-KEM-768 against classical attacks, are estimates of the best known attack under a cost model{src:kyber-spec}. They are not directly comparable with the security strengths quoted for RSA and elliptic curves, and the category, not the bit estimate, is what the standards promise.
 
 **Check yourself:** you should now be able to explain why adding small errors turns easy algebra into a hard problem, why one polynomial can stand for a whole matrix, how ML-KEM's decryption tolerates noise and why it re-encrypts, why ML-DSA throws some signatures away, and why SLH-DSA can be stateless while LMS cannot.
 
