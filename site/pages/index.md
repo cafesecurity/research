@@ -18,6 +18,8 @@ Open, reproducible research and practical guides on AI and cybersecurity<!--if-n
 
 <div class="track-grid" markdown="1">
 
+[**The AI risk map, and CIA and FBI**<br>Two models for AI and security: a map of AI risks by who is driving them and who is harmed first, and Feed, Behaviour and Impact for any AI system you run. With graded cases and our commentary on the autumn 2026 rise in AI-assisted attacks.<br><span class="track-meta">Framework and commentary · version 1.0, 10 December 2026</span>](framework/index.md){ .track-card }
+
 [**ARTEX: what the code says**<br>A study of the source code of the AI hacking tool the FBI warned about in November 2026: how it works, its safety features, and how to defend against tools like it. With guides for leaders, security teams, red teams and policy makers.<br><span class="track-meta">Study · version 1.3, 23 November 2026</span>](artex/index.md){ .track-card }
 
 [**Post-quantum migration**<br>What a quantum computer would break, how close it is, and an eight-step plan for moving your organisation. With a plan builder, cheat sheets, a board brief, dated threat meters, the mathematics of the new algorithms with interactive demos, and a reading of the December 2026 announcements.<br><span class="track-meta">Guide and tools · updated 7 December 2026</span>](pqc/index.md){ .track-card }

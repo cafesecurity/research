@@ -32,6 +32,7 @@ import sys
 
 import yaml
 
+import framework_site
 import pqc_site
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -683,6 +684,10 @@ def main():
                     fail(msg)
             if rel.startswith("pq-blockchain/") and name.endswith(".md"):
                 text, problems = pqc_site.expand_pqb(text, rel)
+                for msg in problems:
+                    fail(msg)
+            if rel.startswith("framework/") and name.endswith(".md"):
+                text, problems = framework_site.expand(text, rel)
                 for msg in problems:
                     fail(msg)
             write(rel, convert_markdown(text, f"site/pages/{rel}", rel, None) if name.endswith(".md") else text)

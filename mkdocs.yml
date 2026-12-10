@@ -72,6 +72,7 @@ extra_javascript:
   - assets/javascripts/pqb-visual.js
   - assets/javascripts/pqb-check.js
   - assets/javascripts/clue-cards.js
+  - assets/javascripts/framework.js
 
 plugins:
   - search
@@ -97,6 +98,12 @@ validation:
 
 nav:
   - Home: index.md
+  - Framework:
+      - framework/index.md
+      - 1. The AI risk map: framework/map.md
+      - 2. CIA and FBI: framework/cia-fbi.md
+      - 3. Where things stand: framework/now.md
+      - Sources: framework/sources.md
   - ARTEX:
       - artex/index.md
       - Guides:
