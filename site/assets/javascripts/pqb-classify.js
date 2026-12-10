@@ -13,10 +13,15 @@
   // Returns {kind:"secret"} for anything that must never be typed here, otherwise null.
   function secret(raw) {
     var s = String(raw).trim();
-    var words = s.split(/\s+/);
-    if (words.length >= 12 && words.every(function (w) { return /^[a-zA-Z]+$/.test(w); })) return { kind: "secret", what: "a seed phrase" };
+    // Seed phrases are pasted with numbers, commas or line breaks ("1. abandon 2. ability…"), so look at the words alone.
+    // No address contains a space or a comma, so only text that has them is read as words.
+    if (/[\s,;]/.test(s)) {
+      var words = s.replace(/[^A-Za-z]+/g, " ").trim().split(" ").filter(Boolean);
+      if (words.length >= 12) return { kind: "secret", what: "a seed phrase" };
+      if (words.length >= 3 && words.every(function (w) { return /^[a-z]{3,8}$/i.test(w); })) return { kind: "secret", what: "part of a seed phrase" };
+    }
     if (/^(0x)?[0-9a-fA-F]{64}$/.test(s)) return { kind: "secret", what: "a private key" };
-    if (/^[5KL][1-9A-HJ-NP-Za-km-z]{50,51}$/.test(s)) return { kind: "secret", what: "a private key" };
+    if (/^[5KL9c][1-9A-HJ-NP-Za-km-z]{50,51}$/.test(s)) return { kind: "secret", what: "a private key" };
     if (/^[xyztuv]prv[1-9A-HJ-NP-Za-km-z]{50,}$/.test(s)) return { kind: "secret", what: "an extended private key" };
     if (B58.test(s) && s.length >= 86 && s.length <= 88) return { kind: "secret", what: "a private key" };
     return null;

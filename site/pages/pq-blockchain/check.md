@@ -10,7 +10,7 @@ description: "An interactive check that works out whether bitcoin, ether or an E
     - Whether a key is visible depends on the address type and its history. This page works through both and shows each step.
     - Tokens also depend on their issuer's keys, which you can't change.
 
-[Step 4](exposed.md#when-funds-are-at-risk) gave the three conditions under which funds can be taken by breaking a signature. This page applies them to one holding. Choose what you hold, give the address if you like, answer two questions about its history, and the analysis appears below, one numbered step at a time. The worked examples fill everything in for you.
+This page applies the three conditions of [step 4](exposed.md#when-funds-are-at-risk) to one holding. Say what you hold, paste the address if you like, and answer up to two questions about its history. The result gives a verdict first (exposed, no exposure found, or can't tell yet), then each condition, what to do and the assumptions behind it.
 
 <div id="pqb-check" class="cs-chk">
 <p><strong>This check needs JavaScript.</strong> Without it, the table in <a href="exposed.md#which-addresses-show-their-key">step 4</a> gives the same answer by hand.</p>
@@ -18,7 +18,7 @@ description: "An interactive check that works out whether bitcoin, ether or an E
 
 ## What it does with an address
 
-The page reads an address in your browser and sends it nowhere. It checks the address's form and, for Bitcoin and TRON, its checksum, so a typo is caught before anything else happens. Anything that is not an address is rejected outright, and anything that looks like a seed phrase or a private key is wiped from the box.
+The page reads an address in your browser and sends it nowhere. It checks the address's form and its checksum, so a typo is caught before anything else happens: Base58Check for Bitcoin addresses beginning 1 or 3 and TRON addresses beginning T, bech32 or bech32m for those beginning bc1, and the mixed-case EIP-55 checksum for Ethereum-style addresses. Solana addresses carry no checksum, so only their form is checked. The page explains what it found when the input is something else, such as a test-network address, a name like an ENS name, a Lightning invoice or an address with "bitcoin:" in front. Anything that looks like a seed phrase, numbered or not, or a private key is wiped from the box.
 
 The **Look up this address** button is optional. If you press it, your browser asks a public service for the address's history:
 
@@ -34,7 +34,7 @@ The analysis follows the reasoning of [step 4](exposed.md), in the same order ea
 1. **What the address is.** Its type decides what the chain shows before any use: a Bitcoin address is usually a hash of the public key, a Taproot address is the key itself, and an Ethereum account address is a hash that the account's first signature gives away ([step 2](keys.md)).
 2. **What has happened at it.** A Bitcoin address shows its key once it has been spent from. An Ethereum account shows its key once it has sent a transaction, and a signed message shows it to whoever receives the message.
 3. **The three conditions.** A visible key; someone able to derive the private key from it; time to do so while the funds remain.
-4. **A verdict and what to do.** For a token, a final step names the keys of the issuer that the token also depends on.
+4. **A verdict and what to do.** The verdict says how sure it is: certain when it follows from the address type, checked when it comes from the lookup, and based on your answers otherwise. For a token, the result also names the keys of the issuer that the token depends on.
 
 ## Tokens: whose keys you depend on
 
@@ -50,7 +50,7 @@ Moving tokens to a fresh account protects the first set and does nothing for the
 
 - **It checks one address.** A wallet holds many. Check the ones holding most of the value, or ask your wallet which addresses hold funds.
 - **The Ethereum lookup covers three tokens.** Balances of other tokens are not read, and the analysis assumes the account holds something.
-- **It does not verify Ethereum's mixed-case checksum.** Copy addresses rather than typing them.
+- **An Ethereum-style address written all in lower or upper case has no checksum to check,** and nor does a Solana address. Copy addresses rather than typing them.
 - **It describes today.** Its second condition, that nobody is publicly known to be able to derive a private key from a public one, reflects the position in December 2026 ([step 3](threats.md#where-things-stand)). If that changes, the verdicts here become warnings to act on.
 
 This page gives general security information, not financial advice. Nothing on it asks you to move coins, and no blockchain has asked holders to move coins to a "quantum-safe" address. Treat any message that says so as a scam.

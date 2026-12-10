@@ -26,7 +26,43 @@ test("valid addresses pass, with their type", async () => {
   }
   const e = await K.validate("0xdAC17F958D2ee523a2206206994597C13D831ec7");
   assert.equal(e.address, "0xdac17f958d2ee523a2206206994597c13d831ec7");
-  assert.match(e.note, /checksum/);
+  assert.equal(e.checksum, "valid");
+  const lower = await K.validate("0xdac17f958d2ee523a2206206994597c13d831ec7");
+  assert.equal(lower.checksum, "unchecked"); assert.match(lower.note, /no checksum/);
+  const sol = await K.validate("So11111111111111111111111111111111111111112");
+  assert.equal(sol.chain, "sol"); assert.equal(sol.checksum, "none");
+});
+
+test("Keccak-256 and EIP-55 match their published vectors", async () => {
+  const hex = b => Buffer.from(b).toString("hex");
+  assert.equal(hex(K.keccak256(new Uint8Array())), "c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470");
+  assert.equal(hex(K.keccak256(new TextEncoder().encode("abc"))), "4e03657aea45a94fc7d47ba826c8d667c0d1e6e33a64a036ec44f58fa12d6c45");
+  // EIP-55's own test vectors
+  for (const a of ["0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed", "0xfB6916095ca1df60bB79Ce92cE3Ea74c37c5d359",
+    "0xdbF03B407c01E7cD3CBea99509d93f8DDDC8C6FB", "0xD1220A0cf47c7B9Be7A2E6BA89F429762e7b9aDb"]) {
+    assert.equal(K.eip55(a.slice(2).toLowerCase()), a);
+    assert.equal((await K.validate(a)).ok, true, a);
+  }
+  // one letter's case flipped breaks the checksum
+  const r = await K.validate("0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAeD");
+  assert.equal(r.ok, false); assert.equal(r.reason, "checksum");
+});
+
+test("common non-addresses get a specific reason", async () => {
+  const cases = [
+    ["bitcoin:1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa", "uri"],
+    ["vitalik.eth", "name"],
+    ["lnbc2500u1pvjluezpp5qqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqqqsyqcyq5rqwzqfqypq", "lightning"],
+    ["tb1qw508d6qejxtdg4y5r3zarvary0c5xw7kxpjzsx", "testnet"],
+    ["mipcBbFg9gMiCh81Kj8tqqdgoZub1ZJRfn", "testnet"],
+    ["0xdac17f958d2ee523a2206206994597c13d831e", "length"],
+    ["41a614f803b6fd780986a42c78ec9c7f77e6ded13c", "tronhex"],
+    ["1A1z P1eP5QGefi2DMPTfTL5SLmv7DivfNa", "spaces"],
+  ];
+  for (const [a, why] of cases) {
+    const r = await K.validate(a);
+    assert.equal(r.ok, false, a); assert.equal(r.reason, why, a);
+  }
 });
 
 test("the worked examples use valid addresses", async () => {
@@ -68,6 +104,10 @@ test("secrets are refused", async () => {
   assert.equal((await K.validate(seed)).reason, "secret");
   assert.equal((await K.validate("0x" + "ab".repeat(32))).reason, "secret");
   assert.equal((await K.validate("5HueCGU8rMjxEXxiPuD5BDku4MkFqeZyd4dZ1jvhTVqvbTLvyTJ")).reason, "secret");
+  // numbered, comma-separated and partial seed phrases
+  assert.equal((await K.validate("1. abandon 2. ability 3. able 4. about 5. above 6. absent 7. absorb 8. abstract 9. absurd 10. abuse 11. access 12. accident")).reason, "secret");
+  assert.equal((await K.validate("abandon,ability,able,about,above,absent,absorb,abstract,absurd,abuse,access,accident")).reason, "secret");
+  assert.equal((await K.validate("abandon ability able about")).reason, "secret");
 });
 
 test("lookup results are type-checked", () => {
@@ -107,6 +147,22 @@ test("verdicts follow the three conditions", () => {
   const lookedUp = K.assess({ holding: "eth", source: "lookup", addr: { ok: true, chain: "eth", type: "account", address: "0x" }, hist: {},
     lookup: { eth: K.readEth({ nonce: "0x1", code: "0x6080", balance: "0x0" }) } });
   assert.equal(lookedUp.verdict.level, "contract");
+});
+
+test("every result has a clear status, the three conditions and its assumptions", () => {
+  const r = btc("p2wpkh", "yes", "yes");
+  assert.equal(r.summary.status, "exposed"); assert.match(r.summary.headline, /from your answers/);
+  assert.equal(r.conditions.length, 3);
+  assert.ok(r.assumptions.some(a => /your answers/.test(a)));
+  assert.ok(r.assumptions.some(a => /December 2026/.test(a)));
+  assert.equal(btc("p2tr", undefined, "yes").summary.headline, "Exposure confirmed");
+  assert.equal(btc("p2wpkh", "no", "yes").summary.status, "clear");
+  assert.equal(btc("p2pkh", "unknown", "yes").summary.headline, "Can't tell yet");
+  assert.equal(btc("p2wpkh", "yes", "no").summary.status, "caution");
+  const looked = K.assess({ holding: "btc", source: "lookup", addr: { ok: true, chain: "btc", type: "p2wpkh", address: "x" }, hist: { spent: "yes", funds: "yes" },
+    lookup: { btc: { received: 2, spends: 1, txs: 3, balanceSats: 5n, pendingSpend: false, pendingIn: 0n, pendingOut: 0n, spent: "yes", funds: "yes" } } });
+  assert.equal(looked.summary.headline, "Exposure confirmed");
+  assert.equal(K.assess({ holding: "exchange" }).summary.status, "caution");
 });
 
 test("tokens add the issuer's keys, and every step cites a source that exists", () => {
