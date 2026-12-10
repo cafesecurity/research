@@ -383,11 +383,16 @@ def bugs_table(data):
 
 def timeline(data):
     nums = {c["id"]: n for n, c in numbered(data)}
+    names = {c["id"]: c["name"] for c in data["cases"]}
     out = ['<ol class="cs-tl cs-fw-tl">']
     for t in sorted(data["timeline"], key=lambda x: x["date"]):
-        links = " ".join(f'<a href="map.md#case-{esc(c)}">Case {nums[c]}</a>' for c in t["cases"])
-        out.append(f'<li><span class="cs-tl-when">{esc(t["when"])}</span><div class="cs-tl-body"><p>{esc(t["text"])}</p>'
-                   f'<p class="cs-tl-why">{links} {cites(t["sources"])}</p></div></li>')
+        # Numbered circles point to the case cards on the map page (STYLE.md, numbered evidence).
+        links = "".join(f'<a class="cs-obs" href="map.md#case-{esc(c)}" aria-label="Case {nums[c]}: {esc(names[c])}" '
+                        f'title="Case {nums[c]}: {esc(names[c])}">{nums[c]}</a>' for c in t["cases"])
+        text = esc(t["text"])
+        text = text[:-1] + links + "." if text.endswith(".") else text + links
+        out.append(f'<li><span class="cs-tl-when">{esc(t["when"])}</span><div class="cs-tl-body"><p>{text}</p>'
+                   f'<p class="cs-tl-why">{cites(t["sources"])}</p></div></li>')
     out.append("</ol>")
     return "\n".join(out)
 
