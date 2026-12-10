@@ -55,7 +55,7 @@ On the defenders' side the numbers are large. Calif and Wiz independently found 
 
 On the attackers' side the well-evidenced cases are few: Amazon's account of Cairn's agents finding and exploiting a flaw in MONAI Label by themselves ([source](sources.md#aws-cairn)), and Google's reports of an exploit it believes was developed with AI and of a framework that turns published patches into exploits ([source](sources.md#gtig-nov)). The Mitel MiCollab attacks are often listed with these, but there AI help is only suspected ([source](sources.md#securityweek-mitel)).
 
-Our reading: in the well-evidenced attacker cases, the flaw was either in less-scrutinised software, a research tool for medical imaging, or came from a patch that was already public. We know of no well-evidenced case yet of attackers' AI finding a new flaw in widely used, well-maintained software. PHP2Shell shows that such flaws exist and that AI can find them, so we would not rely on that lasting. The practical consequence today is that a published patch starts the clock for automated exploit-writing, so how quickly you apply it matters more than it did.
+Our reading: in the well-evidenced attacker cases, the flaw was either in less-scrutinised software, a research tool for medical imaging, or came from a patch that was already public. We know of no well-evidenced case yet of attackers' AI finding a new flaw in widely used, well-maintained software. PHP2Shell shows that such flaws exist and that AI can find them. Someone tried to exploit it four days before the patches came out, and nobody has shown how they learnt of it ([source](sources.md#aws-php2shell)). So we would not rely on that lasting. The practical consequence today is that a published patch starts the clock for automated exploit-writing, so how quickly you apply it matters more than it did.
 
 ## The other three regions { #other-regions }
 
@@ -65,7 +65,7 @@ The autumn's cases were not all attacks with AI. In AI as a target, decoy prompt
 
 Three things favour defenders, in our reading.
 
-- **Defenders' AI got there first on the biggest flaw of the autumn.** PHP2Shell was found, reported and patched with no exploitation in the wild reported by Wiz ([source](sources.md#wiz-php2shell)).
+- **Defenders' AI found the biggest flaw of the autumn,** and the people who found PHP2Shell reported it, so patches existed when it became public ([source](sources.md#wiz-php2shell)). The head start was short: exploitation attempts began four days before the release and picked up within hours of it ([source](sources.md#bleeping-php2shell)).
 - **Attack agents are loud and easily misled.** The US Federal Bureau of Investigation's alert says ARTEX produces high volumes of noisy traffic, though its speed leaves little time to respond ([source](sources.md#fbi-flash)). Decoys have caught live ARTEX operators and taken over the tool itself ([source](sources.md#nebusec)).
 - **The attackers' own tooling is often poorly secured,** which is how Amazon came to read Cairn's prompts and outputs ([source](sources.md#aws-cairn)).
 

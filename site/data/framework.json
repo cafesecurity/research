@@ -473,11 +473,13 @@
    "region": "climate",
    "ring": "org",
    "grade": "A",
-   "line": "Calif, using OpenAI's GPT-5.6 Sol, and Wiz, using its own tools with Gemini 4 Argon and GPT-5.6 Sol, independently found critical flaws in PHP that had been there for more than a decade. Patches came out on 21 October, and site owners around the world took sites offline as a precaution. Wiz reported no exploitation in the wild.",
+   "line": "Calif, using OpenAI's GPT-5.6 Sol, and Wiz, using its own tools with Gemini 4 Argon and GPT-5.6 Sol, independently found critical flaws in PHP that had been there for more than a decade. Patches came out on 21 October, and site owners around the world took sites offline as a precaution. Amazon's decoy servers had recorded an attempt to exploit the flaws four days earlier, and recorded more within hours of the release; these were attempts, not confirmed compromises.",
    "sources": [
     "wiz-php2shell",
     "decoder-php2shell",
-    "officechai-php2shell"
+    "officechai-php2shell",
+    "aws-php2shell",
+    "bleeping-php2shell"
    ],
    "recent": true,
    "bug": {
@@ -689,15 +691,26 @@
    ]
   },
   {
-   "date": "2026-10-21",
-   "when": "21 Oct",
-   "text": "PHP2Shell patches are released, and site owners around the world take sites offline as a precaution.",
+   "date": "2026-10-17",
+   "when": "17 Oct",
+   "text": "Amazon's decoy servers record an attempt to exploit PHP2Shell, four days before the flaws are made public.",
    "cases": [
     "c-php2shell"
    ],
    "sources": [
-    "wiz-php2shell",
-    "officechai-php2shell"
+    "aws-php2shell"
+   ]
+  },
+  {
+   "date": "2026-10-21",
+   "when": "21 Oct",
+   "text": "PHP2Shell patches are released, and site owners around the world take sites offline as a precaution. Further exploitation attempts follow within hours.",
+   "cases": [
+    "c-php2shell"
+   ],
+   "sources": [
+    "officechai-php2shell",
+    "aws-php2shell"
    ]
   },
   {

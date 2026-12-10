@@ -367,6 +367,18 @@
      "url": "https://officechai.com/ai/openais-gpt-5-6-sol-helped-flag-the-critical-php-bug-flaw-thats-had-the-internet-scrambling/"
     },
     {
+     "id": "aws-php2shell",
+     "cite": "Amazon Threat Intelligence (CJ Moses), AWS Security Blog, on PHP2Shell exploitation attempts recorded in its MadPot decoys before public disclosure, 21 October 2026.",
+     "how": "primary",
+     "url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-identifies-php2shell-exploitation-prior-to-public-disclosure-in-madpot/"
+    },
+    {
+     "id": "bleeping-php2shell",
+     "cite": "BleepingComputer, on Amazon's report that PHP2Shell exploitation began four days before patches, and attempts detected by other companies, 22 October 2026.",
+     "how": "secondary",
+     "url": "https://www.bleepingcomputer.com/news/security/amazon-says-php2shell-exploitation-began-4-days-before-patches/"
+    },
+    {
      "id": "anthropic-cvd",
      "cite": "Anthropic, coordinated vulnerability disclosure dashboard for Project Glasswing, as of 2 November 2026.",
      "how": "primary",
