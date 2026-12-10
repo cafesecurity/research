@@ -340,6 +340,12 @@
           "how": "primary; not yet published"
         },
         {
+          "id": "fndsa-plan",
+          "cite": "Ray Perlner (NIST), 'New plan for FN-DSA', pqc-forum mailing list, 28 September 2026: NIST plans to specify a single signing procedure that can be validated against known-answer tests, and to allow only fixed-point arithmetic, not floating point, for signing in FIPS 206. No publication date given.",
+          "how": "primary",
+          "url": "https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/7z-y5qp-W2Y/m/a11CmUsuBQAJ"
+        },
+        {
           "id": "sp-800-208",
           "cite": "NIST SP 800-208, Recommendation for Stateful Hash-Based Signature Schemes (LMS and XMSS), October 2020.",
           "url": "https://csrc.nist.gov/pubs/sp/800/208/final",
@@ -356,6 +362,12 @@
           "cite": "RFC 8446, The Transport Layer Security (TLS) Protocol Version 1.3.",
           "url": "https://www.rfc-editor.org/rfc/rfc8446",
           "how": "primary"
+        },
+        {
+          "id": "rfc-5246",
+          "cite": "RFC 5246, The Transport Layer Security (TLS) Protocol Version 1.2, August 2008: with RSA key transport the client encrypts a 48-byte premaster secret to the server's certificate key (section 7.4.7.1), which also sets out countermeasures to Bleichenbacher's attack.",
+          "how": "textbook",
+          "url": "https://www.rfc-editor.org/rfc/rfc5246"
         },
         {
           "id": "cloudflare-defaults",
@@ -757,13 +769,13 @@
       "items": [
         {
           "id": "sp-800-227",
-          "cite": "NIST SP 800-227, Recommendations for Key-Encapsulation Mechanisms, September 2025: definitions and properties of KEMs; a KEM built from Diffie-Hellman; ephemeral key pairs used for one key establishment and destroyed as soon as possible; the simple combiner KDF(K1, K2) does not preserve IND-CCA security, so both ciphertexts and both encapsulation keys should be hashed in; authentication typically needs signatures and certificates.",
+          "cite": "NIST SP 800-227, Recommendations for Key-Encapsulation Mechanisms, September 2025: definitions and properties of KEMs (section 4.1); an ephemeral key pair is used for one key establishment and destroyed promptly (section 4.2); a well-designed multi-algorithm (hybrid) scheme is secure if at least one of its components is (section 4.6); the simple combiner KDF(K1, K2) does not preserve IND-CCA security, so both ciphertexts and both encapsulation keys should be hashed in (section 4.6.3); a KEM built from Diffie-Hellman (section 5.1.1); authentication typically needs signatures and certificates (section 4.1).",
           "how": "primary",
           "url": "https://doi.org/10.6028/NIST.SP.800-227"
         },
         {
           "id": "rfc-10024",
-          "cite": "RFC 10024, Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3, August 2026: X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024; the client's share is the ML-KEM encapsulation key and the ECDH share concatenated, the server's the ML-KEM ciphertext and its ECDH share, and the two shared secrets are concatenated.",
+          "cite": "RFC 10024, Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3, August 2026: X25519MLKEM768 (codepoint 0x11EC), SecP256r1MLKEM768 and SecP384r1MLKEM1024. For X25519MLKEM768 the client's share is the 1,184-byte ML-KEM encapsulation key followed by the 32-byte X25519 share (1,216 bytes), the server's is the 1,088-byte ciphertext followed by its X25519 share (1,120 bytes), and the shared secret is the ML-KEM secret followed by the X25519 secret (64 bytes); the other two groups put the elliptic-curve part first, which the RFC puts down to historical reasons (section 4.1) and to which part must be FIPS-certified (section 5).",
           "how": "primary",
           "url": "https://www.rfc-editor.org/rfc/rfc10024"
         },
