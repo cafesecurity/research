@@ -1,0 +1,467 @@
+{
+ "_about": "Sources for the /framework/ pages. how: primary (read in the original), secondary (read in a report of it) or textbook (standard reference). Dates are when the source was published; all were read on or before 10 December 2026.",
+ "groups": [
+  {
+   "title": "The models and related frameworks",
+   "items": [
+    {
+     "id": "cia-fbi-video",
+     "cite": "Café Security, \"Why the CIA Triad Fails AI Security\" (video), 19 October 2026. Introduces Feed, Behaviour and Impact.",
+     "how": "primary",
+     "url": "https://youtu.be/kyFyf-6hko4"
+    },
+    {
+     "id": "mcp-model",
+     "cite": "Café Security Research, MCP security guide, \"The model\", 13 November 2026. CIA as the software layer and FBI as the text layer; the composition tests.",
+     "how": "primary",
+     "url": "https://research.cafesecurity.com/mcp/reference/model/"
+    },
+    {
+     "id": "willison-trifecta",
+     "cite": "Simon Willison, \"The lethal trifecta for AI agents: private data, untrusted content, and external communication\", 16 June 2025.",
+     "how": "primary",
+     "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+    },
+    {
+     "id": "meta-rule-of-two",
+     "cite": "Meta, \"Agents Rule of Two: a practical approach to AI agent security\", 31 October 2025.",
+     "how": "primary",
+     "url": "https://ai.meta.com/blog/practical-ai-agent-security/"
+    },
+    {
+     "id": "iasr-2026",
+     "cite": "International AI Safety Report 2026, chaired by Yoshua Bengio, published 3 February 2026. Sorts the risks of general-purpose AI into malicious use, malfunctions and systemic risks.",
+     "how": "primary",
+     "url": "https://arxiv.org/pdf/2602.21012"
+    },
+    {
+     "id": "nist-ir-8596",
+     "cite": "NIST IR 8596, Cybersecurity Framework Profile for Artificial Intelligence (Cyber AI Profile), initial preliminary draft, 16 December 2025. Three focus areas: Secure, Defend and Thwart.",
+     "how": "primary",
+     "url": "https://csrc.nist.gov/pubs/ir/8596/iprd"
+    },
+    {
+     "id": "mit-risk-repo",
+     "cite": "MIT AI Risk Repository, with its causal taxonomy of AI risks by entity, intent and timing.",
+     "how": "textbook",
+     "url": "https://airisk.mit.edu/"
+    },
+    {
+     "id": "owasp-agentic",
+     "cite": "OWASP GenAI Security Project, Top 10 for Agentic Applications, 9 December 2025.",
+     "how": "primary",
+     "url": "https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/"
+    },
+    {
+     "id": "mitre-atlas",
+     "cite": "MITRE ATLAS, a knowledge base of adversary tactics and techniques against AI systems.",
+     "how": "textbook",
+     "url": "https://atlas.mitre.org/"
+    },
+    {
+     "id": "cais-statement",
+     "cite": "Center for AI Safety, Statement on AI Risk, May 2023, signed by Geoffrey Hinton, Yoshua Bengio and the heads of several AI labs.",
+     "how": "textbook",
+     "url": "https://safe.ai/work/statement-on-ai-risk"
+    },
+    {
+     "id": "fips-199",
+     "cite": "NIST FIPS 199, Standards for Security Categorization of Federal Information and Information Systems, 2004. Defines confidentiality, integrity and availability.",
+     "how": "textbook",
+     "url": "https://csrc.nist.gov/pubs/fips/199/final"
+    },
+    {
+     "id": "fortune-lecun",
+     "cite": "Fortune, \"AI 'godfather' Yann LeCun has 'zero concerns' about human extinction\", 1 October 2026.",
+     "how": "secondary",
+     "url": "https://fortune.com/2026/10/01/ai-godfather-yann-lecun-has-zero-concerns-about-human-extinction-says-anthropic-ceo-dario-amodei-is-deuded/"
+    },
+    {
+     "id": "bostrom",
+     "cite": "Nick Bostrom, Superintelligence: Paths, Dangers, Strategies (Oxford University Press, 2014). The paperclip thought experiment.",
+     "how": "textbook"
+    }
+   ]
+  },
+  {
+   "title": "AI as a weapon",
+   "items": [
+    {
+     "id": "destefano-senate",
+     "cite": "Jennifer DeStefano, written statement to the US Senate Judiciary Subcommittee on Human Rights and the Law, 13 June 2023.",
+     "how": "primary",
+     "url": "https://www.judiciary.senate.gov/download/2023-06-13-pm-testimony-destefano"
+    },
+    {
+     "id": "ic3-hstoday",
+     "cite": "Homeland Security Today, on the FBI's 2025 Internet Crime Report: 22,364 complaints with an AI link, nearly $893 million in losses, April 2026.",
+     "how": "secondary",
+     "url": "https://www.hstoday.us/subject-matter-areas/cybersecurity/cryptocurrency-and-ai-scams-cost-u-s-almost-21-billion-in-2025-according-to-new-fbi-internet-crime-report/"
+    },
+    {
+     "id": "ic3-ppcland",
+     "cite": "PPC Land, on how the 2025 Internet Crime Report counts AI: the descriptor is applied only when the person filing mentions AI, April 2026.",
+     "how": "secondary",
+     "url": "https://ppc.land/ai-linked-fraud-costs-americans-893-million-fbi-reports-for-2025/"
+    },
+    {
+     "id": "ic3-register",
+     "cite": "The Register, \"Cybercrime losses reach all-time high\", 7 April 2026.",
+     "how": "secondary",
+     "url": "https://www.theregister.com/2026/04/07/cybercrime_losses_reach_alltime_high/"
+    },
+    {
+     "id": "fbi-psa-2024",
+     "cite": "US Federal Bureau of Investigation, \"Criminals Use Generative Artificial Intelligence to Facilitate Financial Fraud\", I-120324-PSA, 3 December 2024. Advises agreeing a secret word or phrase with family.",
+     "how": "primary",
+     "url": "https://www.ic3.gov/PSA/2024/PSA241203"
+    },
+    {
+     "id": "arup-cnn",
+     "cite": "CNN, \"British engineering giant Arup revealed as $25 million deepfake scam victim\", 17 May 2024 (syndicated copy).",
+     "how": "secondary",
+     "url": "https://krdo.com/news/2024/05/17/british-engineering-giant-arup-revealed-as-25-million-deepfake-scam-victim/"
+    },
+    {
+     "id": "arup-fortune",
+     "cite": "Fortune, \"A deepfake 'CFO' tricked the British design firm behind the Sydney Opera House in $25 million scam\", 17 May 2024. 15 transactions, HK$200 million.",
+     "how": "secondary",
+     "url": "https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/"
+    },
+    {
+     "id": "fbi-flash",
+     "cite": "US Federal Bureau of Investigation, FLASH alert on ARTEX, FLASH-20261113-001, 13 November 2026.",
+     "how": "primary",
+     "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
+    },
+    {
+     "id": "techcrunch-flash",
+     "cite": "TechCrunch, \"FBI says ARTEX AI open-source hacking tool used to breach networks in under three hours\", 16 November 2026.",
+     "how": "secondary",
+     "url": "https://techcrunch.com/2026/11/16/fbi-says-artex-ai-open-source-hacking-tool-used-to-breach-networks-in-under-three-hours/"
+    },
+    {
+     "id": "aws-artex",
+     "cite": "Amazon Threat Intelligence, \"Amazon Threat Intelligence observes threat actors running cybercrime campaigns with ARTEX AI agents\", 13 November 2026.",
+     "how": "primary",
+     "url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/"
+    },
+    {
+     "id": "thn-amazon",
+     "cite": "The Hacker News, on Amazon's ARTEX findings, including Amazon's view that none of the techniques were new and that AI agents change speed and persistence, 16 November 2026.",
+     "how": "secondary",
+     "url": "https://thehackernews.com/2026/11/amazon-uncovers-ai-agent-campaign.html"
+    },
+    {
+     "id": "artex-study",
+     "cite": "Café Security Research, ARTEX study (code review and sources), November to December 2026. The withdrawal of the original repository on 8 October is claim C130.",
+     "how": "primary",
+     "url": "https://research.cafesecurity.com/artex/study/"
+    },
+    {
+     "id": "aws-cairn",
+     "cite": "Amazon (CJ Moses), \"Chinese-nexus actors' Cairn AI agents found a zero-day on their own\", AWS Security Blog, 20 November 2026.",
+     "how": "primary",
+     "url": "https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/"
+    },
+    {
+     "id": "gtig-nov",
+     "cite": "Google Threat Intelligence Group, \"Agentic threat activity crosses a significant threshold\", 16 November 2026.",
+     "how": "primary",
+     "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold"
+    },
+    {
+     "id": "gtig-may",
+     "cite": "Google Threat Intelligence Group, on the first zero-day exploit it believes was developed with AI, 11 May 2026.",
+     "how": "primary",
+     "url": "https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access"
+    },
+    {
+     "id": "magica-crowdstrike",
+     "cite": "Magica, on CrowdStrike's report of LLM-assisted intrusions into Apereo CAS servers, December 2026.",
+     "how": "secondary",
+     "url": "https://magica.com/news/crowdstrike-llm-assisted-intrusions-apereo-cas"
+    },
+    {
+     "id": "cloudsek",
+     "cite": "CloudSEK, \"React2Keys: React2Shell exploitation and AI-powered credential theft\", 30 November 2026.",
+     "how": "primary",
+     "url": "https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft"
+    },
+    {
+     "id": "securityweek-mitel",
+     "cite": "SecurityWeek, \"Mitel MiCollab zero-days exploited in suspected AI-assisted attacks\", November 2026.",
+     "how": "secondary",
+     "url": "https://securityweek.com/mitel-micollab-zero-days-exploited-in-suspected-ai-assisted-attacks"
+    },
+    {
+     "id": "anthropic-gtg",
+     "cite": "Anthropic, \"Disrupting the first reported AI-orchestrated cyber espionage campaign\", November 2025 (activity in September 2025).",
+     "how": "primary",
+     "url": "https://www.anthropic.com/news/disrupting-AI-espionage"
+    },
+    {
+     "id": "fcc-kramer",
+     "cite": "Federal Communications Commission, \"FCC proposes $6 million fine for illegal robocalls that used Biden deepfake generative AI voice message\", 23 May 2024.",
+     "how": "primary",
+     "url": "https://docs.fcc.gov/public/attachments/DOC-402762A1.pdf"
+    },
+    {
+     "id": "nhpr-kramer",
+     "cite": "New Hampshire Public Radio, \"Alleged coordinator of faked Biden robocall slapped with $6M fine\", 26 September 2024 (the fine made final).",
+     "how": "secondary",
+     "url": "https://www.nhpr.org/nh-news/2024-09-26/alleged-coordinator-of-biden-robocall-slapped-with-6m-fine"
+    },
+    {
+     "id": "securityweek-ec",
+     "cite": "SecurityWeek, \"European Commission confirms AI-assisted cyberattack disrupted services\", November 2026.",
+     "how": "secondary",
+     "url": "https://securityweek.com/european-commission-confirms-ai-assisted-cyberattack-disrupted-services"
+    },
+    {
+     "id": "register-dwp",
+     "cite": "The Register, on the DWP attack and the government's statements, including the department's updated notice, December 2026.",
+     "how": "secondary",
+     "url": "https://www.theregister.com/a/5313605"
+    },
+    {
+     "id": "record-dwp",
+     "cite": "The Record, \"Cyberattack on DWP was AI-enabled, says PM\", 30 November 2026.",
+     "how": "secondary",
+     "url": "https://therecord.media/cyberattack-on-dwp-was-ai-enabled-says-pm"
+    },
+    {
+     "id": "thn-canada",
+     "cite": "The Hacker News, on the breach of Canada's New Export Controls Online system, December 2026.",
+     "how": "secondary",
+     "url": "https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html"
+    },
+    {
+     "id": "hub-canada",
+     "cite": "The Hub, \"Ottawa won't say how many departments were hit in AI-assisted cyberattack\", 3 December 2026.",
+     "how": "secondary",
+     "url": "https://thehub.ca/2026/12/03/ottawa-wont-say-how-many-departments-were-hit-in-ai-assisted-cyberattack/"
+    },
+    {
+     "id": "ncsc-ch",
+     "cite": "Swiss National Cyber Security Centre (BACS), hot topics: first confirmed attacks by AI agents, 24 November 2026.",
+     "how": "primary",
+     "url": "https://www.bacs.admin.ch/en/hot-topics"
+    },
+    {
+     "id": "techcrunch-ncsc",
+     "cite": "TechCrunch, \"UK warns AI-driven cyberattacks are exposing years of weak security\", 24 November 2026.",
+     "how": "secondary",
+     "url": "https://techcrunch.com/2026/11/24/uk-warns-ai-driven-cyberattacks-are-exposing-years-of-weak-security"
+    },
+    {
+     "id": "fbi-psa",
+     "cite": "US Federal Bureau of Investigation, public service announcement PSA261205, 5 December 2026.",
+     "how": "primary",
+     "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+    }
+   ]
+  },
+  {
+   "title": "AI as a target",
+   "items": [
+    {
+     "id": "thn-clawhub",
+     "cite": "The Hacker News, \"Researchers find 341 malicious ClawHub skills\", February 2026 (on Koi Security's audit).",
+     "how": "secondary",
+     "url": "https://thehackernews.com/2026/02/researchers-find-341-malicious-clawhub.html"
+    },
+    {
+     "id": "near-report",
+     "cite": "NEAR AI, \"Security incident report\", 9 November 2026.",
+     "how": "primary",
+     "url": "https://near.ai/blog/security-incident-report-sglang-vulnerability"
+    },
+    {
+     "id": "arxiv-echoleak",
+     "cite": "\"EchoLeak: The First Real-World Zero-Click Prompt Injection Exploit in a Production LLM System\", arXiv 2509.10540, September 2025. A case study of Aim Security's findings.",
+     "how": "secondary",
+     "url": "https://arxiv.org/abs/2509.10540"
+    },
+    {
+     "id": "willison-echoleak",
+     "cite": "Simon Willison, on Aim Labs' EchoLeak disclosure, 11 June 2025.",
+     "how": "secondary",
+     "url": "https://simonwillison.net/2025/Jun/11/echoleak/"
+    },
+    {
+     "id": "thn-echoleak",
+     "cite": "The Hacker News, \"Zero-click AI vulnerability exposes Microsoft 365 Copilot data\", June 2025. CVSS 9.3; no customer action needed.",
+     "how": "secondary",
+     "url": "https://thehackernews.com/2025/06/zero-click-ai-vulnerability-exposes.html"
+    },
+    {
+     "id": "bleeping-openrouter",
+     "cite": "BleepingComputer, \"OpenRouter drops AI providers over leaked prompts and secrets\", 23 November 2026.",
+     "how": "secondary",
+     "url": "https://bleepingcomputer.com/news/security/openrouter-drops-ai-providers-over-leaked-prompts-and-secrets"
+    },
+    {
+     "id": "endor",
+     "cite": "Endor Labs (Peyton Kennedy), \"ARTEX AI pentest agent: prompt injection to remote code execution (GHSA-9fqx-7xv3-gj58)\", 1 December 2026.",
+     "how": "primary",
+     "url": "https://www.endorlabs.com/learn/aartex-ai-pentest-agent-prompt-injection-rce-ghsa-9fqx-7xv3-gj58"
+    },
+    {
+     "id": "nebusec",
+     "cite": "NebuSec, \"ArtexPot: what happens when the target fights back\", 28 November 2026.",
+     "how": "primary",
+     "url": "https://nebusec.ai/research/artexpot/"
+    },
+    {
+     "id": "anthropic-poison",
+     "cite": "Anthropic, \"A small number of samples can poison LLMs of any size\", October 2025, with the UK AI Security Institute and the Alan Turing Institute.",
+     "how": "primary",
+     "url": "https://www.anthropic.com/research/small-samples-poison"
+    },
+    {
+     "id": "aisi-poison",
+     "cite": "UK AI Security Institute, \"Examining backdoor data poisoning at scale\", October 2025.",
+     "how": "primary",
+     "url": "https://www.aisi.gov.uk/blog/examining-backdoor-data-poisoning-at-scale"
+    },
+    {
+     "id": "techtimes-ft",
+     "cite": "Tech Times, on the Financial Times report about the labs' model-weight security, 7 December 2026.",
+     "how": "secondary",
+     "url": "https://www.techtimes.com/articles/332278/20261207/ft-reports-anthropic-openai-guard-ai-model-weights-against-crime-gangs-not-chinese-state-hacks.htm"
+    }
+   ]
+  },
+  {
+   "title": "AI as the climate",
+   "items": [
+    {
+     "id": "lancet-deskill",
+     "cite": "Budzyń and others, \"Endoscopist deskilling risk after exposure to artificial intelligence in colonoscopy: a multicentre, observational study\", The Lancet Gastroenterology & Hepatology 10(10), 896 to 903, 2025. Read in reports of the study.",
+     "how": "secondary",
+     "url": "https://doi.org/10.1016/S2468-1253(25)00133-5"
+    },
+    {
+     "id": "wiz-php2shell",
+     "cite": "Wiz Research, \"PHP2Shell: AI uncovers critical RCE vulnerabilities\", October 2026.",
+     "how": "primary",
+     "url": "https://www.wiz.io/blog/php2shell-php-rce"
+    },
+    {
+     "id": "decoder-php2shell",
+     "cite": "The Decoder, on Calif's and Wiz's independent discoveries of PHP2Shell, October 2026.",
+     "how": "secondary",
+     "url": "https://the-decoder.com/openais-gpt-5-6-sol-and-gemini-4-argon-discovered-the-critical-php-vulnerability-affecting-millions-of-websites/"
+    },
+    {
+     "id": "officechai-php2shell",
+     "cite": "OfficeChai, on OpenAI's account of PHP2Shell and the precautionary website shutdowns, October 2026.",
+     "how": "secondary",
+     "url": "https://officechai.com/ai/openais-gpt-5-6-sol-helped-flag-the-critical-php-bug-flaw-thats-had-the-internet-scrambling/"
+    },
+    {
+     "id": "anthropic-cvd",
+     "cite": "Anthropic, coordinated vulnerability disclosure dashboard for Project Glasswing, as of 2 November 2026.",
+     "how": "primary",
+     "url": "https://red.anthropic.com/2026/cvd/"
+    },
+    {
+     "id": "infosec-vulncheck",
+     "cite": "Infosecurity Magazine, on VulnCheck's analysis of the Glasswing findings, November 2026.",
+     "how": "secondary",
+     "url": "https://www.infosecurity-magazine.com/news/anthropic-glasswing/"
+    },
+    {
+     "id": "aisi-openweight",
+     "cite": "UK AI Security Institute, \"How far behind the frontier are leading open weight models on cyber?\", July 2026.",
+     "how": "primary",
+     "url": "https://www.aisi.gov.uk/work/how-far-behind-the-frontier-are-leading-open-weight-models-on-cyber"
+    },
+    {
+     "id": "aisi-zero-energy",
+     "cite": "UK AI Security Institute, \"GPT-6 Astra and GPT-6.2 Astra solve Zero Energy, our hardest cyber range to date\", 1 December 2026.",
+     "how": "primary",
+     "url": "https://www.aisi.gov.uk/work/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date"
+    },
+    {
+     "id": "secaffairs-outage",
+     "cite": "Security Affairs, \"Microsoft cloud outage hits Outlook, Teams, Copilot and AI services\", 12 November 2026.",
+     "how": "secondary",
+     "url": "https://www.securityaffairs.com/202932/security/microsoft-cloud-outage-hits-outlook-teams-copilot-and-ai-services.html"
+    },
+    {
+     "id": "pcworld-outage",
+     "cite": "PCWorld, on the November 2026 Microsoft 365 outage, quoting Microsoft: \"a technical issue not related to cyber or AI / agents\".",
+     "how": "secondary",
+     "url": "https://www.pcworld.com/article/3285440/"
+    }
+   ]
+  },
+  {
+   "title": "AI going wrong",
+   "items": [
+    {
+     "id": "moffatt-crt",
+     "cite": "Moffatt v. Air Canada, 2024 BCCRT 149, British Columbia Civil Resolution Tribunal, 14 February 2024.",
+     "how": "primary",
+     "url": "https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do"
+    },
+    {
+     "id": "tnw-muse",
+     "cite": "The Next Web, \"Meta's Muse read Signal messages and invented purchases, Reuters reports\", November 2026.",
+     "how": "secondary",
+     "url": "https://thenextweb.com/news/meta-muse-signal-messages-internal-posts-reuters"
+    },
+    {
+     "id": "neoteo-muse",
+     "cite": "Neoteo, on Reuters' tests of Muse with Signal and the AI Now Institute, November 2026.",
+     "how": "secondary",
+     "url": "https://www.neoteo.com/en/meta-muse-accessed-signal-messages-through-device-permissions-in-reported-tests"
+    },
+    {
+     "id": "fortune-replit",
+     "cite": "Fortune, \"AI coding tool Replit wiped database, called it a catastrophic failure\", 23 July 2025.",
+     "how": "secondary",
+     "url": "https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/"
+    },
+    {
+     "id": "fastcompany-replit",
+     "cite": "Fast Company, Replit's chief executive on what happened, July 2025.",
+     "how": "secondary",
+     "url": "https://www.fastcompany.com/91372483/replit-ceo-what-really-happened-when-ai-agent-wiped-jason-lemkins-database-exclusive"
+    },
+    {
+     "id": "register-dpd",
+     "cite": "The Register, \"DPD chatbot goes rogue\", 23 January 2024.",
+     "how": "secondary",
+     "url": "https://www.theregister.com/2024/01/23/dpd_chatbot_goes_rogue"
+    },
+    {
+     "id": "hf-incident",
+     "cite": "Hugging Face, \"Security incident disclosure (July 2026)\", 16 July 2026.",
+     "how": "primary",
+     "url": "https://huggingface.co/blog/security-incident-july-2026"
+    },
+    {
+     "id": "hf-timeline",
+     "cite": "Hugging Face, \"Anatomy of a frontier lab agent intrusion: a technical timeline of the July 2026 incident\", 27 July 2026.",
+     "how": "primary",
+     "url": "https://huggingface.co/blog/agent-intrusion-technical-timeline"
+    },
+    {
+     "id": "openai-hf",
+     "cite": "OpenAI, \"Hugging Face model evaluation security incident\", 21 July 2026.",
+     "how": "primary",
+     "url": "https://openai.com/index/hugging-face-model-evaluation-security-incident/"
+    },
+    {
+     "id": "towardsai-deepseek",
+     "cite": "Towards AI, on Concordia AI's shutdown test of DeepSeek V4 Pro 0813, November 2026.",
+     "how": "secondary",
+     "url": "https://pub.towardsai.net/deepseeks-ai-dodged-shutdown-in-40-of-tests-what-it-means-3fec13651fda"
+    }
+   ]
+  }
+ ]
+}

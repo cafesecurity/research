@@ -90,6 +90,7 @@ Use a picture whenever it explains faster than text: architectures, processes, c
 - **Use real values in worked examples,** computed twice by independent means and checked by a test.
 - **Charts:** every chart has a title, a date and its sources; labels sit on or beside the marks; colour is never the only way to tell series apart; the figures are also available as a table. Check categorical colours for colour-blind readers in both schemes (we use a palette validator).
 - **Colour has fixed meanings across the site:** red for elliptic-curve steps and signatures (what the threats aim at), teal for hashes, grey for encoding only, amber for consensus and for "touched on", blue for "covered by a signature" and for links. Use the ink and fill colours below, never raw brand colours for text.
+  - **One scoped exception: the framework pages** (`/framework/`) keep the videos' region colours for the AI risk map: red for AI as a weapon, blue for AI as a target, teal for AI as the climate and amber for AI going wrong. There, colour always comes with the region's name, never alone, and the same ink and fill rules apply.
 - **Build diagrams in HTML, CSS or SVG,** not images, so they reflow on a phone, follow the colour scheme and can be read by screen readers. Interactive pieces work without a script where possible, and never ask for or store anything secret.
 
 ## Light and dark mode

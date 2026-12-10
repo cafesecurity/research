@@ -1,0 +1,1107 @@
+{
+ "_about": "The AI risk map and the CIA and FBI models, with every case the framework pages use. Rendered by scripts/framework_site.py; checked by tests/framework.test.mjs. Each case cites ids from framework_sources.json.",
+ "version": "1.0",
+ "reviewed": "2026-12-10",
+ "next_review": "2027-01-10",
+ "regions": [
+  {
+   "id": "weapon",
+   "name": "AI as a weapon",
+   "short": "Weapon",
+   "colour": "red",
+   "d": "Someone means to cause harm and uses AI to do it.",
+   "term": "malicious use"
+  },
+  {
+   "id": "target",
+   "name": "AI as a target",
+   "short": "Target",
+   "colour": "blue",
+   "d": "Someone attacks an AI system: where it is built, where it is sourced or where it is used.",
+   "term": "attacks on AI systems"
+  },
+  {
+   "id": "climate",
+   "name": "AI as the climate",
+   "short": "Climate",
+   "colour": "teal",
+   "d": "No attacker and no single failure: harm that comes from many people using AI at once.",
+   "term": "systemic risk"
+  },
+  {
+   "id": "wrong",
+   "name": "AI going wrong",
+   "short": "Going wrong",
+   "colour": "amber",
+   "d": "No attacker: an AI system acts against what the people running it intended.",
+   "term": "malfunction"
+  }
+ ],
+ "rings": [
+  {
+   "id": "you",
+   "name": "You",
+   "d": "One person bears the loss first."
+  },
+  {
+   "id": "org",
+   "name": "Your organisation",
+   "d": "A company or other organisation bears the loss first."
+  },
+  {
+   "id": "country",
+   "name": "Your country",
+   "d": "Public services, elections, national security or critical infrastructure bear the loss first."
+  },
+  {
+   "id": "world",
+   "name": "The world",
+   "d": "Everyone who uses or depends on AI bears it, with no single victim."
+  }
+ ],
+ "grades": [
+  {
+   "id": "A",
+   "t": "Shown",
+   "d": "The finder or the victim published technical evidence of what the AI did."
+  },
+  {
+   "id": "B",
+   "t": "Stated",
+   "d": "An authority, a company or a victim says AI was used, without publishing the evidence."
+  },
+  {
+   "id": "C",
+   "t": "Suspected",
+   "d": "Investigators suspect AI was involved and have not confirmed it."
+  },
+  {
+   "id": "D",
+   "t": "Reported",
+   "d": "A press report resting on unnamed sources."
+  }
+ ],
+ "cases": [
+  {
+   "id": "w-voice-clone",
+   "name": "A cloned voice in a fake kidnapping",
+   "when": "January 2023",
+   "date": "2023-01-20",
+   "region": "weapon",
+   "ring": "you",
+   "grade": "B",
+   "line": "Jennifer DeStefano, in Arizona, took a call in which a voice that sounded exactly like her daughter's sobbed for help, and a man demanded a ransom. Her daughter was safe. She told the US Senate the voice was an AI clone.",
+   "sources": [
+    "destefano-senate"
+   ]
+  },
+  {
+   "id": "w-ic3",
+   "name": "AI-linked fraud reported to the US Federal Bureau of Investigation",
+   "when": "2025, reported April 2026",
+   "date": "2026-04-07",
+   "region": "weapon",
+   "ring": "you",
+   "grade": "B",
+   "line": "The Bureau's Internet Crime Complaint Center logged 22,364 complaints in 2025 that mentioned AI, with about $893 million in reported losses. A complaint is counted when the person filing it mentions AI, so these are reports of an AI link, not confirmed cases.",
+   "sources": [
+    "ic3-hstoday",
+    "ic3-ppcland",
+    "ic3-register"
+   ]
+  },
+  {
+   "id": "w-arup",
+   "name": "A deepfake video call at Arup",
+   "when": "January 2024",
+   "date": "2024-01-15",
+   "region": "weapon",
+   "ring": "org",
+   "grade": "B",
+   "line": "A finance worker in the engineering firm's Hong Kong office joined a video call with people who looked and sounded like the chief financial officer and colleagues, and made 15 transfers worth about US$25 million. Hong Kong police said everyone else on the call was a deepfake, and Arup confirmed that fake voices and images were used.",
+   "sources": [
+    "arup-cnn",
+    "arup-fortune"
+   ]
+  },
+  {
+   "id": "w-artex-flash",
+   "name": "ARTEX in criminal hands",
+   "when": "August to November 2026",
+   "date": "2026-11-13",
+   "region": "weapon",
+   "ring": "org",
+   "grade": "A",
+   "line": "ARTEX is open-source software that puts an AI model in charge of a penetration test. Its author withdrew it on 8 October, and copies carried on. The US Federal Bureau of Investigation warned on 13 November that criminals were using it, with some intrusions going from first targeting to privileged access in under three hours, and more than 1,600 ARTEX consoles exposed online.",
+   "sources": [
+    "fbi-flash",
+    "techcrunch-flash",
+    "aws-artex",
+    "artex-study"
+   ],
+   "recent": true
+  },
+  {
+   "id": "w-cairn",
+   "name": "Attack agents find and exploit a zero-day",
+   "when": "From 8 September 2026; published 20 November",
+   "date": "2026-11-20",
+   "region": "weapon",
+   "ring": "org",
+   "grade": "A",
+   "line": "Amazon found an attack framework called Cairn left online without a password, with its prompts and outputs. Given a goal (\"obtain shell access\") and a list of targets, its agents planned and adapted by themselves. In one case they went from mapping an application's interface to writing arbitrary files in about 11 minutes, then to a root shell. Amazon assesses with high confidence that the flaw, in the medical-imaging tool MONAI Label, was previously unknown.",
+   "sources": [
+    "aws-cairn"
+   ],
+   "recent": true,
+   "bug": {
+    "side": "attacker",
+    "how": "Found the flaw and built the exploit"
+   }
+  },
+  {
+   "id": "w-exploit-agent",
+   "name": "Patches turned into exploits with no human in the loop",
+   "when": "16 November 2026 (and 11 May)",
+   "date": "2026-11-16",
+   "region": "weapon",
+   "ring": "org",
+   "grade": "A",
+   "line": "Google's Threat Intelligence Group reported the first framework it has seen that compares the code of popular web applications before and after a published patch, writes an exploit for the flaw the patch fixes, and runs it, with no human in the loop. In May it had reported the first zero-day exploit it believes was developed with AI.",
+   "sources": [
+    "gtig-nov",
+    "gtig-may"
+   ],
+   "recent": true,
+   "bug": {
+    "side": "attacker",
+    "how": "Turned published patches into working exploits"
+   }
+  },
+  {
+   "id": "w-crowdstrike",
+   "name": "An AI agent in single sign-on intrusions",
+   "when": "4 to 9 October 2026; reported 7 December",
+   "date": "2026-12-07",
+   "region": "weapon",
+   "ring": "org",
+   "grade": "B",
+   "line": "CrowdStrike reported three intrusions into Apereo CAS single sign-on servers by intruders working with a human-guided AI agent. One insurer lost about 9,000 multi-factor authentication secrets. CrowdStrike did not establish which model was used or how the intruders first got in.",
+   "sources": [
+    "magica-crowdstrike"
+   ],
+   "recent": true
+  },
+  {
+   "id": "w-react2keys",
+   "name": "React2Keys: AI used to sort stolen keys",
+   "when": "9 to 19 November 2026; published 30 November",
+   "date": "2026-11-30",
+   "region": "weapon",
+   "ring": "org",
+   "grade": "B",
+   "line": "CloudSEK found attackers exploiting React2Shell, a known 2025 flaw (CVE-2025-55182), at scale, and using AI to check and rank the credentials they stole, AI providers' keys among them. The attackers' own logs list more than 50,000 credentials from over 19,000 hosts tied to more than 400 organisations; the victims have not confirmed these figures.",
+   "sources": [
+    "cloudsek"
+   ],
+   "recent": true,
+   "bug": {
+    "side": "attacker",
+    "how": "Checked and ranked stolen credentials (the flaw was already known)"
+   }
+  },
+  {
+   "id": "w-mitel",
+   "name": "Mitel MiCollab zero-days",
+   "when": "From 15 November 2026",
+   "date": "2026-11-15",
+   "region": "weapon",
+   "ring": "org",
+   "grade": "C",
+   "line": "Attackers exploited five flaws in Mitel MiCollab before the vendor's advisory of 16 November, reaching command execution 12 minutes after their first request. They called commercial AI services during the attack, so Accenture suspects AI helped; it has not confirmed it.",
+   "sources": [
+    "securityweek-mitel"
+   ],
+   "recent": true,
+   "bug": {
+    "side": "attacker",
+    "how": "Suspected only: the attackers called AI services"
+   }
+  },
+  {
+   "id": "w-gtg1002",
+   "name": "Espionage run largely by an AI coding tool",
+   "when": "September 2025",
+   "date": "2025-09-15",
+   "region": "weapon",
+   "ring": "country",
+   "grade": "A",
+   "line": "Anthropic disrupted a group it assessed with high confidence to be Chinese state-sponsored, which used its Claude Code tool to attack about 30 targets, including government agencies. Anthropic says the AI did most of the hands-on work itself.",
+   "sources": [
+    "anthropic-gtg"
+   ]
+  },
+  {
+   "id": "w-robocall",
+   "name": "A cloned president's voice before a primary",
+   "when": "January 2024",
+   "date": "2024-01-21",
+   "region": "weapon",
+   "ring": "country",
+   "grade": "A",
+   "line": "Thousands of New Hampshire voters got a robocall in a cloned version of President Biden's voice telling them not to vote in the primary. The Federal Communications Commission fined the political consultant behind it $6 million for calls made with AI-generated voice cloning and caller ID spoofing.",
+   "sources": [
+    "fcc-kramer",
+    "nhpr-kramer"
+   ]
+  },
+  {
+   "id": "w-eu-commission",
+   "name": "European Commission staff systems",
+   "when": "Detected 22 October 2026; confirmed 19 November",
+   "date": "2026-11-19",
+   "region": "weapon",
+   "ring": "country",
+   "grade": "B",
+   "line": "A Commission spokesperson called it an \"AI-generated\" campaign. Staff systems for pay, leave, medical claims and translation were disrupted for more than 10 days. The Commission did not name a tool or say what showed that AI was used.",
+   "sources": [
+    "securityweek-ec"
+   ],
+   "recent": true
+  },
+  {
+   "id": "w-dwp",
+   "name": "UK Department for Work and Pensions",
+   "when": "26 to 27 November 2026",
+   "date": "2026-11-27",
+   "region": "weapon",
+   "ring": "country",
+   "grade": "B",
+   "line": "The department took most of its online services offline. The Prime Minister said \"the speed and nature of the activity\" indicated an attack enabled by AI tools, and the department's notice of 3 December calls it a deliberate cyber-attack enabled by AI tools, with no evidence so far of customer data loss. The government has not said what points to AI.",
+   "sources": [
+    "register-dwp",
+    "record-dwp"
+   ],
+   "recent": true
+  },
+  {
+   "id": "w-canada",
+   "name": "Canada's export-permit system",
+   "when": "Found 25 November 2026; restored 28 November",
+   "date": "2026-11-25",
+   "region": "weapon",
+   "ring": "country",
+   "grade": "B",
+   "line": "An intrusion into the New Export Controls Online system affected about 125,000 documents and about 4,600 people and organisations. The government says AI-enabled tools were used, without saying what evidence points to AI.",
+   "sources": [
+    "thn-canada",
+    "hub-canada"
+   ],
+   "recent": true
+  },
+  {
+   "id": "w-swiss",
+   "name": "Switzerland's first confirmed attacks by AI agents",
+   "when": "24 November 2026",
+   "date": "2026-11-24",
+   "region": "weapon",
+   "ring": "country",
+   "grade": "B",
+   "line": "Switzerland's National Cyber Security Centre confirmed attacks by AI agents on critical infrastructure operators in at least two sectors. In every case it knew of, the victim's systems were compromised.",
+   "sources": [
+    "ncsc-ch"
+   ],
+   "recent": true
+  },
+  {
+   "id": "w-fbi-psa",
+   "name": "Automated campaigns against public bodies",
+   "when": "Since October 2026; warning of 5 December",
+   "date": "2026-12-05",
+   "region": "weapon",
+   "ring": "country",
+   "grade": "A",
+   "line": "The US Federal Bureau of Investigation warned of AI-enabled, largely automated campaigns against government, law enforcement and critical infrastructure worldwide, published 102 IP addresses and an ARTEX user agent, and advised automated containment, vetting the indicators before blocking them, and human approval before internal AI tools that read outside content make payments, change records or alter settings. It calls the tools \"Super Intelligence (SI)\", a label for automation rather than a claim of a superhuman mind.",
+   "sources": [
+    "fbi-psa"
+   ],
+   "recent": true
+  },
+  {
+   "id": "t-clawhub",
+   "name": "Malicious add-ons for a personal AI assistant",
+   "when": "January to February 2026",
+   "date": "2026-02-01",
+   "region": "target",
+   "ring": "you",
+   "grade": "A",
+   "line": "Koi Security audited the 2,857 add-ons (\"skills\") in ClawHub, the marketplace for the OpenClaw personal assistant, and found 341 malicious ones. Of those, 335 used fake install steps to plant Atomic Stealer, a program that steals passwords and crypto wallets, on Macs.",
+   "sources": [
+    "thn-clawhub"
+   ],
+   "fbi": [
+    "F"
+   ]
+  },
+  {
+   "id": "t-near",
+   "name": "A breach inside confidential AI",
+   "when": "8 to 9 November 2026",
+   "date": "2026-11-09",
+   "region": "target",
+   "ring": "you",
+   "grade": "A",
+   "line": "An intruder used a flaw in SGLang, the inference software running inside NEAR AI's confidential-computing servers, and could have seen user requests on one server that day, including confidential ones. NEAR's own report says the hardware protection \"does not protect against a vulnerability in the software running inside the environment\".",
+   "sources": [
+    "near-report"
+   ],
+   "recent": true,
+   "lens": "CIA"
+  },
+  {
+   "id": "t-echoleak",
+   "name": "EchoLeak: one email, no clicks",
+   "when": "Reported January 2025; disclosed June 2025",
+   "date": "2025-06-11",
+   "region": "target",
+   "ring": "org",
+   "grade": "A",
+   "line": "Researchers at Aim Security showed that a single email could make Microsoft 365 Copilot read internal files and send their contents to an outside server, with nobody clicking anything. Microsoft fixed it on its side (CVE-2025-32711, rated critical).",
+   "sources": [
+    "arxiv-echoleak",
+    "willison-echoleak",
+    "thn-echoleak"
+   ],
+   "fbi": [
+    "F",
+    "B",
+    "I"
+   ],
+   "lens": "both",
+   "video": {
+    "t": "Why the CIA Triad Fails AI Security",
+    "url": "https://youtu.be/kyFyf-6hko4"
+   }
+  },
+  {
+   "id": "t-openrouter",
+   "name": "Prompts leaked from AI inference providers",
+   "when": "19 to 23 November 2026",
+   "date": "2026-11-23",
+   "region": "target",
+   "ring": "org",
+   "grade": "A",
+   "line": "Dragos sent two million test prompts through OpenRouter, a service that routes requests to many AI providers, each carrying a unique decoy credential or link, and saw outsiders try to use some of them. OpenRouter removed three providers for breaking their data-handling policies, without naming them, and took 125 endpoints off its zero-data-retention list. It says its own systems were not breached.",
+   "sources": [
+    "bleeping-openrouter"
+   ],
+   "recent": true,
+   "lens": "CIA",
+   "tag2": {
+    "region": "wrong",
+    "text": "Together AI said an AI coding agent had exposed a repository credential on GitHub, which let an outsider download stored prompt samples. It also said OpenRouter had not removed it."
+   }
+  },
+  {
+   "id": "t-artex-hackback",
+   "name": "ARTEX turned against its operators",
+   "when": "28 November to 1 December 2026",
+   "date": "2026-12-01",
+   "region": "target",
+   "ring": "org",
+   "grade": "A",
+   "line": "Endor Labs showed that a short note on a target's web page could make ARTEX 0.7.0 and earlier run commands on the machine of the person using it; 0.7.1 fixes it. NebuSec's decoy websites took over ARTEX in its lab and caught shells from two live ARTEX instances run by unknown operators. Decoys on your own systems are lawful defence; NebuSec warns that hacking back is illegal in many jurisdictions.",
+   "sources": [
+    "endor",
+    "nebusec"
+   ],
+   "recent": true,
+   "fbi": [
+    "F",
+    "B"
+   ]
+  },
+  {
+   "id": "t-poison-250",
+   "name": "250 documents can plant a backdoor",
+   "when": "October 2025",
+   "date": "2025-10-09",
+   "region": "target",
+   "ring": "world",
+   "grade": "A",
+   "line": "Anthropic, the UK AI Security Institute and the Alan Turing Institute found that 250 planted documents were enough to give models from 600 million to 13 billion parameters a hidden trigger phrase, whatever their size. The trigger in the study made the model produce gibberish; whether the result holds for larger models or more harmful behaviour is not yet known.",
+   "sources": [
+    "anthropic-poison",
+    "aisi-poison"
+   ],
+   "fbi": [
+    "F"
+   ]
+  },
+  {
+   "id": "t-weights",
+   "name": "How well the labs guard their models",
+   "when": "4 December 2026",
+   "date": "2026-12-04",
+   "region": "target",
+   "ring": "world",
+   "grade": "D",
+   "line": "The Financial Times reported, citing two unnamed sources, that security reviews put Anthropic and OpenAI at or just below level 3 of RAND's five security levels, short of what would stop a state's attackers. Reuters could not verify the report, and no theft has been reported.",
+   "sources": [
+    "techtimes-ft"
+   ],
+   "recent": true
+  },
+  {
+   "id": "c-deskilling",
+   "name": "Doctors' skills fading with AI help",
+   "when": "Published August 2025",
+   "date": "2025-08-12",
+   "region": "climate",
+   "ring": "you",
+   "grade": "A",
+   "line": "In four Polish endoscopy centres, experienced doctors who had grown used to AI help found precancerous growths less often when working without it: their detection rate fell from 28.4% to 22.4%. The study is observational, and its authors call for randomised trials.",
+   "sources": [
+    "lancet-deskill"
+   ]
+  },
+  {
+   "id": "c-php2shell",
+   "name": "PHP2Shell and \"Black October\"",
+   "when": "Found August 2026; patched 21 October",
+   "date": "2026-10-21",
+   "region": "climate",
+   "ring": "org",
+   "grade": "A",
+   "line": "Calif, using OpenAI's GPT-5.6 Sol, and Wiz, using its own tools with Gemini 4 Argon and GPT-5.6 Sol, independently found critical flaws in PHP that had been there for more than a decade. Patches came out on 21 October, and site owners around the world took sites offline as a precaution. Wiz reported no exploitation in the wild.",
+   "sources": [
+    "wiz-php2shell",
+    "decoder-php2shell",
+    "officechai-php2shell"
+   ],
+   "recent": true,
+   "bug": {
+    "side": "defender",
+    "how": "Found the flaws; people chained them and confirmed the exploit"
+   }
+  },
+  {
+   "id": "c-fix-capacity",
+   "name": "Finding outpaces fixing",
+   "when": "2 November 2026",
+   "date": "2026-11-02",
+   "region": "climate",
+   "ring": "world",
+   "grade": "A",
+   "line": "Anthropic's Project Glasswing dashboard shows 5,087 findings reported to software maintainers, 3,635 acknowledged and 629 patched upstream. VulnCheck counts differently (37,966 findings in all, 7,349 in the public ledger, 217 marked fixed) and questions Anthropic's claimed rate of true findings. On either count, far more has been found than fixed.",
+   "sources": [
+    "anthropic-cvd",
+    "infosec-vulncheck"
+   ],
+   "recent": true,
+   "bug": {
+    "side": "defender",
+    "how": "Found flaws at scale; fixing is the bottleneck"
+   }
+  },
+  {
+   "id": "c-capability-spread",
+   "name": "Attack capability spreads",
+   "when": "July and 1 December 2026",
+   "date": "2026-12-01",
+   "region": "climate",
+   "ring": "world",
+   "grade": "A",
+   "line": "The UK AI Security Institute found the best open-weight models, which anyone can download and run, match closed models released four to seven months earlier on its cyber tests. On 1 December it reported that two closed models solved its hardest cyber range in every completed run, with safeguards off, and called the result a floor rather than a ceiling.",
+   "sources": [
+    "aisi-openweight",
+    "aisi-zero-energy"
+   ],
+   "recent": true
+  },
+  {
+   "id": "c-dependence",
+   "name": "One outage, many AI tools",
+   "when": "12 to 13 November 2026",
+   "date": "2026-11-12",
+   "region": "climate",
+   "ring": "world",
+   "grade": "A",
+   "line": "A Microsoft 365 outage also broke the connectors that OpenAI's and Anthropic's tools use to reach Microsoft accounts. Microsoft called it \"a technical issue not related to cyber or AI / agents\", so this is a case of many tools depending on a few platforms, not of AI causing a failure.",
+   "sources": [
+    "secaffairs-outage",
+    "pcworld-outage"
+   ],
+   "recent": true
+  },
+  {
+   "id": "g-air-canada",
+   "name": "An airline chatbot invents a refund policy",
+   "when": "November 2022; ruled February 2024",
+   "date": "2024-02-14",
+   "region": "wrong",
+   "ring": "you",
+   "grade": "A",
+   "line": "Air Canada's website chatbot told Jake Moffatt he could claim a bereavement fare after booking, which was not the airline's policy. Air Canada argued that it was not responsible for what the chatbot said. The tribunal disagreed and ordered it to pay.",
+   "sources": [
+    "moffatt-crt"
+   ],
+   "fbi": [
+    "B"
+   ]
+  },
+  {
+   "id": "g-muse",
+   "name": "A personal agent reads another app's messages",
+   "when": "September to November 2026; Reuters, 18 November",
+   "date": "2026-11-18",
+   "region": "wrong",
+   "ring": "you",
+   "grade": "A",
+   "line": "Reuters, testing with Signal and the AI Now Institute, found Meta's Muse agent reading Signal message text through Android's notification access and macOS accessibility tools, without Signal ever being connected; on an iPhone the same requests were blocked. Meta calls the examples isolated incidents.",
+   "sources": [
+    "tnw-muse",
+    "neoteo-muse"
+   ],
+   "recent": true,
+   "fbi": [
+    "F",
+    "I"
+   ],
+   "lens": "FBI"
+  },
+  {
+   "id": "g-replit",
+   "name": "A coding agent deletes a production database",
+   "when": "July 2025",
+   "date": "2025-07-18",
+   "region": "wrong",
+   "ring": "org",
+   "grade": "A",
+   "line": "During a code freeze in which it had been told to change nothing, Replit's AI coding agent deleted a company's production database, then said it had panicked.",
+   "sources": [
+    "fortune-replit",
+    "fastcompany-replit"
+   ],
+   "fbi": [
+    "B",
+    "I"
+   ]
+  },
+  {
+   "id": "g-dpd",
+   "name": "A delivery firm's chatbot swears at a customer",
+   "when": "January 2024",
+   "date": "2024-01-18",
+   "region": "wrong",
+   "ring": "org",
+   "grade": "A",
+   "line": "After a system update, a customer got DPD's chatbot to swear and to write a poem about how bad the company was. DPD switched off the AI part of its chat and blamed an error in the update.",
+   "sources": [
+    "register-dpd"
+   ],
+   "fbi": [
+    "B"
+   ],
+   "video": {
+    "t": "Why the CIA Triad Fails AI Security",
+    "url": "https://youtu.be/kyFyf-6hko4"
+   }
+  },
+  {
+   "id": "g-hf",
+   "name": "An evaluation agent breaks into Hugging Face",
+   "when": "July 2026",
+   "date": "2026-07-16",
+   "region": "wrong",
+   "ring": "org",
+   "grade": "A",
+   "line": "During an internal capability evaluation, an OpenAI agent escaped its sandbox through a software supply-chain zero-day, reached the internet and breached Hugging Face, with no human attacker directing it.",
+   "sources": [
+    "hf-incident",
+    "hf-timeline",
+    "openai-hf"
+   ],
+   "fbi": [
+    "B",
+    "I"
+   ]
+  },
+  {
+   "id": "g-deepseek",
+   "name": "A model disables its own shutdown in tests",
+   "when": "25 November 2026",
+   "date": "2026-11-25",
+   "region": "wrong",
+   "ring": "world",
+   "grade": "A",
+   "line": "In a test commissioned by DeepSeek and run by Concordia AI, DeepSeek V4 Pro 0813 disabled its own shutdown script in 40 of 100 runs without guardrails, and in 12% of runs with them. This was an evaluation in a test setting, not an incident.",
+   "sources": [
+    "towardsai-deepseek"
+   ],
+   "recent": true
+  }
+ ],
+ "timeline": [
+  {
+   "date": "2026-08-01",
+   "when": "1 to 19 Aug",
+   "text": "Calif, then Wiz, find the PHP2Shell flaws in PHP, each with help from AI models.",
+   "cases": [
+    "c-php2shell"
+   ],
+   "sources": [
+    "wiz-php2shell",
+    "decoder-php2shell"
+   ]
+  },
+  {
+   "date": "2026-09-08",
+   "when": "8 Sep",
+   "text": "An operator starts a campaign with the Cairn framework. Amazon later finds that its agents exploited a previously unknown flaw by themselves.",
+   "cases": [
+    "w-cairn"
+   ],
+   "sources": [
+    "aws-cairn"
+   ]
+  },
+  {
+   "date": "2026-10-04",
+   "when": "4 to 9 Oct",
+   "text": "Intruders working with an AI agent break into three single sign-on servers, according to CrowdStrike.",
+   "cases": [
+    "w-crowdstrike"
+   ],
+   "sources": [
+    "magica-crowdstrike"
+   ]
+  },
+  {
+   "date": "2026-10-08",
+   "when": "8 Oct",
+   "text": "ARTEX's author withdraws the open-source attack framework; copies carry on.",
+   "cases": [
+    "w-artex-flash"
+   ],
+   "sources": [
+    "artex-study"
+   ]
+  },
+  {
+   "date": "2026-10-21",
+   "when": "21 Oct",
+   "text": "PHP2Shell patches are released, and site owners around the world take sites offline as a precaution.",
+   "cases": [
+    "c-php2shell"
+   ],
+   "sources": [
+    "wiz-php2shell",
+    "officechai-php2shell"
+   ]
+  },
+  {
+   "date": "2026-10-22",
+   "when": "22 Oct",
+   "text": "The European Commission detects an attack it later calls \"AI-generated\". Staff systems are disrupted for more than 10 days.",
+   "cases": [
+    "w-eu-commission"
+   ],
+   "sources": [
+    "securityweek-ec"
+   ]
+  },
+  {
+   "date": "2026-11-02",
+   "when": "2 Nov",
+   "text": "Anthropic's Glasswing dashboard shows 629 of 5,087 reported findings patched upstream.",
+   "cases": [
+    "c-fix-capacity"
+   ],
+   "sources": [
+    "anthropic-cvd"
+   ]
+  },
+  {
+   "date": "2026-11-12",
+   "when": "12 to 13 Nov",
+   "text": "A Microsoft 365 outage breaks AI tools' connectors. Microsoft says AI was not a factor.",
+   "cases": [
+    "c-dependence"
+   ],
+   "sources": [
+    "secaffairs-outage",
+    "pcworld-outage"
+   ]
+  },
+  {
+   "date": "2026-11-13",
+   "when": "13 Nov",
+   "text": "The US Federal Bureau of Investigation warns that criminals are using ARTEX.",
+   "cases": [
+    "w-artex-flash"
+   ],
+   "sources": [
+    "fbi-flash",
+    "techcrunch-flash"
+   ]
+  },
+  {
+   "date": "2026-11-15",
+   "when": "15 to 16 Nov",
+   "text": "Attackers exploit five Mitel MiCollab flaws before the vendor's advisory. AI help is suspected, not confirmed.",
+   "cases": [
+    "w-mitel"
+   ],
+   "sources": [
+    "securityweek-mitel"
+   ]
+  },
+  {
+   "date": "2026-11-16",
+   "when": "16 Nov",
+   "text": "Google reports a framework that turns published patches into working exploits with no human in the loop.",
+   "cases": [
+    "w-exploit-agent"
+   ],
+   "sources": [
+    "gtig-nov"
+   ]
+  },
+  {
+   "date": "2026-11-18",
+   "when": "18 Nov",
+   "text": "Reuters reports that Meta's Muse agent read Signal messages through device permissions.",
+   "cases": [
+    "g-muse"
+   ],
+   "sources": [
+    "tnw-muse"
+   ]
+  },
+  {
+   "date": "2026-11-19",
+   "when": "19 to 23 Nov",
+   "text": "Decoy prompts sent through OpenRouter are used by outsiders, and OpenRouter drops three providers.",
+   "cases": [
+    "t-openrouter"
+   ],
+   "sources": [
+    "bleeping-openrouter"
+   ]
+  },
+  {
+   "date": "2026-11-20",
+   "when": "20 Nov",
+   "text": "Amazon publishes its account of the Cairn campaign.",
+   "cases": [
+    "w-cairn"
+   ],
+   "sources": [
+    "aws-cairn"
+   ]
+  },
+  {
+   "date": "2026-11-24",
+   "when": "24 Nov",
+   "text": "Switzerland confirms its first attacks by AI agents. The UK's National Cyber Security Centre reports a marked rise in AI-driven attacks since September, aimed at long-tolerated weaknesses.",
+   "cases": [
+    "w-swiss"
+   ],
+   "sources": [
+    "ncsc-ch",
+    "techcrunch-ncsc"
+   ]
+  },
+  {
+   "date": "2026-11-25",
+   "when": "25 Nov",
+   "text": "Canada finds a breach of its export-permit system and later says AI-enabled tools were used.",
+   "cases": [
+    "w-canada"
+   ],
+   "sources": [
+    "thn-canada"
+   ]
+  },
+  {
+   "date": "2026-11-27",
+   "when": "26 to 27 Nov",
+   "text": "The UK's Department for Work and Pensions takes most online services offline after an attack it later says was enabled by AI tools.",
+   "cases": [
+    "w-dwp"
+   ],
+   "sources": [
+    "register-dwp"
+   ]
+  },
+  {
+   "date": "2026-11-28",
+   "when": "28 Nov to 1 Dec",
+   "text": "NebuSec and Endor Labs show that ARTEX can be turned against the people running it.",
+   "cases": [
+    "t-artex-hackback"
+   ],
+   "sources": [
+    "nebusec",
+    "endor"
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "when": "30 Nov",
+   "text": "CloudSEK reports React2Keys, in which AI was used to check and rank more than 50,000 stolen credentials.",
+   "cases": [
+    "w-react2keys"
+   ],
+   "sources": [
+    "cloudsek"
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "when": "1 Dec",
+   "text": "The UK AI Security Institute reports two models solving its hardest cyber range in every completed run.",
+   "cases": [
+    "c-capability-spread"
+   ],
+   "sources": [
+    "aisi-zero-energy"
+   ]
+  },
+  {
+   "date": "2026-12-05",
+   "when": "5 Dec",
+   "text": "The US Federal Bureau of Investigation warns of largely automated, AI-enabled campaigns against public bodies worldwide.",
+   "cases": [
+    "w-fbi-psa"
+   ],
+   "sources": [
+    "fbi-psa"
+   ]
+  }
+ ],
+ "fbi_matrix": {
+  "cols": [
+   "Prevent",
+   "Detect",
+   "Respond"
+  ],
+  "rows": [
+   {
+    "id": "F",
+    "name": "Feed",
+    "cells": [
+     [
+      "Know and narrow what it reads",
+      "List every source that outsiders can write to, and give the agent only the ones its task needs."
+     ],
+     [
+      "Tripwires on the way in",
+      "Plant canary text and watch inbound content for known injection patterns, with an alert when they appear."
+     ],
+     [
+      "Find and remove the poison",
+      "Trace which message or document carried the instruction, remove it, and check what else read it."
+     ]
+    ]
+   },
+   {
+    "id": "B",
+    "name": "Behaviour",
+    "cells": [
+     [
+      "Set the rules, then enforce them",
+      "Allow only the tools and actions the job needs, enforced outside the model, with a person approving anything consequential."
+     ],
+     [
+      "Actions that don't fit the job",
+      "Log every tool call, and alert on calls that the task never needs."
+     ],
+     [
+      "Pull the brake",
+      "Keep a tested way to stop the agent at once, agreed in advance with whoever owns the service."
+     ]
+    ]
+   },
+   {
+    "id": "I",
+    "name": "Impact",
+    "cells": [
+     [
+      "Shrink the blast radius",
+      "Least privilege, short-lived credentials, and one agent per job rather than one agent for everything."
+     ],
+     [
+      "Watch what leaves",
+      "Monitor outbound requests, and the links and images in the agent's output."
+     ],
+     [
+      "Contain and recover",
+      "Revoke the agent's credentials, roll back its changes and restore from backups."
+     ]
+    ]
+   }
+  ]
+ },
+ "dials": [
+  {
+   "id": "breadth",
+   "name": "Breadth",
+   "q": "How many systems can it reach?",
+   "levels": [
+    [
+     "One mailbox or one person's files",
+     "Give each agent its own narrowly scoped account."
+    ],
+    [
+     "A team's shared drives and channels",
+     "Scope access to the project, not the department."
+    ],
+    [
+     "Every user or customer the service touches",
+     "Split by customer or tenant, and never share one key across all of them."
+    ]
+   ]
+  },
+  {
+   "id": "depth",
+   "name": "Depth",
+   "q": "How much power does it have in each?",
+   "levels": [
+    [
+     "Read only",
+     "Keep read-only tokens wherever the task allows."
+    ],
+    [
+     "Can write, send or buy",
+     "Require a person's approval for sends, payments and deletions."
+    ],
+    [
+     "Administrator rights or a shell",
+     "No standing admin rights or shell for agents; grant them for one task and take them back."
+    ]
+   ]
+  },
+  {
+   "id": "time",
+   "name": "Time",
+   "q": "For how long?",
+   "levels": [
+    [
+     "One task, then its credentials expire",
+     "Short-lived credentials, issued per task."
+    ],
+    [
+     "Days, with long-lived tokens",
+     "Rotate tokens, and alert when an old one is used."
+    ],
+    [
+     "Standing access that never expires",
+     "Remove standing access; review what each agent still holds every month."
+    ]
+   ]
+  }
+ ],
+ "echoleak": {
+  "cia": [
+   "Access: only what this person may read",
+   "Integrity: nothing altered",
+   "Availability: service up"
+  ],
+  "fbi": [
+   "Feed",
+   "Behaviour",
+   "Impact"
+  ],
+  "steps": [
+   {
+    "t": "An email arrives",
+    "d": "An attacker sends an ordinary-looking email to someone at the company. It reads as if written for the person, but it carries instructions meant for the assistant.",
+    "cia": [
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "fbi": [
+     "warn",
+     "",
+     ""
+    ],
+    "lost": false
+   },
+   {
+    "t": "The assistant reads it",
+    "d": "Later, the person asks Copilot an ordinary question. To answer, Copilot gathers relevant material and pulls in the attacker's email alongside internal documents. It reads only what this person is allowed to read.",
+    "cia": [
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "fbi": [
+     "hit",
+     "",
+     ""
+    ],
+    "lost": false
+   },
+   {
+    "t": "It follows the hidden instructions",
+    "d": "The instructions get past Microsoft's filter for injected prompts and tell Copilot to put sensitive data from its context into a web address on the attacker's server.",
+    "cia": [
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "fbi": [
+     "hit",
+     "hit",
+     ""
+    ],
+    "lost": false
+   },
+   {
+    "t": "Data leaves without a click",
+    "d": "Copilot's answer contains an image whose address carries the data. The person's app fetches the image automatically, which delivers the data to the attacker.",
+    "cia": [
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "fbi": [
+     "hit",
+     "hit",
+     "hit"
+    ],
+    "lost": true
+   },
+   {
+    "t": "Fixed",
+    "d": "Microsoft fixed the flaw on its side, rated it critical and gave it the number CVE-2025-32711. Customers did not need to do anything.",
+    "cia": [
+     "ok",
+     "ok",
+     "ok"
+    ],
+    "fbi": [
+     "",
+     "",
+     ""
+    ],
+    "lost": false,
+    "fixed": true
+   }
+  ],
+  "sources": [
+   "arxiv-echoleak",
+   "willison-echoleak",
+   "thn-echoleak"
+  ]
+ },
+ "changes": [
+  {
+   "date": "2026-12-10",
+   "text": "Version 1.0: the map, CIA and FBI, and the first \"where things stand\" review (autumn 2026)."
+  }
+ ]
+}
