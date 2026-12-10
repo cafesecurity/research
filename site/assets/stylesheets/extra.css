@@ -929,6 +929,18 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
 .md-typeset .cs-clue-quote p:first-child { font-style: italic; }
 .md-typeset .cs-clue-who, .md-typeset .cs-clue-src { font-size: .85em; color: var(--cs-muted); }
 .md-typeset a.cs-clue-ref { text-decoration: underline dotted; text-underline-offset: .2em; }
+/* Observation markers in the text: a small numbered circle in place of "(observation 5)".
+   The hover, focus and tap card comes from clue-cards.js. The ::after extends the tap area
+   without making the circle bigger. */
+.md-typeset a.cs-obs { position: relative; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  min-width: 1.35em; height: 1.35em; margin: 0 .08em 0 .18em; padding: 0 .3em; border: 1px solid var(--cs-ink-blue); border-radius: 1em;
+  font-size: .62em; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; vertical-align: .45em;
+  color: var(--cs-ink-blue); text-decoration: none; transition: background-color .12s, color .12s; }
+.md-typeset a.cs-obs + a.cs-obs { margin-left: .12em; }
+.md-typeset a.cs-obs::after { content: ""; position: absolute; inset: -.45em -.2em; }
+.md-typeset a.cs-obs:hover, .md-typeset a.cs-obs:focus-visible, .md-typeset a.cs-obs[aria-expanded="true"] {
+  color: var(--md-default-bg-color); background: var(--cs-ink-blue); }
+.md-typeset a.cs-obs:focus-visible { outline: 2px solid var(--cs-ink-blue); outline-offset: 2px; }
 .cs-cluecard { position: absolute; z-index: 5; max-width: min(24rem, calc(100vw - 16px)); padding: .7rem .9rem; font-size: .72rem; line-height: 1.5;
   color: var(--md-default-fg-color); background: var(--md-default-bg-color); border: 1px solid var(--cs-edge); border-left: .3rem solid var(--cs-ink-blue);
   border-radius: .3rem; box-shadow: 0 .3rem 1.2rem rgba(0, 0, 0, .22); }
