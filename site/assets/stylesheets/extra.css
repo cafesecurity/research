@@ -953,7 +953,7 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
 .md-typeset .cs-clue-quote p:first-child { font-style: italic; }
 .md-typeset .cs-clue-who, .md-typeset .cs-clue-src { font-size: .85em; color: var(--cs-muted); }
 .md-typeset a.cs-clue-ref { text-decoration: underline dotted; text-underline-offset: .2em; }
-/* Observation markers in the text: a small numbered circle in place of "(observation 5)".
+/* Observation markers in the text (house style: STYLE.md, "Evidence"): a small numbered circle in place of "(observation 5)".
    The hover, focus and tap card comes from clue-cards.js. The ::after extends the tap area
    without making the circle bigger. */
 .md-typeset a.cs-obs { position: relative; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
