@@ -965,6 +965,23 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
 .md-typeset a.cs-obs:hover, .md-typeset a.cs-obs:focus-visible, .md-typeset a.cs-obs[aria-expanded="true"] {
   color: var(--md-default-bg-color); background: var(--cs-ink-blue); }
 .md-typeset a.cs-obs:focus-visible { outline: 2px solid var(--cs-ink-blue); outline-offset: 2px; }
+/* Source markers (STYLE.md, "Evidence"): the same circle in grey, so it reads as a reference and
+   not as an observation. hooks/source_refs.py writes them and the list they point to. */
+.md-typeset a.cs-src { position: relative; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  min-width: 1.35em; height: 1.35em; margin: 0 .06em 0 .14em; padding: 0 .28em; border: 1px solid var(--cs-edge); border-radius: 1em;
+  font-size: .58em; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; vertical-align: .5em;
+  color: var(--cs-muted); text-decoration: none; transition: background-color .12s, color .12s; }
+.md-typeset a.cs-src + a.cs-src { margin-left: .1em; }
+.md-typeset a.cs-src::after { content: ""; position: absolute; inset: -.5em -.2em; }
+.md-typeset a.cs-src:hover, .md-typeset a.cs-src:focus-visible, .md-typeset a.cs-src[aria-expanded="true"] {
+  color: var(--md-default-bg-color); background: var(--cs-ink-blue); border-color: var(--cs-ink-blue); }
+.md-typeset a.cs-src:focus-visible { outline: 2px solid var(--cs-ink-blue); outline-offset: 2px; }
+.md-typeset ol.cs-srclist { font-size: .7rem; line-height: 1.5; }
+.md-typeset ol.cs-srclist > li { margin-bottom: .5rem; overflow-wrap: anywhere; }
+.md-typeset ol.cs-srclist > li p { margin: 0 0 .1rem; }
+.md-typeset ol.cs-srclist > li:target { outline: 2px solid var(--cs-ink-blue); outline-offset: .3rem; border-radius: .2rem; }
+.md-typeset .cs-src-intro { font-size: .7rem; color: var(--cs-muted); }
+.cs-cluecard .cs-src-links { overflow-wrap: anywhere; }
 .cs-cluecard { position: absolute; z-index: 5; max-width: min(24rem, calc(100vw - 16px)); padding: .7rem .9rem; font-size: .72rem; line-height: 1.5;
   color: var(--md-default-fg-color); background: var(--md-default-bg-color); border: 1px solid var(--cs-edge); border-left: .3rem solid var(--cs-ink-blue);
   border-radius: .3rem; box-shadow: 0 .3rem 1.2rem rgba(0, 0, 0, .22); }
@@ -1041,6 +1058,23 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
 .md-typeset .cs-flow p.cs-flow-note { margin: .5rem 0 0; color: var(--cs-muted); font-size: .72rem; }
 .cs-flow-who { display: grid; grid-template-columns: 1fr 2rem 1fr; font-weight: 700; font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; color: var(--cs-muted); }
 .cs-flow-who span:last-child { text-align: right; }
+/* One TLS connection: who holds which key. Red top border = signing key (job 2), blue = key exchange (job 1). */
+.md-typeset figure.cs-tlsmap { display: block; margin: 1rem 0 1.5rem; max-width: 40rem; padding: .8rem .9rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: .4rem; font-size: .72rem; line-height: 1.4; text-align: left; }
+.md-typeset .cs-tlsmap p { margin: 0 0 .3rem; }
+.md-typeset .cs-tlsmap p:last-child { margin-bottom: 0; }
+.cs-tlsmap-auth { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.cs-tlsmap-box, .cs-tlsmap-end, .cs-tlsmap-lane { padding: .45rem .55rem; border-radius: .3rem; background: var(--md-code-bg-color); border-top: 4px solid var(--md-default-fg-color--lighter); }
+.cs-tlsmap-box.is-sign, .cs-tlsmap-lane.is-sign { border-top-color: var(--cs-red); }
+.cs-tlsmap-lane.is-kex { border-top-color: var(--cs-blue); }
+.md-typeset .cs-tlsmap .cs-tlsmap-name, .md-typeset .cs-tlsmap .cs-tlsmap-job { font-weight: 700; font-size: .76rem; }
+.md-typeset .cs-tlsmap .cs-tlsmap-act { color: var(--cs-muted); }
+.md-typeset .cs-tlsmap p.cs-tlsmap-issue { margin: .6rem 0; padding-left: .6rem; border-left: 3px solid var(--cs-red); color: var(--cs-muted); }
+.cs-tlsmap-conn { display: grid; grid-template-columns: 8rem 1fr 8rem; gap: .5rem; align-items: stretch; }
+.cs-tlsmap-lanes { display: grid; gap: .5rem; }
+.cs-tlsmap-dir { font-weight: 600; }
+.md-typeset .cs-tlsmap figcaption { margin: .7rem 0 0; max-width: none; color: var(--cs-muted); font-size: .7rem; text-align: left; }
+@media (max-width: 45em) { .cs-tlsmap-auth, .cs-tlsmap-conn { grid-template-columns: 1fr; } }
+
 /* Byte layout of a hybrid key share: segments sized by bytes, with a floor so short ones stay labelled. */
 .cs-bytes { margin: 1rem 0 1.5rem; max-width: 40rem; padding: .7rem .9rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: .4rem; font-size: .74rem; }
 .cs-bytes-row { display: grid; grid-template-columns: 11rem 1fr; gap: .6rem; align-items: center; margin: .4rem 0; }

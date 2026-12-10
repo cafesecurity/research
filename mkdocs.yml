@@ -56,6 +56,7 @@ extra:
 
 hooks:
   - hooks/table_cards.py
+  - hooks/source_refs.py
 
 extra_css:
   - assets/stylesheets/extra.css
@@ -165,7 +166,7 @@ nav:
       - For your board: pqc/board.md
       - How it works: pqc/how-it-works.md
       - Inside the algorithms: pqc/inside.md
-      - Coming from RSA and elliptic curves: pqc/from-classical.md
+      - "Protocol migration: TLS case study": pqc/from-classical.md
       - Where things stand: pqc/status.md
       - "What did the AI labs find?": pqc/december-2026.md
       - Sources: pqc/sources.md
