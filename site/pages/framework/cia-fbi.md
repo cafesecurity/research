@@ -35,6 +35,9 @@ In 2025, researchers at Aim Security found that one email could make Microsoft 3
 
 The CIA triad names what was lost, which was confidentiality. Its usual checks did not catch the attack, because every access was one the person was allowed, nothing was altered and the service stayed up. The weakness was that an outsider's text, read as part of the job, could change what the assistant did. That is our reading of the case, and it is what Feed, Behaviour and Impact ask about.
 
+??? note "For the curious: can't the CIA triad be stretched to cover this?"
+    It can. A specialist could say the attacker's email broke the integrity of the assistant's instructions, and that the result was a loss of confidentiality. Both statements are true. What the triad does not do is say where to look. Its usual controls check who may read or change stored data, and none of them was broken here. The underlying difficulty is that a language model takes its instructions and its data through the same channel, so content it was only meant to read can act as a command. Feed, Behaviour and Impact name the three places where that can be limited. We treat them as questions that sit beside CIA and replace nothing in it.
+
 ## Feed, Behaviour, Impact { #fbi }
 
 We introduced these three questions in our video [Why the CIA Triad Fails AI Security](https://youtu.be/kyFyf-6hko4) ([source](sources.md#cia-fbi-video)). They apply to any AI system that reads, decides and acts.
@@ -78,6 +81,10 @@ Treat every AI system two ways at once: as software that can have ordinary bugs,
 | Typical threats | Unpatched flaws, missing authentication, leaked credentials, malicious packages | Instructions hidden in what it reads, poisoned tool descriptions, an agent doing more than its job |
 | Typical controls | Patching, authentication, encryption, pinned and verified packages, backups | Treating what it reads as data, rules enforced outside the model, limits on what one agent holds, a person approving consequential actions |
 | The question | Is the data private, correct and available? | What does it read, what can it do, and how far can the damage spread? |
+
+### What FBI does not cover { #limits }
+
+FBI describes a system in use. It says little about how a model was made, so poisoned training data and stolen models need other tools, such as MITRE ATLAS ([source](sources.md#mitre-atlas)). It is also our own model: we have tested it on the cases in this guide, and nobody has validated it independently.
 
 ### Which lens for which case { #which-lens }
 

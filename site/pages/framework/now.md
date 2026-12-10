@@ -21,11 +21,11 @@ Between August and December 2026, AI went from an occasional factor in reported 
 
 ## What changed, and what didn't { #what-changed }
 
-The autumn's attacks mostly used weaknesses that were already known. React2Keys exploited a flaw from 2025 ([source](sources.md#cloudsek)). The UK's National Cyber Security Centre says the rise in AI-driven attacks since September has been aimed at long-tolerated weaknesses ([source](sources.md#techcrunch-ncsc)). Amazon, writing about ARTEX, said none of the techniques it saw were new, and that what AI agents change is speed and persistence ([source](sources.md#thn-amazon)).
+Where the way in is known, it was usually a weakness that was already known. React2Keys exploited a flaw from 2025 ([source](sources.md#cloudsek)). The UK's National Cyber Security Centre says the rise in AI-driven attacks since September has been aimed at long-tolerated weaknesses ([source](sources.md#techcrunch-ncsc)). Amazon, writing about ARTEX, said none of the techniques it saw were new, and that what AI agents change is speed and persistence ([source](sources.md#thn-amazon)). There were exceptions: Cairn's agents found a previously unknown flaw ([source](sources.md#aws-cairn)), and the attackers of Mitel MiCollab used five ([source](sources.md#securityweek-mitel)).
 
-The speed shows in the reported timings. Some ARTEX intrusions went from first targeting to privileged access in under three hours ([source](sources.md#techcrunch-flash)), and Cairn's agents took about 11 minutes from mapping an application to writing files on it ([source](sources.md#aws-cairn)). Our reading is that cost changed too: when the work is automated, small organisations that were never worth a person's time become worth an agent's.
+The speed shows in the reported timings. Some ARTEX intrusions went from first targeting to privileged access in under three hours ([source](sources.md#fbi-flash)), and Cairn's agents took about 11 minutes from mapping an application to writing files on it ([source](sources.md#aws-cairn)). Our reading is that cost changed too: when the work is automated, small organisations that were never worth a person's time become worth an agent's.
 
-What has not changed, in our assessment, is what stops it. An agent that probes everything reachable is stopped by the same things that stop a person: less exposed to the internet, flaws patched sooner, fewer credentials that never expire.
+What has not changed, in our assessment, is what stops it. An agent that probes everything reachable is stopped by the same things that stop a person: less exposed to the internet, flaws patched sooner, fewer credentials that never expire. What the speed changes is who can respond in time. A team that relies on a person noticing an alert has minutes, which is why the agencies now advise automating containment.
 
 ## What an attack framework is { #frameworks }
 
@@ -33,7 +33,7 @@ ARTEX and Cairn are not AI models. Each is a [harness](../glossary/index.md#harn
 
 That matters for defence in two ways. A model's own safeguards protect only as far as the attacker's choice of model allows, and open-weight models, which anyone can download and run, carry no safeguards beyond their training. The UK AI Security Institute finds the best of them match closed models released four to seven months earlier on its cyber tests ([source](sources.md#aisi-openweight)). So, in our view, neither blocking one named tool nor relying on AI companies' refusals will hold for long.
 
-Frameworks are also software, with ordinary weaknesses. The US Federal Bureau of Investigation counted more than 1,600 ARTEX consoles exposed online ([source](sources.md#techcrunch-flash)), and Cairn's operator left it online without a password, which is how Amazon could read its prompts ([source](sources.md#aws-cairn)). A framework also reads what its targets serve it, so Feed applies to the attacker's AI too: Endor Labs and NebuSec showed that a target's web page could take over ARTEX ([source](sources.md#endor)).
+Frameworks are also software, with ordinary weaknesses. Researchers cited by the US Federal Bureau of Investigation found more than 1,600 ARTEX consoles exposed online ([source](sources.md#fbi-flash)), and Cairn's operator left it online without a password, which is how Amazon could read its prompts ([source](sources.md#aws-cairn)). A framework also reads what its targets serve it, so Feed applies to the attacker's AI too: Endor Labs and NebuSec showed that a target's web page could take over ARTEX ([source](sources.md#endor)).
 
 ## How sure are we that AI was involved? { #evidence }
 
@@ -41,7 +41,7 @@ Frameworks are also software, with ordinary weaknesses. The US Federal Bureau of
 
 <!--fw:grades-->
 
-Our reading: the government cases are the least evidenced. The European Commission, the UK and Canada have each said AI was used, and none has said what showed it. That is no reason to doubt them, since agencies often hold detail back while they investigate. It is a reason to read "AI-enabled" as a claim rather than a finding until the evidence is published.
+Our reading: the cases that drew the most attention, the attacks on governments, are among the least evidenced. The European Commission, the UK and Canada have each said AI was used, and none has said what showed it. That is no reason to doubt them, since agencies often hold detail back while they investigate. It is a reason to read "AI-enabled" as a claim rather than a finding until the evidence is published.
 
 A note on names: the US Federal Bureau of Investigation's December warning calls these tools "Super Intelligence (SI)" ([source](sources.md#fbi-psa)). The label describes automation; nothing in the cases above suggests a mind beyond human ability.
 
@@ -55,7 +55,19 @@ On the defenders' side the numbers are large. Calif and Wiz independently found 
 
 On the attackers' side the well-evidenced cases are few: Amazon's account of Cairn's agents finding and exploiting a flaw in MONAI Label by themselves ([source](sources.md#aws-cairn)), and Google's reports of an exploit it believes was developed with AI and of a framework that turns published patches into exploits ([source](sources.md#gtig-nov)). The Mitel MiCollab attacks are often listed with these, but there AI help is only suspected ([source](sources.md#securityweek-mitel)).
 
-Our reading: in the well-evidenced attacker cases, the flaw was either in less-scrutinised software, a research tool for medical imaging, or came from a patch that was already public. Well-maintained software still mostly falls to known weaknesses. The practical consequence is that a published patch now starts the clock for automated exploit-writing, so how quickly you apply it matters more than ever.
+Our reading: in the well-evidenced attacker cases, the flaw was either in less-scrutinised software, a research tool for medical imaging, or came from a patch that was already public. We know of no well-evidenced case yet of attackers' AI finding a new flaw in widely used, well-maintained software. PHP2Shell shows that such flaws exist and that AI can find them, so we would not rely on that lasting. The practical consequence today is that a published patch starts the clock for automated exploit-writing, so how quickly you apply it matters more than it did.
+
+## The other three regions { #other-regions }
+
+The autumn's cases were not all attacks with AI. In AI as a target, decoy prompts showed AI providers leaking what customers had sent them ([source](sources.md#bleeping-openrouter)), and an intruder got inside a confidential AI service through its inference software ([source](sources.md#near-report)). Both are reminders that an AI supplier is a supplier, with the usual questions about what it holds and how it is secured. In AI going wrong, Reuters' tests found Meta's Muse agent reading another app's messages through device permissions ([source](sources.md#tnw-muse)). In AI as the climate, one Microsoft 365 outage broke the connectors of two AI companies' tools at once ([source](sources.md#secaffairs-outage)).
+
+## What is going right { #going-right }
+
+Three things favour defenders, in our reading.
+
+- **Defenders' AI got there first on the biggest flaw of the autumn.** PHP2Shell was found, reported and patched with no exploitation in the wild reported by Wiz ([source](sources.md#wiz-php2shell)).
+- **Attack agents are loud and easily misled.** The US Federal Bureau of Investigation's alert says ARTEX produces high volumes of noisy traffic, though its speed leaves little time to respond ([source](sources.md#fbi-flash)). Decoys have caught live ARTEX operators and taken over the tool itself ([source](sources.md#nebusec)).
+- **The attackers' own tooling is often poorly secured,** which is how Amazon came to read Cairn's prompts and outputs ([source](sources.md#aws-cairn)).
 
 ## Where this sits on the map { #map }
 
@@ -66,6 +78,8 @@ Our reading of the map: most of the autumn's cases sit in two places. The countr
 ## What to do { #what-to-do }
 
 Checked in December 2026. The advice combines what the agencies recommend, with sources, and our own suggestions, marked as ours.
+
+If you do only three things, we suggest these: patch what faces the internet within days; take management consoles and AI tools off the open internet and replace any credentials that were exposed; and agree now who may switch a service off, and which actions your AI tools may not take without a person approving.
 
 ### Boards and chief executives
 
@@ -88,7 +102,7 @@ We suggest asking your teams four questions:
 ### Technical readers
 
 - Load the indicators from the December warning, 102 IP addresses and an ARTEX user agent, into your monitoring once you have vetted them ([source](sources.md#fbi-psa)). Our [ARTEX indicators page](../artex/indicators.md) has detection rules.
-- Follow the November ARTEX warning's advice: list your internet-facing systems, restrict cloud administration endpoints, watch your identity provider's audit logs for credentials added to existing applications, rate-limit partner portals and keep logs before you clean up ([source](sources.md#fbi-flash)).
+- Follow the November ARTEX alert's advice: list every internet-facing application, restrict cloud administration and other management interfaces to trusted networks, apply least privilege to application permissions and watch for credentials being added, rate-limit high-impact APIs and partner portals, scan code and configuration for embedded secrets, and preserve logs before you clean up ([source](sources.md#fbi-flash)).
 
 ### Everyone
 

@@ -132,7 +132,7 @@
    "region": "weapon",
    "ring": "org",
    "grade": "A",
-   "line": "ARTEX is open-source software that puts an AI model in charge of a penetration test. Its author withdrew it on 8 October, and copies carried on. The US Federal Bureau of Investigation warned on 13 November that criminals were using it, with some intrusions going from first targeting to privileged access in under three hours, and more than 1,600 ARTEX consoles exposed online.",
+   "line": "ARTEX is open-source software that puts an AI model in charge of a penetration test. Its author withdrew it on 8 October, and copies carried on. The US Federal Bureau of Investigation's alert of 13 November, which draws together earlier reports from security companies, says criminals are using it and that some intrusions went from first targeting to privileged access in under three hours. It calls ARTEX's traffic noisy, and cites researchers who found more than 1,600 ARTEX consoles exposed online.",
    "sources": [
     "fbi-flash",
     "techcrunch-flash",

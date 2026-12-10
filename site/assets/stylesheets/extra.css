@@ -1182,6 +1182,9 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
 .md-typeset p.cs-fw-note.is-wrong { border-left-color: var(--cs-amber); }
 .md-typeset p.cs-fw-foot { margin-top: .35rem; }
 .md-typeset td.is-none { color: var(--cs-muted); }
+.md-typeset ul.cs-fw-key { list-style: none; margin: .5rem 0; padding: 0; }
+.md-typeset ul.cs-fw-key li { margin: .25rem 0; font-size: .76rem; }
+.md-typeset ul.cs-fw-key .cs-fw-grade { margin-right: .4rem; }
 
 /* EchoLeak step-through */
 .md-typeset ol.cs-fw-steps { list-style: none; margin: 1rem 0 .4rem; padding: 0; }

@@ -5,7 +5,7 @@ such as <!--fw:explorer--> which are replaced with static HTML and SVG, so the m
 cards, the timeline and the tables work without JavaScript and come from one source of truth.
 framework.js adds the filters, the step-through and the dials on top.
 
-Markers: explorer, map-recent, grid, grades, bugs, timeline, fbi-matrix, echoleak, dials,
+Markers: explorer, map-recent, grid, grades, grades-key, bugs, timeline, fbi-matrix, echoleak, dials,
 flow, lenses, sources, changes, reviewed, next-review, version, count-cases, count-recent.
 
 Links inside the generated HTML use page.md#anchor form; build_site.py turns them into site
@@ -363,6 +363,12 @@ def grades_table(data):
     return "\n".join(out)
 
 
+def grades_key(data):
+    return ('<ul class="cs-fw-key">' + "".join(
+        f'<li><span class="cs-fw-grade is-{g["id"]}">{g["id"]}: {esc(g["t"].lower())}</span> {esc(g["d"])}</li>'
+        for g in data["grades"]) + "</ul>")
+
+
 def bugs_table(data):
     out = ['<table>', '<thead><tr><th>Case</th><th>Whose AI</th><th>How AI was used</th><th>Evidence</th></tr></thead>', '<tbody>']
     rows = [(n, c) for n, c in numbered(data) if c.get("bug")]
@@ -507,6 +513,7 @@ def expand(text, rel):
         "map-recent": lambda: recent_map(data),
         "grid": lambda: grid(data),
         "grades": lambda: grades_table(data),
+        "grades-key": lambda: grades_key(data),
         "bugs": lambda: bugs_table(data),
         "timeline": lambda: timeline(data),
         "fbi-matrix": lambda: fbi_matrix(data),

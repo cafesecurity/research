@@ -5,7 +5,7 @@ description: "Every source for the framework pages, grouped by region of the AI 
 
 # Sources
 
-Every source the framework pages use, grouped by region of the map. Each is marked by how we know it: primary (read in the original), secondary (read in a report of it) or textbook (a standard reference). Where a company's own notice and press coverage differ, the pages follow the notice. All sources were read on or before <!--fw:reviewed-->.
+Every source the framework pages use, grouped first by the models and then by region of the map. Each is marked by how we know it: primary (read in the original), secondary (read in a report of it) or textbook (a standard reference). Where a company's own notice and press coverage differ, the pages follow the notice. All sources were read on or before <!--fw:reviewed-->.
 
 <!--fw:sources-->
 

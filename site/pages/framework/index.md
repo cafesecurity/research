@@ -15,7 +15,7 @@ hide:
 
 *Version <!--fw:version-->, reviewed <!--fw:reviewed-->.*
 
-This guide sets out the two models our videos use to think about AI and security, in one place you can cite, question and check. The first is a map of AI risks. The second, Feed, Behaviour and Impact, is a set of questions for any AI system that reads, decides and acts, and it sits beside the classic confidentiality, integrity and availability triad. A third page applies both to what has happened since August 2026, when attackers began handing whole stretches of an intrusion to AI agents.
+This guide sets out the two models our videos use to think about AI and security, in one place you can cite, question and check. The first is a map of AI risks. The second, Feed, Behaviour and Impact, is a set of questions for any AI system that reads, decides and acts, and it sits beside the classic confidentiality, integrity and availability triad. A third page applies both to what has happened since August 2026, when reports of attackers handing whole stretches of an intrusion to AI agents went from rare to regular.
 
 Both models are our own. We say where they borrow from others and how they compare with the frameworks that governments and standards bodies publish. Every case in the guide carries its sources and a grade for how well the AI's part in it is shown.
 
@@ -32,7 +32,7 @@ Each lens answers a different question, so they work together. The map shows whi
 
 ## Where to start
 
-Pick the path closest to your job. Each one takes a few minutes and links to the rest.
+Pick the path closest to your job. Each one links to the rest.
 
 <div class="track-grid" markdown="1">
 

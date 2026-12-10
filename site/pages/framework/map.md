@@ -8,7 +8,7 @@ description: "Any AI risk, from a cloned voice to an agent deleting a database, 
 !!! abstract "Key takeaways"
     - Who is driving it: someone using AI as a weapon, someone attacking AI, everyone using AI at once, or AI going wrong with no attacker.
     - Who is harmed first: you, your organisation, your country or the world.
-    - Place a case by the first deliberate act in the chain.
+    - Place a case by the first act that was meant to cause harm.
     - The map sorts risks. It does not score or rank them.
 
 Any AI risk, from a cloned voice on the phone to an agent deleting a database, can be placed by answering two questions. This page defines the four answers to each, gives the rules for placing a case, and shows the <!--fw:count-cases--> cases our videos and this guide use, each with its sources and a grade for how well the AI's part is shown.
@@ -33,7 +33,11 @@ Each numbered pin is a case. Choose a pin to read its card, or use the filters t
 
 An empty cell means we have no case there yet, not that the risk is absent. An attack on a government's own AI system would sit in the country ring of "AI as a target", for example.
 
-The evidence grades say how well each case shows the AI's part, from A (the finder or victim published technical evidence) to D (a press report resting on unnamed sources). They are defined, and the autumn's cases sorted by them, on [where things stand](now.md#evidence).
+Each card carries an evidence grade, which says how well the case, and above all the AI's part in it, is shown.
+
+<!--fw:grades-key-->
+
+For a case with no attack in it, such as a medical study or a tribunal ruling, the grade covers how well the case itself is documented. The autumn's cases are sorted by grade on [where things stand](now.md#evidence).
 
 ## The four regions { #regions }
 
@@ -59,7 +63,7 @@ Climate risks are slow and spread out, so they rarely appear as incidents. They 
 
 No attacker: an AI system acts against what the people running it intended. It ranges from a chatbot inventing a refund policy to an agent deleting a database during a code freeze, and at the far end to misalignment, where a capable system pursues a goal in a way its makers never meant. The International AI Safety Report calls these malfunctions ([source](sources.md#iasr-2026)).
 
-An agent that breaks into a company with nobody intending it belongs here, even though it looks like an attack. OpenAI's evaluation agent that breached Hugging Face in July 2026 is the clearest case so far ([source](sources.md#hf-incident)).
+An agent that breaks into a company with nobody intending it belongs here, even though it looks like an attack. OpenAI's evaluation agent that breached Hugging Face in July 2026 is, in our view, the clearest case so far ([source](sources.md#hf-incident)).
 
 ## The four rings { #rings }
 
@@ -74,8 +78,8 @@ The second question asks who bears the loss first.
 
 Most cases place themselves. These rules settle the rest. They are our own, and we refine them as new cases test them.
 
-1. **Place a case by the first deliberate act in the chain.** An attacker's hidden instruction that makes your agent delete files is AI as a target, not AI going wrong, because the attacker acted first.
-2. **With no deliberate act, there is no attacker.** An agent that breaks into a company with nobody intending it is AI going wrong, however much it looks like an attack.
+1. **Place a case by the first act in the chain that was meant to cause harm.** An attacker's hidden instruction that makes your agent delete files is AI as a target, not AI going wrong, because the attacker acted first.
+2. **With no act meant to cause harm, there is no attacker.** An agent that breaks into a company with nobody intending it is AI going wrong, however much it looks like an attack. So is a chatbot that a frustrated customer talks into swearing: the customer was testing it, not attacking the company.
 3. **Who is harmed first means who bears the loss first.** The Arup deepfake sits in the organisation ring: the firm lost the money, though one employee was deceived.
 4. **Attacks on government services and critical national infrastructure sit in the country ring,** even though the victim is an organisation, because the harm falls first on public services.
 5. **AI-found software flaws depend on who found them.** Discovery by defenders sits in the climate region, because everyone shares the resulting patch backlog. Discovery by attackers sits in AI as a weapon.
@@ -85,9 +89,10 @@ Most cases place themselves. These rules settle the rest. They are our own, and 
 
 | Case | Where it goes | Why |
 | --- | --- | --- |
-| Attackers use AI to sort stolen AI keys (React2Keys) | AI as a weapon; organisation | The first deliberate act is an attack on web servers using AI. That the stolen goods included AI keys is noted on the card. |
+| Attackers use AI to sort stolen AI keys (React2Keys) | AI as a weapon; organisation | The first harmful act is an attack on web servers using AI. That the stolen goods included AI keys is noted on the card. |
+| A customer gets a delivery firm's chatbot to swear (DPD) | AI going wrong; organisation | Rule 2: nobody meant harm. Had someone done the same to damage the firm, the case would move to AI as a target. |
 | A defender's decoy takes over an attacker's ARTEX | AI as a target; organisation | The map is neutral about whose AI is attacked. |
-| A coding agent leaks a credential, and an outsider uses it (Together AI) | AI as a target, with a second tag for AI going wrong | The outsider's use is the first deliberate act; the agent's mistake made it possible. |
+| A coding agent leaks a credential, and an outsider uses it (Together AI) | AI as a target, with a second tag for AI going wrong | The outsider's use is the first act meant to cause harm; the agent's mistake made it possible. |
 | Defenders find decade-old flaws in PHP with AI (PHP2Shell) | AI as the climate; organisation | Finding a flaw is not itself a harm. The harm is the patch race every site owner faces. |
 | A Microsoft 365 outage breaks AI tools' connectors | AI as the climate; the world | Microsoft says AI was not a factor, so the case shows dependence on a few platforms, not an AI failure. |
 | A UK government department is attacked with AI tools | AI as a weapon; country | Rule 4: the harm falls first on public services. |
@@ -98,11 +103,13 @@ At the deep end of AI going wrong sits [alignment](../glossary/index.md#alignmen
 
 People who build AI disagree sharply about how real that risk is. In May 2023, Geoffrey Hinton, Yoshua Bengio and the heads of several AI labs signed a one-sentence statement that mitigating the risk of extinction from AI should be a global priority alongside pandemics and nuclear war ([source](sources.md#cais-statement)). Yann LeCun, who shared the 2018 Turing Award with Hinton and Bengio, told Fortune in October 2026 that he does not worry about AI wiping out humanity, and that he sees capture of regulation by incumbents as the bigger risk ([source](sources.md#fortune-lecun)).
 
-Tests such as Concordia AI's, in which a DeepSeek model disabled its own shutdown script in 40 of 100 runs, are the kind of evidence each side cites ([source](sources.md#towardsai-deepseek)). Our reading is that they show how systems behave under test pressure and say little about what they would do in the world. We place these risks in the world ring of AI going wrong, attribute every view to the person who holds it, and take no side in the debate here.
+The evidence so far comes mostly from tests. In one, run by Concordia AI, a DeepSeek model disabled its own shutdown script in 40 of 100 runs ([source](sources.md#towardsai-deepseek)). Our reading is that such tests show how systems behave under test pressure and say little yet about what they would do in the world. We place these risks in the world ring of AI going wrong, attribute every view to the person who holds it, and take no side in the debate here.
 
 ## What the map is not { #not }
 
 The map sorts risks; it does not score them. It is not a risk register, a likelihood rating or a ranking. A crowded region is not necessarily a more dangerous one either: some risks produce cases that are easy to find, because a breach makes the news and fading skills do not.
+
+The regions also blur at the edges. Intent is often unknown when a case first appears, and a different set of placement rules would move some cases. The map has been tested only on the cases in this guide, so treat a placement as an argument you can dispute, with the rule it rests on stated.
 
 ## How it compares { #prior-art }
 

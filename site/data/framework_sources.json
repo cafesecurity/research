@@ -24,7 +24,7 @@
     },
     {
      "id": "meta-rule-of-two",
-     "cite": "Meta, \"Agents Rule of Two: a practical approach to AI agent security\", 31 October 2025.",
+     "cite": "Meta, \"Agents Rule of Two: a practical approach to AI agent security\", October 2025.",
      "how": "primary",
      "url": "https://ai.meta.com/blog/practical-ai-agent-security/"
     },
@@ -106,7 +106,7 @@
     },
     {
      "id": "ic3-register",
-     "cite": "The Register, \"Cybercrime losses reach all-time high\", 7 April 2026.",
+     "cite": "The Register, on the FBI's 2025 Internet Crime Report and its first section on AI, 7 April 2026.",
      "how": "secondary",
      "url": "https://www.theregister.com/2026/04/07/cybercrime_losses_reach_alltime_high/"
     },
@@ -130,13 +130,13 @@
     },
     {
      "id": "fbi-flash",
-     "cite": "US Federal Bureau of Investigation, FLASH alert on ARTEX, FLASH-20261113-001, 13 November 2026.",
+     "cite": "US Federal Bureau of Investigation, FLASH alert on ARTEX, FLASH-20261113-001, 13 November 2026. It consolidates earlier reports from security companies and describes no new incident.",
      "how": "primary",
      "url": "https://www.ic3.gov/CSA/2026/261113.pdf"
     },
     {
      "id": "techcrunch-flash",
-     "cite": "TechCrunch, \"FBI says ARTEX AI open-source hacking tool used to breach networks in under three hours\", 16 November 2026.",
+     "cite": "TechCrunch, on the FBI's ARTEX alert and intrusions completed in under three hours, 16 November 2026.",
      "how": "secondary",
      "url": "https://techcrunch.com/2026/11/16/fbi-says-artex-ai-open-source-hacking-tool-used-to-breach-networks-in-under-three-hours/"
     },
@@ -160,13 +160,13 @@
     },
     {
      "id": "aws-cairn",
-     "cite": "Amazon (CJ Moses), \"Chinese-nexus actors' Cairn AI agents found a zero-day on their own\", AWS Security Blog, 20 November 2026.",
+     "cite": "Amazon (CJ Moses), AWS Security Blog, on Cairn AI agents finding and exploiting a zero-day by themselves, 20 November 2026.",
      "how": "primary",
      "url": "https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/"
     },
     {
      "id": "gtig-nov",
-     "cite": "Google Threat Intelligence Group, \"Agentic threat activity crosses a significant threshold\", 16 November 2026.",
+     "cite": "Google Threat Intelligence Group, AI Threat Tracker, on frameworks that automate discovery and exploitation, 16 November 2026.",
      "how": "primary",
      "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold"
     },
@@ -184,13 +184,13 @@
     },
     {
      "id": "cloudsek",
-     "cite": "CloudSEK, \"React2Keys: React2Shell exploitation and AI-powered credential theft\", 30 November 2026.",
+     "cite": "CloudSEK, on React2Keys: React2Shell exploitation and AI-assisted credential theft, 30 November 2026.",
      "how": "primary",
      "url": "https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft"
     },
     {
      "id": "securityweek-mitel",
-     "cite": "SecurityWeek, \"Mitel MiCollab zero-days exploited in suspected AI-assisted attacks\", November 2026.",
+     "cite": "SecurityWeek, on Mitel MiCollab zero-days exploited in suspected AI-assisted attacks, November 2026.",
      "how": "secondary",
      "url": "https://securityweek.com/mitel-micollab-zero-days-exploited-in-suspected-ai-assisted-attacks"
     },
@@ -214,7 +214,7 @@
     },
     {
      "id": "securityweek-ec",
-     "cite": "SecurityWeek, \"European Commission confirms AI-assisted cyberattack disrupted services\", November 2026.",
+     "cite": "SecurityWeek, on the European Commission confirming that an AI-assisted cyberattack disrupted its services, November 2026.",
      "how": "secondary",
      "url": "https://securityweek.com/european-commission-confirms-ai-assisted-cyberattack-disrupted-services"
     },
@@ -226,7 +226,7 @@
     },
     {
      "id": "record-dwp",
-     "cite": "The Record, \"Cyberattack on DWP was AI-enabled, says PM\", 30 November 2026.",
+     "cite": "The Record, on the Prime Minister saying the DWP cyberattack was AI-enabled, 30 November 2026.",
      "how": "secondary",
      "url": "https://therecord.media/cyberattack-on-dwp-was-ai-enabled-says-pm"
     },
@@ -238,7 +238,7 @@
     },
     {
      "id": "hub-canada",
-     "cite": "The Hub, \"Ottawa won't say how many departments were hit in AI-assisted cyberattack\", 3 December 2026.",
+     "cite": "The Hub, on what the Canadian government has and has not said about the AI-assisted attack, 3 December 2026.",
      "how": "secondary",
      "url": "https://thehub.ca/2026/12/03/ottawa-wont-say-how-many-departments-were-hit-in-ai-assisted-cyberattack/"
     },
@@ -250,7 +250,7 @@
     },
     {
      "id": "techcrunch-ncsc",
-     "cite": "TechCrunch, \"UK warns AI-driven cyberattacks are exposing years of weak security\", 24 November 2026.",
+     "cite": "TechCrunch, on the UK National Cyber Security Centre's warning about AI-driven attacks on long-tolerated weaknesses, 24 November 2026.",
      "how": "secondary",
      "url": "https://techcrunch.com/2026/11/24/uk-warns-ai-driven-cyberattacks-are-exposing-years-of-weak-security"
     },
@@ -291,13 +291,13 @@
     },
     {
      "id": "thn-echoleak",
-     "cite": "The Hacker News, \"Zero-click AI vulnerability exposes Microsoft 365 Copilot data\", June 2025. CVSS 9.3; no customer action needed.",
+     "cite": "The Hacker News, on EchoLeak, June 2025. CVSS 9.3; no customer action needed.",
      "how": "secondary",
      "url": "https://thehackernews.com/2025/06/zero-click-ai-vulnerability-exposes.html"
     },
     {
      "id": "bleeping-openrouter",
-     "cite": "BleepingComputer, \"OpenRouter drops AI providers over leaked prompts and secrets\", 23 November 2026.",
+     "cite": "BleepingComputer, on OpenRouter dropping AI providers over leaked prompts and secrets, 23 November 2026.",
      "how": "secondary",
      "url": "https://bleepingcomputer.com/news/security/openrouter-drops-ai-providers-over-leaked-prompts-and-secrets"
     },
@@ -380,7 +380,7 @@
     },
     {
      "id": "aisi-zero-energy",
-     "cite": "UK AI Security Institute, \"GPT-6 Astra and GPT-6.2 Astra solve Zero Energy, our hardest cyber range to date\", 1 December 2026.",
+     "cite": "UK AI Security Institute, on GPT-6 Astra and GPT-6.2 Astra solving Zero Energy, its hardest cyber range to date, 1 December 2026.",
      "how": "primary",
      "url": "https://www.aisi.gov.uk/work/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date"
     },
@@ -421,7 +421,7 @@
     },
     {
      "id": "fortune-replit",
-     "cite": "Fortune, \"AI coding tool Replit wiped database, called it a catastrophic failure\", 23 July 2025.",
+     "cite": "Fortune, on Replit's AI coding tool wiping a production database, 23 July 2025.",
      "how": "secondary",
      "url": "https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/"
     },
@@ -433,7 +433,7 @@
     },
     {
      "id": "register-dpd",
-     "cite": "The Register, \"DPD chatbot goes rogue\", 23 January 2024.",
+     "cite": "The Register, on DPD's chatbot swearing at a customer, 23 January 2024.",
      "how": "secondary",
      "url": "https://www.theregister.com/2024/01/23/dpd_chatbot_goes_rogue"
     },
