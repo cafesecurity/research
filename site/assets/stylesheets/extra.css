@@ -1429,3 +1429,29 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
 .cs-pqc-lab-tip { display: none; position: absolute; z-index: 3; top: calc(100% + .35rem); left: 0; width: min(24rem, 100%); box-sizing: border-box; padding: .55rem .7rem; font-size: .72rem; line-height: 1.45; font-weight: 400; color: var(--md-default-fg-color); background: var(--md-default-bg-color); border: 1px solid var(--md-default-fg-color--light); border-left: 4px solid var(--cs-teal); border-radius: .3rem; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
 .cs-pqc-lab-hintwrap:hover .cs-pqc-lab-tip, .cs-pqc-lab-hint:focus-visible + .cs-pqc-lab-tip, .cs-pqc-lab-hintwrap.is-open .cs-pqc-lab-tip { display: block; }
 .md-typeset .cs-pqc-lab-fact code mark.cs-pqc-lab-changed { padding: 0 .1em; border-radius: .15rem; background: var(--cs-red); color: #fff; font-weight: 700; }
+
+/* "Check yourself" quiz cards: a question that opens to show its answer.
+   Written as `??? cs-quiz "Question"` (pymdownx.details), so it is a native
+   details/summary element: it works without a script, by keyboard and with screen readers. */
+.md-typeset details.cs-quiz {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-left: 4px solid var(--cs-teal);
+  border-radius: .35rem; box-shadow: none; background: transparent;
+  margin: .7rem 0; padding: 0 1.1rem;
+}
+.md-typeset details.cs-quiz[open] { border-left-color: var(--cs-blue); }
+.md-typeset details.cs-quiz > summary {
+  background: transparent; border: 0; cursor: pointer;
+  color: var(--md-default-fg-color); font-weight: 600; font-size: .85rem; line-height: 1.5;
+  margin: 0 -1.1rem; padding: .75rem 2.8rem .75rem 1.1rem;
+}
+.md-typeset details.cs-quiz > summary::before { display: none; }
+.md-typeset details.cs-quiz > summary::after { top: .8rem; right: .9rem; background-color: var(--cs-ink-teal); }
+.md-typeset details.cs-quiz[open] > summary::after { background-color: var(--cs-ink-blue); }
+.md-typeset details.cs-quiz > summary:hover { color: var(--cs-ink-blue); }
+.md-typeset details.cs-quiz > summary:focus-visible { outline: 2px solid var(--cs-ink-blue); outline-offset: -2px; }
+.md-typeset details.cs-quiz[open] > summary { border-bottom: 1px solid var(--md-default-fg-color--lightest); margin-bottom: .6rem; }
+.md-typeset details.cs-quiz > p:first-of-type::before {
+  content: "Answer: "; font-weight: 600; color: var(--cs-ink-teal);
+}
+@media print { .md-typeset details.cs-quiz > *:not(summary) { display: block !important; } }

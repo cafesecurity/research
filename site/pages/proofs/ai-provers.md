@@ -31,4 +31,12 @@ Several AI-found results this autumn concern the hard problems that cryptography
 
 You should now be able to say which of the three checks is the slowest, and why a result can be accepted by the kernel without anyone understanding it.
 
+Try to answer each question before you open it.
+
+??? cs-quiz "Of the three checks in the timeline, which is usually the slowest?"
+    People agreeing that the formal statement says what was meant. The kernel check is usually the quickest part.
+
+??? cs-quiz "How can a result be accepted by the kernel without anyone understanding it?"
+    The kernel checks each step, not whether a person can follow the argument. One audit described the Riemann hypothesis archive, about 175,000 files, as "accepted by the Lean 4.33.1 kernel, not understood"{src:rh-schiller}.
+
 **Next:** [5. What a proof doesn't promise](limits.md)

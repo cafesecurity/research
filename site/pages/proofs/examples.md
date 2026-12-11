@@ -71,4 +71,15 @@ This is why a reviewer's first question about any Lean proof, whoever wrote it, 
 
 You should now be able to explain what `rfl`, `cases` and `sorry` do, why example 2 is stronger than a test, and why example 4 is a correct proof that is still worthless.
 
+Try to answer each question before you open it.
+
+??? cs-quiz "What does `rfl` do in the proof that 2 + 2 = 4, and what happens if you change the 4 to a 5?"
+    `rfl` asks Lean to compute both sides and compare them. With a 5, the two sides differ, and Lean refuses the proof with an error.
+
+??? cs-quiz "The proof that `badSort` returns a sorted list is valid. Why is it still worthless?"
+    The specification only asked for the output to be in order. It forgot to say the output must hold the same items as the input, so a function that throws all the data away satisfies it.
+
+??? cs-quiz "What does `sorry` do, and how does a reviewer catch it?"
+    `sorry` stands in for an unfinished proof. Lean accepts the file with a warning, and the theorem can then be used as if it were proved{src:faults-benchmarks}. A reviewer asks Lean which axioms each theorem depends on, and refuses any proof that rests on `sorry` or an unexpected axiom.
+
 **Next:** [3. Proofs in use today](in-use.md)

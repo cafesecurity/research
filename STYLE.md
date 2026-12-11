@@ -63,7 +63,7 @@ These read as filler or as machine-written text. Cut them or use the plain word.
 - **Start with the point.** A short lead, one or two sentences, says what the page covers. Long guides put four short key takeaways in a box beside it.
 - **Depth goes in "For the curious" boxes,** so the main text stays readable and the detail is still there for specialists.
 - **Warnings are sized to their importance.** A compact warning box for one important caution; no stacks of boxes.
-- **Guides read in order** with previous and next links, and end each page with a "Check yourself" line saying what the reader should now be able to explain.
+- **Guides read in order** with previous and next links, and end each page with a "Check yourself" line saying what the reader should now be able to explain. Under that line, two or three quiz cards let readers test themselves: each is a question that opens, with a click or the keyboard, to show a short answer. Write them as `??? cs-quiz "Question?"` with the answer indented below; they are native details elements, so they work without a script, and they print open. Answers stay short, restate only what the page says, and carry the same source circles. The /proofs/ guide is the model.
 - Practical advice puts Google Workspace before Microsoft 365, and notes the month the details were checked.
 
 ## Cheat sheets

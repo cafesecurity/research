@@ -48,4 +48,15 @@ A proof covers only what the specification mentions. Microsoft's SymCrypt proofs
 
 You should now be able to name five ways a machine-checked proof can fall short of what a reader assumes, and the check that catches each.
 
+Try to answer each question before you open it.
+
+??? cs-quiz "In one line, what does Lean not check?"
+    Whether the statement is what anyone meant. It checks only that the proof proves the statement.
+
+??? cs-quiz "Name the three escape hatches that let a proof rest on more than it seems."
+    `sorry`, an axiom the file declares for itself, and `native_decide`, which asks the compiler rather than the kernel to evaluate a check{src:faults-benchmarks}.
+
+??? cs-quiz "A bug in Lean's kernel was disclosed in 2026. What could it do, and what is the defence?"
+    A malicious file could make the kernel accept a proof of `False`, and so of anything{src:lean-oss-security}. It was fixed in Lean 4.32.2{src:lean-4322}. The defence is to use a current version, re-check important proofs with an independent checker, and build untrusted Lean projects in a sandbox.
+
 **Next:** [6. Try it: Lean in an application](application.md)

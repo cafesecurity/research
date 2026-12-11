@@ -97,4 +97,15 @@ A pilot like this is small, bounded and reversible, which makes it an easier req
 
 You should now be able to name three real costs of adopting Lean and the step that reduces each, and to describe a pilot that would show your team whether it pays off.
 
+Try to answer each question before you open it.
+
+??? cs-quiz "Name three real costs of adopting Lean and the step that reduces each."
+    Scarce skills: start with one or two keen people and the free courses. The difficulty of writing the right specification: write each property in plain English and have the owner of the business rule sign it off. Proof upkeep: pin the Lean version, upgrade on a schedule and pick a component whose rules change rarely.
+
+??? cs-quiz "What makes a good first component for a pilot?"
+    Short rules, expensive mistakes and few changes. Authorisation decisions, a parser for untrusted input, the rules for moving money, or a wrapper around cryptographic code all fit.
+
+??? cs-quiz "What should the pilot measure before you decide?"
+    The bugs and rule ambiguities it found, the hours people spent, how long the proof check adds to the build, how long a Lean upgrade takes, and whether a second engineer can change a rule and repair the proofs.
+
 **Next:** [8. Learn Lean](learn.md)
