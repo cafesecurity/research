@@ -12,7 +12,7 @@ This page is for security and engineering leads who want to know what Lean would
 
 ## What you gain
 
-**Evidence for every input.** A test samples; a proof covers the whole input space for the property it states. AWS proved seven properties of Cedar, its authorisation language, among them that a request is denied unless some policy permits it, and found four bugs in Cedar's validator while writing the proofs{src:cedar-paper}.
+**Evidence for every input.** A test checks the inputs someone tried; a proof covers every input, for the property it states. AWS proved seven properties of Cedar, its authorisation language, among them that a request is denied unless some policy permits it, and found four bugs in Cedar's validator while writing the proofs{src:cedar-paper}.
 
 **A specification you can run.** Cedar's Lean model is about ten times smaller than its production code{src:cedar-lean}, and it is a program, not a document: AWS runs millions of random inputs through both the model and the Rust code and checks that they agree, at about 5 microseconds a test in Lean against 7 in Rust{src:cedar-lean}. A short, executable statement of what a component must do is useful to reviewers and auditors even before anything is proved; that is our assessment.
 
