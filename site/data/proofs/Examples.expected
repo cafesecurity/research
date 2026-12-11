@@ -1,0 +1,6 @@
+Examples.lean:42:8: warning: declaration uses `sorry`
+'not_really' depends on axioms: [sorryAx]
+'two_plus_two' does not depend on any axioms
+'double_is_even' depends on axioms: [propext, Quot.sound]
+'no_access_without_role' depends on axioms: [propext]
+'badSort_is_sorted' does not depend on any axioms

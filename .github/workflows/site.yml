@@ -34,8 +34,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-      - name: Test the post-quantum guide's scripts and data
-        run: node --test tests/pqc.test.mjs tests/pqb.test.mjs tests/pqb_visual.test.mjs tests/pqb_check.test.mjs tests/clue_cards.test.mjs tests/readiness.test.mjs tests/framework.test.mjs
+      - name: Test the guides' scripts and data
+        run: node --test tests/pqc.test.mjs tests/pqb.test.mjs tests/pqb_visual.test.mjs tests/pqb_check.test.mjs tests/clue_cards.test.mjs tests/readiness.test.mjs tests/framework.test.mjs tests/proofs.test.mjs
       - name: Install the readability checker
         run: |
           python -m pip install -r site/requirements-check.txt
@@ -44,3 +44,20 @@ jobs:
         run: python3 scripts/check_contrast.py _site
       - name: Check the cheat sheet PDF matches its data
         run: python3 scripts/check_cheatsheet_pdf.py
+
+  # The /proofs/ pages quote Lean code and Lean's output; this compiles them with a real Lean.
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install elan, the Lean version manager (v4.5.0, checked by hash)
+        run: |
+          curl -sSfL -o elan-init.sh https://raw.githubusercontent.com/leanprover/elan/36ddaff586712bd1b667caf5ee2a55137eb5a89a/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  elan-init.sh" | sha256sum -c -
+          sh elan-init.sh -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile the examples with the Lean version in site/data/proofs/lean-toolchain
+        working-directory: site/data/proofs
+        run: python3 ../../../scripts/check_lean_examples.py

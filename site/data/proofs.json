@@ -1,0 +1,94 @@
+{
+ "_about": "Dated facts for the /proofs/ guide: the review dates and the timeline of AI-written proofs. checks: kernel (the proof checker accepted it), statement (people checked that the formal statement says what was meant), read (mathematicians have read and checked the argument itself). Sources are ids in proofs_sources.json.",
+ "reviewed": "2026-12-11",
+ "next_review": "2027-01-11",
+ "lean_version": "4.36.0",
+ "check_names": {
+  "kernel": "Accepted by the proof checker",
+  "statement": "Statement checked by people",
+  "read": "Argument read by people"
+ },
+ "timeline": [
+  {
+   "date": "2024-07-25",
+   "when": "July 2024",
+   "title": "International Mathematical Olympiad, silver-medal standard",
+   "text": "Google DeepMind's AlphaProof, with its geometry system AlphaGeometry 2, solved four of the six problems at the 2024 Olympiad, scoring 28 out of 42. People translated the problems into Lean first, and two former gold medallists scored the answers. The system solved one problem within minutes and took up to three days over others.",
+   "checks": [
+    "kernel",
+    "statement",
+    "read"
+   ],
+   "sources": [
+    "deepmind-imo-2024",
+    "alphaproof-nature"
+   ]
+  },
+  {
+   "date": "2025-10-01",
+   "when": "Oct 2025",
+   "title": "Olympiad gold-medal standard, with Lean proofs",
+   "text": "Harmonic reported gold-medal-equivalent performance on the 2025 Olympiad problems with Aristotle, a system that combines informal reasoning with a search for Lean proofs.",
+   "checks": [
+    "kernel"
+   ],
+   "sources": [
+    "aristotle"
+   ]
+  },
+  {
+   "date": "2026-07-13",
+   "when": "July 2026",
+   "title": "AI agents prove Microsoft's post-quantum code correct",
+   "text": "Microsoft published complete Lean proofs that its Rust code for ML-KEM and SHA-3 in the SymCrypt library matches specifications taken from the standards. AI agents wrote and repaired the proofs; people reviewed the specifications, and the agents did not change the code.",
+   "checks": [
+    "kernel",
+    "statement"
+   ],
+   "sources": [
+    "symcrypt"
+   ]
+  },
+  {
+   "date": "2026-09-04",
+   "when": "Sept 2026",
+   "title": "Fermat's Last Theorem, proved in Lean",
+   "text": "Anthropic reported that dozens of AI agents produced a complete Lean proof of Fermat's Last Theorem in about 11 days: about 13 million lines. Kevin Buzzard, who leads the human project to do the same, checked that it uses only Lean's standard axioms and proves the theorem as stated in Mathlib. It follows the known proof and adds no new mathematics.",
+   "checks": [
+    "kernel",
+    "statement"
+   ],
+   "sources": [
+    "flt-anthropic",
+    "flt-tnw"
+   ]
+  },
+  {
+   "date": "2026-11-01",
+   "when": "Autumn 2026",
+   "title": "AI-found results about cryptography's hard problems, with Lean proofs",
+   "text": "AI labs released results on problems that cryptography depends on, several with Lean proofs written by AI. The proofs compile; the open question for each is whether the Lean statement says what the paper claims, which their authors say readers must still check.",
+   "checks": [
+    "kernel"
+   ],
+   "sources": [
+    "anthropic-lattice"
+   ]
+  },
+  {
+   "date": "2026-11-20",
+   "when": "Nov 2026",
+   "title": "A claimed proof of the Riemann hypothesis",
+   "text": "Levent Alpöge, a mathematician at Anthropic, released a machine-written Lean archive of about 175,000 files whose main theorem matches Mathlib's statement of the Riemann hypothesis. Independent proof checkers accept it. As of 5 December 2026 no mathematician had read it in full, it had not been refereed, and the Clay Mathematics Institute still listed the problem as open.",
+   "checks": [
+    "kernel",
+    "statement"
+   ],
+   "sources": [
+    "rh-techcrunch",
+    "rh-cairn",
+    "rh-schiller"
+   ]
+  }
+ ]
+}

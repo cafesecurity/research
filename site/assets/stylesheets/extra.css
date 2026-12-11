@@ -1335,3 +1335,38 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
   .cs-fw-filters, .cs-fw-stepnav, .cs-fw-dials { display: none !important; }
   .cs-fw-stepper.is-js li.cs-fw-step:not(.is-current) { display: block; }
 }
+
+/* ---------- /proofs/: machine-checked proofs ---------- */
+.cs-pf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.md-typeset ul.cs-pf-checks { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem .5rem; margin: .3rem 0 0; padding: 0; }
+.md-typeset ul.cs-pf-checks li { margin: 0; padding: .05rem .55rem; border-radius: 1rem; font-size: .68rem; font-weight: 600; border: 1px solid var(--cs-ink-teal); color: var(--cs-ink-teal); }
+.md-typeset ul.cs-pf-checks li.is-open { border-style: dashed; border-color: var(--cs-muted); color: var(--cs-muted); }
+.md-typeset .cs-pf-code { margin: .4rem 0; }
+.cs-pf-tablewrap { max-width: 100%; overflow-x: auto; }
+.md-typeset table.cs-pf-cases { border-collapse: collapse; font-size: .76rem; border: 1px solid var(--md-default-fg-color--lighter); }
+.md-typeset table.cs-pf-cases th, .md-typeset table.cs-pf-cases td { padding: .25rem .45rem; border-bottom: 1px solid var(--md-default-fg-color--lightest); text-align: left; }
+.md-typeset table.cs-pf-cases tr.is-bad td { color: var(--cs-ink-red); font-weight: 700; }
+.md-typeset fieldset.cs-pf-choices { border: 0; margin: 0 0 .4rem; padding: 0; }
+.md-typeset fieldset.cs-pf-choices legend { font-weight: 700; font-size: .8rem; margin-bottom: .3rem; }
+.md-typeset fieldset.cs-pf-choices label { display: block; font-size: .8rem; margin: .15rem 0; }
+.md-typeset fieldset.cs-pf-choices input { accent-color: var(--cs-teal); }
+.md-typeset ul.cs-pf-cands { list-style: none; margin: .4rem 0; padding: 0; }
+.md-typeset ul.cs-pf-cands li { margin: .2rem 0; font-size: .8rem; }
+.md-typeset ul.cs-pf-cands .cs-pf-mark { display: inline-block; width: 1.3rem; font-weight: 700; }
+.md-typeset ul.cs-pf-cands li.is-pass .cs-pf-mark { color: var(--cs-ink-teal); }
+.md-typeset ul.cs-pf-cands li.is-fail .cs-pf-mark { color: var(--cs-ink-red); }
+.md-typeset ul.cs-pf-cands .cs-pf-why { color: var(--cs-muted); }
+/* The trusted core: what a person reads, what the machine checks. */
+.cs-pf-core { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: .6rem; align-items: center; margin: 1rem 0 1.4rem; }
+.cs-pf-core .cs-pf-box { padding: .6rem .8rem; border-radius: .4rem; border: 2px solid var(--cs-blue); }
+.cs-pf-core .cs-pf-box.is-machine { border-color: var(--cs-teal); }
+.cs-pf-core .cs-pf-box.is-trust { border-color: var(--cs-amber); border-style: dashed; }
+.md-typeset .cs-pf-core .cs-pf-box p { margin: .2rem 0; font-size: .78rem; }
+.md-typeset .cs-pf-core .cs-pf-box strong { display: block; font-size: .82rem; }
+.cs-pf-core .cs-pf-arrow { font-weight: 700; font-size: 1.2rem; color: var(--cs-muted); text-align: center; }
+.cs-pf-core .cs-pf-wide { grid-column: 1 / -1; }
+@media (max-width: 45em) {
+  .cs-pf-core { grid-template-columns: minmax(0, 1fr); }
+  .cs-pf-core .cs-pf-arrow { transform: rotate(90deg); }
+}
+@media (max-width: 30em) { .md-typeset table.cs-pf-cases { font-size: .7rem; } .md-typeset table.cs-pf-cases th, .md-typeset table.cs-pf-cases td { padding: .2rem .3rem; } }
