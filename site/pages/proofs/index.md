@@ -134,4 +134,15 @@ You can try Lean today without installing anything, and decide afterwards whethe
 
 You should now be able to tell a colleague, in a few sentences, what Lean checks, why AI makes proofs affordable where they weren't before, and which part of the job still needs a person.
 
+Try to answer each question before you open it.
+
+??? cs-quiz "What exactly does Lean check, and what does it leave to people?"
+    Lean's kernel checks that every step of a proof follows from the ones before, so the proof really does prove its statement, whoever or whatever wrote it. People still have to check that the statement says what was meant, and to trust the axioms and the kernel itself.
+
+??? cs-quiz "Why does AI make proofs affordable where they weren't before?"
+    The proof itself was the expensive part: the proof for the seL4 kernel took 20 person-years{src:kleppmann-2025}. AI systems now write proofs far faster, as the 11-day Fermat's Last Theorem proof showed{src:flt-anthropic}. And because the kernel checks every step, nobody has to trust the AI.
+
+??? cs-quiz "Name two production systems that rely on Lean proofs today."
+    AWS's Cedar, the authorisation language behind Amazon Verified Permissions{src:cedar-lean}, and Microsoft's SymCrypt cryptographic library, where the Rust code for ML-KEM and SHA-3 is proved to match its specification{src:symcrypt}.
+
 **Next:** [1. Testing and proof](what-a-proof-is.md)

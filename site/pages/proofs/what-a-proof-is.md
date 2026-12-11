@@ -77,4 +77,15 @@ AI is changing several rows at once. Google's AI-written fuzz targets found 26 n
 
 You should now be able to explain why a test cannot show that code is correct for every input, what the kernel does, and name the three things a person still has to trust. You should also be able to say where proof sits among static analysis, testing, fuzzing and the other methods, and what "formal verification" covers.
 
+Try to answer each question before you open it.
+
+??? cs-quiz "A function passes tests on 0, 1, 7 and a million. What does that tell you about the inputs nobody tried?"
+    Nothing for certain. As Dijkstra put it, testing can show "the presence of bugs but never [...] their absence"{src:dijkstra-ewd303}. A proof covers every input at once.
+
+??? cs-quiz "When Lean accepts a proof, which three things does a person still have to trust?"
+    The statement, which must say what was meant; the axioms the proof is allowed to assume; and the kernel, the small program that checks the proof.
+
+??? cs-quiz "Is "formal verification" the same thing as a machine-checked proof?"
+    Not quite. Formal verification is the family of methods that use mathematics to show a system meets a specification{src:formal-verification-wiki}. Machine-checked proof is one member, alongside model checking and sound static analysis, so it is worth asking which one a claim means.
+
 **Next:** [2. Five small examples](examples.md)

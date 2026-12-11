@@ -106,4 +106,15 @@ The model also only covers what it describes. A real service needs rules for cur
 
 You should now be able to choose between the three ways of connecting Lean to production code, say which properties of a payment are worth proving, and explain what the differential test adds and what it can't.
 
+Try to answer each question before you open it.
+
+??? cs-quiz "What are the three ways to connect a Lean proof to the code you run?"
+    Write the component in Lean and run that; keep Lean as a reference model and test your production code against it, as AWS does for Cedar{src:cedar-lean}; or translate your production code into Lean and prove things about the translation, as Microsoft does for Rust{src:symcrypt}.
+
+??? cs-quiz "What does the differential test add, and what can't it do?"
+    It runs the same 3,000 inputs through the Lean program and the Python code and fails if they ever disagree, which caught the deliberately broken copy every time. It covers only the inputs it generates, so the Python code is thoroughly tested but not proved.
+
+??? cs-quiz "Why does the choice of integer type matter in the model?"
+    Lean's and Python's integers have no maximum, but a Java `long` or a C `int64_t` does. A model of code in those languages has to include overflow, or the proof promises more than the code delivers.
+
 **Next:** [7. Bringing Lean into a team](adopt.md)

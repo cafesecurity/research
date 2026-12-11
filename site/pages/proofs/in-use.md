@@ -30,4 +30,12 @@ ARIA, the UK's Advanced Research and Invention Agency, runs a £59m programme ca
 
 You should now be able to name two production systems with machine-checked proofs, say what one of them proves, and say what is outside its proof.
 
+Try to answer each question before you open it.
+
+??? cs-quiz "What does AWS prove about Cedar, and what is outside the proof?"
+    Seven properties of the policy language, among them that a matching "forbid" policy always wins and that requests are denied unless a policy permits them{src:cedar-paper}. The production code is in Rust, and its agreement with the proved Lean model is checked by testing on millions of random inputs, which is strong evidence but not proof{src:cedar-lean}.
+
+??? cs-quiz "In Microsoft's SymCrypt work, what does AI do and what do people do?"
+    AI agents draft the Lean specifications from the published standards and write and repair the proofs. People review the specifications. The agents don't change the Rust code, and Lean's kernel checks every proof they produce{src:symcrypt}.
+
 **Next:** [4. AI writes the proofs](ai-provers.md)

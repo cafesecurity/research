@@ -34,4 +34,12 @@ When a supplier or an internal team says a product is formally verified, ask:
 
 You should now be able to take a claim that something is "formally verified" and ask the three questions that matter most: which property, who checked the statement, and what is outside the proof.
 
+Try to answer each question before you open it.
+
+??? cs-quiz "What are the three questions that matter most about a "formally verified" claim?"
+    Which property was proved, and by which method; who checked that the statement says what you need; and what is outside the proof.
+
+??? cs-quiz "Why ask which version of the checker was used?"
+    Lean versions before 4.32.2 had a kernel bug that let a malicious file prove anything{src:lean-4322}. And a proof of last year's code says little about this year's unless it is re-checked on every change.
+
 **Back to:** [the start of the guide](index.md)

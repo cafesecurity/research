@@ -58,4 +58,15 @@ These routes are our suggestions, and the times are rough.
 
 You should now be able to pick a free starting point that suits your background, and know where to ask when you get stuck.
 
+Try to answer each question before you open it.
+
+??? cs-quiz "Where can you try Lean with nothing installed?"
+    The Natural Number Game in your browser{src:nng4}, the Lean web editor at live.lean-lang.org{src:glimpse}, or A glimpse of Lean, which runs in that editor.
+
+??? cs-quiz "You're a programmer. Which book would you start with?"
+    Functional Programming in Lean{src:fpil}, or Zero to QED if you want verification sooner. Theorem Proving in Lean 4 makes a good second book.
+
+??? cs-quiz "Where do you ask when you get stuck?"
+    On the Lean Zulip forum, which the Lean FRO recommends to newcomers, or at its weekly office hours{src:lean-get-started}.
+
 **Next:** [9. What to ask about "formally verified"](questions.md)
