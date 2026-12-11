@@ -45,6 +45,7 @@ case "${1:-}" in
     go vet ./...
     go run ./mlkem
     go run ./mldsa
+    go run ./hpke
     go run ./tlscheck
     ;;
   java)
@@ -66,6 +67,7 @@ case "${1:-}" in
     cd python
     python mlkem.py
     python mldsa.py
+    python hpke_xwing.py
     make_cert
     start_server python test_server.py "$tmp/key.pem" "$tmp/cert.pem"
     SSL_CERT_FILE="$tmp/cert.pem" python tls_check.py localhost "$(cat "$tmp/port")"
@@ -81,6 +83,7 @@ case "${1:-}" in
     cd swift
     swift run --quiet MlKem
     swift run --quiet MlDsa
+    swift run --quiet Hpke
     ;;
   *)
     echo "usage: $0 csharp|go|java|node|python|rust|swift" >&2

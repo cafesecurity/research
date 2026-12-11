@@ -35,7 +35,7 @@ Three algorithms are NIST standards today, and each does one job. ML-KEM agrees 
 | The job | Use | Parameter set to start with | Where to look |
 | --- | --- | --- | --- |
 | Protect data in transit | TLS 1.3 with the hybrid group X25519MLKEM768, which runs X25519 and ML-KEM-768 together | Fixed by the group | [Check your TLS](code.md#tls) |
-| Agree a key in your own protocol | ML-KEM, preferably inside HPKE or a specified hybrid | ML-KEM-768 | [ML-KEM](code.md#mlkem) |
+| Agree a key in your own protocol | ML-KEM, preferably inside HPKE or a specified hybrid | ML-KEM-768 | [ML-KEM](code.md#mlkem) and [HPKE](code.md#hpke) |
 | Sign software, documents or tokens | ML-DSA | ML-DSA-65 | [ML-DSA](code.md#mldsa) |
 | Sign something that must be trusted for decades, such as a root key | SLH-DSA, whose security rests on a hash function alone{src:fips-205}, or ML-DSA where SLH-DSA's signatures are too large or too slow to make. This row is our suggestion. | The "s" sets give smaller signatures and slower signing, the "f" sets the reverse | [SLH-DSA](code.md#slhdsa) |
 | Encrypt data at rest with a symmetric key | Nothing new: keep AES-256 | AES-256-GCM | [How it works](../how-it-works.md) |
@@ -44,7 +44,7 @@ The parameter sets in the third column need a word of explanation. NIST recommen
 
 ## What these pages cover, and what they don't yet
 
-The libraries and code cover C and C++ (libraries only), C#, Go, Java, JavaScript, Python, Rust and Swift. Recipes for hybrid encryption with HPKE and for key storage will follow, with a table of what interoperates between the languages and a benchmark that runs in the browser.
+The libraries and code cover C and C++ (libraries only), C#, Go, Java, JavaScript, Python, Rust and Swift. A benchmark that runs in the browser will follow.
 
 **Check yourself:** you should now be able to say which of the three standard algorithms does which job, which parameter set you would start with and who might require a different one, and why TLS is the place to begin.
 

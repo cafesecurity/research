@@ -1,6 +1,6 @@
 ---
-title: "Post-quantum code: ML-KEM, ML-DSA, SLH-DSA and hybrid TLS in seven languages"
-description: "Tested code for post-quantum cryptography in C#, Go, Java, JavaScript, Python, Rust and Swift: an ML-KEM-768 key encapsulation, an ML-DSA-65 signature with a context string, an SLH-DSA signature, and a check that a TLS connection negotiated the hybrid X25519MLKEM768. Each example is a file that runs in a weekly check."
+title: "Post-quantum code: ML-KEM, ML-DSA, SLH-DSA, HPKE and hybrid TLS in seven languages"
+description: "Tested code for post-quantum cryptography in C#, Go, Java, JavaScript, Python, Rust and Swift: an ML-KEM-768 key encapsulation, an ML-DSA-65 signature with a context string, an SLH-DSA signature, hybrid encryption with HPKE, key storage, a table of what interoperates, and a check that a TLS connection negotiated the hybrid X25519MLKEM768. Each example is a file that runs in a weekly check."
 ---
 
 # Code
@@ -52,6 +52,50 @@ Fewer libraries have it. Of the seven languages here, only .NET and Node.js coul
 
 In .NET the class is marked experimental, so the compiler stops unless you acknowledge the warning named in the example{src:dev-dotnet-pqc}. The [traps page](traps.md#slh-dsa-cost) has more on where SLH-DSA fits.
 
+## HPKE: encrypt to a public key { #hpke }
+
+ML-KEM on its own gives you a shared secret and leaves the rest to you: deriving keys, choosing a cipher, binding the result to your protocol. Hybrid Public Key Encryption (HPKE) is the standard that does that work{src:dev-rfc-9180}. You give it the recipient's public key, a message and an `info` label, and it returns something only the recipient can open. If anything was altered, opening fails with an error, which a bare decapsulation never does.
+
+The examples use the key encapsulation that combines ML-KEM-768 with X25519, so that an attacker has to break both. One caution applies. HPKE itself is a published RFC, but the identifiers for its post-quantum key encapsulations come from an Internet-Draft that was still in progress when we checked{src:dev-hpke-pq}. The three libraries below agree with each other today, as the [interoperability check](#interop) shows, and the draft could still change. For data that must stay readable for years, record which draft version your code implements.
+
+<!--pqcdev:code hpke-->
+
+Go gained HPKE in Go 1.26{src:dev-go-126} and Python's `cryptography` in version 47{src:dev-pyca-changelog}. The hybrid public key is 1,216 bytes and each sealed message carries 1,120 bytes for the key encapsulation, plus 16 for the cipher's tag{src:dev-hpke-pq}{src:dev-our-run}. As with ML-KEM, nothing in this exchange says who the sender is.
+
+## Storing a private key { #key-storage }
+
+FIPS 203 and FIPS 204 let a private key be kept as a short seed from which the full key is regenerated: 64 bytes for ML-KEM and 32 bytes for ML-DSA{src:fips-203}{src:fips-204}. Store the seed where the library allows it. Every library below can read a seed, except aws-lc-rs for ML-KEM, and the [traps page](traps.md#key-formats) explains what goes wrong when two libraries disagree about the form. Treat a seed exactly as you would the private key: in a key management service or hardware module where you can, encrypted at rest where you cannot, and never in source control.
+
+The calls in this table are the ones our interoperability check uses, or that we ran on 11 December 2026{src:dev-our-run}.
+
+| Library | Export the seed | Import a seed |
+| --- | --- | --- |
+| .NET 10 | `ExportPrivateSeed()` for ML-KEM, `ExportMLDsaPrivateSeed()` for ML-DSA | `MLKem.ImportPrivateSeed`, `MLDsa.ImportMLDsaPrivateSeed` |
+| Go | `Bytes()` on the private key | `mlkem.NewDecapsulationKey768`, `mldsa.NewPrivateKey` |
+| JDK 27 | `getEncoded()` returns PKCS #8 that holds the seed | `KeyFactory` with a `PKCS8EncodedKeySpec`. There is no public call that returns the public key of an imported private key, so store the public key too |
+| Node.js 24 | `export({ format: 'raw-seed' })` | `createPrivateKey` with `format: 'raw-seed'` |
+| Python `cryptography` | `private_bytes_raw()` | `from_seed_bytes()` |
+| aws-lc-rs 1.19 | ML-DSA: keep the seed you generated. ML-KEM: `key_bytes()` returns the expanded key only | ML-DSA: `PqdsaKeyPair::from_seed`. ML-KEM: no seed import |
+| swift-crypto | `seedRepresentation` | `init(seedRepresentation:publicKey:)` |
+
+## What works between the languages { #interop }
+
+A key or a signature made by one library should be usable by another, because all of them implement the same standards. We test that instead of assuming it. A script in the repository has every language publish an ML-KEM-768 key and an ML-DSA-65 key, encapsulate to every other language's key, verify every other language's signatures, and open every HPKE message sent to it. It exchanges the raw bytes that FIPS 203 and FIPS 204 define. On 11 December 2026 all 152 checks passed{src:dev-our-run}, and the weekly check runs the script again.
+
+| What we tested | Between | Result |
+| --- | --- | --- |
+| ML-KEM-768: encapsulate in one language, decapsulate in another | All seven languages, 49 pairs | All agree |
+| ML-DSA-65 signatures with no context | All seven languages, 49 pairs | All verify |
+| ML-DSA-65 signatures with a context string | C#, Go, JavaScript, Python and Swift, 25 pairs | All verify. Java and Rust cannot set a context |
+| The same seed gives the same public key | ML-KEM: C#, Go, JavaScript, Python, Swift. ML-DSA: those and Rust. Java's imported keys matched as well | Identical keys |
+| HPKE with the ML-KEM-768 and X25519 hybrid | Go, Python and Swift, 9 pairs | All open |
+
+Three practical points came out of this.
+
+- **Agree on the context string first.** A system that includes Java's built-in provider or aws-lc-rs can only verify signatures made with an empty context, so every signer that talks to it must use none.
+- **Agree on the encoding.** The libraries exchanged raw bytes here. Several of them publish keys in a DER wrapper by default, as our Java and Node.js examples do, and the JDK accepts nothing else. The wrapper is a fixed prefix in front of the same bytes, but both sides have to expect it.
+- **HPKE has no single layout for a message.** Go and Python return the encapsulated key followed by the ciphertext. swift-crypto gives you the two separately, and you decide how to send them.
+
 ## TLS: confirm the hybrid key exchange { #tls }
 
 For most systems the first post-quantum change is in TLS, and it may already have happened. The hybrid group X25519MLKEM768 runs X25519 and ML-KEM-768 together, so that an attacker has to break both. The [TLS case study](../from-classical.md#hybrid) explains how. It is on by default in Go from 1.24{src:dev-go-124}, in OpenSSL from 3.5{src:dev-openssl-35}, which Node.js and Python use, in JDK 27{src:dev-jep-527}, and in rustls 0.23.48 with its default features{src:dev-rustls}. So the job is seldom to switch it on. The job is to confirm that your connections negotiate it, and to find the ones that do not.
@@ -76,8 +120,8 @@ If a connection fails once the hybrid is offered, the cause is often an old serv
 
 The files are in the repository under [`site/data/pqc-dev/snippets/`](https://github.com/cafesecurity/research/tree/main/site/data/pqc-dev/snippets), with the script that the weekly check uses. Each example prints one line on success and exits with an error if anything is wrong.
 
-Recipes for hybrid encryption with HPKE and for storing keys will follow, with a table of what interoperates between the languages.
+The interoperability check is `interop.sh` in the same folder.
 
-**Check yourself:** you should now be able to say what encapsulate and decapsulate each return, why the shared secret needs a key derivation function, what a context string is for, when you would accept the cost of SLH-DSA, and how you would find out which key exchange one of your own TLS connections used.
+**Check yourself:** you should now be able to say what encapsulate and decapsulate each return, why the shared secret needs a key derivation function, what a context string is for, when you would accept the cost of SLH-DSA, what HPKE does that ML-KEM alone does not, which form of a private key to store, and how you would find out which key exchange one of your own TLS connections used.
 
 Previous: [Libraries](libraries.md). Next: [Traps](traps.md).

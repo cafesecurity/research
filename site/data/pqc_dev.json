@@ -414,6 +414,42 @@
       ]
     },
     {
+      "id": "hpke",
+      "tabs": [
+        {
+          "lang": "C#",
+          "note": "**Not available.** .NET 10 has no HPKE interface: we searched the public types of `System.Security.Cryptography` and found none{src:dev-our-run}."
+        },
+        {
+          "lang": "Go",
+          "file": "go/hpke/main.go",
+          "fence": "go"
+        },
+        {
+          "lang": "Java",
+          "note": "**Classical only.** The JDK 27 we ran has an HPKE cipher, but the key encapsulations it lists are Diffie-Hellman ones (P-256, P-384, P-521, X25519 and X448), with no ML-KEM or hybrid{src:dev-our-run}."
+        },
+        {
+          "lang": "JavaScript",
+          "note": "**Not available.** `node:crypto` has no HPKE interface as of Node.js 24.24{src:dev-our-run}. It does have ML-KEM, so the alternative is the [ML-KEM recipe](#mlkem) with a key derivation step, which is the assembly work that HPKE exists to spare you."
+        },
+        {
+          "lang": "Python",
+          "file": "python/hpke_xwing.py",
+          "fence": "python"
+        },
+        {
+          "lang": "Rust",
+          "note": "**Not available** in aws-lc-rs as of version 1.19{src:dev-aws-lc-rs}."
+        },
+        {
+          "lang": "Swift",
+          "file": "swift/Sources/Hpke/main.swift",
+          "fence": "swift"
+        }
+      ]
+    },
+    {
       "id": "tls",
       "tabs": [
         {
