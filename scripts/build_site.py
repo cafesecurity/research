@@ -33,6 +33,7 @@ import sys
 import yaml
 
 import framework_site
+import pqc_dev_site
 import pqc_site
 import proofs_site
 
@@ -683,6 +684,10 @@ def main():
                 text, problems = pqc_site.expand(text, rel)
                 for msg in problems:
                     fail(msg)
+            if rel.startswith("pqc/developers/") and name.endswith(".md"):
+                text, problems = pqc_dev_site.expand(text, rel)
+                for msg in problems:
+                    fail(msg)
             if rel.startswith("pq-blockchain/") and name.endswith(".md"):
                 text, problems = pqc_site.expand_pqb(text, rel)
                 for msg in problems:
@@ -699,6 +704,10 @@ def main():
     shutil.copytree(os.path.join(SITE, "assets"), os.path.join(OUT, "assets"))
     # Dated facts for the post-quantum pages, as a script for the plan builder.
     for msg in pqc_site.write_data(OUT):
+        fail(msg)
+
+    # The developer pages' library facts, as JSON for tools and coding agents.
+    for msg in pqc_dev_site.write_data(OUT):
         fail(msg)
 
     # Repository pages.

@@ -1,0 +1,301 @@
+{
+  "_about": "Dated facts for the developer pages under /pqc/developers/. scripts/pqc_dev_site.py renders the library table, the code tabs and the AGENTS.md block from this file, and writes it out as /pqc/developers/libraries.json. 'checked' is the day every row was last checked against its sources; the weekly snippet check fails once it is more than 45 days old. tier 1: meets the test on the libraries page. tier 2: usable with the stated limit. Libraries are listed alphabetically within a language.",
+  "checked": "2026-12-11",
+  "defaults": {
+    "kem": "ML-KEM-768",
+    "signature": "ML-DSA-65",
+    "tls_group": "X25519MLKEM768"
+  },
+  "languages": [
+    {
+      "id": "c",
+      "name": "C and C++",
+      "libraries": [
+        {
+          "name": "AWS-LC",
+          "package": "aws-lc (github.com/aws/aws-lc)",
+          "tier": 1,
+          "maintainer": "Amazon Web Services",
+          "algorithms": {
+            "ML-KEM": "yes",
+            "ML-DSA": "yes",
+            "SLH-DSA": "not in the validated module",
+            "Hybrid TLS": "not checked"
+          },
+          "evidence": "The validated AWS-LC 4 module (CMVP certificates 5595 and 5596, 19 November 2026) lists ML-KEM and ML-DSA as approved algorithms.",
+          "limits": "",
+          "sources": [
+            "dev-cmvp-5595"
+          ]
+        },
+        {
+          "name": "OpenSSL",
+          "package": "openssl 3.5 or later",
+          "tier": 1,
+          "maintainer": "The OpenSSL project",
+          "algorithms": {
+            "ML-KEM": "yes, from 3.5.0",
+            "ML-DSA": "yes, from 3.5.0",
+            "SLH-DSA": "yes, from 3.5.0",
+            "Hybrid TLS": "on by default from 3.5.0"
+          },
+          "evidence": "The OpenSSL FIPS Provider (CMVP certificate 5586, 13 November 2026) lists ML-KEM, ML-DSA and SLH-DSA as approved algorithms.",
+          "limits": "The certificate covers the FIPS provider at its certified version, not every OpenSSL build.",
+          "sources": [
+            "dev-openssl-35",
+            "dev-cmvp-5586"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "libraries": [
+        {
+          "name": "Go standard library",
+          "package": "crypto/mlkem, crypto/mldsa, crypto/tls",
+          "tier": 1,
+          "maintainer": "The Go project",
+          "algorithms": {
+            "ML-KEM": "yes, from Go 1.24",
+            "ML-DSA": "yes, from Go 1.27",
+            "SLH-DSA": "no",
+            "Hybrid TLS": "on by default from Go 1.24"
+          },
+          "evidence": "Trail of Bits audited the core cryptography packages, ML-KEM included, in 2025; the audit predates crypto/mldsa. Go Cryptographic Module v1.26.0 (CMVP certificate 5581, 13 November 2026) lists ML-KEM and ML-DSA as approved algorithms.",
+          "limits": "",
+          "sources": [
+            "dev-go-124",
+            "dev-go-127",
+            "dev-go-audit",
+            "dev-go-fips",
+            "dev-cmvp-5581"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "name": "Java and Kotlin (on the JVM)",
+      "libraries": [
+        {
+          "name": "Bouncy Castle",
+          "package": "org.bouncycastle:bcprov-jdk18on",
+          "tier": 2,
+          "maintainer": "Legion of the Bouncy Castle",
+          "algorithms": {
+            "ML-KEM": "yes",
+            "ML-DSA": "yes",
+            "SLH-DSA": "yes",
+            "Hybrid TLS": "not checked"
+          },
+          "evidence": "None that meets the test: we found no published independent audit of its post-quantum code. We ran ML-KEM-768, ML-DSA-65 and SLH-DSA key generation with version 1.87 (November 2026).",
+          "limits": "The validated FIPS module, BC-FJA 2.1.1 (CMVP certificate 4943), does not list ML-KEM, ML-DSA or SLH-DSA. Use it where the JDK's own provider is not available, such as a JDK older than 24, or for SLH-DSA.",
+          "sources": [
+            "dev-bc-interop",
+            "dev-cmvp-4943",
+            "dev-our-run"
+          ]
+        },
+        {
+          "name": "JDK built-in providers",
+          "package": "java.security, javax.crypto, javax.net.ssl (JDK 24 or later)",
+          "tier": 1,
+          "maintainer": "The OpenJDK project",
+          "algorithms": {
+            "ML-KEM": "yes, from JDK 24",
+            "ML-DSA": "yes, from JDK 24",
+            "SLH-DSA": "no",
+            "Hybrid TLS": "on by default from JDK 27"
+          },
+          "evidence": "Maintainer reputation: the platform's own providers, specified in public through JEP 496, JEP 497 and JEP 527. We found no published independent audit and no CMVP certificate covering these implementations.",
+          "limits": "ML-DSA has no context string and no pre-hash mode.",
+          "sources": [
+            "dev-jep-496",
+            "dev-jep-497",
+            "dev-jep-527"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript and TypeScript",
+      "libraries": [
+        {
+          "name": "@noble/post-quantum",
+          "package": "@noble/post-quantum (npm)",
+          "tier": 2,
+          "maintainer": "Paul Miller",
+          "algorithms": {
+            "ML-KEM": "yes",
+            "ML-DSA": "yes",
+            "SLH-DSA": "yes",
+            "Hybrid TLS": "not applicable"
+          },
+          "evidence": "None that meets the test. The author audited version 0.6.1 himself in April 2026.",
+          "limits": "Its README says it has not been independently audited and does not claim constant-time execution. It is the practical choice in a browser, where no built-in API has shipped; avoid it where an attacker can time your code on shared hardware.",
+          "sources": [
+            "dev-noble-readme"
+          ]
+        },
+        {
+          "name": "Node.js built-in crypto",
+          "package": "node:crypto, node:tls (Node.js 24.7 or later)",
+          "tier": 1,
+          "maintainer": "The Node.js project; the algorithms come from the OpenSSL 3.5 it is built with",
+          "algorithms": {
+            "ML-KEM": "yes, from 24.7",
+            "ML-DSA": "yes, from 24.6",
+            "SLH-DSA": "yes, from 24.8",
+            "Hybrid TLS": "on by default in 24.24, the version we ran"
+          },
+          "evidence": "The algorithms are OpenSSL's, whose FIPS Provider holds CMVP certificate 5586. That certificate does not make a Node.js build a validated module.",
+          "limits": "Needs a Node.js built with OpenSSL 3.5 or later; check process.versions.openssl.",
+          "sources": [
+            "dev-node-crypto",
+            "dev-openssl-35",
+            "dev-cmvp-5586",
+            "dev-our-run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "libraries": [
+        {
+          "name": "pyca/cryptography",
+          "package": "cryptography (PyPI), 48 or later",
+          "tier": 1,
+          "maintainer": "The Python Cryptographic Authority",
+          "algorithms": {
+            "ML-KEM": "yes, from 48 in the published wheels",
+            "ML-DSA": "yes, from 48 in the published wheels",
+            "SLH-DSA": "no",
+            "Hybrid TLS": "not applicable: TLS comes from Python's ssl module"
+          },
+          "evidence": "The package binds to OpenSSL, AWS-LC or BoringSSL; the post-quantum bindings were written by Trail of Bits with the maintainers. The underlying OpenSSL algorithms are those of CMVP certificate 5586, which does not make the wheel a validated module.",
+          "limits": "The classes live under 'hazmat': they are primitives, and the traps on this site apply.",
+          "sources": [
+            "dev-pyca-changelog",
+            "dev-pyca-tob",
+            "dev-cmvp-5586"
+          ]
+        }
+      ]
+    }
+  ],
+  "left_out": [
+    {
+      "name": "liboqs",
+      "why": "Its maintainers say not to rely on it in production or to protect sensitive data. It is the right tool for research, prototyping and trying algorithms that are not yet standards.",
+      "sources": [
+        "dev-liboqs-readme"
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "mlkem",
+      "tabs": [
+        {
+          "lang": "Go",
+          "file": "go/mlkem/main.go",
+          "fence": "go"
+        },
+        {
+          "lang": "Java",
+          "file": "java/MlKem.java",
+          "fence": "java"
+        },
+        {
+          "lang": "JavaScript",
+          "file": "node/mlkem.mjs",
+          "fence": "javascript"
+        },
+        {
+          "lang": "Python",
+          "file": "python/mlkem.py",
+          "fence": "python"
+        }
+      ]
+    },
+    {
+      "id": "mldsa",
+      "tabs": [
+        {
+          "lang": "Go",
+          "file": "go/mldsa/main.go",
+          "fence": "go"
+        },
+        {
+          "lang": "Java",
+          "file": "java/MlDsa.java",
+          "fence": "java"
+        },
+        {
+          "lang": "JavaScript",
+          "file": "node/mldsa.mjs",
+          "fence": "javascript"
+        },
+        {
+          "lang": "Python",
+          "file": "python/mldsa.py",
+          "fence": "python"
+        }
+      ]
+    },
+    {
+      "id": "tls",
+      "tabs": [
+        {
+          "lang": "Go",
+          "file": "go/tlscheck/main.go",
+          "fence": "go"
+        },
+        {
+          "lang": "Java",
+          "file": "java/TlsCheck.java",
+          "fence": "java"
+        },
+        {
+          "lang": "JavaScript",
+          "file": "node/tls-check.mjs",
+          "fence": "javascript"
+        },
+        {
+          "lang": "Python",
+          "file": "python/tls_check.py",
+          "fence": "python"
+        }
+      ]
+    }
+  ],
+  "agents": {
+    "allowed": [
+      {
+        "lang": "C and C++",
+        "use": "OpenSSL 3.5 or later, or AWS-LC"
+      },
+      {
+        "lang": "Go",
+        "use": "the standard library: crypto/mlkem, crypto/mldsa (Go 1.27 or later) and crypto/tls"
+      },
+      {
+        "lang": "Java and Kotlin on the JVM",
+        "use": "the JDK's own providers (JDK 24 or later): KeyPairGenerator, KEM and Signature with the names ML-KEM-768 and ML-DSA-65"
+      },
+      {
+        "lang": "JavaScript and TypeScript on Node.js",
+        "use": "node:crypto (Node.js 24.8 or later, built with OpenSSL 3.5)"
+      },
+      {
+        "lang": "Python",
+        "use": "the cryptography package from PyPI, version 48 or later"
+      }
+    ]
+  }
+}

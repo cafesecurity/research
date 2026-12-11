@@ -1010,6 +1010,185 @@
           "url": "https://tldr.fail/"
         }
       ]
+    },
+    {
+      "title": "For developers: libraries, code and coding agents",
+      "items": [
+        {
+          "id": "dev-our-run",
+          "cite": "Our own run of the code on the developer pages, 11 December 2026, with Go 1.27.5, OpenJDK 25.0.5 and Oracle JDK 27.0.1, Node.js 24.24.0 (OpenSSL 3.5.10), Python 3.15 with cryptography 51.0.1, and Bouncy Castle 1.87 for key generation only. The files are in the repository under site/data/pqc-dev/snippets/ and a scheduled check re-runs them every week.",
+          "how": "reasoning",
+          "url": "https://github.com/cafesecurity/research/tree/main/site/data/pqc-dev/snippets"
+        },
+        {
+          "id": "dev-go-124",
+          "cite": "Go 1.24 release notes (February 2025): the new crypto/mlkem package implements ML-KEM-768 and ML-KEM-1024, and crypto/tls enables the X25519MLKEM768 key exchange by default when Config.CurvePreferences is nil.",
+          "how": "primary",
+          "url": "https://go.dev/doc/go1.24"
+        },
+        {
+          "id": "dev-go-125",
+          "cite": "Go 1.25 release notes (August 2025): the new ConnectionState.CurveID field in crypto/tls exposes the key exchange mechanism used to establish the connection.",
+          "how": "primary",
+          "url": "https://go.dev/doc/go1.25"
+        },
+        {
+          "id": "dev-go-127",
+          "cite": "Go 1.27 release notes (August 2026): the new crypto/mldsa package implements ML-DSA as specified in FIPS 204; crypto/x509 and crypto/tls gain ML-DSA support.",
+          "how": "primary",
+          "url": "https://go.dev/doc/go1.27"
+        },
+        {
+          "id": "dev-go-mldsa-doc",
+          "cite": "Go standard library documentation, package crypto/mldsa (read at Go 1.27.5): parameter sets, the Options.Context field of at most 255 bytes, hedged Sign and SignDeterministic, and the note that the package is unavailable under the FIPS 140-3 Go Cryptographic Module v1.0.0.",
+          "how": "primary",
+          "url": "https://pkg.go.dev/crypto/mldsa"
+        },
+        {
+          "id": "dev-go-audit",
+          "cite": "Roland Shoemaker and Filippo Valsorda, 'Go Cryptography Security Audit', The Go Blog, 19 May 2025: Trail of Bits audited the core cryptography packages, including ML-KEM, and reported one low-severity finding and five informational ones. TLS and X.509 were out of scope, and the audit predates crypto/mldsa.",
+          "how": "primary",
+          "url": "https://go.dev/blog/tob-crypto-audit"
+        },
+        {
+          "id": "dev-go-fips",
+          "cite": "Go documentation, 'FIPS 140-3 Compliance': Go Cryptographic Module v1.26.0 is covered by CMVP certificate 5581 and implements ML-DSA, which v1.0.0 did not.",
+          "how": "primary",
+          "url": "https://go.dev/doc/security/fips140"
+        },
+        {
+          "id": "dev-cmvp-5581",
+          "cite": "NIST Cryptographic Module Validation Program, certificate 5581, Go Cryptographic Module (Geomys LLC), FIPS 140-3 level 1, first validated 13 November 2026: the approved algorithms include ML-KEM key generation, encapsulation and decapsulation, and ML-DSA key generation, signing and verification.",
+          "how": "primary",
+          "url": "https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5581"
+        },
+        {
+          "id": "dev-cmvp-5586",
+          "cite": "NIST Cryptographic Module Validation Program, certificate 5586, OpenSSL FIPS Provider (The OpenSSL Corporation), FIPS 140-3 level 1, first validated 13 November 2026: the approved algorithms include ML-KEM, ML-DSA and SLH-DSA.",
+          "how": "primary",
+          "url": "https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5586"
+        },
+        {
+          "id": "dev-cmvp-5595",
+          "cite": "NIST Cryptographic Module Validation Program, certificates 5595 (dynamic) and 5596 (static), AWS-LC 4 Cryptographic Module (Amazon Web Services), FIPS 140-3 level 1, first validated 19 November 2026: the approved algorithms include ML-KEM and ML-DSA; SLH-DSA is not listed.",
+          "how": "primary",
+          "url": "https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5595"
+        },
+        {
+          "id": "dev-cmvp-4943",
+          "cite": "NIST Cryptographic Module Validation Program, certificate 4943, BC-FJA (Bouncy Castle FIPS Java API), FIPS 140-3 level 1, first validated 17 January 2025: the approved algorithms do not include ML-KEM, ML-DSA or SLH-DSA (read 10 December 2026).",
+          "how": "primary",
+          "url": "https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4943"
+        },
+        {
+          "id": "dev-openssl-35",
+          "cite": "OpenSSL 3.5 series release notes (3.5.0, 8 April 2025): support for ML-KEM, ML-DSA and SLH-DSA; the default TLS supported groups prefer hybrid post-quantum groups and the default key shares offer X25519MLKEM768 and X25519.",
+          "how": "primary",
+          "url": "https://openssl-library.org/news/openssl-3.5-notes"
+        },
+        {
+          "id": "dev-jep-496",
+          "cite": "OpenJDK, JEP 496: Quantum-Resistant Module-Lattice-Based Key Encapsulation Mechanism, delivered in JDK 24 (March 2025): ML-KEM-512, ML-KEM-768 and ML-KEM-1024 through the KeyPairGenerator, KEM and KeyFactory interfaces.",
+          "how": "primary",
+          "url": "https://openjdk.org/jeps/496"
+        },
+        {
+          "id": "dev-jep-497",
+          "cite": "OpenJDK, JEP 497: Quantum-Resistant Module-Lattice-Based Digital Signature Algorithm, delivered in JDK 24 (March 2025). It lists as not a goal: letting users set a context string, and pre-hash ML-DSA.",
+          "how": "primary",
+          "url": "https://openjdk.org/jeps/497"
+        },
+        {
+          "id": "dev-jep-527",
+          "cite": "OpenJDK, JEP 527: Post-Quantum Hybrid Key Exchange for TLS 1.3, and the Inside Java quality heads-up of 17 May 2026: JDK 27 enables X25519MLKEM768 by default, as the most preferred group; the groups can be changed with the jdk.tls.namedGroups property or SSLParameters.setNamedGroups.",
+          "how": "primary",
+          "links": [
+            {
+              "text": "JEP 527",
+              "url": "https://openjdk.org/jeps/527"
+            },
+            {
+              "text": "Inside Java, 17 May 2026",
+              "url": "https://inside.java/2026/05/17/quality-heads-up/"
+            }
+          ]
+        },
+        {
+          "id": "dev-node-crypto",
+          "cite": "Node.js 24 documentation, crypto module: ML-DSA keys and signing added in v24.6.0, crypto.encapsulate and crypto.decapsulate with ML-KEM in v24.7.0, the context option for ML-DSA and SLH-DSA signing in v24.8.0. Each needs a Node.js built with OpenSSL 3.5.",
+          "how": "primary",
+          "url": "https://nodejs.org/docs/latest-v24.x/api/crypto.html"
+        },
+        {
+          "id": "dev-node-tls",
+          "cite": "Node.js 24 documentation, tls module, tlsSocket.getEphemeralKeyInfo(): on a client socket, for type 'TLSGroup' the name is the negotiated TLS supported group.",
+          "how": "primary",
+          "url": "https://nodejs.org/docs/latest-v24.x/api/tls.html"
+        },
+        {
+          "id": "dev-pyca-changelog",
+          "cite": "pyca/cryptography changelog: 47.0.0 (24 April 2026) added ML-KEM and ML-DSA with AWS-LC and BoringSSL; 48.0.0 (4 May 2026) added them with OpenSSL 3.5 or later, which made them available in the published wheels; 49.0.0 (12 June 2026) added X.509 certificates signed with ML-DSA; 51.0.1 is dated 3 December 2026.",
+          "how": "primary",
+          "url": "https://cryptography.io/en/latest/changelog/"
+        },
+        {
+          "id": "dev-pyca-tob",
+          "cite": "Trail of Bits, 'Shipping post-quantum cryptography to Python', 30 June 2026: the firm wrote the ML-KEM and ML-DSA bindings in pyca/cryptography 48; SLH-DSA was not supported at that release; protocols that hardcode classical sizes need changes.",
+          "how": "primary",
+          "url": "https://blog.trailofbits.com/2026/06/30/shipping-post-quantum-cryptography-to-python/"
+        },
+        {
+          "id": "dev-python-ssl",
+          "cite": "Python documentation, ssl module: SSLSocket.group(), SSLContext.set_groups() and SSLContext.get_groups() were added in Python 3.15.",
+          "how": "primary",
+          "url": "https://docs.python.org/3/library/ssl.html"
+        },
+        {
+          "id": "dev-noble-readme",
+          "cite": "@noble/post-quantum README (read December 2026; version 0.8.0 was published on 8 December 2026): 'The library has not been independently audited yet'; self-audited at version 0.6.1 in April 2026; 'This pure JavaScript implementation does not claim constant-time execution.'",
+          "how": "primary",
+          "url": "https://github.com/paulmillr/noble-post-quantum"
+        },
+        {
+          "id": "dev-liboqs-readme",
+          "cite": "Open Quantum Safe, liboqs README (read December 2026): 'We do not currently recommend relying on this library in a production environment or to protect any sensitive data'; the library is meant for research and prototyping.",
+          "how": "primary",
+          "url": "https://github.com/open-quantum-safe/liboqs"
+        },
+        {
+          "id": "dev-bc-interop",
+          "cite": "Legion of the Bouncy Castle, specifications and interoperability page (read December 2026): the Java library supports FIPS 204 (ML-DSA) and FIPS 205 (SLH-DSA) and the ML-KEM, ML-DSA and SLH-DSA identifiers for X.509; BC-FJA 2.1.1 is covered by CMVP certificate 4943.",
+          "how": "primary",
+          "url": "https://www.bouncycastle.org/documentation/interoperability/"
+        },
+        {
+          "id": "dev-agents-md",
+          "cite": "AGENTS.md, 'A simple, open format for guiding coding agents' (read December 2026): stewarded by the Agentic AI Foundation under the Linux Foundation; agents read the nearest AGENTS.md in the directory tree, so the closest one takes precedence.",
+          "how": "primary",
+          "url": "https://agents.md/"
+        },
+        {
+          "id": "dev-claude-agents",
+          "cite": "Claude Code documentation, 'How Claude remembers your project' (read December 2026), and changelog entry of 18 September 2026: Claude Code reads AGENTS.md when a project has no CLAUDE.md; a CLAUDE.md can include it with an @AGENTS.md import.",
+          "how": "primary",
+          "links": [
+            {
+              "text": "Documentation",
+              "url": "https://code.claude.com/docs/en/memory"
+            },
+            {
+              "text": "Changelog, 18 September 2026",
+              "url": "https://claude.com/changelog/claude-code-reads-agents-md"
+            }
+          ]
+        },
+        {
+          "id": "dev-package-hallucination",
+          "cite": "Joseph Spracklen and others, 'We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs', USENIX Security 2025 (arXiv:2406.10279): across 576,000 code samples from 16 models, at least 5.2% of the packages named by commercial models and 21.7% of those named by open-source models did not exist; 205,474 distinct invented names.",
+          "how": "primary",
+          "url": "https://arxiv.org/abs/2406.10279"
+        }
+      ]
     }
   ]
 }
