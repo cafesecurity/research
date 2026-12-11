@@ -31,11 +31,15 @@ var COMMANDS = {
   benchmark: function (a) { return PqcLab.benchmark(a.alg, a.budget); }
 };
 
+// Looked up through a Map, so that only the commands above can ever be called.
+var HANDLERS = new Map(Object.keys(COMMANDS).map(function (name) { return [name, COMMANDS[name]]; }));
+
 self.onmessage = function (event) {
   var request = event.data;
   Promise.resolve().then(function () {
-    if (!Object.prototype.hasOwnProperty.call(COMMANDS, request.cmd)) throw new Error("unknown command");
-    return COMMANDS[request.cmd](request.args || {});
+    var handler = HANDLERS.get(request.cmd);
+    if (typeof handler !== "function") throw new Error("unknown command");
+    return handler(request.args || {});
   }).then(function (result) {
     self.postMessage({ id: request.id, ok: true, result: result });
   }, function (error) {
