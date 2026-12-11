@@ -1172,6 +1172,7 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
 .md-typeset .cs-sheet-bars text { fill: currentColor; font-family: var(--md-text-font-family); }
 .md-typeset .cs-bars-label { font-size: 7.4px; }
 .md-typeset .cs-bars-value { font-size: 7px; font-weight: 600; }
+.cs-bars-valuebg { fill: var(--md-default-bg-color); }
 .md-typeset .cs-bars-axis { font-size: 6px; }
 .md-typeset .cs-bars-linelabel { font-size: 6.2px; }
 .md-typeset .cs-bars-grid { stroke: var(--md-default-fg-color--lightest); stroke-width: .5; }
@@ -1370,3 +1371,51 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
   .cs-pf-core .cs-pf-arrow { transform: rotate(90deg); }
 }
 @media (max-width: 30em) { .md-typeset table.cs-pf-cases { font-size: .7rem; } .md-typeset table.cs-pf-cases th, .md-typeset table.cs-pf-cases td { padding: .2rem .3rem; } }
+
+/* Post-quantum lab: demos and benchmark on /pqc/developers/lab/ (pqc-lab.js). */
+.cs-pqc-lab { margin: 1rem 0 2rem; padding: 1rem 1.2rem; border: 1px solid var(--md-default-fg-color--lightest); border-top: 4px solid var(--cs-teal); border-radius: .4rem; }
+.md-typeset .cs-pqc-lab-step { margin: 0 0 1.1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--md-default-fg-color--lightest); }
+.md-typeset .cs-pqc-lab-step:last-of-type { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.md-typeset .cs-pqc-lab-step h4 { margin: 0 0 .6rem; font-size: .85rem; font-weight: 700; text-transform: none; letter-spacing: 0; }
+.cs-pqc-lab-step-n { display: inline-block; width: 1.5em; height: 1.5em; line-height: 1.5em; text-align: center; border-radius: 50%; background: var(--cs-navy); color: #fff; font-size: .75rem; }
+[data-md-color-scheme="slate"] .cs-pqc-lab-step-n { background: #e8f0fa; color: #0b1f3a; }
+.cs-pqc-lab-field { margin: 0 0 .6rem; }
+.cs-pqc-lab-field label { display: block; margin-bottom: .15rem; font-size: .72rem; font-weight: 600; color: var(--md-default-fg-color--light); }
+.md-typeset .cs-pqc-lab select, .md-typeset .cs-pqc-lab input[type=text], .md-typeset .cs-pqc-lab textarea { width: 100%; max-width: 34rem; padding: .35rem .5rem; font: inherit; font-size: .78rem; color: var(--md-default-fg-color); background: var(--md-default-bg-color); border: 1.5px solid var(--md-default-fg-color--lighter); border-radius: .3rem; box-sizing: border-box; }
+.md-typeset .cs-pqc-lab textarea { resize: vertical; min-height: 2.4rem; }
+.md-typeset .cs-pqc-lab select:focus, .md-typeset .cs-pqc-lab input:focus, .md-typeset .cs-pqc-lab textarea:focus { outline: 2px solid var(--cs-blue); outline-offset: 1px; }
+.md-typeset .cs-pqc-lab input:disabled { opacity: .5; }
+.cs-pqc-lab-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+.md-typeset .cs-pqc-lab .md-button { font-size: .75rem; padding: .4em 1em; }
+.md-typeset .cs-pqc-lab .md-button:disabled { cursor: not-allowed; color: var(--md-default-fg-color--light); background: var(--md-code-bg-color); border-color: var(--md-default-fg-color--light); border-style: dashed; }
+.cs-pqc-lab-check { display: block; margin: .4rem 0; font-size: .78rem; }
+.cs-pqc-lab-check input { accent-color: var(--cs-teal); }
+.cs-pqc-lab-fact { display: flex; flex-wrap: wrap; gap: .1rem .8rem; align-items: baseline; margin: .3rem 0; font-size: .78rem; }
+.cs-pqc-lab-fact-label { font-weight: 700; }
+.cs-pqc-lab-fact-size { color: var(--md-default-fg-color--light); }
+.md-typeset .cs-pqc-lab-fact code { font-size: .7rem; overflow-wrap: anywhere; }
+.md-typeset .cs-pqc-lab-note, .md-typeset .cs-pqc-lab-status { margin: .3rem 0; font-size: .76rem; color: var(--md-default-fg-color--light); }
+.md-typeset .cs-pqc-lab-status { min-height: 1.2em; }
+.md-typeset .cs-pqc-lab-verdict { margin: .4rem 0; padding: .4rem .7rem; font-size: .8rem; border-left: 4px solid var(--cs-teal); background: var(--md-code-bg-color); border-radius: 0 .3rem .3rem 0; }
+.md-typeset .cs-pqc-lab-verdict.is-bad { border-left-color: var(--cs-red); }
+.md-typeset table.cs-pqc-lab-table { display: table; width: 100%; margin: .8rem 0 1.4rem; font-size: .74rem; border-collapse: collapse; }
+.md-typeset .cs-pqc-lab-table caption { caption-side: top; text-align: left; font-weight: 700; font-size: .8rem; padding-bottom: .3rem; }
+.md-typeset .cs-pqc-lab-table th, .md-typeset .cs-pqc-lab-table td { padding: .35rem .4rem; border-bottom: 1px solid var(--md-default-fg-color--lightest); text-align: left; vertical-align: middle; }
+.md-typeset .cs-pqc-lab-table thead th { font-size: .68rem; color: var(--md-default-fg-color--light); font-weight: 600; background: none; }
+.md-typeset .cs-pqc-lab-table td.is-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cs-pqc-lab-cat { display: block; font-weight: 400; font-size: .66rem; color: var(--md-default-fg-color--light); }
+.cs-pqc-lab-barcell { width: 18%; min-width: 3.5rem; }
+.md-typeset .cs-pqc-lab-table tbody th { white-space: nowrap; }
+.cs-pqc-lab-bar { display: block; height: .7rem; min-width: 2px; background: var(--cs-teal); border-radius: 0 4px 4px 0; }
+.cs-pqc-lab-bar.is-classical { background: var(--md-default-fg-color--light); }
+.cs-pqc-lab-table tr.is-pending { color: var(--md-default-fg-color--light); }
+@media (max-width: 760px) {
+  .md-typeset table.cs-pqc-lab-table, .cs-pqc-lab-table tbody, .cs-pqc-lab-table tr, .cs-pqc-lab-table th, .cs-pqc-lab-table td, .cs-pqc-lab-table caption { display: block; }
+  .cs-pqc-lab-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .md-typeset .cs-pqc-lab-table tr { margin: 0 0 .7rem; padding: .5rem .7rem; border: 1px solid var(--md-default-fg-color--lightest); border-left: 4px solid var(--cs-teal); border-radius: .3rem; }
+  .md-typeset .cs-pqc-lab-table th, .md-typeset .cs-pqc-lab-table td { border: 0; padding: .1rem 0; }
+  .md-typeset .cs-pqc-lab-table td.is-num { display: flex; justify-content: space-between; gap: 1rem; text-align: right; }
+  .cs-pqc-lab-table td[data-label]::before { content: attr(data-label); color: var(--md-default-fg-color--light); text-align: left; }
+  .cs-pqc-lab-barcell { width: auto; }
+  .cs-pqc-lab-table td.cs-pqc-lab-barcell::before { display: block; font-size: .66rem; }
+}

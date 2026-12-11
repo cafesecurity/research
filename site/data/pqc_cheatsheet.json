@@ -643,7 +643,7 @@
               },
               {
                 "cells": [
-                  "**ML-DSA-44**",
+                  "ML-DSA-44",
                   "2",
                   "1,312",
                   "2,420"
@@ -654,7 +654,7 @@
               },
               {
                 "cells": [
-                  "ML-DSA-65",
+                  "**ML-DSA-65**",
                   "3",
                   "1,952",
                   "3,309"
@@ -1050,10 +1050,36 @@
               {
                 "t": "**AI systems:** agent identities, signed tool calls, model downloads, and the prompts you send.",
                 "src": []
+              }
+            ]
+          },
+          {
+            "id": "developers",
+            "title": "For developers",
+            "tone": "blue",
+            "kind": "list",
+            "items": [
+              {
+                "t": "**Libraries:** the platform's own: Go, JDK, .NET, Node.js.",
+                "src": [
+                  "dev-go-127",
+                  "dev-jep-496",
+                  "dev-dotnet-pqc",
+                  "dev-node-crypto"
+                ]
               },
               {
-                "t": "**Stays as it is:** disk, file and cloud encryption; HMAC, HKDF and checksums.",
-                "src": []
+                "t": "**A KEM's secret is not a key:** use HKDF, or HPKE.",
+                "src": [
+                  "sp-800-227",
+                  "dev-rfc-9180"
+                ]
+              },
+              {
+                "t": "**Decapsulation never fails:** tampering gives another secret.",
+                "src": [
+                  "fips-203"
+                ]
               }
             ]
           }
