@@ -87,7 +87,7 @@ The site is hosted on Cloudflare as a Workers static-assets site. Cloudflare run
 
 ## Licence
 
-Text and data: [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Scripts: [MIT](LICENSES/MIT.txt). See [LICENSE.md](LICENSE.md). Short quotations of reviewed source code remain under their own licences.
+Text and data: [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Code, including the site's scripts, tests, Lean proofs and detection rules: [MIT](LICENSES/MIT.txt). See [LICENSE.md](LICENSE.md). Short quotations of reviewed source code remain under their own licences.
 
 ## Cite
 
