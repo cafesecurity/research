@@ -1,6 +1,6 @@
 ---
 title: "Post-quantum libraries: which to use, and on what evidence"
-description: "Post-quantum cryptography libraries for C and C++, Go, Java, JavaScript and Python, each measured against a stated test: final NIST standards only, a validation certificate, audit or formal verification as evidence, and active maintenance. With the sources for every claim and the date it was checked."
+description: "Post-quantum cryptography libraries for C and C++, C#, Go, Java, JavaScript, Python, Rust and Swift, each measured against a stated test: final NIST standards only, a validation certificate, audit or formal verification as evidence, and active maintenance. With the sources for every claim and the date it was checked."
 ---
 
 # Libraries
@@ -9,8 +9,8 @@ This page names the library to use in each language and gives the evidence for i
 
 !!! abstract "Key takeaways"
     - A library is listed as meeting the test only if it implements the final standards and has evidence a reader can check: a validation certificate that names the algorithm, a published independent audit, or the standing of being the platform's own cryptography.
-    - In Go, Java, Node.js and Python you do not need a new dependency: the platform or its standard cryptography package has ML-KEM and ML-DSA.
-    - SLH-DSA is the least widely available of the three. OpenSSL 3.5 and Node.js have it; Go, the JDK and Python's `cryptography` do not yet.
+    - In Go, Java, Node.js, .NET and Python, and in Swift on Apple's platforms, you do not need a new dependency: the platform or its standard cryptography package has ML-KEM and ML-DSA.
+    - SLH-DSA is the least widely available of the three. OpenSSL 3.5, Node.js and .NET have it; Go, the JDK, Python's `cryptography`, aws-lc-rs and CryptoKit do not yet.
     - A validation certificate covers one version of one module run in its approved mode. It does not cover every build that contains the same code.
 
 ## The test { #the-test }
@@ -37,7 +37,7 @@ The same facts are published as [libraries.json](libraries.json) for tools to re
 
 <!--pqcdev:left-out-->
 
-Rows for C#, Rust and Swift will be added with their code. Until a library has a row here, we have not assessed it, which is different from having rejected it.
+Until a library has a row here, we have not assessed it, which is different from having rejected it.
 
 ## Before you add a dependency { #before-you-add }
 

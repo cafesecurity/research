@@ -28,10 +28,13 @@ Use only these, by these exact names. If the language or the algorithm you need 
 stop and ask. Never install a package because its name looks right, and never guess a name.
 
 - C and C++: OpenSSL 3.5 or later, or AWS-LC.
+- C# and .NET: System.Security.Cryptography in .NET 10 or later (MLKem, MLDsa), after testing IsSupported.
 - Go: the standard library: crypto/mlkem, crypto/mldsa (Go 1.27 or later) and crypto/tls.
 - Java and Kotlin on the JVM: the JDK's own providers (JDK 24 or later): KeyPairGenerator, KEM and Signature with the names ML-KEM-768 and ML-DSA-65.
 - JavaScript and TypeScript on Node.js: node:crypto (Node.js 24.8 or later, built with OpenSSL 3.5).
 - Python: the cryptography package from PyPI, version 48 or later.
+- Rust: the aws-lc-rs crate, version 1.18 or later, and rustls for TLS.
+- Swift: CryptoKit on Apple platforms (iOS 26, macOS 26 or later), or the apple/swift-crypto package elsewhere.
 
 Do not use liboqs, PQClean or reference implementations in production code. Never write or
 modify an implementation of a cryptographic primitive.

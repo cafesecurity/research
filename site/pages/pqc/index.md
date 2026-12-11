@@ -24,7 +24,7 @@ This guide is the companion to [our video on the subject](https://youtu.be/AueWC
 
 [**How it works**<br>Qubits, Shor, Grover, lattices and hash signatures, with six demos you can play with. Each has a picture for everyone and detail for the curious.<br><span class="track-meta">Background · interactive</span>](how-it-works.md){ .track-card }
 
-[**For developers**<br>Which libraries to use and on what evidence, tested code for ML-KEM, ML-DSA and hybrid TLS in four languages, the traps, and rules for a coding agent.<br><span class="track-meta">Libraries · code · traps</span>](developers/index.md){ .track-card }
+[**For developers**<br>Which libraries to use and on what evidence, tested code for ML-KEM, ML-DSA, SLH-DSA and hybrid TLS in seven languages, the traps, and rules for a coding agent.<br><span class="track-meta">Libraries · code · traps</span>](developers/index.md){ .track-card }
 
 [**Where things stand**<br>Threat meters for each family of algorithms, on a fixed four-point scale, with the date we last checked and the source for every needle.<br><span class="track-meta">Status · reviewed <!--pqc:reviewed--></span>](status.md){ .track-card }
 

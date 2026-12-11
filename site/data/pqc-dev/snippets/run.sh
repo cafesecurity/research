@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs the examples for one language and fails if any of them fails.
-# Usage: ./run.sh go|java|node|python
+# Usage: ./run.sh csharp|go|java|node|python|rust|swift
 # The weekly check (.github/workflows/pqc-snippets.yml) calls this with pinned toolchains.
 # Licence: MIT. Café Security Research.
 set -euo pipefail
@@ -27,6 +27,18 @@ start_server() {
 }
 
 case "${1:-}" in
+  csharp)
+    # ML-DSA and SLH-DSA need Microsoft's .NET 10 runtime with OpenSSL 3.5 or later.
+    # DOTNET_RUN_FLAGS lets a machine with a distribution-packaged runtime pass
+    # "-r linux-x64 --self-contained" to fetch Microsoft's runtime instead.
+    cd csharp
+    # shellcheck disable=SC2086
+    dotnet run ${DOTNET_RUN_FLAGS:-} MlKem.cs
+    # shellcheck disable=SC2086
+    dotnet run ${DOTNET_RUN_FLAGS:-} MlDsa.cs
+    # shellcheck disable=SC2086
+    dotnet run ${DOTNET_RUN_FLAGS:-} SlhDsa.cs
+    ;;
   go)
     cd go
     test -z "$(gofmt -l .)"
@@ -45,6 +57,7 @@ case "${1:-}" in
     cd node
     node mlkem.mjs
     node mldsa.mjs
+    node slhdsa.mjs
     make_cert
     start_server node test-server.mjs "$tmp/key.pem" "$tmp/cert.pem"
     NODE_EXTRA_CA_CERTS="$tmp/cert.pem" node tls-check.mjs localhost "$(cat "$tmp/port")"
@@ -57,8 +70,20 @@ case "${1:-}" in
     start_server python test_server.py "$tmp/key.pem" "$tmp/cert.pem"
     SSL_CERT_FILE="$tmp/cert.pem" python tls_check.py localhost "$(cat "$tmp/port")"
     ;;
+  rust)
+    cd rust
+    cargo fmt --check
+    cargo run --quiet --locked --bin mlkem
+    cargo run --quiet --locked --bin mldsa
+    cargo run --quiet --locked --bin tlscheck
+    ;;
+  swift)
+    cd swift
+    swift run --quiet MlKem
+    swift run --quiet MlDsa
+    ;;
   *)
-    echo "usage: $0 go|java|node|python" >&2
+    echo "usage: $0 csharp|go|java|node|python|rust|swift" >&2
     exit 2
     ;;
 esac

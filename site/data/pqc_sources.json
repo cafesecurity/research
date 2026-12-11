@@ -1016,7 +1016,7 @@
       "items": [
         {
           "id": "dev-our-run",
-          "cite": "Our own run of the code on the developer pages, 11 December 2026, with Go 1.27.5, OpenJDK 25.0.5 and Oracle JDK 27.0.1, Node.js 24.24.0 (OpenSSL 3.5.10), Python 3.15 with cryptography 51.0.1, and Bouncy Castle 1.87 for key generation only. The files are in the repository under site/data/pqc-dev/snippets/ and a scheduled check re-runs them every week.",
+          "cite": "Our own runs of the code on the developer pages. On 11 December 2026: Go 1.27.5, OpenJDK 25.0.5 and Oracle JDK 27.0.1, Node.js 24.24.0 (OpenSSL 3.5.10), Python 3.15 with cryptography 51.0.1, Bouncy Castle 1.87 for key generation only, .NET 10.0.16 with OpenSSL 3.6.5, Rust 1.97.0 with aws-lc-rs 1.19.0 and rustls 0.23.48, and Swift 6.4.3 on Linux with swift-crypto 5.2.0. The files are in the repository under site/data/pqc-dev/snippets/ and a scheduled check re-runs them every week.",
           "how": "reasoning",
           "url": "https://github.com/cafesecurity/research/tree/main/site/data/pqc-dev/snippets"
         },
@@ -1187,6 +1187,42 @@
           "cite": "Joseph Spracklen and others, 'We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs', USENIX Security 2025 (arXiv:2406.10279): across 576,000 code samples from 16 models, at least 5.2% of the packages named by commercial models and 21.7% of those named by open-source models did not exist; 205,474 distinct invented names.",
           "how": "primary",
           "url": "https://arxiv.org/abs/2406.10279"
+        },
+        {
+          "id": "dev-dotnet-pqc",
+          "cite": "Microsoft .NET Blog, 'Post-Quantum Cryptography in .NET', 18 November 2025: .NET 10 adds the MLKem, MLDsa, SlhDsa and CompositeMLDsa classes; SlhDsa and CompositeMLDsa are marked experimental; Linux needs OpenSSL 3.5 or newer and Windows needs a current Windows 11; each class has an IsSupported property.",
+          "how": "primary",
+          "url": "https://devblogs.microsoft.com/dotnet/post-quantum-cryptography-in-dotnet/"
+        },
+        {
+          "id": "dev-apple-cryptokit",
+          "cite": "Apple developer documentation, 'Enhancing your app's privacy and security with quantum-secure workflows' (read December 2026): CryptoKit on iOS 26 and macOS 26 offers MLKEM768, MLKEM1024, MLDSA65, MLDSA87 and an HPKE ciphersuite built on X-Wing (XWingMLKEM768X25519), with keys that can be held in the Secure Enclave.",
+          "how": "primary",
+          "url": "https://developer.apple.com/documentation/cryptokit/enhancing-your-app-s-privacy-and-security-with-quantum-secure-workflows"
+        },
+        {
+          "id": "dev-swift-crypto",
+          "cite": "Apple, swift-crypto, README and source at version 5.2.0 (23 November 2026): an open-source implementation of much of the CryptoKit interface for Linux and other platforms, which defers to CryptoKit on Apple systems; the source includes ML-KEM, ML-DSA and X-Wing implemented over BoringSSL.",
+          "how": "primary",
+          "url": "https://github.com/apple/swift-crypto"
+        },
+        {
+          "id": "dev-aws-lc-rs",
+          "cite": "AWS, aws-lc-rs README and source at version 1.19.0 (read December 2026): with the 'fips' feature the crate uses the AWS-LC-FIPS 4.x module; the kem module provides ML-KEM and the signature module ML-DSA, stable from version 1.18, with no parameter for a context string.",
+          "how": "primary",
+          "url": "https://github.com/aws/aws-lc-rs"
+        },
+        {
+          "id": "dev-rustls",
+          "cite": "rustls README and the Cargo features of version 0.23.48 (read December 2026): the aws-lc-rs provider supports post-quantum key exchange and the ring provider does not; 'prefer-post-quantum' is among the default features.",
+          "how": "primary",
+          "url": "https://github.com/rustls/rustls"
+        },
+        {
+          "id": "dev-rustcrypto-mlkem",
+          "cite": "RustCrypto, ml-kem crate README at version 0.3.7 (9 December 2026): 'The implementation contained in this crate has never been independently audited!'",
+          "how": "primary",
+          "url": "https://docs.rs/crate/ml-kem/latest"
         }
       ]
     }

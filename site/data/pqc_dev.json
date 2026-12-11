@@ -49,6 +49,31 @@
       ]
     },
     {
+      "id": "csharp",
+      "name": "C# and .NET",
+      "libraries": [
+        {
+          "name": ".NET built-in cryptography",
+          "package": "System.Security.Cryptography (.NET 10 or later)",
+          "tier": 1,
+          "maintainer": "Microsoft and the .NET project; the algorithms come from OpenSSL on Linux and from Windows on Windows",
+          "algorithms": {
+            "ML-KEM": "yes, from .NET 10",
+            "ML-DSA": "yes, from .NET 10",
+            "SLH-DSA": "yes, marked experimental",
+            "Hybrid TLS": "follows the operating system's TLS; no setting in .NET"
+          },
+          "evidence": "Maintainer reputation: the platform's own cryptography. On Linux the algorithms are OpenSSL's, whose FIPS Provider holds CMVP certificate 5586; that does not make a .NET application a validated module.",
+          "limits": "Needs OpenSSL 3.5 or later on Linux, or a current Windows 11: test the IsSupported property. On our Ubuntu machine the distribution's own .NET 10 package reported ML-DSA and SLH-DSA as unsupported even with OpenSSL 3.6 present, and Microsoft's build of the runtime supported them.",
+          "sources": [
+            "dev-dotnet-pqc",
+            "dev-cmvp-5586",
+            "dev-our-run"
+          ]
+        }
+      ]
+    },
+    {
       "id": "go",
       "name": "Go",
       "libraries": [
@@ -186,6 +211,74 @@
           ]
         }
       ]
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "libraries": [
+        {
+          "name": "aws-lc-rs",
+          "package": "aws-lc-rs (crates.io), 1.18 or later; rustls for TLS",
+          "tier": 1,
+          "maintainer": "Amazon Web Services",
+          "algorithms": {
+            "ML-KEM": "yes",
+            "ML-DSA": "yes, stable from 1.18",
+            "SLH-DSA": "no",
+            "Hybrid TLS": "on by default in rustls 0.23.48 with its default features"
+          },
+          "evidence": "With its 'fips' feature the crate uses the AWS-LC-FIPS 4.x module, and the AWS-LC 4 module (CMVP certificates 5595 and 5596) lists ML-KEM and ML-DSA as approved algorithms. Without that feature you get the same project's code, not the validated module.",
+          "limits": "ML-DSA has no context string.",
+          "sources": [
+            "dev-aws-lc-rs",
+            "dev-cmvp-5595",
+            "dev-rustls",
+            "dev-our-run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swift",
+      "name": "Swift",
+      "libraries": [
+        {
+          "name": "Apple CryptoKit",
+          "package": "CryptoKit (iOS 26, macOS 26 or later)",
+          "tier": 1,
+          "maintainer": "Apple",
+          "algorithms": {
+            "ML-KEM": "yes: 768 and 1024",
+            "ML-DSA": "yes: 65 and 87",
+            "SLH-DSA": "no",
+            "Hybrid TLS": "not checked"
+          },
+          "evidence": "Maintainer reputation: the platform's own cryptography, with keys that can be held in the Secure Enclave. We found no CMVP certificate that lists these algorithms for it.",
+          "limits": "We have not run code against CryptoKit itself: our Swift examples run on Linux through swift-crypto, which has the same interface.",
+          "sources": [
+            "dev-apple-cryptokit",
+            "dev-our-run"
+          ]
+        },
+        {
+          "name": "swift-crypto",
+          "package": "apple/swift-crypto (Swift Package Manager)",
+          "tier": 1,
+          "maintainer": "Apple",
+          "algorithms": {
+            "ML-KEM": "yes: 768 and 1024",
+            "ML-DSA": "yes: 65 and 87",
+            "SLH-DSA": "no",
+            "Hybrid TLS": "not applicable"
+          },
+          "evidence": "Maintainer reputation: Apple's open-source implementation of the CryptoKit interface for Linux and other platforms, built on BoringSSL. On Apple systems it hands over to CryptoKit. We found no published independent audit.",
+          "limits": "",
+          "sources": [
+            "dev-swift-crypto",
+            "dev-our-run"
+          ]
+        }
+      ]
     }
   ],
   "left_out": [
@@ -195,12 +288,24 @@
       "sources": [
         "dev-liboqs-readme"
       ]
+    },
+    {
+      "name": "RustCrypto ml-kem",
+      "why": "Its README says the implementation has never been independently audited, and aws-lc-rs covers the same need in Rust with a validated module behind it.",
+      "sources": [
+        "dev-rustcrypto-mlkem"
+      ]
     }
   ],
   "recipes": [
     {
       "id": "mlkem",
       "tabs": [
+        {
+          "lang": "C#",
+          "file": "csharp/MlKem.cs",
+          "fence": "csharp"
+        },
         {
           "lang": "Go",
           "file": "go/mlkem/main.go",
@@ -220,12 +325,27 @@
           "lang": "Python",
           "file": "python/mlkem.py",
           "fence": "python"
+        },
+        {
+          "lang": "Rust",
+          "file": "rust/src/bin/mlkem.rs",
+          "fence": "rust"
+        },
+        {
+          "lang": "Swift",
+          "file": "swift/Sources/MlKem/main.swift",
+          "fence": "swift"
         }
       ]
     },
     {
       "id": "mldsa",
       "tabs": [
+        {
+          "lang": "C#",
+          "file": "csharp/MlDsa.cs",
+          "fence": "csharp"
+        },
         {
           "lang": "Go",
           "file": "go/mldsa/main.go",
@@ -245,12 +365,61 @@
           "lang": "Python",
           "file": "python/mldsa.py",
           "fence": "python"
+        },
+        {
+          "lang": "Rust",
+          "file": "rust/src/bin/mldsa.rs",
+          "fence": "rust"
+        },
+        {
+          "lang": "Swift",
+          "file": "swift/Sources/MlDsa/main.swift",
+          "fence": "swift"
+        }
+      ]
+    },
+    {
+      "id": "slhdsa",
+      "tabs": [
+        {
+          "lang": "C#",
+          "file": "csharp/SlhDsa.cs",
+          "fence": "csharp"
+        },
+        {
+          "lang": "Go",
+          "note": "**Not available.** The Go standard library has no SLH-DSA package as of Go 1.27.5{src:dev-our-run}."
+        },
+        {
+          "lang": "Java",
+          "note": "**Not available in the JDK** as of JDK 27{src:dev-our-run}. Bouncy Castle has it, with the limit given on the [libraries page](libraries.md#lib-java)."
+        },
+        {
+          "lang": "JavaScript",
+          "file": "node/slhdsa.mjs",
+          "fence": "javascript"
+        },
+        {
+          "lang": "Python",
+          "note": "**Not available.** The `cryptography` package has no SLH-DSA as of version 51{src:dev-our-run}."
+        },
+        {
+          "lang": "Rust",
+          "note": "**Not available** in aws-lc-rs as of version 1.19{src:dev-aws-lc-rs}."
+        },
+        {
+          "lang": "Swift",
+          "note": "**Not available** in CryptoKit or swift-crypto as of swift-crypto 5.2.0{src:dev-swift-crypto}."
         }
       ]
     },
     {
       "id": "tls",
       "tabs": [
+        {
+          "lang": "C#",
+          "note": "**No example.** .NET 10 has no property that reports the key exchange group of a finished handshake and no setting for which groups to offer: we listed the public properties of `SslStream` and `SslClientAuthenticationOptions` and found neither{src:dev-our-run}. On Linux the group is decided by the OpenSSL that .NET loads, so OpenSSL 3.5 or later offers the hybrid by default{src:dev-openssl-35}. To confirm it, check the far end's logs or capture the handshake."
+        },
         {
           "lang": "Go",
           "file": "go/tlscheck/main.go",
@@ -270,6 +439,15 @@
           "lang": "Python",
           "file": "python/tls_check.py",
           "fence": "python"
+        },
+        {
+          "lang": "Rust",
+          "file": "rust/src/bin/tlscheck.rs",
+          "fence": "rust"
+        },
+        {
+          "lang": "Swift",
+          "note": "**No example.** swift-crypto has no TLS, and we have not checked what Apple's networking frameworks report about the key exchange group."
         }
       ]
     }
@@ -279,6 +457,10 @@
       {
         "lang": "C and C++",
         "use": "OpenSSL 3.5 or later, or AWS-LC"
+      },
+      {
+        "lang": "C# and .NET",
+        "use": "System.Security.Cryptography in .NET 10 or later (MLKem, MLDsa), after testing IsSupported"
       },
       {
         "lang": "Go",
@@ -295,6 +477,14 @@
       {
         "lang": "Python",
         "use": "the cryptography package from PyPI, version 48 or later"
+      },
+      {
+        "lang": "Rust",
+        "use": "the aws-lc-rs crate, version 1.18 or later, and rustls for TLS"
+      },
+      {
+        "lang": "Swift",
+        "use": "CryptoKit on Apple platforms (iOS 26, macOS 26 or later), or the apple/swift-crypto package elsewhere"
       }
     ]
   }
