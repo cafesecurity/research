@@ -11,3 +11,7 @@ _site/
 .wrangler/
 node_modules/
 .cache/
+
+# Build output of the developer pages' examples.
+site/data/pqc-dev/snippets/rust/target/
+site/data/pqc-dev/snippets/swift/.build/

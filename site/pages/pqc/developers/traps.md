@@ -21,7 +21,7 @@ Encapsulation gives you 32 bytes that both sides share{src:fips-203}. Using thos
 
 ### Decapsulation never fails { #decapsulation-never-fails }
 
-Give ML-KEM a ciphertext that someone has altered and it does not return an error. It returns a different secret that looks random, derived from the ciphertext and a value hidden in the private key. FIPS 203 calls this implicit rejection{src:fips-203}. The design is deliberate: it gives an attacker who submits altered ciphertexts no signal to learn from. Three things follow. A successful decapsulation proves nothing about who sent the ciphertext. The first sign of tampering is an authenticated cipher refusing the first message, so you must use one. And code that "handles the decapsulation error" is handling only a ciphertext of the wrong length, as we saw when we altered a ciphertext in each of the four libraries on the [code page](code.md#mlkem){src:dev-our-run}.
+Give ML-KEM a ciphertext that someone has altered and it does not return an error. It returns a different secret that looks random, derived from the ciphertext and a value hidden in the private key. FIPS 203 calls this implicit rejection{src:fips-203}. The design is deliberate: it gives an attacker who submits altered ciphertexts no signal to learn from. Three things follow. A successful decapsulation proves nothing about who sent the ciphertext. The first sign of tampering is an authenticated cipher refusing the first message, so you must use one. And code that "handles the decapsulation error" is handling only a ciphertext of the wrong length, as we saw when we altered a ciphertext in the Go, Java, Node.js and Python examples on the [code page](code.md#mlkem){src:dev-our-run}.
 
 ### Key reuse, stated exactly { #key-reuse }
 
@@ -55,7 +55,7 @@ By default ML-DSA mixes fresh randomness into each signature. A deterministic va
 
 ### SLH-DSA is slow and large { #slh-dsa-cost }
 
-SLH-DSA signatures run from 7,856 bytes to 49,856 bytes depending on the parameter set, and a key should make no more than 2^64 signatures{src:fips-205}. Signing with the small-signature sets is slow enough to matter in a request path. It suits things signed rarely and verified often.
+SLH-DSA signatures run from 7,856 bytes to 49,856 bytes depending on the parameter set, and a key should make no more than 2^64 signatures{src:fips-205}. Signing with the small-signature sets is slow enough to matter in a request path: one SLH-DSA-SHA2-128s signature took about 0.4 seconds in our [examples](code.md#slhdsa){src:dev-our-run}. It suits things signed rarely and verified often.
 
 ## Formats and interoperability { #formats }
 

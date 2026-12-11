@@ -56,7 +56,7 @@ def main(argv):
         print("check_pqc_dev.py:", p, file=sys.stderr)
     if not problems:
         print(f"check_pqc_dev.py: ok ({sum(len(l['libraries']) for l in data['languages'])} libraries, "
-              f"{sum(len(r['tabs']) for r in data['recipes'])} examples, checked {data['checked']})")
+              f"{sum(1 for r in data['recipes'] for t in r['tabs'] if 'file' in t)} examples, checked {data['checked']})")
     return 1 if problems else 0
 
 
