@@ -27,7 +27,7 @@ We explain what a machine-checked proof guarantees, show five small examples you
 
 [**I run security**<br>Where proofs already protect systems, what they cover and what they leave out.<br><span class="track-meta">Start with: proofs in use today</span>](in-use.md){ .track-card }
 
-[**I write or review code**<br>Five small Lean examples and two demos: a proof over every input, and a proof of the wrong promise.<br><span class="track-meta">Start with: the examples</span>](examples.md){ .track-card }
+[**I write or review code**<br>Five small Lean examples, two demos, and a payments example that shows how proofs connect to the code you ship.<br><span class="track-meta">Start with: the examples</span>](examples.md){ .track-card }
 
 [**I'm curious about AI and mathematics**<br>From Olympiad problems to Fermat's Last Theorem and the Riemann hypothesis claim, with what has and hasn't been checked.<br><span class="track-meta">Start with: AI writes the proofs</span>](ai-provers.md){ .track-card }
 
@@ -41,13 +41,15 @@ We explain what a machine-checked proof guarantees, show five small examples you
 
 [**2. Five small examples**<br>Lean code, each line explained in plain English, compiled by our build.<br><span class="track-meta">Examples · two demos</span>](examples.md){ .track-card }
 
-[**3. Proofs in use today**<br>AWS Cedar and SampCert, Microsoft SymCrypt, and the UK's Safeguarded AI programme.<br><span class="track-meta">Reference</span>](in-use.md){ .track-card }
+[**3. Lean in an application**<br>A payments example: the rules proved in Lean, run as a program, and tested against the "production" code.<br><span class="track-meta">Worked example</span>](application.md){ .track-card }
 
-[**4. AI writes the proofs**<br>What AI provers have done since 2024, and how far each result has been checked.<br><span class="track-meta">Timeline · reviewed <!--proofs:reviewed--></span>](ai-provers.md){ .track-card }
+[**4. Proofs in use today**<br>AWS Cedar and SampCert, Microsoft SymCrypt, and the UK's Safeguarded AI programme.<br><span class="track-meta">Reference</span>](in-use.md){ .track-card }
 
-[**5. What a proof doesn't promise**<br>Wrong statements, escape hatches, bugs in the checker and proofs nobody has read.<br><span class="track-meta">Limits</span>](limits.md){ .track-card }
+[**5. AI writes the proofs**<br>What AI provers have done since 2024, and how far each result has been checked.<br><span class="track-meta">Timeline · reviewed <!--proofs:reviewed--></span>](ai-provers.md){ .track-card }
 
-[**6. What to ask about "formally verified"**<br>Questions for buyers, boards and engineering leads.<br><span class="track-meta">Checklist</span>](questions.md){ .track-card }
+[**6. What a proof doesn't promise**<br>Wrong statements, escape hatches, bugs in the checker and proofs nobody has read.<br><span class="track-meta">Limits</span>](limits.md){ .track-card }
+
+[**7. What to ask about "formally verified"**<br>Questions for buyers, boards and engineering leads.<br><span class="track-meta">Checklist</span>](questions.md){ .track-card }
 
 [**Sources**<br>Every source, marked by how we know it.<br><span class="track-meta">Reference</span>](sources.md){ .track-card }
 

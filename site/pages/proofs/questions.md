@@ -1,9 +1,9 @@
 ---
-title: "6. What to ask about \"formally verified\""
+title: "7. What to ask about \"formally verified\""
 description: "Questions for boards, buyers and engineering leads to ask when a vendor or team says software is formally verified: which property, under which assumptions, which checker, who reviewed the statement, and what is outside the proof."
 ---
 
-# 6. What to ask about "formally verified"
+# 7. What to ask about "formally verified"
 
 "Formally verified" is a strong claim when it is backed by a machine-checked proof, and an empty one when it isn't. The questions below turn the earlier pages into a checklist. They are general security information, not a procurement standard, and the wording is ours.
 
