@@ -31,7 +31,7 @@ Lean is a programming language and a proof assistant in one. In the same file yo
 
 In words: "you can read if you are the owner or an admin; and for every combination of the two, if you can read, then you are the owner or an admin". A test would try a few users. The proof covers every case, and if someone later adds a back door to `canRead`, the proof stops compiling.
 
-Leonardo de Moura began Lean at Microsoft Research in 2013, and since 2023 it has been developed by the Lean FRO, a non-profit he co-founded{src:lean-wiki}{src:lean-fro}. It is free and open source under the Apache 2.0 licence{src:lean4-repo}. Its development environment for VS Code passed 300,000 installs in September 2026, up from 100,000 a year earlier{src:lean-fro}. Page 1, [Testing and proof](what-a-proof-is.md), explains the kernel and what you still have to trust, and has a table comparing proof with code review, static analysis, testing, fuzzing and the other ways of checking software.
+Leonardo de Moura began Lean at Microsoft Research in 2013, and since 2023 it has been developed by the Lean FRO, a non-profit he co-founded{src:lean-wiki}{src:lean-fro}. It is free and open source under the Apache 2.0 licence{src:lean4-repo}. Its development environment for VS Code passed 300,000 installs in September 2026, up from 100,000 a year earlier{src:lean-fro}. Page 1, [Testing and proof](what-a-proof-is.md), explains the kernel and what you still have to trust, and compares proof with the other families of ways to check software: reading the code, testing it, attacking the running system and safe-by-design languages.
 
 ## Why it matters
 
@@ -93,7 +93,7 @@ You can try Lean today without installing anything, and decide afterwards whethe
 
 <div class="track-grid" markdown="1">
 
-[**1. Testing and proof**<br>What a proof assistant does, what you still have to trust, and how proof compares with testing, fuzzing and other methods.<br><span class="track-meta">Explainer · comparison table</span>](what-a-proof-is.md){ .track-card }
+[**1. Testing and proof**<br>What a proof assistant does, what you still have to trust, and how proof complements testing, fuzzing and other methods.<br><span class="track-meta">Explainer · comparison chart</span>](what-a-proof-is.md){ .track-card }
 
 [**2. Five small examples**<br>Lean code, each line explained in plain English, compiled by our build.<br><span class="track-meta">Examples · two demos</span>](examples.md){ .track-card }
 

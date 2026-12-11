@@ -70,3 +70,23 @@ test("the timeline cites only known sources, with known checks", () => {
     for (const c of t.checks) assert.ok(["kernel", "statement", "read"].includes(c), `${t.title}: ${c}`);
   }
 });
+
+test("the methods matrix rates every family for every problem, and supports what the page says about it", () => {
+  const m = data.methods;
+  const ids = m.families.map((f) => f.id);
+  assert.equal(new Set(ids).size, 5);
+  for (const p of m.problems) {
+    assert.deepEqual(Object.keys(p.cells).sort(), [...ids].sort(), p.name);
+    for (const [rating, why] of Object.values(p.cells)) {
+      assert.ok(["strong", "some", "none"].includes(rating), p.name);
+      assert.ok(why.length > 10 && why.length < 90, `${p.name}: keep reasons short`);
+    }
+    // "Every row has at least one strong rating"
+    assert.ok(Object.values(p.cells).some(([r]) => r === "strong"), `${p.name} has no strong family`);
+  }
+  // "no column is strong everywhere"
+  for (const id of ids) assert.ok(m.problems.some((p) => p.cells[id][0] !== "strong"), `${id} is strong everywhere`);
+  // "Evidence that a bug is absent": only proof and safe-by-design languages can give it
+  const absent = m.problems.find((p) => p.name === "Evidence that a bug is absent");
+  assert.deepEqual(ids.filter((id) => absent.cells[id][0] === "strong").sort(), ["design", "proof"]);
+});

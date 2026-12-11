@@ -90,5 +90,212 @@
     "rh-schiller"
    ]
   }
- ]
+ ],
+ "methods": {
+  "_about": "The comparison on /proofs/what-a-proof-is/: five families of ways to check software, and how well each catches six kinds of problem. Ratings are strong, some or none, and are our assessment, drawn from the sources cited in the family cards and the detailed table on the same page.",
+  "rating_names": {
+   "strong": "Strong",
+   "some": "Some",
+   "none": "Little or none"
+  },
+  "families": [
+   {
+    "id": "read",
+    "name": "Reading the code",
+    "members": "Code review, static analysis",
+    "good": "Catches known kinds of mistake early and cheaply, on every change. People reviewing a change also spot design and logic problems no tool models.",
+    "misses": "Static analysis raises false alarms, and Google aims to keep them under 10% of what it shows reviewers{src:google-static}. Neither people nor tools see everything.",
+    "use": "Every change, everywhere.",
+    "short": "Reading the code"
+   },
+   {
+    "id": "test",
+    "name": "Testing the code",
+    "members": "Unit and property-based tests, fuzzing, sanitisers",
+    "good": "Shows the code works on real inputs, and fuzzing finds crashes in code that reads untrusted data: OSS-Fuzz had helped fix over 13,000 vulnerabilities by May 2025{src:oss-fuzz}.",
+    "misses": "Covers only the inputs tried. Testing can show \"the presence of bugs but never [...] their absence\"{src:dijkstra-ewd303}.",
+    "use": "Everything, with fuzzing on anything that reads outside input.",
+    "short": "Testing the code"
+   },
+   {
+    "id": "attack",
+    "name": "Attacking the system",
+    "members": "Penetration testing, scanners",
+    "good": "Tests the deployed system as an attacker sees it, including configuration and how the parts fit together.",
+    "misses": "A snapshot of one day, and in the NCSC's guidance not the main way to find vulnerabilities{src:ncsc-pentest}.",
+    "use": "Before launch and after big changes, as a check on everything else.",
+    "short": "Attacking the system"
+   },
+   {
+    "id": "design",
+    "name": "Safe-by-design languages",
+    "members": "Memory-safe languages, type systems",
+    "good": "Removes whole kinds of bug before the code runs. Memory-safety issues fell from 76% of Android vulnerabilities in 2019 to 24% in 2024 as Google wrote new code in memory-safe languages{src:android-memory-safety}.",
+    "misses": "Only the kinds of bug the language rules out. Logic errors are untouched.",
+    "use": "New code, and rewrites of the riskiest old code.",
+    "short": "Safe languages"
+   },
+   {
+    "id": "proof",
+    "name": "Mathematical proof",
+    "members": "Model checking, sound static analysis, machine-checked proofs (together, formal verification)",
+    "good": "Shows that a stated property holds for every input or every state, which nothing else can{src:cedar-paper}{src:aws-tla}.",
+    "misses": "Only what the specification states, and it needs skills and upkeep, as page 7 sets out.",
+    "use": "The few designs and rules where a mistake is most expensive.",
+    "short": "Proof"
+   }
+  ],
+  "problems": [
+   {
+    "name": "Flaws in the design",
+    "cells": {
+     "read": [
+      "some",
+      "Reviewers and threat modelling can spot them, if they look."
+     ],
+     "test": [
+      "none",
+      "Tests check the code as built, not the choices behind it."
+     ],
+     "attack": [
+      "some",
+      "Testers find design flaws that show in the running system."
+     ],
+     "design": [
+      "none",
+      "A safe language doesn't change the design."
+     ],
+     "proof": [
+      "strong",
+      "Model checking explores every state of a design."
+     ]
+    }
+   },
+   {
+    "name": "Known kinds of coding mistake",
+    "cells": {
+     "read": [
+      "strong",
+      "Static analysis flags known patterns on every change."
+     ],
+     "test": [
+      "some",
+      "Only if a test happens to reach the mistake."
+     ],
+     "attack": [
+      "some",
+      "Scanners and testers probe for well-known weaknesses."
+     ],
+     "design": [
+      "some",
+      "Types rule out some mistakes when the code compiles."
+     ],
+     "proof": [
+      "none",
+      "A proof covers only the property it states."
+     ]
+    }
+   },
+   {
+    "name": "Crashes and memory errors on odd input",
+    "cells": {
+     "read": [
+      "some",
+      "Some are visible in the code; many are not."
+     ],
+     "test": [
+      "strong",
+      "Fuzzing with sanitisers is built for this."
+     ],
+     "attack": [
+      "some",
+      "Testers try malformed input on exposed services."
+     ],
+     "design": [
+      "strong",
+      "Memory-safe languages rule out most memory errors."
+     ],
+     "proof": [
+      "some",
+      "Sound static analysis can prove their absence in some code."
+     ]
+    }
+   },
+   {
+    "name": "Wrong answers from important rules",
+    "cells": {
+     "read": [
+      "some",
+      "Reviewers catch some logic errors by reading."
+     ],
+     "test": [
+      "some",
+      "Tests check the inputs tried; property tests try many."
+     ],
+     "attack": [
+      "some",
+      "Testers sometimes find logic they can abuse."
+     ],
+     "design": [
+      "none",
+      "The language can't know what the right answer is."
+     ],
+     "proof": [
+      "strong",
+      "A proof covers every input for the stated rule."
+     ]
+    }
+   },
+   {
+    "name": "Weaknesses in the deployed system",
+    "cells": {
+     "read": [
+      "some",
+      "Reviewing configuration kept as code helps."
+     ],
+     "test": [
+      "none",
+      "Tests rarely run against the live configuration."
+     ],
+     "attack": [
+      "strong",
+      "This is what penetration testing is for."
+     ],
+     "design": [
+      "none",
+      "Deployment is outside the language."
+     ],
+     "proof": [
+      "none",
+      "Proofs are about code and designs, not deployments."
+     ]
+    }
+   },
+   {
+    "name": "Evidence that a bug is absent",
+    "cells": {
+     "read": [
+      "none",
+      "Static analysis and reviewers can both miss bugs."
+     ],
+     "test": [
+      "none",
+      "Testing shows bugs are present, never that they are absent."
+     ],
+     "attack": [
+      "none",
+      "A clean test is a snapshot of one day."
+     ],
+     "design": [
+      "strong",
+      "For the kinds of bug the language rules out."
+     ],
+     "proof": [
+      "strong",
+      "For the stated property, under the stated assumptions."
+     ]
+    }
+   }
+  ]
+ }
 }

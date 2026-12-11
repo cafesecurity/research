@@ -6,6 +6,8 @@ and each fact has one source of truth.
 
 Markers:
   timeline, sources, reviewed, next-review, lean-version
+  methods-matrix  the table of which families of checking methods catch which problems
+  methods-cards   one card per family: good at, misses, use it for
   lean:NAME      the code of example NAME, cut from site/data/proofs/Examples.lean or Fails.lean
                  between "-- @example NAME" and "-- @end", so readers see exactly what the check compiles
   python:NAME    the Python function NAME from site/data/proofs/payments.py (the "production" code
@@ -33,6 +35,7 @@ PAGES = os.path.join(ROOT, "site", "pages", "proofs")
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
           "October", "November", "December"]
 CHECKS = ("kernel", "statement", "read")
+RATINGS = ("strong", "some", "none")
 SRC = re.compile(r"\{src:([a-z0-9][a-z0-9-]{0,63})\}")
 BLOCK = re.compile(r"^-- @example ([a-z0-9-]+)\n(.*?)^-- @end$", re.S | re.M)
 
@@ -90,6 +93,25 @@ def check(data, sources):
             if s not in ids:
                 problems.append(f"proofs.json timeline {t.get('title')}: unknown source {s}")
             cited.add(s)
+    methods = data.get("methods", {})
+    fam_ids = [f.get("id") for f in methods.get("families", [])]
+    for f in methods.get("families", []):
+        for field in ("id", "name", "short", "members", "good", "misses", "use"):
+            if not f.get(field):
+                problems.append(f"proofs.json methods: family {f.get('id')} has no {field}")
+    for pr in methods.get("problems", []):
+        cells = pr.get("cells", {})
+        if sorted(cells) != sorted(fam_ids):
+            problems.append(f"proofs.json methods: {pr.get('name')} must rate every family once")
+        for fid, cell in cells.items():
+            if len(cell) != 2 or cell[0] not in RATINGS or not cell[1]:
+                problems.append(f"proofs.json methods: {pr.get('name')} / {fid} needs a rating and a reason")
+    for f in methods.get("families", []):
+        for field in ("good", "misses"):
+            for s in SRC.findall(f.get(field, "")):
+                if s not in ids:
+                    problems.append(f"proofs.json methods {f['id']}: unknown source {s}")
+                cited.add(s)
     if os.path.isdir(PAGES):
         for name in sorted(os.listdir(PAGES)):
             if name.endswith(".md"):
@@ -122,6 +144,51 @@ def timeline(data):
         out.append(f'<li><span class="cs-tl-when">{esc(t["when"])}</span><div class="cs-tl-body">'
                    f'<p><strong>{esc(t["title"])}</strong></p><p>{text}</p>{badges(t["checks"], names)}</div></li>')
     out.append("</ol>")
+    return "\n".join(out)
+
+
+def methods_matrix(data):
+    """Families of checking methods (columns) against kinds of problem (rows), as a table.
+    Each cell shows its rating as a word and a mark, and its reason on hover or focus;
+    on a phone the rows stack into cards with the reasons shown."""
+    m = data["methods"]
+    names = m["rating_names"]
+    fams = m["families"]
+    marks = {"strong": "●", "some": "◐", "none": "–"}
+    out = ['<div class="cs-pf-matrix-wrap"><table class="cs-pf-matrix">',
+           '<caption>Which families of methods catch which problems. Our assessment, December 2026. '
+           'Hover over or select a rating to see why.</caption>',
+           '<thead><tr><th scope="col">Problem</th>']
+    out += [f'<th scope="col">{esc(f["short"])}</th>' for f in fams]
+    out.append("</tr></thead><tbody>")
+    for pr in m["problems"]:
+        out.append(f'<tr><th scope="row">{esc(pr["name"])}</th>')
+        for f in fams:
+            rating, why = pr["cells"][f["id"]]
+            if rating == "none":
+                mark = f'<span aria-hidden="true">–</span><span class="cs-pf-sr">{esc(names[rating])}</span>'
+            else:
+                mark = f'<span aria-hidden="true">{marks[rating]}</span> {esc(names[rating])}'
+            out.append(f'<td class="is-{rating}" data-label="{esc(f["short"])}" tabindex="0">'
+                       f'<span class="cs-pf-mark">{mark}</span>'
+                       f'<span class="cs-pf-why">{esc(why)}</span></td>')
+        out.append("</tr>")
+    out.append("</tbody></table>")
+    out.append('<p class="cs-pf-legend"><span class="cs-pf-mark is-strong" aria-hidden="true">● Strong</span> catches it well '
+               '<span class="cs-pf-mark is-some" aria-hidden="true">◐ Some</span> catches some of it '
+               '<span class="cs-pf-mark is-none" aria-hidden="true">–</span> little or none</p></div>')
+    return "".join(out)
+
+
+def methods_cards(data):
+    out = ['<div class="cs-pf-fams">']
+    for f in data["methods"]["families"]:
+        out.append(f'<div class="cs-pf-fam"><p class="cs-pf-fam-name"><strong>{esc(f["name"])}</strong></p>'
+                   f'<p class="cs-pf-fam-members">{esc(f["members"])}</p><dl>'
+                   f'<dt>Good at</dt><dd>{esc(f["good"])}</dd>'
+                   f'<dt>Misses</dt><dd>{esc(f["misses"])}</dd>'
+                   f'<dt>Use it for</dt><dd>{esc(f["use"])}</dd></dl></div>')
+    out.append("</div>")
     return "\n".join(out)
 
 
@@ -170,6 +237,8 @@ def expand(text, rel):
         "reviewed": lambda: long_date(data["reviewed"]),
         "next-review": lambda: long_date(data["next_review"]),
         "lean-version": lambda: esc(data["lean_version"]),
+        "methods-matrix": lambda: methods_matrix(data),
+        "methods-cards": lambda: methods_cards(data),
     }
 
     def sub(m):
