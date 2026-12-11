@@ -124,4 +124,4 @@ The interoperability check is `interop.sh` in the same folder.
 
 **Check yourself:** you should now be able to say what encapsulate and decapsulate each return, why the shared secret needs a key derivation function, what a context string is for, when you would accept the cost of SLH-DSA, what HPKE does that ML-KEM alone does not, which form of a private key to store, and how you would find out which key exchange one of your own TLS connections used.
 
-Previous: [Libraries](libraries.md). Next: [Traps](traps.md).
+Previous: [Libraries](libraries.md). Next: [Try it](lab.md).

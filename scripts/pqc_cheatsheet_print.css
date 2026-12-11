@@ -86,6 +86,7 @@ footer .qr svg { width: 13mm; height: 13mm; display: block; }
 .cs-sheet-bars text { font-family: "Plex", sans-serif; fill: #1B2333; }
 .cs-bars-label { font-size: 7.4px; }
 .cs-bars-value { font-size: 7px; font-weight: 600; }
+.cs-bars-valuebg { fill: #fff; }
 .cs-bars-axis { font-size: 6px; fill: #5A6576 !important; }
 .cs-bars-grid { stroke: #DDE3EB; stroke-width: .5; }
 .cs-bars-bar { fill: #2F6FDB; }

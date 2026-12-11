@@ -1241,6 +1241,12 @@
           "cite": "Go 1.26 release notes (February 2026): the new crypto/hpke package implements HPKE as specified in RFC 9180, including support for post-quantum hybrid KEMs.",
           "how": "primary",
           "url": "https://go.dev/doc/go1.26"
+        },
+        {
+          "id": "dev-lab-run",
+          "cite": "Our own measurements and tests of the browser bundle on the 'Try it' page, on 11 December 2026 with Node.js 24.24.0 (OpenSSL 3.5.10) on one cloud server. Average time for one operation over 1.5 seconds of repeats, JavaScript bundle against OpenSSL called through node:crypto in the same process: ML-KEM-768 encapsulate 0.11 ms against 0.029 ms; ML-DSA-65 verify 0.34 ms against 0.19 ms; ML-DSA-65 sign 0.94 ms against 1.07 ms; SLH-DSA-SHA2-128f sign 42 ms against 17 ms; SLH-DSA-SHA2-128s sign 870 ms against 380 ms; Ed25519 sign 0.71 ms against 0.039 ms. The repository's tests (tests/pqc-lab.test.mjs) check the bundle's hash and that it and OpenSSL accept each other's ML-DSA-65 signatures and ML-KEM-768 ciphertexts.",
+          "how": "reasoning",
+          "url": "https://github.com/cafesecurity/research/tree/main/tools/pqc-lab-bundle"
         }
       ]
     }

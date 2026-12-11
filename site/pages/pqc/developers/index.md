@@ -20,7 +20,9 @@ These pages are for the person who has to write the code. They say which librari
 
 [**Libraries**<br>Which library to use in each language, the test each one had to meet, and the evidence for it.<br><span class="track-meta">Reference · checked <!--pqcdev:checked--></span>](libraries.md){ .track-card }
 
-[**Code**<br>ML-KEM, ML-DSA and a check for hybrid TLS, in Go, Java, JavaScript and Python. Every example is a file that we run.<br><span class="track-meta">Recipes</span>](code.md){ .track-card }
+[**Code**<br>ML-KEM, ML-DSA, SLH-DSA, HPKE and a check for hybrid TLS, in seven languages. Every example is a file that we run.<br><span class="track-meta">Recipes</span>](code.md){ .track-card }
+
+[**Try it**<br>Sign and verify, encrypt with ML-KEM, tamper with either, and benchmark the algorithms against each other, in your browser.<br><span class="track-meta">Demos · benchmark</span>](lab.md){ .track-card }
 
 [**Traps**<br>Key reuse, decapsulation that never fails, signing state restored from a backup, and the other mistakes that are easy to make.<br><span class="track-meta">Read before you ship</span>](traps.md){ .track-card }
 
@@ -44,7 +46,7 @@ The parameter sets in the third column need a word of explanation. NIST recommen
 
 ## What these pages cover, and what they don't yet
 
-The libraries and code cover C and C++ (libraries only), C#, Go, Java, JavaScript, Python, Rust and Swift. A benchmark that runs in the browser will follow.
+The libraries and code cover C and C++ (libraries only), C#, Go, Java, JavaScript, Python, Rust and Swift. The [demos and benchmark](lab.md) run in your browser.
 
 **Check yourself:** you should now be able to say which of the three standard algorithms does which job, which parameter set you would start with and who might require a different one, and why TLS is the place to begin.
 

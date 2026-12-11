@@ -101,4 +101,4 @@ Coding agents add some traps of their own, which the [next page](agents.md#agent
 
 **Check yourself:** you should now be able to say why a successful decapsulation proves nothing, which kinds of reuse are safe and which are not, why a restored backup is dangerous for LMS and XMSS but not for SLH-DSA, and where in your own system a 3,309-byte signature would not fit.
 
-Previous: [Code](code.md). Next: [Coding agents](agents.md).
+Previous: [Try it](lab.md). Next: [Coding agents](agents.md).

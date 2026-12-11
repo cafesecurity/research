@@ -35,7 +35,7 @@ jobs:
         with:
           node-version: 22
       - name: Test the guides' scripts and data
-        run: node --test tests/pqc.test.mjs tests/pqb.test.mjs tests/pqb_visual.test.mjs tests/pqb_check.test.mjs tests/clue_cards.test.mjs tests/readiness.test.mjs tests/framework.test.mjs tests/proofs.test.mjs
+        run: node --test tests/pqc.test.mjs tests/pqb.test.mjs tests/pqb_visual.test.mjs tests/pqb_check.test.mjs tests/clue_cards.test.mjs tests/readiness.test.mjs tests/framework.test.mjs tests/proofs.test.mjs tests/pqc-lab.test.mjs
       - name: Install the readability checker
         run: |
           python -m pip install -r site/requirements-check.txt

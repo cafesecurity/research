@@ -29,5 +29,6 @@ A cheat sheet leaves things out. The fuller explanations, with their caveats, ar
 - [Where the protocols stand](status.md#protocols), in full, with what it means for passkeys and signed Git history.
 - [Every deadline with its source](status.md#deadlines), and how binding each one is.
 - [The full jargon decoder](how-it-works.md#words-you-will-meet).
+- [For developers](developers/index.md): the library for each language with the evidence for it, tested code, every trap, and [demos and a benchmark](developers/lab.md) that run in your browser.
 
 <small>The sheet is made from [one data file](repo:site/data/pqc_cheatsheet.json) with [this script](repo:scripts/pqc_cheatsheet.py), so this page and the PDF always say the same thing. Text CC BY 4.0: copy it, print it, hand it out.</small>

@@ -69,6 +69,7 @@ extra_javascript:
   - assets/javascripts/pqc-plan.js
   - assets/javascripts/pqc-demos.js
   - assets/javascripts/pqc-inside.js
+  - assets/javascripts/pqc-lab.js
   - assets/javascripts/pqb-classify.js
   - assets/javascripts/pqb-guide.js
   - assets/javascripts/pqb-visual.js
@@ -175,6 +176,7 @@ nav:
           - pqc/developers/index.md
           - Libraries: pqc/developers/libraries.md
           - Code: pqc/developers/code.md
+          - Try it: pqc/developers/lab.md
           - Traps: pqc/developers/traps.md
           - Coding agents: pqc/developers/agents.md
       - Where things stand: pqc/status.md

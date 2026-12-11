@@ -310,9 +310,13 @@ def bars_svg(box, web, prefix):
     for n, it in enumerate(items):
         y = top + n * row
         cls = "cs-bars-bar is-dim" if it.get("dim") else "cs-bars-bar"
+        vx, vw = x(it["value"]) + 2.5, len(f'{it["value"]:,}') * 3.9 + 1
+        # Where the reference line would run through a value, a patch behind the value keeps it legible.
+        patch = (f'<rect x="{vx - 1:.1f}" y="{y + 2.5}" width="{vw + 1:.1f}" height="{row - 5}" class="cs-bars-valuebg"/>'
+                 if box.get("line") and vx - 1 <= x(box["line"]["value"]) <= vx + vw else "")
         out.append(f'<text x="{x0 - 3}" y="{y + 9}" text-anchor="end" class="cs-bars-label">{esc(it["label"])}</text>'
                    f'<rect x="{x0}" y="{y + 2}" width="{x(it["value"]) - x0:.1f}" height="{row - 4}" rx="1.5" class="{cls}"/>'
-                   f'<text x="{x(it["value"]) + 2.5:.1f}" y="{y + 9}" class="cs-bars-value">{it["value"]:,}</text>')
+                   f'{patch}<text x="{vx:.1f}" y="{y + 9}" class="cs-bars-value">{it["value"]:,}</text>')
     out.append("</svg>")
     if web:
         srcs = sorted({s for it in items for s in it.get("src", [])})

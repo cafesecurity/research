@@ -8,6 +8,10 @@ on:
     paths:
       - site/data/pqc-dev/**
       - site/data/pqc_dev.json
+      - site/assets/javascripts/vendor/**
+      - site/assets/javascripts/pqc-lab*.js
+      - tools/pqc-lab-bundle/**
+      - tests/pqc-lab.test.mjs
       - scripts/pqc_dev_site.py
       - scripts/check_pqc_dev.py
       - .github/workflows/pqc-snippets.yml
@@ -156,6 +160,24 @@ jobs:
           export DOTNET_OPENSSL_DIR="$RUNNER_TEMP/ossl/lib"
           export SWIFT_RUN="docker run --rm -v $snippets:/src -v /tmp:/tmp -w /src/swift $SWIFT_IMAGE"
           "$snippets/interop.sh" csharp go java node python rust swift
+
+  # The browser bundle for /pqc/developers/lab/: rebuild it from the pinned packages and fail
+  # if the result differs from the committed file, then test it against Node.js's own
+  # ML-KEM and ML-DSA.
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.24.0"
+      - name: Rebuild from the lockfile, without install scripts
+        working-directory: tools/pqc-lab-bundle
+        run: npm ci --ignore-scripts && npm run build
+      - run: git diff --exit-code -- site/assets/javascripts/vendor tools/pqc-lab-bundle
+      - run: node --test tests/pqc-lab.test.mjs
 
   # On the weekly run only: fail once the library facts are more than 45 days old.
   facts:

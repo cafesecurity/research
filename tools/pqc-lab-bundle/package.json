@@ -1,0 +1,16 @@
+{
+  "name": "pqc-lab-bundle",
+  "private": true,
+  "description": "Builds the single-file browser bundle used by /pqc/developers/lab/. See README.md.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@noble/curves": "2.5.0",
+    "@noble/post-quantum": "0.8.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
