@@ -112,6 +112,51 @@ jobs:
           persist-credentials: false
       - run: site/data/pqc-dev/snippets/run.sh swift
 
+  # Every language exchanges keys, ciphertexts and signatures with every other one.
+  interop:
+    runs-on: ubuntu-latest
+    env:
+      OPENSSL_URL: https://conda.anaconda.org/conda-forge/linux-64/openssl-3.6.5-h781a0a9_0.conda
+      OPENSSL_SHA256: 9c1533f1cf784f0e250919c0c9762d0b0e6bc727a79290ffb7cea1ceca1d038c
+      SWIFT_IMAGE: swift:6.4.3-noble@sha256:2bc2056cd84d930f86b8a292858f7696b0e469e95d06cd74f4a542666dd32222
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "10.0.x"
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.5"
+          cache: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "27"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24.24.0"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15"
+      - name: Install the pinned packages, checked by hash
+        run: python -m pip install --require-hashes -r site/data/pqc-dev/snippets/python/requirements.txt
+      - run: rustup toolchain install 1.97.0 --profile minimal && rustup default 1.97.0
+      - name: Fetch the pinned OpenSSL, checked by hash
+        run: |
+          mkdir -p "$RUNNER_TEMP/ossl" && cd "$RUNNER_TEMP/ossl"
+          curl -sSfL -o openssl.conda "$OPENSSL_URL"
+          echo "$OPENSSL_SHA256  openssl.conda" | sha256sum -c -
+          unzip -q openssl.conda
+          tar --zstd -xf pkg-openssl-*.tar.zst
+      - name: Run the interoperability check (Swift runs in its pinned image)
+        run: |
+          snippets="$GITHUB_WORKSPACE/site/data/pqc-dev/snippets"
+          export DOTNET_OPENSSL_DIR="$RUNNER_TEMP/ossl/lib"
+          export SWIFT_RUN="docker run --rm -v $snippets:/src -v /tmp:/tmp -w /src/swift $SWIFT_IMAGE"
+          "$snippets/interop.sh" csharp go java node python rust swift
+
   # On the weekly run only: fail once the library facts are more than 45 days old.
   facts:
     if: github.event_name != 'pull_request'

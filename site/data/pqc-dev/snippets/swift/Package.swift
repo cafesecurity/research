@@ -12,5 +12,7 @@ let package = Package(
     targets: [
         .executableTarget(name: "MlKem", dependencies: [.product(name: "Crypto", package: "swift-crypto")]),
         .executableTarget(name: "MlDsa", dependencies: [.product(name: "Crypto", package: "swift-crypto")]),
+        .executableTarget(name: "Hpke", dependencies: [.product(name: "Crypto", package: "swift-crypto")]),
+        .executableTarget(name: "Interop", dependencies: [.product(name: "Crypto", package: "swift-crypto")]),
     ]
 )

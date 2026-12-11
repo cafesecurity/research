@@ -65,7 +65,7 @@ The standards published in August 2024 differ from the submissions they came fro
 
 ### Seeds, expanded keys and the format that holds both { #key-formats }
 
-An ML-KEM private key can be stored as a 64-byte seed and an ML-DSA private key as a 32-byte seed, from which the full key is regenerated{src:fips-203}{src:fips-204}. Some libraries export the seed, some the expanded key, and the standard encoding for ML-DSA keys in certificates allows either or both{src:rfc-9881}. Moving a key between two libraries is where this bites. Store the seed, which is what the Go and Python libraries on our list hand you, and test an export and import between every pair of systems that must share a key.
+An ML-KEM private key can be stored as a 64-byte seed and an ML-DSA private key as a 32-byte seed, from which the full key is regenerated{src:fips-203}{src:fips-204}. Some libraries export the seed, some the expanded key, and the standard encoding for ML-DSA keys in certificates allows either or both{src:rfc-9881}. Moving a key between two libraries is where this bites. Store the seed, which is what the Go and Python libraries on our list hand you, and test an export and import between every pair of systems that must share a key. The [code page](code.md#key-storage) lists the calls for each library, and our [interoperability check](code.md#interop) does that test for seven of them.
 
 ### Sizes break things { #sizes }
 
