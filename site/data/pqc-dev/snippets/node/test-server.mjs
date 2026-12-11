@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import tls from 'node:tls';
 
 const [keyFile, certFile] = process.argv.slice(2);
-const server = tls.createServer({ key: fs.readFileSync(keyFile), cert: fs.readFileSync(certFile) }, (socket) => {
+const server = tls.createServer({ key: fs.readFileSync(keyFile), cert: fs.readFileSync(certFile), minVersion: 'TLSv1.3' }, (socket) => {
   socket.end();
   server.close();
 });
