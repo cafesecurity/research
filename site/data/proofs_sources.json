@@ -146,6 +146,106 @@
      "url": "https://arxiv.org/abs/2606.29493"
     }
    ]
+  },
+  {
+   "title": "Adopting proofs in a team",
+   "items": [
+    {
+     "id": "kleppmann-2025",
+     "cite": "Martin Kleppmann, \"Prediction: AI will make formal verification go mainstream\", blog post, 8 December 2025. An opinion piece: the seL4 cost figure, why AI changes it, and the specification as the remaining challenge.",
+     "how": "primary",
+     "url": "https://martin.kleppmann.com/2025/12/08/ai-formal-verification.html"
+    },
+    {
+     "id": "brugger-survey",
+     "cite": "Brugger, Denis and Müller (ETH Zurich), \"Toward Practical Deductive Verification: Insights from a Qualitative Survey in Industry and Academia\", arXiv 2510.20514, 2025. Hour-long interviews with 30 practitioners from 17 institutions, nine of them in industry (29 analysed), on what holds back adoption.",
+     "how": "primary",
+     "url": "https://arxiv.org/abs/2510.20514"
+    },
+    {
+     "id": "mathlib-maintenance",
+     "cite": "Baanen, Ballard, Commelin, Chen, Rothgang and Testa, \"Growing Mathlib: maintenance of a large scale mathematical library\", arXiv 2508.21593, revised 7 October 2025. Monthly Lean releases, renames and deprecations.",
+     "how": "primary",
+     "url": "https://arxiv.org/abs/2508.21593"
+    },
+    {
+     "id": "lean4-repo",
+     "cite": "Lean FRO, lean4 repository on GitHub (the Lean compiler, kernel and standard library). Licence Apache-2.0, checked 11 December 2026.",
+     "how": "primary",
+     "url": "https://github.com/leanprover/lean4"
+    }
+   ]
+  },
+  {
+   "title": "Learning Lean",
+   "items": [
+    {
+     "id": "lean-learn",
+     "cite": "Lean FRO, \"Learn Lean\" (the official list of books, games and tools), read 11 December 2026.",
+     "how": "primary",
+     "url": "https://lean-lang.org/learn"
+    },
+    {
+     "id": "community-learn",
+     "cite": "Lean community, \"Learning Lean 4\" (resources by background: beginners, programmers, mathematicians), read 11 December 2026.",
+     "how": "primary",
+     "url": "https://leanprover-community.github.io/learn"
+    },
+    {
+     "id": "lean-get-started",
+     "cite": "Lean FRO, \"Get started with Lean\": editor support, an online version, monthly stable releases, the Zulip forum and weekly office hours. Read 11 December 2026.",
+     "how": "primary",
+     "url": "https://lean-lang.org/lean-get-started"
+    },
+    {
+     "id": "nng4",
+     "cite": "Lean community, the Natural Number Game, Lean 4 version (NNG4), Apache-2.0, played in the browser on the Lean Game Server at adam.math.hhu.de. Repository read 11 December 2026.",
+     "how": "primary",
+     "url": "https://github.com/leanprover-community/NNG4"
+    },
+    {
+     "id": "glimpse",
+     "cite": "Patrick Massot, \"A glimpse of Lean\", GitHub, Apache-2.0: \"an introduction to theorem proving in Lean for the impatient\", meant for two or three hours, runnable at live.lean-lang.org (hosted by the Lean FRO), in GitHub Codespaces or locally. Read 11 December 2026.",
+     "how": "primary",
+     "url": "https://github.com/PatrickMassot/GlimpseOfLean"
+    },
+    {
+     "id": "fpil",
+     "cite": "David Thrane Christiansen, \"Functional Programming in Lean\", Lean FRO; a free book on Lean as a programming language, code tested with Lean 4.33.0. Read 11 December 2026.",
+     "how": "primary",
+     "url": "https://lean-lang.org/functional_programming_in_lean/"
+    },
+    {
+     "id": "tpil",
+     "cite": "Avigad, de Moura, Kong and Ullrich, \"Theorem Proving in Lean 4\", Lean FRO; written for Lean 4.33.0. Read 11 December 2026.",
+     "how": "primary",
+     "url": "https://lean-lang.org/theorem_proving_in_lean4/"
+    },
+    {
+     "id": "mil",
+     "cite": "Jeremy Avigad and Patrick Massot, \"Mathematics in Lean\", v4.34.0, CC BY 4.0. Read 11 December 2026.",
+     "how": "primary",
+     "url": "https://leanprover-community.github.io/mathematics_in_lean/"
+    },
+    {
+     "id": "mop",
+     "cite": "Heather Macbeth, \"The Mechanics of Proof\", written for Math 2001 at Fordham University, 2022 to 2024; runs locally or on Gitpod. Read 11 December 2026.",
+     "how": "primary",
+     "url": "https://hrmacbeth.github.io/math2001/"
+    },
+    {
+     "id": "hitchhiker",
+     "cite": "\"The Hitchhiker's Guide to Logical Verification\", 2025 edition, with Lean 4 exercises; the companion text for a graduate course at Vrije Universiteit Amsterdam (per the Lean FRO's Learn page). Read 11 December 2026.",
+     "how": "primary",
+     "url": "https://github.com/lean-forward/logical_verification_2025"
+    },
+    {
+     "id": "zero-to-qed",
+     "cite": "sdiehl, \"Zero to QED: an informal introduction to formality in Lean 4\", beta, targets Lean 4.34; free to read (prose public domain, code MIT). Reading paths include one for \"systems programmers wanting verification\". Last updated 2 December 2026, read 11 December 2026.",
+     "how": "primary",
+     "url": "https://sdiehl.github.io/zero-to-qed/"
+    }
+   ]
   }
  ]
 }

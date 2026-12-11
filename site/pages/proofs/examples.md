@@ -71,4 +71,4 @@ This is why a reviewer's first question about any Lean proof, whoever wrote it, 
 
 You should now be able to explain what `rfl`, `cases` and `sorry` do, why example 2 is stronger than a test, and why example 4 is a correct proof that is still worthless.
 
-**Next:** [3. Lean in an application](application.md)
+**Next:** [3. Proofs in use today](in-use.md)

@@ -1,9 +1,9 @@
 ---
-title: "6. What a proof doesn't promise"
+title: "5. What a proof doesn't promise"
 description: "The limits of machine-checked proofs: wrong statements, escape hatches such as sorry and extra axioms, bugs in the checker, proofs nobody has read, and properties outside the specification."
 ---
 
-# 6. What a proof doesn't promise
+# 5. What a proof doesn't promise
 
 A machine-checked proof is strong evidence of exactly one thing: that the statement follows from the axioms. Each limit below is a way that falls short of what a reader might assume, and each comes with the check that catches it.
 
@@ -48,4 +48,4 @@ A proof covers only what the specification mentions. Microsoft's SymCrypt proofs
 
 You should now be able to name five ways a machine-checked proof can fall short of what a reader assumes, and the check that catches each.
 
-**Next:** [7. What to ask about "formally verified"](questions.md)
+**Next:** [6. Try it: Lean in an application](application.md)

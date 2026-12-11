@@ -1,9 +1,9 @@
 ---
-title: "5. AI writes the proofs"
+title: "4. AI writes the proofs"
 description: "What AI systems that write Lean proofs have done since 2024, from Olympiad problems to Fermat's Last Theorem and the Riemann hypothesis claim, with how far each result has been checked."
 ---
 
-# 5. AI writes the proofs
+# 4. AI writes the proofs
 
 *Reviewed <!--proofs:reviewed-->. This page tracks a fast-moving story and will be checked again by <!--proofs:next-review-->.*
 
@@ -31,4 +31,4 @@ Several AI-found results this autumn concern the hard problems that cryptography
 
 You should now be able to say which of the three checks is the slowest, and why a result can be accepted by the kernel without anyone understanding it.
 
-**Next:** [6. What a proof doesn't promise](limits.md)
+**Next:** [5. What a proof doesn't promise](limits.md)
