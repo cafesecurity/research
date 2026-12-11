@@ -227,6 +227,24 @@
      "cite": "Wikipedia, \"Formal verification\", read 11 December 2026. Definition, and the approaches it covers: model checking, deductive verification, abstract interpretation, automated theorem proving and type systems.",
      "how": "secondary",
      "url": "https://en.wikipedia.org/wiki/Formal_verification"
+    },
+    {
+     "id": "heartbleed",
+     "cite": "Codenomicon, \"The Heartbleed Bug\", heartbleed.com, 2014, read 11 December 2026. CVE-2014-0160; introduced in December 2011 and released in OpenSSL 1.0.1 on 14 March 2012; found independently by Codenomicon engineers and Neel Mehta of Google Security.",
+     "how": "primary",
+     "url": "https://heartbleed.com/"
+    },
+    {
+     "id": "wheeler-heartbleed",
+     "cite": "David A. Wheeler, \"Heartbleed found with american fuzzy lop (afl) and Address Sanitizer (ASan)\", blog, 7 April 2015. Reports Hanno Böck's rediscovery of Heartbleed in about six hours of execution time.",
+     "how": "secondary",
+     "url": "https://www.dwheeler.com/blog/2015/04/07"
+    },
+    {
+     "id": "clusterfuzz-heartbleed",
+     "cite": "Google, ClusterFuzz documentation, \"Finding Heartbleed\" tutorial, read 11 December 2026. libFuzzer with AddressSanitizer on OpenSSL 1.0.1f reports \"heap-buffer-overflow READ\".",
+     "how": "primary",
+     "url": "https://google.github.io/clusterfuzz/setting-up-fuzzing/heartbleed-example"
     }
    ]
   },
