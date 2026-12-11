@@ -1,18 +1,18 @@
 ---
-title: "3. Lean in an application"
+title: "6. Try it: Lean in an application"
 description: "A worked payments example: where Lean fits in an application, the rules of a money transfer proved in Lean, how to run the Lean code as a program, and how a differential test ties the proofs to production code written in another language."
 ---
 
-# 3. Lean in an application
+# 6. Try it: Lean in an application
 
-The examples on the previous page were small facts. This page shows how Lean fits into a real application, using a simplified payments service: which parts are worth proving, the rules written and proved in Lean, how to run the Lean code, and how the proofs connect to the code that ships. Every piece of code here is compiled and run by our build.
+The [five small examples](examples.md) were small facts. This page shows how Lean fits into a real application, using a simplified payments service: which parts are worth proving, the rules written and proved in Lean, how to run the Lean code, and how the proofs connect to the code that ships. Every piece of code here is compiled and run by our build.
 
 !!! note cs-compact "A teaching model"
     The payments code is a model written to explain the method, not code to deploy. Amounts are whole pence, and it leaves out currencies, concurrency and persistence.
 
 ## Where Lean fits
 
-A proof costs effort, so it pays where a rule is short to state and expensive to get wrong. In a payments service that means the rules about money itself: a transfer never creates or destroys money, an account is never left overdrawn, a fee is never more than the payment, and rounding always goes the same way. The screens, the database plumbing and the messages to customers change often and are better served by ordinary tests. That division is our recommendation, and it matches where the production users on the [next page](in-use.md) put their proofs: authorisation decisions and cryptography{src:cedar-paper}{src:symcrypt}.
+A proof costs effort, so it pays where a rule is short to state and expensive to get wrong. In a payments service that means the rules about money itself: a transfer never creates or destroys money, an account is never left overdrawn, a fee is never more than the payment, and rounding always goes the same way. The screens, the database plumbing and the messages to customers change often and are better served by ordinary tests. That division is our recommendation, and it matches where the [production users](in-use.md) put their proofs: authorisation decisions and cryptography{src:cedar-paper}{src:symcrypt}.
 
 There are three ways to connect a Lean proof to the code you run. They differ in how much of the shipped code the proof covers.
 
@@ -100,10 +100,10 @@ To check that the test can catch a real bug, the build also runs a deliberately 
 
 The Lean model is proved for every input. The Python code is tested against it, very thoroughly at the edges, but not proved. If you need the production code itself to be proved, write that component in Lean or use a tool that translates your language into Lean, as Microsoft does for Rust{src:symcrypt}.
 
-The model also only covers what it describes. A real service needs rules for currencies, for two transfers arriving at once, and for what happens when a database write fails half-way. And the choice of integer matters: Lean's and Python's integers have no maximum, but a Java `long` or a C `int64_t` does, so a model of code in those languages has to include overflow, or the proof will promise more than the code delivers. That is the "wrong statement" problem from [page 6](limits.md) in a form every payments team will recognise.
+The model also only covers what it describes. A real service needs rules for currencies, for two transfers arriving at once, and for what happens when a database write fails half-way. And the choice of integer matters: Lean's and Python's integers have no maximum, but a Java `long` or a C `int64_t` does, so a model of code in those languages has to include overflow, or the proof will promise more than the code delivers. That is the "wrong statement" problem from [page 5](limits.md) in a form every payments team will recognise.
 
 ## Check yourself
 
 You should now be able to choose between the three ways of connecting Lean to production code, say which properties of a payment are worth proving, and explain what the differential test adds and what it can't.
 
-**Next:** [4. Proofs in use today](in-use.md)
+**Next:** [7. Bringing Lean into a team](adopt.md)
