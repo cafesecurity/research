@@ -108,4 +108,4 @@ ARTEX attacks run from the attacker's machines, so YARA won't detect an attack o
 
 ## Licence
 
-Rules, queries and scripts: MIT. The CSV and this README: CC BY 4.0. Café Security Research.
+Rules, queries, the ATT&CK Navigator layer and scripts: MIT. The CSV and this README: CC BY 4.0. Café Security Research.
