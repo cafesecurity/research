@@ -44,6 +44,8 @@ jobs:
         run: python3 scripts/check_contrast.py _site
       - name: Check the cheat sheet PDF matches its data
         run: python3 scripts/check_cheatsheet_pdf.py
+      - name: Check the developer pages' data and the AGENTS.md block
+        run: python3 scripts/check_pqc_dev.py
 
   # The /proofs/ pages quote Lean code and Lean's output; this compiles them with a real Lean.
   lean:
