@@ -74,6 +74,37 @@
     control.setAttribute("id", id);
     return h("div", { class: "cs-pqc-lab-field" }, [h("label", { for: id, text: label }), control]);
   }
+  // A label with a small "?" button. The explanation shows on hover and on keyboard focus,
+  // and a tap or click pins it open, so it works on a phone too. Escape closes it.
+  function fieldWithHint(label, control, hintText) {
+    var id = uid("f"), tipId = uid("tip");
+    control.setAttribute("id", id);
+    var tip = h("span", { class: "cs-pqc-lab-tip", id: tipId, role: "tooltip", text: hintText });
+    var toggle = h("button", { type: "button", class: "cs-pqc-lab-hint", "aria-label": "What is " + label.toLowerCase().replace(/ \(.*$/, "") + "?",
+      "aria-describedby": tipId, "aria-expanded": "false", text: "?" });
+    var wrap = h("span", { class: "cs-pqc-lab-hintwrap" }, [toggle, tip]);
+    function pin(open) { wrap.classList.toggle("is-open", open); toggle.setAttribute("aria-expanded", String(open)); }
+    toggle.addEventListener("click", function () { pin(!wrap.classList.contains("is-open")); });
+    toggle.addEventListener("keydown", function (event) { if (event.key === "Escape") pin(false); });
+    toggle.addEventListener("blur", function () { pin(false); });
+    return h("div", { class: "cs-pqc-lab-field" }, [
+      h("div", { class: "cs-pqc-lab-labelrow" }, [h("label", { for: id, text: label }), wrap]), control]);
+  }
+  // The first bytes of a signature in hex, with the byte at "changed" marked when one was altered.
+  function signatureFact(label, bytes, changed) {
+    var shown = Math.min(bytes.length, 24), code = h("code", {});
+    for (var i = 0; i < shown; i++) {
+      var pair = (bytes[i] < 16 ? "0" : "") + bytes[i].toString(16);
+      code.appendChild(i === changed ? h("mark", { class: "cs-pqc-lab-changed", text: pair }) : document.createTextNode(pair));
+    }
+    if (bytes.length > shown) code.appendChild(document.createTextNode("…"));
+    return h("div", { class: "cs-pqc-lab-fact" }, [
+      h("span", { class: "cs-pqc-lab-fact-label", text: label }),
+      h("span", { class: "cs-pqc-lab-fact-size", text: count(bytes.length) + " bytes" }), code]);
+  }
+  var CONTEXT_HINT = "A label of up to 255 bytes that says what a signature is for, such as \"release signing\" or \"login\". " +
+    "It is mixed into the signature, so a signature made for one purpose is rejected for another, even with the same key and message. " +
+    "It is not secret. Signer and verifier must use exactly the same one.";
   function select(values, chosen) {
     return h("select", {}, values.map(function (v) { return h("option", { value: v, text: v, selected: v === chosen }); }));
   }
@@ -152,15 +183,23 @@
     var status = h("p", { class: "cs-pqc-lab-status", role: "status", "aria-live": "polite" });
     var keyOut = h("div", { class: "cs-pqc-lab-out" }), signOut = h("div", { class: "cs-pqc-lab-out" });
     var verifyOut = h("div", { class: "cs-pqc-lab-out", role: "status", "aria-live": "polite" });
+    var receivedOut = h("div", { class: "cs-pqc-lab-out" });
     var signButton, verifyButton, keyButton;
 
+    // What the verifier is about to check: the signature as it arrived, changed or not.
+    function receivedSignature() { return tamper.checked ? flipBit(st.signature, 77) : st.signature; }
+    function showReceived() {
+      if (!st.signature) { receivedOut.replaceChildren(); return; }
+      receivedOut.replaceChildren(signatureFact("Signature as received", receivedSignature(), tamper.checked ? 77 >> 3 : -1));
+      if (tamper.checked) receivedOut.appendChild(note("One bit of byte 10 was changed on the way. The marked byte differs from the signature in step 2."));
+    }
     function contextBytes(input) { return NO_CONTEXT[alg.value] ? new Uint8Array(0) : utf8(input.value); }
     function refresh() {
       var none = !!NO_CONTEXT[alg.value];
       context.disabled = none; receivedContext.disabled = none;
       signButton.disabled = !st.keys; verifyButton.disabled = !st.signature;
     }
-    function reset() { st.keys = st.signature = st.signed = st.previous = null; keyOut.replaceChildren(); signOut.replaceChildren(); verifyOut.replaceChildren(); refresh(); }
+    function reset() { st.keys = st.signature = st.signed = st.previous = null; keyOut.replaceChildren(); signOut.replaceChildren(); verifyOut.replaceChildren(); receivedOut.replaceChildren(); refresh(); }
 
     keyButton = button("Generate a key pair", function () {
       var chosen = alg.value;
@@ -188,11 +227,12 @@
             ? "This signature is identical to the last one: " + st.alg + " is deterministic here."
             : "You signed the same message twice and got a different signature. That is hedged signing: fresh randomness goes into each one, and both verify."));
         }
-        verifyOut.replaceChildren(); refresh();
+        verifyOut.replaceChildren(); showReceived(); refresh();
       });
     }, true);
+    tamper.addEventListener("change", function () { showReceived(); verifyOut.replaceChildren(); });
     verifyButton = button("Verify", function () {
-      var signature = tamper.checked ? flipBit(st.signature, 77) : st.signature;
+      var signature = receivedSignature();
       var args = { alg: st.alg, signature: signature, message: utf8(received.value), publicKey: st.keys.publicKey, context: contextBytes(receivedContext) };
       busy(verifyButton, status, "Verifying…", function () { return call("verify", args); }).then(function (ok) {
         if (ok == null) return;
@@ -203,6 +243,8 @@
         verifyOut.replaceChildren(ok
           ? verdict(true, "Valid. The message, the context and the signature all match this public key.")
           : verdict(false, "Rejected" + (why.length ? ": " + why.join(", and ") + "." : ".")));
+        verifyOut.appendChild(note("Verifying does not compute a new signature. It checks the " + count(signature.length) +
+          " bytes above against the message, the context and the public key, and answers yes or no."));
         if (ok && why.length) verifyOut.appendChild(note("That should not happen. Please tell us."));
       });
     }, true);
@@ -210,12 +252,13 @@
 
     host.replaceChildren(
       step(1, "Make a key pair", [field("Algorithm", alg), h("div", { class: "cs-pqc-lab-actions" }, [keyButton]), keyOut]),
-      step(2, "Sign a message", [field("Message", message), field("Context string (the signer's)", context),
+      step(2, "Sign a message", [field("Message", message), fieldWithHint("Context string (the signer's)", context, CONTEXT_HINT),
         h("div", { class: "cs-pqc-lab-actions" }, [signButton]), signOut]),
       step(3, "Verify it, then try to break it", [
         note("Change the message, the context or the signature, and verify again."),
-        field("Message as received", received), field("Context string (the verifier's)", receivedContext),
+        field("Message as received", received), fieldWithHint("Context string (the verifier's)", receivedContext, CONTEXT_HINT),
         h("label", { class: "cs-pqc-lab-check" }, [tamper, " Flip one bit of the signature in transit"]),
+        receivedOut,
         h("div", { class: "cs-pqc-lab-actions" }, [verifyButton]), verifyOut]),
       status);
     refresh();

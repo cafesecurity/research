@@ -17,9 +17,9 @@ The [code page](code.md) shows how to call each library. This page lets you run 
 
 ## Sign and verify { #sign }
 
-A signature proves that the holder of a private key approved exactly this message, for exactly this purpose. Make a key pair, sign a message, and then play the attacker: edit the message as received, change the verifier's context string, or flip a bit of the signature.
+A signature proves that the holder of a private key approved exactly this message, for exactly this purpose. Make a key pair, sign a message, and then play the attacker: edit the message as received, change the verifier's context string, or flip a bit of the signature. The "?" beside each context field explains what a context string is.
 
-<div class="cs-pqc-lab" data-lab="sign" markdown="0"><noscript><p>This demo needs JavaScript. It makes an ML-DSA or SLH-DSA key pair, signs a message with a context string, and verifies it. If the message, the context or one bit of the signature is changed, verification fails. Signing the same message twice gives two different signatures, and both verify.</p></noscript></div>
+<div class="cs-pqc-lab" data-lab="sign" markdown="0"><noscript><p>This demo needs JavaScript. It makes an ML-DSA or SLH-DSA key pair, signs a message with a context string, and verifies it. A context string is a label of up to 255 bytes that says what a signature is for; it is mixed into the signature, and signer and verifier must use the same one. If the message, the context or one bit of the signature is changed, verification fails. Signing the same message twice gives two different signatures, and both verify.</p></noscript></div>
 
 Three things to try.
 
