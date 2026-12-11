@@ -7,7 +7,7 @@ description: "What a proof assistant such as Lean does, how a proof differs from
 
 A test runs a program on some inputs and checks the answers. A proof shows that the answer is right for every input. This page explains how a computer can check a proof, which parts of the job remain with people, and how proof compares with static analysis, testing, fuzzing and the other ways of checking software.
 
-## A test samples, a proof covers everything
+## A test checks some inputs, a proof covers them all
 
 Suppose a function is meant to double a number and always return an even result. A test might try 0, 1, 7 and a million, and all four pass. That tells you nothing about the numbers nobody tried. A proof is an argument that the result is even for any number at all, written precisely enough that a computer can check each step.
 
