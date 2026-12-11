@@ -1,0 +1,7 @@
+some (7500, 3000)
+none
+250
+'transfer_conserves' depends on axioms: [propext, Quot.sound]
+'transfer_no_overdraft' depends on axioms: [propext, Quot.sound]
+'transfer_refuses_overdraft' depends on axioms: [propext]
+'fee_split' depends on axioms: [propext, Quot.sound]

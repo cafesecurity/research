@@ -75,7 +75,7 @@ python3 scripts/check_cheatsheet_pdf.py      # what the GitHub check runs
 
 The plan builder runs entirely in the browser. A profile is saved in the browser's local storage, and a shared link carries it after `#p=` in the address, a part that browsers don't send to the server.
 
-The machine-checked proofs guide at `/proofs/` quotes Lean code and Lean's output. Both come from `site/data/proofs/` (the build cuts each example out of `Examples.lean`), and `scripts/check_lean_examples.py` compiles them with the Lean version in `lean-toolchain` and fails if the output differs from `Examples.expected`. The GitHub check runs it on every pull request; locally it needs Lean installed (for example with elan).
+The machine-checked proofs guide at `/proofs/` quotes Lean code and Lean's output. Both come from `site/data/proofs/` (the build cuts each example out of `Examples.lean`), and `scripts/check_lean_examples.py` compiles them with the Lean version in `lean-toolchain` and fails if the output differs from `Examples.expected`. It also compiles the payments example (`Ledger.lean`, checked against `Ledger.expected`) and runs a differential test of its program against the Python in `payments.py` on 3,000 inputs. The GitHub check runs it on every pull request; locally it needs Lean installed (for example with elan).
 
 Each study has a short address on the site (`/artex/` for `studies/artex-2026-11/`), set in `STUDY_PATHS` in the build script. Old addresses are redirected in `site/pages/_redirects`.
 

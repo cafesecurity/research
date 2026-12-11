@@ -190,10 +190,11 @@ nav:
       - proofs/index.md
       - 1. Testing and proof: proofs/what-a-proof-is.md
       - 2. Five small examples: proofs/examples.md
-      - 3. Proofs in use today: proofs/in-use.md
-      - 4. AI writes the proofs: proofs/ai-provers.md
-      - 5. What a proof doesn't promise: proofs/limits.md
-      - "6. What to ask about \"formally verified\"": proofs/questions.md
+      - 3. Lean in an application: proofs/application.md
+      - 4. Proofs in use today: proofs/in-use.md
+      - 5. AI writes the proofs: proofs/ai-provers.md
+      - 6. What a proof doesn't promise: proofs/limits.md
+      - "7. What to ask about \"formally verified\"": proofs/questions.md
       - Sources: proofs/sources.md
   - Glossary: glossary/index.md
   - About:

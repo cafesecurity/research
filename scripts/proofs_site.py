@@ -8,6 +8,8 @@ Markers:
   timeline, sources, reviewed, next-review, lean-version
   lean:NAME      the code of example NAME, cut from site/data/proofs/Examples.lean or Fails.lean
                  between "-- @example NAME" and "-- @end", so readers see exactly what the check compiles
+  python:NAME    the Python function NAME from site/data/proofs/payments.py (the "production" code
+                 that the differential test compares with Ledger.lean)
   output:NAME    one line of Lean's recorded output, from Examples.expected (checked against real
                  Lean output by scripts/check_lean_examples.py)
 
@@ -25,7 +27,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "site", "data", "proofs.json")
 SOURCES = os.path.join(ROOT, "site", "data", "proofs_sources.json")
 LEAN_DIR = os.path.join(ROOT, "site", "data", "proofs")
-LEAN_FILES = ("Examples.lean", "Fails.lean")
+LEAN_FILES = ("Examples.lean", "Fails.lean", "Ledger.lean")
 EXPECTED = os.path.join(LEAN_DIR, "Examples.expected")
 PAGES = os.path.join(ROOT, "site", "pages", "proofs")
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
@@ -139,6 +141,14 @@ def expected_lines():
         return [l for l in f.read().splitlines() if l.strip()]
 
 
+def python_function(name):
+    """The source of a top-level function in payments.py, from its def line to the next blank-line gap."""
+    with open(os.path.join(LEAN_DIR, "payments.py"), encoding="utf-8") as f:
+        text = f.read()
+    m = re.search(rf"^def {re.escape(name)}\(.*?(?=\n\n\n|\Z)", text, re.S | re.M)
+    return m.group(0).rstrip() if m else None
+
+
 def output_line(name):
     """The recorded output line that mentions the declaration NAME."""
     for line in expected_lines():
@@ -169,6 +179,12 @@ def expand(text, rel):
             if key in blocks:
                 return f"```lean\n{blocks[key]}\n```"
             problems.append(f"{rel}: no Lean example called {key}")
+            return m.group(0)
+        if name.startswith("python:"):
+            code = python_function(name[7:])
+            if code:
+                return f"```python\n{code}\n```"
+            problems.append(f"{rel}: no function {name[7:]} in payments.py")
             return m.group(0)
         if name.startswith("output:"):
             line = output_line(name[7:])
