@@ -11,7 +11,7 @@ description: "Questions for boards, buyers and engineering leads to ask when a v
 
 When a supplier or an internal team says a product is formally verified, ask:
 
-1. **Which property was proved, in one sentence?** "The authorisation engine never allows a request that no policy permits" is a property. "The product is verified" is not.
+1. **Which method, and which property?** "Formally verified" can mean model checking, sound static analysis or a machine-checked proof, which cover different things ([page 1](what-a-proof-is.md) compares them). Ask for the property in one sentence: "The authorisation engine never allows a request that no policy permits" is a property. "The product is verified" is not.
 2. **Which part of the system does the proof cover?** A library, one algorithm, a model of the code, or the code that actually ships?
 3. **Who checked that the statement says what you need?** The statement is the part most often wrong{src:faults-benchmarks}, so someone independent of whoever wrote the proof should have read it.
 4. **What does the proof assume?** Ask for the list of axioms and for any parts that are trusted rather than proved, such as hardware instructions or a translation tool{src:symcrypt}.

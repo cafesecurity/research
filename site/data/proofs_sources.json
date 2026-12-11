@@ -148,6 +148,89 @@
    ]
   },
   {
+   "title": "Other ways to check software",
+   "items": [
+    {
+     "id": "nist-8397",
+     "cite": "Black, Guttman and Okun (NIST), \"Guidelines on Minimum Standards for Developer Verification of Software\", NISTIR 8397, October 2021. Eleven recommended techniques, among them threat modelling, automated testing, static scanning, fuzzing and checking included code.",
+     "how": "primary",
+     "url": "https://csrc.nist.gov/pubs/ir/8397/final"
+    },
+    {
+     "id": "dijkstra-ewd303",
+     "cite": "Edsger W. Dijkstra, \"On the reliability of programs\" (EWD303), transcribed in the E. W. Dijkstra Archive, University of Texas. \"Program testing can be used very effectively to show the presence of bugs but never to show their absence.\"",
+     "how": "primary",
+     "url": "https://www.cs.utexas.edu/users/EWD/transcriptions/EWD03xx/EWD303.html"
+    },
+    {
+     "id": "code-review-msr",
+     "cite": "Bacchelli and Bird, \"Expectations, Outcomes, and Challenges of Modern Code Review\", ICSE 2013 (Microsoft Research). \"Finding defects remains the main motivation for review, reviews are less about defects than expected.\"",
+     "how": "primary",
+     "url": "https://www.microsoft.com/en-us/research/?p=164195"
+    },
+    {
+     "id": "google-static",
+     "cite": "Sadowski, Aftandilian, Eagle, Miller-Cushon and Jaspan, \"Lessons from Building Static Analysis Tools at Google\", Communications of the ACM 61(4), April 2018. Checks shown in code review should have under 10% effective false positives.",
+     "how": "primary",
+     "url": "https://cacm.acm.org/magazines/2018/4/226371-lessons-from-building-static-analysis-tools-at-google/pdf"
+    },
+    {
+     "id": "hypothesis",
+     "cite": "Hypothesis, \"the property-based testing library for Python\", documentation, read 11 December 2026: \"you write tests which should pass for all inputs in whatever range you describe\".",
+     "how": "primary",
+     "url": "https://hypothesis.readthedocs.io/en/latest/"
+    },
+    {
+     "id": "oss-fuzz",
+     "cite": "Google, OSS-Fuzz README on GitHub, read 11 December 2026: \"As of May 2025, OSS-Fuzz has helped identify and fix over 13,000 vulnerabilities and 50,000 bugs across 1,000 projects.\"",
+     "how": "primary",
+     "url": "https://github.com/google/oss-fuzz"
+    },
+    {
+     "id": "google-ai-fuzz",
+     "cite": "Chang, Liu and Metzman (Google), \"Leveling Up Fuzzing: Finding more vulnerabilities with AI\", Google Security Blog, 20 November 2024. AI-written fuzz targets added coverage in 272 projects and found 26 new vulnerabilities, including CVE-2024-9143 in OpenSSL.",
+     "how": "primary",
+     "url": "https://security.googleblog.com/2024/11/leveling-up-fuzzing-finding-more.html"
+    },
+    {
+     "id": "asan",
+     "cite": "LLVM project, Clang documentation, \"AddressSanitizer\", read 11 December 2026. Detects out-of-bounds accesses, use-after-free and similar memory errors; \"Typical slowdown introduced by AddressSanitizer is 2x.\"",
+     "how": "primary",
+     "url": "https://clang.llvm.org/docs/AddressSanitizer.html"
+    },
+    {
+     "id": "ncsc-pentest",
+     "cite": "UK National Cyber Security Centre, \"Penetration testing\" guidance, read 11 December 2026. A test is a snapshot of known vulnerabilities on the day, and supports rather than replaces an organisation's own vulnerability management.",
+     "how": "primary",
+     "url": "https://www.ncsc.gov.uk/guidance/penetration-testing"
+    },
+    {
+     "id": "android-memory-safety",
+     "cite": "Vander Stoep and Rebert (Google), \"Eliminating Memory Safety Vulnerabilities at the Source\", Google Security Blog, 25 September 2024. Memory-safety issues fell from 76% of Android vulnerabilities in 2019 to 24% in 2024.",
+     "how": "primary",
+     "url": "https://security.googleblog.com/2024/09/eliminating-memory-safety-vulnerabilities-Android.html"
+    },
+    {
+     "id": "aws-tla",
+     "cite": "Newcombe, Rath, Zhang, Munteanu, Brooker and Deardeuff, \"How Amazon Web Services Uses Formal Methods\", Communications of the ACM 58(4), April 2015. TLA+ used on 10 large systems; the DynamoDB data-loss bug with a 35-step trace.",
+     "how": "primary",
+     "url": "https://cacm.acm.org/magazines/2015/4/184701-how-amazon-web-services-uses-formal-methods/fulltext"
+    },
+    {
+     "id": "astree",
+     "cite": "The Astrée static analyzer (École normale supérieure and partners), project page, read 11 December 2026. \"Astrée is always sound\"; in November 2003 it proved the absence of run-time errors in 132,000 lines of C in the Airbus A340 primary flight control software.",
+     "how": "primary",
+     "url": "https://www.astree.ens.fr/"
+    },
+    {
+     "id": "formal-verification-wiki",
+     "cite": "Wikipedia, \"Formal verification\", read 11 December 2026. Definition, and the approaches it covers: model checking, deductive verification, abstract interpretation, automated theorem proving and type systems.",
+     "how": "secondary",
+     "url": "https://en.wikipedia.org/wiki/Formal_verification"
+    }
+   ]
+  },
+  {
    "title": "Adopting proofs in a team",
    "items": [
     {
