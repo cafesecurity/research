@@ -34,6 +34,7 @@ import yaml
 
 import framework_site
 import pqc_site
+import proofs_site
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "_site_src")
@@ -688,6 +689,10 @@ def main():
                     fail(msg)
             if rel.startswith("framework/") and name.endswith(".md"):
                 text, problems = framework_site.expand(text, rel)
+                for msg in problems:
+                    fail(msg)
+            if rel.startswith("proofs/") and name.endswith(".md"):
+                text, problems = proofs_site.expand(text, rel)
                 for msg in problems:
                     fail(msg)
             write(rel, convert_markdown(text, f"site/pages/{rel}", rel, None) if name.endswith(".md") else text)

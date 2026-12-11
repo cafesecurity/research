@@ -1,0 +1,151 @@
+{
+ "_about": "Sources for the /proofs/ pages. how: primary (read in the original), secondary (read in a report of it) or textbook (standard reference). Dates are when the source was published; all were read on or before 11 December 2026.",
+ "groups": [
+  {
+   "title": "Lean and Mathlib",
+   "items": [
+    {
+     "id": "lean-fro",
+     "cite": "Lean Focused Research Organization, \"About the Lean FRO\". Founded July 2023 under Convergent Research; leadership, funders and community milestones.",
+     "how": "primary",
+     "url": "https://lean-lang.org/fro/about/"
+    },
+    {
+     "id": "lean-wiki",
+     "cite": "Wikipedia, \"Lean (proof assistant)\", read 10 December 2026. History of versions 1 to 4 and notable formalisations.",
+     "how": "secondary",
+     "url": "https://en.wikipedia.org/wiki/Lean_(proof_assistant)"
+    },
+    {
+     "id": "mathlib-stats",
+     "cite": "Mathlib community, \"Mathlib statistics\" (live counts of definitions, theorems and contributors), read 10 December 2026.",
+     "how": "primary",
+     "url": "https://mathlib.org/mathlib_stats.html"
+    },
+    {
+     "id": "lean-4322",
+     "cite": "Lean FRO, Lean language reference, release notes for Lean 4.32.2, 28 July 2026. \"This point release fixes a soundness bug in the kernel.\"",
+     "how": "primary",
+     "url": "https://lean-lang.org/doc/reference/4.36.0-rc1/releases/v4.32.2/"
+    },
+    {
+     "id": "lean-oss-security",
+     "cite": "Jonathan Brossard, \"Lean 4 kernel soundness bug\", oss-security mailing list, 2 August 2026. Affected versions, the proof of 0 = 1, and the fix.",
+     "how": "primary",
+     "url": "https://openwall.com/lists/oss-security/2026/08/02/1"
+    }
+   ]
+  },
+  {
+   "title": "Proofs in security engineering",
+   "items": [
+    {
+     "id": "cedar-paper",
+     "cite": "Disselkoen et al. (AWS), \"How We Built Cedar: A Verification-Guided Approach\", FSE Companion 2024, arXiv 2407.01688, 1 July 2024. The seven properties proved in Lean, and the bugs found by proof and by testing.",
+     "how": "primary",
+     "url": "https://arxiv.org/abs/2407.01688"
+    },
+    {
+     "id": "cedar-lean",
+     "cite": "Lean FRO, \"Lean powers secure software at AWS: Cedar's journey with verified development\" (case study, undated, read 10 December 2026). Differential testing of the Lean model against the Rust code.",
+     "how": "primary",
+     "url": "https://lean-lang.org/use-cases/cedar/"
+    },
+    {
+     "id": "sampcert",
+     "cite": "de Medeiros et al., \"Verified Foundations for Differential Privacy\" (SampCert), arXiv 2412.01671, 2 December 2024. Verified Laplace and Gaussian samplers that power AWS's differential privacy offerings.",
+     "how": "primary",
+     "url": "https://arxiv.org/abs/2412.01671"
+    },
+    {
+     "id": "symcrypt",
+     "cite": "Microsoft Research blog, \"Verifying Rust cryptography in SymCrypt, from standards to code\", 13 July 2026. Proofs for the Rust ML-KEM and SHA-3 code, the role of AI agents, and the stated limits.",
+     "how": "primary",
+     "url": "https://www.microsoft.com/en-us/research/blog/verifying-rust-cryptography-in-symcrypt-from-standards-to-code/"
+    },
+    {
+     "id": "aria-safeguarded",
+     "cite": "ARIA (UK Advanced Research and Invention Agency), \"Safeguarded AI\" programme page, read 10 December 2026. Budget, aims and the 2026 refocus on cybersecurity.",
+     "how": "primary",
+     "url": "https://aria.org.uk/safeguarded-ai"
+    }
+   ]
+  },
+  {
+   "title": "AI systems that write proofs",
+   "items": [
+    {
+     "id": "deepmind-imo-2024",
+     "cite": "Google DeepMind, \"AI achieves silver-medal standard solving International Mathematical Olympiad problems\", 25 July 2024.",
+     "how": "primary",
+     "url": "https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level/"
+    },
+    {
+     "id": "alphaproof-nature",
+     "cite": "Nature research press release on Hubert et al., \"Olympiad-level formal mathematical reasoning with reinforcement learning\", Nature, 12 November 2025.",
+     "how": "primary",
+     "url": "https://www.natureasia.com/en/info/press-releases/detail/9147"
+    },
+    {
+     "id": "aristotle",
+     "cite": "Achim et al. (Harmonic), \"Aristotle: IMO-level Automated Theorem Proving\", arXiv 2510.01346, 1 October 2025.",
+     "how": "primary",
+     "url": "https://arxiv.org/abs/2510.01346"
+    },
+    {
+     "id": "vericoding",
+     "cite": "Bursuc et al., \"A benchmark for vericoding: formally verified program synthesis\", arXiv 2509.22908, 26 September 2025.",
+     "how": "primary",
+     "url": "https://arxiv.org/abs/2509.22908"
+    },
+    {
+     "id": "flt-anthropic",
+     "cite": "Anthropic, \"Formalizing Fermat's Last Theorem\", 4 September 2026. Anthropic makes the Claude models; we rely on Kevin Buzzard's review for the independent check.",
+     "how": "primary",
+     "url": "https://www.anthropic.com/research/formalizing-fermats-last-theorem"
+    },
+    {
+     "id": "flt-tnw",
+     "cite": "The Next Web, \"The man paid to prove Fermat by hand says Claude did it in 11 days\", 6 September 2026. Kevin Buzzard's comments and his EPSRC-funded project.",
+     "how": "secondary",
+     "url": "https://thenextweb.com/news/anthropic-claude-fermat-last-theorem-lean-buzzard"
+    },
+    {
+     "id": "anthropic-lattice",
+     "cite": "Anthropic, formal-math repository on GitHub, folder lattices/, merged 30 November 2026. Lean formalisation of 132 statements, written by AI models, with a README on what a reader still has to trust.",
+     "how": "primary",
+     "url": "https://github.com/anthropics/formal-math"
+    },
+    {
+     "id": "rh-techcrunch",
+     "cite": "TechCrunch, \"AI claimed a solution to the 167-year-old Riemann hypothesis, and a human did too\", 20 November 2026.",
+     "how": "secondary",
+     "url": "https://techcrunch.com/2026/11/20/ai-claimed-a-solution-to-the-167-year-old-riemann-hypothesis-and-a-human-did-too/"
+    },
+    {
+     "id": "rh-cairn",
+     "cite": "Cairn Commons, \"Riemann hypothesis: the claimed proof (Nov 2026) and what is checked\", read 10 December 2026 (status as of 5 December 2026).",
+     "how": "secondary",
+     "url": "https://cairn-commons.com/problems/riemann-hypothesis"
+    },
+    {
+     "id": "rh-schiller",
+     "cite": "Eryk Schiller, \"Does a Trivially True Predicate Invalidate a Kernel-Checked Proof?\", arXiv 2611.37492, November 2026. An independent build and dependency audit of the Lean archive.",
+     "how": "primary",
+     "url": "https://arxiv.org/abs/2611.37492"
+    }
+   ]
+  },
+  {
+   "title": "Limits and failure modes",
+   "items": [
+    {
+     "id": "faults-benchmarks",
+     "cite": "Ammanamanchi, Bhat and Biderman, \"Faults in Our Formal Benchmarking: Dataset Defects and Evaluation Failures in Lean Theorem Proving\", ICML 2026, arXiv 2606.29493, 28 June 2026.",
+     "how": "primary",
+     "url": "https://arxiv.org/abs/2606.29493"
+    }
+   ]
+  }
+ ]
+}

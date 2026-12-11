@@ -31,6 +31,7 @@ DATA = os.path.join(ROOT, "site", "data")
 GUIDES = {
     "pqc/": [(os.path.join(DATA, "pqc_sources.json"), "pqc/"),
              (os.path.join(DATA, "pqb_sources.json"), "pq-blockchain/")],
+    "proofs/": [(os.path.join(DATA, "proofs_sources.json"), "proofs/")],
 }
 TOKEN = re.compile(r"[ \t]*\{src:([a-z0-9][a-z0-9-]{0,63})\}")
 # A run of circles written after a full stop moves in front of it, so generated lines that
