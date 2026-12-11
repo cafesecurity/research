@@ -1,11 +1,11 @@
 ---
 title: "1. Testing and proof"
-description: "What a proof assistant such as Lean does, how a proof differs from a test, what the kernel checks, and what a person still has to trust."
+description: "What a proof assistant such as Lean does, how a proof differs from a test, what the kernel checks, what a person still has to trust, and a table comparing proof with code review, static analysis, testing, fuzzing, penetration testing, model checking and other methods."
 ---
 
 # 1. Testing and proof
 
-A test runs a program on some inputs and checks the answers. A proof shows that the answer is right for every input. This page explains how a computer can check a proof, and which parts of the job remain with people.
+A test runs a program on some inputs and checks the answers. A proof shows that the answer is right for every input. This page explains how a computer can check a proof, which parts of the job remain with people, and how proof compares with static analysis, testing, fuzzing and the other ways of checking software.
 
 ## A test samples, a proof covers everything
 
@@ -43,8 +43,38 @@ Lean can list the axioms any theorem depends on, which is how reviewers spot a p
 
 For a security team the important property is the one in the first section. Testing finds bugs in the cases someone thought of, and attackers look for the cases nobody thought of. A proof that "no request without a permit policy is ever allowed" covers the strange inputs too. Amazon's Cedar team proved seven properties of this kind about its authorisation language and found four bugs in the process, alongside 21 more found by testing{src:cedar-paper}. That is our reading of why proofs matter to security: they close off whole classes of input rather than individual bugs.
 
+## How proof compares with other ways of checking software
+
+Proof is one of many ways to look for security bugs, and the others don't go away. NIST's guidelines on minimum standards for verifying software, for example, recommend eleven techniques, from threat modelling and static scanning to fuzzing{src:nist-8397}. The table sets the main methods side by side, from the most familiar to the most mathematical.
+
+| Method | How it works | What it covers | Best at finding | Limits and costs |
+| --- | --- | --- | --- | --- |
+| **Code review** | People read each change before it is merged | Whatever the reviewers read closely | Design and logic problems that no tool models; it also spreads knowledge across a team{src:code-review-msr} | Depends on attention. A Microsoft study found reviews "are less about defects than expected"{src:code-review-msr} |
+| **Static analysis** | A tool reads the source code, without running it, and flags patterns of known bugs | Every path the tool can see, approximately: it can miss bugs and raise false alarms | Known bug patterns, early and cheaply, on every change | False alarms erode trust. Google aims for under 10% effective false positives in the checks it shows reviewers{src:google-static} |
+| **Example-based tests** | Run the code on inputs someone chose and compare the answers with the expected ones | Only the inputs written down | Checking intended behaviour, and stopping old bugs from coming back | Testing can show "the presence of bugs but never [...] their absence", as Dijkstra put it{src:dijkstra-ewd303} |
+| **Property-based tests** | State a rule that should hold for all inputs; a tool generates many inputs and checks it{src:hypothesis} | Many generated inputs, but still a sample | Edge cases nobody thought to write down | Someone has to state the rules, which is also the first step towards a proof |
+| **Fuzzing** | Feed the program huge numbers of generated, often malformed inputs, steered towards code not yet reached, and watch for crashes{src:nist-8397}{src:oss-fuzz} | The inputs generated | Memory corruption and crashes in code that handles untrusted input. By May 2025, OSS-Fuzz had helped find and fix over 13,000 vulnerabilities in 1,000 open-source projects{src:oss-fuzz} | Sees only what makes the program crash or trip a check; a wrong answer that doesn't crash passes |
+| **Runtime checks (sanitisers)** | Build the program with extra checks that stop it the moment it misuses memory{src:asan} | The runs you make, usually alongside tests and fuzzing | Silent memory errors such as out-of-bounds reads and use-after-free, turned into clear reports{src:asan} | Only as good as the inputs; AddressSanitizer typically makes a program twice as slow{src:asan} |
+| **Penetration testing and scanning** | Testers, or scanners, attack the running system as an attacker would{src:ncsc-pentest} | The deployed system as configured, on the day | Configuration and integration flaws, and realistic attack paths | A snapshot, and not meant to be the main way you find vulnerabilities, in the NCSC's guidance{src:ncsc-pentest} |
+| **Memory-safe languages and type systems** | The language's rules make whole kinds of bug impossible to compile | All code written in the language, for those kinds of bug | Removing a class of bug at the source. Memory-safety issues fell from 76% of Android vulnerabilities in 2019 to 24% in 2024 as Google wrote new code in memory-safe languages{src:android-memory-safety} | Logic errors are untouched |
+| **Model checking** | A tool explores every reachable state of a precise model of a design, looking for one that breaks a rule{src:formal-verification-wiki} | Every state of the model | Subtle design bugs in distributed systems. At AWS it found a DynamoDB data-loss bug, 35 steps long, that had passed design reviews, code reviews and testing{src:aws-tla} | Checks the design model, not the code that ships |
+| **Sound static analysis** | Static analysis built on mathematics so that it never misses an error of the kinds it looks for, at the cost of some false alarms{src:astree} | Every possible run, for a fixed list of error kinds | Proving the absence of run-time errors. Astrée did this for 132,000 lines of Airbus A340 flight-control code in 2003{src:astree} | Only the error kinds it was built for |
+| **Machine-checked proof** | People or AI write a proof that the code meets a stated property, and a small checker verifies every step | Every input, for the stated property, under stated assumptions | Rules where a mistake is expensive, such as authorisation and cryptography{src:cedar-paper}{src:symcrypt} | The specification, the skills and the upkeep; [page 7](adopt.md) covers each |
+
+NIST's list also includes techniques that answer other questions: threat modelling, for flaws in the design before any code exists, scanning for secrets left in code, and checking the libraries and packages you include{src:nist-8397}.
+
+### Formal verification and proof: the same thing?
+
+Not quite. **Formal verification** is the family name for methods that use mathematics to show that a system meets a formal specification{src:formal-verification-wiki}. The last three rows of the table belong to it: model checking, sound static analysis and machine-checked proof, which is also called deductive verification. Type systems are counted in the family too{src:formal-verification-wiki}. In our reading, machine-checked proof is the most general of these, because it can state and check almost any property, and it is the one this guide is about. So when a supplier says a product is "formally verified", the first question is which of these methods they mean, and for what; [page 9](questions.md) lists the rest.
+
+### Use them in layers
+
+No single row covers everything, and each answers a different question. In our reading the methods work best in layers: memory-safe languages and static analysis on all code, tests and fuzzing on everything that handles outside input, model checking for tricky designs, and proofs for the few rules where a mistake is most expensive. That is how the production users on [page 3](in-use.md) work. Cedar's team used proofs alongside testing, and testing found more of their bugs{src:cedar-paper}.
+
+AI is changing several rows at once. Google's AI-written fuzz targets found 26 new vulnerabilities, including one in OpenSSL{src:google-ai-fuzz}, and AI now writes proofs, as [page 4](ai-provers.md) sets out. AI finds flaws for attackers too, although the well-evidenced cases are still few, as our [commentary on AI and critical software flaws](../framework/now.md#bugs) records. In our view that is one more reason to cover the most important rules with proof, not only with tests.
+
 ## Check yourself
 
-You should now be able to explain why a test cannot show that code is correct for every input, what the kernel does, and name the three things a person still has to trust.
+You should now be able to explain why a test cannot show that code is correct for every input, what the kernel does, and name the three things a person still has to trust. You should also be able to say where proof sits among static analysis, testing, fuzzing and the other methods, and what "formal verification" covers.
 
 **Next:** [2. Five small examples](examples.md)
