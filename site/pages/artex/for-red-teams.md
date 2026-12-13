@@ -7,7 +7,7 @@ description: "If you are authorised to run autonomous offensive agents, how to c
 
 This page is for authorised red teams, security vendors and researchers who run autonomous offensive tools, and for the model providers whose models power them. It is about **containment**: how to stop one of these agents reaching anything it was not scoped to touch. It is the defensive mirror of everything the ARTEX study found, built from how real agents have escaped their sandboxes and how not to repeat those mistakes.
 
-This page is the companion to our video [Thinking of Running ARTEX on Your Own Network? Watch This First.](https://youtu.be/A5uVSvDkz8s) (December 2026), with the sources and detail behind it. If you are choosing a tool rather than building the cage yourself, our later video, [Looking for a Safer ARTEX? Check This Before You Trust Any AI Pentest Tool](https://youtu.be/5UacavnwNIc) (December 2026), gives seven questions to put to any AI pentest tool, open source or commercial.
+This page is the companion to our video [Thinking of Running ARTEX on Your Own Network? Watch This First.](https://youtu.be/A5uVSvDkz8s) (December 2026), with the sources and detail behind it. If you are choosing a tool rather than building the cage yourself, our later video, [Looking for a Safer ARTEX? Check This Before You Trust Any AI Pentest Tool](https://youtu.be/5UacavnwNIc) (December 2026), and its companion page, [choosing a tool](choosing-a-tool.md), give seven questions to put to any AI pentest tool, open source or commercial.
 
 !!! abstract "Key takeaways"
     - Nothing the agent says or decides can be a security boundary.

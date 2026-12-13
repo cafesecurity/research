@@ -15,7 +15,7 @@ A study of the source code of **ARTEX**, the open-source AI hacking tool the FBI
 
 Thinking of running ARTEX yourself? Our 12-minute video, [Thinking of Running ARTEX on Your Own Network? Watch This First.](https://youtu.be/A5uVSvDkz8s), covers the risks and the containment, and the [guide for red teams](for-red-teams.md) has the detail.
 
-Choosing a safer AI pentest tool instead? Our 14-minute video, [Looking for a Safer ARTEX? Check This Before You Trust Any AI Pentest Tool](https://youtu.be/5UacavnwNIc), gives seven questions to put to any of them, open source or commercial, with OWASP's draft standard [APTS](../glossary/index.md#autonomous-pentest) as the yardstick.
+Choosing a safer AI pentest tool instead? Our 14-minute video, [Looking for a Safer ARTEX? Check This Before You Trust Any AI Pentest Tool](https://youtu.be/5UacavnwNIc), gives seven questions to put to any of them, open source or commercial, with OWASP's draft standard APTS as the yardstick, and [choosing a tool](choosing-a-tool.md) has the detail.
 
 ## Start where you fit
 
@@ -30,6 +30,8 @@ Choosing a safer AI pentest tool instead? Our 14-minute video, [Looking for a Sa
 [**Red teams & vendors**<br>Running autonomous offensive agents safely, and what model providers can do.](for-red-teams.md){ .track-card }
 
 [**Policy & government**<br>What the technology is, why it matters at scale, and the open questions.](for-policy.md){ .track-card }
+
+[**Choosing a tool**<br>Seven questions to put to any AI pentest tool, open source or commercial, with ARTEX as the worked example.](choosing-a-tool.md){ .track-card }
 
 </div>
 
@@ -49,7 +51,7 @@ The guides above sit on top of a full, checkable evidence base:
 
 ## How this study works
 
-- **Dated.** This is study version 1.7.1, reviewed on 7 December 2026.
+- **Dated.** This is study version 1.8, reviewed on 13 December 2026.
 - **Evidence first.** Every finding has a status (`code`, `source`, `secondary`, `inference` or `open`) and its evidence: a file, line range and commit for code, or a public source.
 - **Reproducible.** A script re-checks every code claim against your own copies of the sources. The repository never contains or downloads the tools under review.
 - **Open to scrutiny.** Anyone can [challenge a claim, add evidence or report a mistake](../about/contributing.md).

@@ -5,7 +5,7 @@
 
 title: "ARTEX: frequently asked questions"
 description: "Plain answers about ARTEX, the AI hacking tool the FBI warned about in November 2026, for CISOs, business leaders and security teams. Every answer links to its evidence."
-updated: 2026-11-23
+updated: 2026-12-13
 
 questions:
 
@@ -110,6 +110,12 @@ questions:
   answer: |
     Safer, not safe. Version 0.7.1 of the main community copy runs agent commands in a throwaway container without the keys or the database, and only lets them reach hosts the operator has approved. Its own maintainer calls that containment, not immunity: workers still open whatever the target hands them, and an approved target can still talk back. The component that starts the sandboxes also needs root-level control of the host, so it needs isolating too.
   claims: [C222, C223]
+
+- id: safer-alternative
+  question: Is there a safer alternative to ARTEX?
+  answer: |
+    Safer tools exist, but we found no open-source one that is safe straight out of the box: their safety features are settings an operator can switch off. Judge any tool, open source or commercial, by what its harness enforces rather than by which model it uses. OWASP's draft standard APTS is the closest yardstick, though vendors can assess themselves against it. Ask whether the tool stays in scope, who approves risky actions, whether each task is sandboxed, whether you can stop it quickly, who can read the audit log, what stops a fooled agent, and where your data goes. Our assessment is that a commercial service or a contracted pentest firm suits most organisations.
+  claims: [C257, C238, C239, C256]
 
 - id: who-maintains
   question: Who maintains ARTEX now, and can we trust them?
