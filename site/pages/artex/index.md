@@ -15,6 +15,8 @@ A study of the source code of **ARTEX**, the open-source AI hacking tool the FBI
 
 Thinking of running ARTEX yourself? Our 12-minute video, [Thinking of Running ARTEX on Your Own Network? Watch This First.](https://youtu.be/A5uVSvDkz8s), covers the risks and the containment, and the [guide for red teams](for-red-teams.md) has the detail.
 
+Choosing a safer AI pentest tool instead? Our 14-minute video, [Looking for a Safer ARTEX? Check This Before You Trust Any AI Pentest Tool](https://youtu.be/5UacavnwNIc), gives seven questions to put to any of them, open source or commercial, with OWASP's draft standard [APTS](../glossary/index.md#autonomous-pentest) as the yardstick.
+
 ## Start where you fit
 
 <div class="track-grid" markdown="1">
