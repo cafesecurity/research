@@ -79,14 +79,16 @@
    "date": "2026-11-20",
    "when": "Nov 2026",
    "title": "A claimed proof of the Riemann hypothesis",
-   "text": "Levent Alpöge, a mathematician at Anthropic, released a machine-written Lean archive of about 175,000 files whose main theorem matches Mathlib's statement of the Riemann hypothesis. Independent proof checkers accept it. As of 5 December 2026 no mathematician had read it in full, it had not been refereed, and the Clay Mathematics Institute still listed the problem as open.",
+   "text": "Levent Alpöge, a mathematician at Anthropic, released a machine-written Lean archive of about 175,000 files whose main theorem matches Mathlib's statement of the Riemann hypothesis. Independent proof checkers accept it, and on 21 November the Lean FRO and the Mathlib Initiative certified the statement and the proof. By early December 2026 nobody had explained the argument and no paper had been published in a journal, the first of the Clay Mathematics Institute's conditions for its prize.",
    "checks": [
     "kernel",
     "statement"
    ],
    "sources": [
     "rh-techcrunch",
+    "rh-fro",
     "rh-cairn",
+    "rh-spectrum",
     "rh-schiller"
    ]
   }

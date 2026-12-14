@@ -129,6 +129,18 @@
      "url": "https://cairn-commons.com/problems/riemann-hypothesis"
     },
     {
+     "id": "rh-fro",
+     "cite": "Lean FRO and Mathlib Initiative, \"Lean verification of the Riemann Hypothesis\", Lean community blog, 21 November 2026. Their joint statement on the formal statement and proof.",
+     "how": "primary",
+     "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+    },
+    {
+     "id": "rh-spectrum",
+     "cite": "Benjamin Skuse, \"The Proof That Shook Mathematics\", IEEE Spectrum, 2 December 2026. Mathematicians' views, the shorter versions of the proof, and the Clay Mathematics Institute's prize rules.",
+     "how": "secondary",
+     "url": "https://spectrum.ieee.org/riemann-ai-proof"
+    },
+    {
      "id": "rh-schiller",
      "cite": "Eryk Schiller, \"Does a Trivially True Predicate Invalidate a Kernel-Checked Proof?\", arXiv 2611.37492, November 2026. An independent build and dependency audit of the Lean archive.",
      "how": "primary",
