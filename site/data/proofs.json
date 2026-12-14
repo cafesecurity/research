@@ -1,5 +1,5 @@
 {
- "_about": "Dated facts for the /proofs/ guide: the review dates and the timeline of AI-written proofs. checks: kernel (the proof checker accepted it), statement (people checked that the formal statement says what was meant), read (mathematicians have read and checked the argument itself). Sources are ids in proofs_sources.json.",
+ "_about": "Dated facts for the /lean/ guide: the review dates and the timeline of AI-written proofs. checks: kernel (the proof checker accepted it), statement (people checked that the formal statement says what was meant), read (mathematicians have read and checked the argument itself). Sources are ids in proofs_sources.json.",
  "reviewed": "2026-12-11",
  "next_review": "2027-01-11",
  "lean_version": "4.36.0",
@@ -94,7 +94,7 @@
   }
  ],
  "methods": {
-  "_about": "The comparison on /proofs/what-a-proof-is/: five families of ways to check software, and how well each catches six kinds of problem. Ratings are strong, some or none, and are our assessment, drawn from the sources cited in the family cards and the detailed table on the same page.",
+  "_about": "The comparison on /lean/what-a-proof-is/: five families of ways to check software, and how well each catches six kinds of problem. Ratings are strong, some or none, and are our assessment, drawn from the sources cited in the family cards and the detailed table on the same page.",
   "rating_names": {
    "strong": "Strong",
    "some": "Some",

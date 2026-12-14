@@ -1,4 +1,4 @@
-// Machine-checked proofs: two small demos (research.cafesecurity.com/proofs/examples/).
+// Machine-checked proofs: two small demos (research.cafesecurity.com/lean/examples/).
 // Each is mounted on <div class="cs-pqc-demo" data-proofs-demo="NAME">. Everything is computed in
 // the page; nothing is sent anywhere or stored. The logic is exported for tests.
 // Licence: MIT. Café Security Research.

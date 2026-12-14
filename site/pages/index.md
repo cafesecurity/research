@@ -26,7 +26,7 @@ Open, reproducible research and practical guides on AI and cybersecurity<!--if-n
 
 [**Blockchain cryptography**<br>How Bitcoin, Ethereum and other chains prove ownership with elliptic-curve signatures, the quantum and faster classical attacks now taken seriously, which funds are exposed, what each chain is doing, and what to do in your role. Assumes no knowledge of blockchains.<br><span class="track-meta">Guide · 4 December 2026</span>](pq-blockchain/index.md){ .track-card }
 
-[**Lean proofs: proving software correct, now that AI can write them**<br>What a machine-checked proof guarantees, why AI writing proofs could make them affordable for everyday systems, where AWS and Microsoft already use them, what adopting Lean really costs a team, and free courses to learn it. With Lean examples you can try, a payments example and two demos.<br><span class="track-meta">Guide · 11 December 2026</span>](proofs/index.md){ .track-card }
+[**Lean proofs: proving software correct, now that AI can write them**<br>What a machine-checked proof guarantees, why AI writing proofs could make them affordable for everyday systems, where AWS and Microsoft already use them, what adopting Lean really costs a team, and free courses to learn it. With Lean examples you can try, a payments example and two demos.<br><span class="track-meta">Guide · 11 December 2026</span>](lean/index.md){ .track-card }
 
 [**MCP Security Guide**<br>How to build a Model Context Protocol server that won't become someone's case study, from the decision to build one to the day you switch it off. Written for developers who work with coding agents, with one page for the security lead who approves the server.<br><span class="track-meta">Guide · {{MCP_GUIDE_DATE}}</span>](mcp/index.md){ .track-card }
 

@@ -1,4 +1,4 @@
-"""Check the Lean examples on the /proofs/ pages with a real Lean.
+"""Check the Lean examples on the /lean/ pages with a real Lean.
 
 - site/data/proofs/Examples.lean must compile, and Lean's output must match Examples.expected
   exactly (the sorry warning and the axioms each proof depends on), because the pages quote it.

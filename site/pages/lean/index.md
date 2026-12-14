@@ -71,7 +71,7 @@ You can try Lean today without installing anything, and decide afterwards whethe
 !!! example "If you want to raise this at work"
     A paragraph you can send to a colleague, your team or your manager, in our words:
 
-    "Lean is a free tool that checks proofs that code meets its specification for every possible input, not only the ones we test. AWS uses it for its Cedar authorisation language and Microsoft for post-quantum cryptography code. AI tools now write much of the proof, and Lean checks every step, so we don't have to trust the AI. The hard parts are writing the right specification and finding people who can read it. A short pilot on one component where mistakes are expensive, such as access rules or payment rules, would show us what it costs and what it finds. There's a plain-English guide at research.cafesecurity.com/proofs/."
+    "Lean is a free tool that checks proofs that code meets its specification for every possible input, not only the ones we test. AWS uses it for its Cedar authorisation language and Microsoft for post-quantum cryptography code. AI tools now write much of the proof, and Lean checks every step, so we don't have to trust the AI. The hard parts are writing the right specification and finding people who can read it. A short pilot on one component where mistakes are expensive, such as access rules or payment rules, would show us what it costs and what it finds. There's a plain-English guide at research.cafesecurity.com/lean/."
 
 ## Where to start
 

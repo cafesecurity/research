@@ -47,7 +47,7 @@ jobs:
       - name: Check the developer pages' data and the AGENTS.md block
         run: python3 scripts/check_pqc_dev.py
 
-  # The /proofs/ pages quote Lean code and Lean's output; this compiles them with a real Lean.
+  # The /lean/ pages quote Lean code and Lean's output; this compiles them with a real Lean.
   lean:
     runs-on: ubuntu-latest
     steps:

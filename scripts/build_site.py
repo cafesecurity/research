@@ -696,7 +696,7 @@ def main():
                 text, problems = framework_site.expand(text, rel)
                 for msg in problems:
                     fail(msg)
-            if rel.startswith("proofs/") and name.endswith(".md"):
+            if rel.startswith("lean/") and name.endswith(".md"):
                 text, problems = proofs_site.expand(text, rel)
                 for msg in problems:
                     fail(msg)
