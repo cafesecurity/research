@@ -1,6 +1,6 @@
 # ARTEX: what the code says
 
-<!--if-brand-->**Café Security Research**<!--/if-brand--><!--if-named:**{name}** · Café Security Research--> · Study `artex-2026-11` · Version 1.7.1, 7 December 2026
+<!--if-brand-->**Café Security Research**<!--/if-brand--><!--if-named:**{name}** · Café Security Research--> · Study `artex-2026-11` · Version 1.8, 13 December 2026
 
 A static review of the source code of ARTEX, the open-source AI hacking tool the FBI warned about on 13 November 2026, and of the agent engine it runs on. Nothing was built or run.
 
