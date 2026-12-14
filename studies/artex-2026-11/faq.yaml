@@ -90,7 +90,7 @@ questions:
 - id: hire-ai-pentest
   question: Should we use AI-driven penetration testing ourselves?
   answer: |
-    It can be worth it, but ask how the tool is controlled. ARTEX shows the defaults can't be assumed: approvals switched off, scope checks that don't cover the commands agents run, full unredacted recordings of target traffic, and operator secrets readable by the agents. Ask any supplier which approvals are on, how scope is enforced in the network, and where recordings are kept.
+    It can be worth it, but ask how the tool is controlled. ARTEX shows the defaults can't be assumed: approvals switched off, scope checks that don't cover the commands agents run, full unredacted recordings of target traffic, and operator secrets readable by the agents. Ask any supplier which approvals are on, how scope is enforced in the network, and where recordings are kept. [Choosing a tool](https://research.cafesecurity.com/artex/choosing-a-tool/) has the full set of questions.
   claims: [C033, C083, C060, C106]
 
 - id: turn-against-operator
@@ -114,7 +114,7 @@ questions:
 - id: safer-alternative
   question: Is there a safer alternative to ARTEX?
   answer: |
-    Safer tools exist, but we found no open-source one that is safe straight out of the box: their safety features are settings an operator can switch off. Judge any tool, open source or commercial, by what its harness enforces rather than by which model it uses. OWASP's draft standard APTS is the closest yardstick, though vendors can assess themselves against it. Ask whether the tool stays in scope, who approves risky actions, whether each task is sandboxed, whether you can stop it quickly, who can read the audit log, what stops a fooled agent, and where your data goes. Our assessment is that a commercial service or a contracted pentest firm suits most organisations.
+    Safer tools exist, but we found no open-source one that is safe straight out of the box: their safety features are settings an operator can switch off. Judge any tool, open source or commercial, by what its harness enforces rather than by which model it uses. OWASP's draft standard APTS is the closest yardstick, though vendors can assess themselves against it. Ask whether the tool stays in scope, who approves risky actions, whether each task is sandboxed, whether you can stop it quickly, who can read the audit log, what stops a fooled agent, and where your data goes. Our assessment is that a commercial service or a contracted pentest firm suits most organisations. See [choosing a tool](https://research.cafesecurity.com/artex/choosing-a-tool/).
   claims: [C257, C238, C239, C256]
 
 - id: who-maintains
