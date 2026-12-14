@@ -1,11 +1,11 @@
 ---
-title: "Lean: proving software correct, now that AI can write the proofs"
+title: "Lean proofs: proving software correct, now that AI can write them"
 description: "Why Lean could change how critical software is secured: what a machine-checked proof is, why AI writing proofs changes the economics, where AWS and Microsoft already rely on it, the honest costs for a team, how to try it in ten minutes, and free courses to learn it."
 hide:
   - toc
 ---
 
-# Lean: proving software correct, now that AI can write the proofs
+# Lean proofs: proving software correct, now that AI can write them
 
 !!! abstract "Key takeaways"
     - Lean is a free, open-source tool that checks proofs, including proofs that code does what its specification says for every possible input, not only the inputs someone thought to test.
@@ -71,7 +71,7 @@ You can try Lean today without installing anything, and decide afterwards whethe
 !!! example "If you want to raise this at work"
     A paragraph you can send to a colleague, your team or your manager, in our words:
 
-    "Lean is a free tool that checks proofs that code meets its specification for every possible input, not only the ones we test. AWS uses it for its Cedar authorisation language and Microsoft for post-quantum cryptography code. AI tools now write much of the proof, and Lean checks every step, so we don't have to trust the AI. The hard parts are writing the right specification and finding people who can read it. A short pilot on one component where mistakes are expensive, such as access rules or payment rules, would show us what it costs and what it finds. There's a plain-English guide at research.cafesecurity.com/proofs/."
+    "Lean is a free tool that checks proofs that code meets its specification for every possible input, not only the ones we test. AWS uses it for its Cedar authorisation language and Microsoft for post-quantum cryptography code. AI tools now write much of the proof, and Lean checks every step, so we don't have to trust the AI. The hard parts are writing the right specification and finding people who can read it. A short pilot on one component where mistakes are expensive, such as access rules or payment rules, would show us what it costs and what it finds. There's a plain-English guide at research.cafesecurity.com/lean/."
 
 ## Where to start
 

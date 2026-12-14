@@ -1337,7 +1337,7 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
   .cs-fw-stepper.is-js li.cs-fw-step:not(.is-current) { display: block; }
 }
 
-/* ---------- /proofs/: machine-checked proofs ---------- */
+/* ---------- /lean/: Lean proofs ---------- */
 .cs-pf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .md-typeset ul.cs-pf-checks { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem .5rem; margin: .3rem 0 0; padding: 0; }
 .md-typeset ul.cs-pf-checks li { margin: 0; padding: .05rem .55rem; border-radius: 1rem; font-size: .68rem; font-weight: 600; border: 1px solid var(--cs-ink-teal); color: var(--cs-ink-teal); }
@@ -1456,7 +1456,7 @@ body:has(#gloss-bar) .md-nav--secondary .md-nav__link { margin-top: 0; }
 }
 @media print { .md-typeset details.cs-quiz > *:not(summary) { display: block !important; } }
 
-/* /proofs/what-a-proof-is/: families of checking methods against kinds of problem.
+/* /lean/what-a-proof-is/: families of checking methods against kinds of problem.
    Strong = filled pill, some = outlined pill, none = a dash; the word is always shown,
    so colour is never the only cue. Blue follows the site's meaning of "covered". */
 .cs-pf-matrix-wrap { margin: 1rem 0 .5rem; }

@@ -1,5 +1,5 @@
 {
- "_about": "Sources for the /proofs/ pages. how: primary (read in the original), secondary (read in a report of it) or textbook (standard reference). Dates are when the source was published; all were read on or before 11 December 2026.",
+ "_about": "Sources for the /lean/ pages. how: primary (read in the original), secondary (read in a report of it) or textbook (standard reference). Dates are when the source was published; all were read on or before 11 December 2026.",
  "groups": [
   {
    "title": "Lean and Mathlib",

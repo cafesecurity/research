@@ -1,4 +1,4 @@
-// Tests for the /proofs/ demos and data. Run: node --test tests/proofs.test.mjs
+// Tests for the /lean/ demos and data. Run: node --test tests/proofs.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";

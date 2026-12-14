@@ -1,6 +1,6 @@
-"""Render the /proofs/ guide's generated parts from site/data/proofs.json and its Lean files.
+"""Render the /lean/ guide's generated parts from site/data/proofs.json and its Lean files.
 
-build_site.py calls expand() on every page under site/pages/proofs/. Pages hold markers such as
+build_site.py calls expand() on every page under site/pages/lean/. Pages hold markers such as
 <!--proofs:timeline--> which are replaced with static HTML, so the pages work without JavaScript
 and each fact has one source of truth.
 
@@ -31,7 +31,7 @@ SOURCES = os.path.join(ROOT, "site", "data", "proofs_sources.json")
 LEAN_DIR = os.path.join(ROOT, "site", "data", "proofs")
 LEAN_FILES = ("Examples.lean", "Fails.lean", "Ledger.lean")
 EXPECTED = os.path.join(LEAN_DIR, "Examples.expected")
-PAGES = os.path.join(ROOT, "site", "pages", "proofs")
+PAGES = os.path.join(ROOT, "site", "pages", "lean")
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
           "October", "November", "December"]
 CHECKS = ("kernel", "statement", "read")
@@ -225,7 +225,7 @@ def output_line(name):
 
 
 def expand(text, rel):
-    """Replace <!--proofs:NAME--> markers in a page under proofs/."""
+    """Replace <!--proofs:NAME--> markers in a page under lean/."""
     if "<!--proofs:" not in text:
         return text, []
     data, sources, problems = load()

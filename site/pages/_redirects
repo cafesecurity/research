@@ -23,3 +23,28 @@
 /studies/artex-2026-11/methodology /artex/methodology/ 301
 /studies/artex-2026-11/corrections/ /artex/corrections/ 301
 /studies/artex-2026-11/corrections /artex/corrections/ 301
+
+# The Lean guide moved from /proofs/ to /lean/ (14 December 2026).
+/proofs/ /lean/ 301
+/proofs /lean/ 301
+/proofs/what-a-proof-is/ /lean/what-a-proof-is/ 301
+/proofs/what-a-proof-is /lean/what-a-proof-is/ 301
+/proofs/examples/ /lean/examples/ 301
+/proofs/examples /lean/examples/ 301
+/proofs/in-use/ /lean/in-use/ 301
+/proofs/in-use /lean/in-use/ 301
+/proofs/ai-provers/ /lean/ai-provers/ 301
+/proofs/ai-provers /lean/ai-provers/ 301
+/proofs/limits/ /lean/limits/ 301
+/proofs/limits /lean/limits/ 301
+/proofs/application/ /lean/application/ 301
+/proofs/application /lean/application/ 301
+/proofs/adopt/ /lean/adopt/ 301
+/proofs/adopt /lean/adopt/ 301
+/proofs/learn/ /lean/learn/ 301
+/proofs/learn /lean/learn/ 301
+/proofs/questions/ /lean/questions/ 301
+/proofs/questions /lean/questions/ 301
+/proofs/sources/ /lean/sources/ 301
+/proofs/sources /lean/sources/ 301
+/proofs/* /lean/:splat 301
