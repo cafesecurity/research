@@ -1,6 +1,6 @@
 ---
-title: "Machine-checked proofs: sources"
-description: "Every source behind our guide to machine-checked proofs and AI, grouped by subject and marked by how we know it."
+title: "Lean proofs: sources"
+description: "Every source behind our guide to Lean proofs and AI, grouped by subject and marked by how we know it."
 ---
 
 # Sources

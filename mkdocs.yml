@@ -198,7 +198,7 @@ nav:
           - Tools and services: pq-blockchain/tools.md
           - Terms: pq-blockchain/terms.md
           - Sources: pq-blockchain/sources.md
-  - Proofs:
+  - Lean proofs:
       - proofs/index.md
       - What it is:
           - 1. Testing and proof: proofs/what-a-proof-is.md

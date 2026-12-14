@@ -1,11 +1,11 @@
 ---
-title: "Lean: proving software correct, now that AI can write the proofs"
+title: "Lean proofs: proving software correct, now that AI can write them"
 description: "Why Lean could change how critical software is secured: what a machine-checked proof is, why AI writing proofs changes the economics, where AWS and Microsoft already rely on it, the honest costs for a team, how to try it in ten minutes, and free courses to learn it."
 hide:
   - toc
 ---
 
-# Lean: proving software correct, now that AI can write the proofs
+# Lean proofs: proving software correct, now that AI can write them
 
 !!! abstract "Key takeaways"
     - Lean is a free, open-source tool that checks proofs, including proofs that code does what its specification says for every possible input, not only the inputs someone thought to test.
