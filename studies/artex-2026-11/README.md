@@ -43,7 +43,7 @@ python3 ../../scripts/check_claims.py claims.yaml \
   --source failsafe=PATH --source norma-v0.4.3=PATH
 ```
 
-At version 1.7.1, all 86 automatically checked claims pass; 78 more are checked by hand against public sources or by reading.
+At version 1.8, all 86 automatically checked claims pass; 99 more are checked by hand against public sources or by reading.
 
 ## Disagree, or found something?
 
@@ -51,6 +51,7 @@ Open an issue with the claim ID: [challenge a claim](../../.github/ISSUE_TEMPLAT
 
 ## Changes
 
+- **1.8, 13 December 2026.** New material from the episode ["Looking for a Safer ARTEX? Check This Before You Trust Any AI Pentest Tool"](https://youtu.be/5UacavnwNIc): a new page, [choosing a tool](https://research.cafesecurity.com/artex/choosing-a-tool/), with seven questions to put to any AI pentest tool, drawn from OWASP's draft standard APTS (C238, C239, C240), and our grades for BaaRai/ARTEX against them as of 13 December (C256). ARTEX's AI judge is still off by default (C241), its target gate is on by default only for some tasks (C243), 0.7.1 added a kill switch (C244), and one login sees every client's data (C245). The makers' own descriptions of RedAmon, Pentera, Terra Security, XBOW, Shannon and NodeZero (C246 to C251), the NCSC's advice on agentic AI (C252), CAI's archiving (C253), the FBI's and the White House's December encouragement of automated testing (C254), official human-led schemes (C255) our assessment of what's on offer (C257), and a table of how seven open-source tools describe their own controls (C258). One new question and answer. No existing finding changed.
 - **1.7.1, 7 December 2026.** Added a fifth alert to the [indicators and detections](indicators/README.md): any use of a decoy credential, with Sigma rules for AWS, Google Cloud and Microsoft Entra ID, Splunk, Sentinel and Google Cloud versions, and steps for setting decoys up. The readiness planner gains that alert and an optional workstream for teams that test with an agent themselves. One correction: the legal line on hacking back now says "many countries", as its source does, not "almost everywhere" (correction 5).
 - **1.7, 7 December 2026.** New material from outside tests and the episode ["Thinking of running ARTEX on your own network?"](https://youtu.be/A5uVSvDkz8s): how a target can fight back and why files are the danger (C227, C228), what ARTEX 0.7.1 changes and leaves open, cloud providers' testing rules (C231), the layers to run a tool like this at all, as our reading (C236), mistakes seen in public setup guides (C237), deception that works against agents (C229, C230), the legal line on hacking back (C232), agents targeting AI gateways (C233), a new console count (C234) and the November warnings (C235). New sections on the red-team, security, leaders and policy pages; five new questions and answers; a lineage diagram, a timeline and a chart.
 - **1.6.1, 7 December 2026.** Corrections after outside tests. C094, whether a target can take over ARTEX, is no longer open: NebuSec's decoys and Endor Labs' advisory both showed it can (new claims C220, C221). C093 and C106 now say they describe the v0.3.x code reviewed, because BaaRai/ARTEX 0.7.1 changes the defaults (C222, C223, C224). Added India's and Australia's computer-misuse laws (C225, C226). See [corrections](CORRECTIONS.md).

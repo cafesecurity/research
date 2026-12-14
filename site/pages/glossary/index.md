@@ -341,7 +341,7 @@ See also: [ARTEX](#artex) · [Autonomous penetration testing](#autonomous-pentes
 
 - **What it is:** The same capability used with permission: an AI agent tests your systems with little human direction, as a product, a service or an in-house tool.
 - **Why it matters:** It is an established commercial market ([ARTEX study](#src-artex-study), claim C190). OWASP has started a governance standard for these platforms, APTS, which covers scope enforcement, levels of autonomy and audit trails; it is at version 0.1.0 ([OWASP APTS](#src-apts)). An agent that decides for itself what is in scope can test the wrong system.
-- **Ask your vendor:** Which APTS tier do you meet? What enforces the test scope outside the model, and what record do we get of every action?
+- **Ask your vendor:** Which APTS tier do you meet, and who assessed it? What enforces the test scope outside the model, and what record do we get of every action? Our ARTEX study has [seven questions to put to any such tool](../artex/choosing-a-tool.md).
 
 See also: [Offensive AI agent](#offensive-agent) · [AI red teaming](#red-teaming) · [Sandbox](#sandbox)
 

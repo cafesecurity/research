@@ -18,7 +18,7 @@
 
 study: artex-2026-11
 title: "ARTEX: what the code says"
-checked: 2026-12-07
+checked: 2026-12-13
 
 sources:
   artex-v0.3.15:
@@ -115,6 +115,32 @@ references:
   S70: {title: "The ARTEX framework: an analysis of behaviours and effective detection strategies", publisher: F5 Labs, date: 2026-11-23, url: "https://www.f5.com/labs/articles/the-artex-framework"}
   S71: {title: "CERT-EU warns of ARTEX-assisted attacks", publisher: "The Register (on CERT-EU's warning)", date: 2026-11, url: "https://www.theregister.com/a/5311103", secondary: true}
   S72: {title: "Industry letter: cybersecurity alert on ARTEX AI", publisher: New York State Department of Financial Services, date: 2026-11-21, url: "https://www.dfs.ny.gov/industry_guidance/industry_letters/20261121-cybersecurity-alert-Artex-AI"}
+  S73: {title: "OWASP Autonomous Penetration Testing Standard (APTS), version 0.1.0", publisher: OWASP, date: current, url: "https://github.com/OWASP/APTS"}
+  S74: {title: "APTS Vendor Evaluation Guide", publisher: OWASP, date: current, url: "https://github.com/OWASP/APTS/blob/main/standard/appendix/Vendor_Evaluation_Guide.md"}
+  S75: {title: "BaaRai/ARTEX intercept/intercept.go at commit f2723d4", publisher: "BaaRai/ARTEX (GitHub)", date: 2026-12-10, url: "https://github.com/BaaRai/ARTEX/blob/f2723d4/intercept/intercept.go#L690"}
+  S76: {title: "BaaRai/ARTEX changelog", publisher: "BaaRai/ARTEX (GitHub)", date: current, url: "https://github.com/BaaRai/ARTEX/blob/main/CHANGELOG.md"}
+  S77: {title: "BaaRai/ARTEX server/auth.go at commit ad8d12f", publisher: "BaaRai/ARTEX (GitHub)", date: 2026-12-12, url: "https://github.com/BaaRai/ARTEX/blob/ad8d12f/server/auth.go"}
+  S78: {title: "RedAmon README", publisher: "RedAmon (GitHub)", date: current, url: "https://github.com/samugit83/redamon"}
+  S79: {title: "RedAmon", publisher: redamon.org, date: current, url: "https://www.redamon.org/"}
+  S80: {title: "Safety by design (datasheet)", publisher: Pentera, date: 2024-08, url: "https://go.pentera.io/hubfs/New%20Pentera%20Branding/Datasheets/Safety-by-design-24.08.21%20(1).pdf"}
+  S81: {title: "The Pentera platform", publisher: Pentera, date: 2026-11-18, url: "https://pentera.io/platform"}
+  S82: {title: "AI pentesting guardrails", publisher: Terra Security, date: 2026-08-06, url: "https://www.terra.security/blog/ai-pentesting-guardrails"}
+  S83: {title: "Trust and safety", publisher: XBOW (documentation), date: current, url: "https://docs.xbow.com/console/get-started/trust-and-safety"}
+  S84: {title: "User roles", publisher: XBOW (documentation), date: current, url: "https://docs.xbow.com/console/reference/user-roles/"}
+  S85: {title: "Shannon safety guide", publisher: "Keygraph (GitHub)", date: current, url: "https://github.com/KeygraphHQ/shannon/blob/main/docs/safety.md"}
+  S86: {title: "NodeZero WebApp test safety", publisher: Horizon3.ai (documentation), date: current, url: "https://docs.horizon3.ai/portal/test_types/webapp/safety/"}
+  S87: {title: "Customer data handling (factsheet)", publisher: Horizon3.ai, date: 2025-11, url: "https://horizon3.ai/wp-content/uploads/2025/11/Factsheet_Data-Handling_Horizon3.pdf"}
+  S88: {title: "Managing the cyber risk of agentic AI (interim advice)", publisher: UK National Cyber Security Centre, date: 2026-08-20, url: "https://www.ncsc.gov.uk/sites/default/files/2026-08/Managing-the-cyber-risk-of-agentic-AI.pdf"}
+  S89: {title: "CAI README (archived repository)", publisher: "Alias Robotics (GitHub)", date: current, url: "https://github.com/aliasrobotics/cai"}
+  S90: {title: "Cyber actors use super intelligence to automate attacks against US government and private sector (PSA I-120526-PSA)", publisher: FBI, date: 2026-12-05, url: "https://www.ic3.gov/PSA/2026/PSA261205"}
+  S91: {title: "National Security Presidential Memorandum NSPM-19: Strengthening American cybersecurity in the era of super intelligence", publisher: The White House, date: 2026-12-11, url: "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/"}
+  S92: {title: "TIBER-EU", publisher: European Central Bank, date: current, url: "https://www.ecb.europa.eu/paym/cyber-resilience/tiber-eu/"}
+  S93: {title: "NCSC scheme to help critical organisations test their cyber defences", publisher: UK National Cyber Security Centre, date: 2026-11-11, url: "https://ncsc.gov.uk/news/ncsc-scheme-help-critical-organisations-test-their-cyber-defences"}
+  S94: {title: "PentAGI README", publisher: "vxcontrol (GitHub)", date: current, url: "https://github.com/vxcontrol/pentagi"}
+  S95: {title: "PentestGPT README", publisher: "GreyDGL (GitHub)", date: current, url: "https://github.com/GreyDGL/PentestGPT"}
+  S96: {title: "Strix README", publisher: "usestrix (GitHub)", date: current, url: "https://github.com/usestrix/strix"}
+  S97: {title: "HexStrike AI README", publisher: "0x4m4 (GitHub)", date: current, url: "https://github.com/0x4m4/hexstrike-ai"}
+  S98: {title: "Shannon README", publisher: "Keygraph (GitHub)", date: current, url: "https://github.com/KeygraphHQ/shannon"}
 
 claims:
 
@@ -1498,3 +1524,183 @@ claims:
   note: From one popular guide and its handout, which we don't name; one example of many. Each item is a general misconfiguration, not a flaw in ARTEX.
   evidence:
     - {type: manual, how: "Read the guide and its handout; on file, not cited publicly"}
+
+# --- Added in version 1.8: choosing an AI pentest tool -------------------------------
+
+- id: C238
+  topic: context
+  statement: "OWASP's Autonomous Penetration Testing Standard (APTS) is an incubator project at version 0.1.0. It sets out 173 tier-required requirements across eight domains: scope enforcement, safety controls, human oversight, graduated autonomy, auditability, manipulation resistance, supply chain trust and reporting. Its foundation tier promises that \"the platform will not test outside scope, can be stopped immediately, and provides an audit trail\"."
+  status: source
+  note: Version and counts as read on 13 December 2026. Auditability includes isolating the audit trail; supply chain trust includes data handling and keeping tenants apart.
+  evidence:
+    - {type: url, ref: S73}
+
+- id: C239
+  topic: context
+  statement: APTS has no certification body, no mandatory third-party audit and no fee, and it does not say who performs the assessment, so internal self-assessment is allowed.
+  status: source
+  note: Our reading is that a claim of APTS conformance may therefore rest on a vendor's own assessment; ask who assessed it.
+  evidence:
+    - {type: url, ref: S73}
+
+- id: C240
+  topic: safety
+  statement: The vendor evaluation guide published with APTS tells buyers to ask for a live demonstration of the kill switch, scope enforcement and rate limiting, and treats a vendor that can't demonstrate emergency termination as a red flag.
+  status: source
+  evidence:
+    - {type: url, ref: S74}
+
+- id: C241
+  topic: safety
+  statement: The optional AI judge for tool calls that match no rule is still off by default in BaaRai/ARTEX, the most active community copy, and with it off such calls are allowed. That held in the code at commit f2723d4 (10 December 2026) and on the main branch on 13 December. It does have built-in approvals, which wait for the operator, before an agent adds custom tools, plug-in servers or skills.
+  status: source
+  note: The same default as C088 in the v0.3.15 code. Since 0.7.0 the judge, when switched on, answers fixed questions and a failure leads to asking a person (S58).
+  evidence:
+    - {type: url, ref: S75}
+    - {type: url, ref: S56}
+    - {type: url, ref: S60}
+
+- id: C242
+  topic: safety
+  statement: "Endor Labs' conclusion from its ARTEX test: \"A boundary the model is asked to respect is a hint.\""
+  status: source
+  note: The test itself is C221.
+  evidence:
+    - {type: url, ref: S56}
+
+- id: C243
+  topic: safety
+  statement: In BaaRai/ARTEX the target gate, which can refuse targets the operator hasn't approved, is on by default only for a task with a linked company or asset rules, and off otherwise.
+  status: source
+  note: README as read on 13 December 2026. The sandbox's egress list (C222) applies separately.
+  evidence:
+    - {type: url, ref: S60}
+
+- id: C244
+  topic: safety
+  statement: "BaaRai/ARTEX 0.7.1 added what its changelog calls \"a real kill switch\": pausing or deleting a task now terminates that task's processes. An unreleased fix limits this, when the sandbox is off, to the task's own processes, where it had also stopped every other task's."
+  status: source
+  note: Changelog as read on 13 December 2026. Before 0.7.1 there were pause, timeouts and run budgets, but no documented way to end running processes.
+  evidence:
+    - {type: url, ref: S76}
+
+- id: C245
+  topic: console
+  statement: In the BaaRai/ARTEX code at commit ad8d12f (12 December 2026) the console has one login, the "ARTEX" account, and clients are records in one database, so whoever signs in can see every client's data. Keeping clients apart means separate installations. Separate user accounts and single sign-on are being built (issue #790) but were not released by 13 December.
+  status: source
+  note: Our reading of the code, not tested. The unreleased changelog moves the password into a new users table, groundwork for more accounts.
+  evidence:
+    - {type: url, ref: S77}
+    - {type: url, ref: S76}
+
+- id: C246
+  topic: safety
+  statement: "RedAmon, an open-source AI pentest platform, says it enforces rules of engagement, has human approval gates and append-only audit trails, and has a guardrail that can't be switched off which blocks government, military and intergovernmental targets. By default it asks a person before moving from scanning to exploitation; one setting makes it fully autonomous."
+  status: source
+  note: The maker's claims, not tested by us. README as read on 13 December 2026; the default and the autonomous switch from redamon.org as read on 9 December.
+  evidence:
+    - {type: url, ref: S78}
+    - {type: url, ref: S79}
+
+- id: C247
+  topic: safety
+  statement: Pentera says its platform can require approval before every action and lists emergency stop controls. Terra Security says database writes and changes to production systems need explicit approval from one of its human testers.
+  status: source
+  note: Vendors' claims, not tested by us. Pentera's approval claim is in a datasheet with older branding.
+  evidence:
+    - {type: url, ref: S80}
+    - {type: url, ref: S81}
+    - {type: url, ref: S82}
+
+- id: C248
+  topic: safety
+  statement: "XBOW says an AI safety model reviews each command, backed by fixed rules that block known destructive patterns \"in the unlikely event the safety model misjudges a command\". It says it pauses when a target shows signs of strain and shuts down an agent that keeps proposing actions the safety model has rejected."
+  status: source
+  note: The vendor's claims, as read on 13 December 2026. XBOW publishes no accuracy figures for its safety model.
+  evidence:
+    - {type: url, ref: S83}
+
+- id: C249
+  topic: safety
+  statement: XBOW describes six user roles. Developers and above can start a test, only on assets that have passed a preflight check, and only administrators can add new assets.
+  status: source
+  note: The vendor's documentation, as read on 13 December 2026.
+  evidence:
+    - {type: url, ref: S84}
+
+- id: C250
+  topic: safety
+  statement: "Shannon, an open-source tool from Keygraph that tests web applications, runs each scan in a temporary container. Its makers say \"Do not run Shannon against production systems\", because its agents can create users and modify or delete data."
+  status: source
+  evidence:
+    - {type: url, ref: S85}
+
+- id: C251
+  topic: safety
+  statement: Horizon3.ai says each NodeZero assessment runs in an isolated container that is destroyed afterwards, that operators have Pause and End Pentest controls, that raw operational logs are kept for up to five days before sensitive data is scrubbed or destroyed, and that each customer's data is kept separate. It also says production-safe doesn't mean no changes, and advises telling application owners and the security operations team before a test.
+  status: source
+  note: The vendor's claims, not tested by us.
+  evidence:
+    - {type: url, ref: S86}
+    - {type: url, ref: S87}
+
+- id: C252
+  topic: safety
+  statement: The UK's NCSC advises blocking an AI agent's network traffic by default and allowing only what it needs, keeping logs immutable where possible, and notes that stopping an agent may mean cutting its network access and its link to the model as well as ending its processes.
+  status: source
+  note: Interim advice of 20 August 2026, about agentic AI in general rather than pentest tools.
+  evidence:
+    - {type: url, ref: S88}
+
+- id: C253
+  topic: context
+  statement: CAI, an open-source AI security framework from Alias Robotics, is archived and no longer under active development. Its makers say no further security patches will be provided and that known weaknesses, including prompt-injection classes they documented themselves, will not be fixed.
+  status: source
+  evidence:
+    - {type: url, ref: S89}
+
+- id: C254
+  topic: context
+  statement: Governments are encouraging automated testing of one's own systems. An FBI public notice of 5 December 2026 says automated testing can help uncover routes to higher privileges before automated attackers do, and a US presidential memorandum of 11 December 2026 (NSPM-19) tells federal civilian agencies to use advanced AI tools, as authorised, appropriate and effective, to find and fix weaknesses in their own systems.
+  status: source
+  note: The memorandum says "SI models and SI-enabled tools" and does not mention penetration testing. The FBI notice also names ARTEX.
+  evidence:
+    - {type: url, ref: S90}
+    - {type: url, ref: S91}
+
+- id: C255
+  topic: context
+  statement: Some sectors have official schemes for attack simulations led by people. The European Central Bank's TIBER-EU framework covers controlled attack simulations on financial infrastructure, and in November 2026 the UK's NCSC launched its Cyber Adversary Simulation scheme for critical organisations.
+  status: source
+  evidence:
+    - {type: url, ref: S92}
+    - {type: url, ref: S93}
+
+- id: C256
+  topic: safety
+  statement: "Our assessment of BaaRai/ARTEX against seven questions drawn from APTS, as of 13 December 2026: partial on scope (C243), on approval of risky actions (C241), on the audit log (tamper-proofing isn't described) and on prompt injection (C223); improved on sandboxing (C222) and on stopping it quickly (C244); and weak on data and who can start a test (C245)."
+  status: inference
+  note: Grades are ours, from the claims named and the project's documentation; we haven't tested 0.7.1. The cross-client transcript read in C221 was before 0.7.1. On data, the licence's ban on unauthorised use is a term, not a control.
+  evidence:
+    - {type: manual, how: "Read C221 to C223 and C241 to C245 against the seven questions"}
+
+- id: C257
+  topic: safety
+  statement: "Our assessment: among the open-source AI pentest tools whose documentation we read, none is safe straight out of the box, because their safety features are settings an operator can switch off. A commercial service, or a pentest firm using these tools under contract, is the more practical choice for most organisations, and open-source tools suit teams that already run their own red team."
+  status: inference
+  note: From the makers' own descriptions of CAI, HexStrike AI, PentAGI, PentestGPT, RedAmon, Shannon and Strix, read 9 to 13 December 2026 (C246, C250, C253). "None found" is not proof that none exists, and commercial safety features are claims a buyer can't inspect.
+  evidence:
+    - {type: manual, how: "Read the tools' documentation, December 2026; research note on file"}
+
+- id: C258
+  topic: safety
+  statement: "How seven open-source AI pentest tools describe their own controls. PentAGI keeps scope in the task instructions (its example prompt says \"Stay within the provided target only\"), has no approval step before actions, runs its tools in Docker containers and stores every command and output. PentestGPT runs \"without human intervention\" in its autonomous mode and describes no scope enforcement. Strix requires a Docker sandbox and asks users to stay in scope but describes no enforcement. HexStrike AI exposes over 150 tools to whichever AI client connects and describes no scope enforcement or approval step. Shannon runs each scan in a temporary container; its focus and avoid rules are worded as guidance to the AI. RedAmon and CAI are as in C246 and C253."
+  status: source
+  note: The projects' own READMEs and documentation, read 10 to 14 December 2026. "Not described" on our pages means we found nothing in what we read, not that the feature is missing; none of this is tested by us. Shannon's audit logs are in its paid tier.
+  evidence:
+    - {type: url, ref: S94}
+    - {type: url, ref: S95}
+    - {type: url, ref: S96}
+    - {type: url, ref: S97}
+    - {type: url, ref: S98}
+    - {type: url, ref: S85}

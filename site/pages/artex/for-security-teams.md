@@ -89,6 +89,7 @@ An agent that trusts what it finds can be misled, and the evidence for doing so 
 - The [teardown report](teardown.md) for the full architecture, safety-feature analysis and indicators.
 - The [claims explorer, filtered to detection](../claims.md) for every detection-related finding with its source.
 - The [red-team and vendor guide](for-red-teams.md) if your organisation runs autonomous testing tools and needs to contain them.
+- [Choosing a tool](choosing-a-tool.md) if you've been asked to assess an AI pentest tool or a supplier that uses one.
 
 **Check yourself:** you should now be able to explain why single events rarely look like an agent-run attack, which ARTEX fingerprints still work and which no longer do, which four layers of telemetry together show what an agent was trying to do, and why decoys on your own systems work against it when hacking back would be a crime.
 

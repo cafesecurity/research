@@ -90,7 +90,7 @@ Your teams will ask this, especially after the sandbox-escape incidents. Our ans
 
 If someone in your organisation wants to point ARTEX at your own network, the question is sharper still, because the tool can be turned against the people running it (C220, C221). Our assessment is that most organisations are better served by a managed testing service that already works this way, and the [red-team guide's layers](for-red-teams.md#the-containment-layers) make good questions to put to it: where the model key lives, what the sandbox can reach, who approves which commands, and what is destroyed and rotated afterwards. If you do run it yourselves, know who you are trusting. The most active copy is maintained by a pseudonymous account; its release signatures show where a build came from, not who stands behind it (C224).
 
-If you are weighing up a tool or a supplier, our video [Looking for a Safer ARTEX? Check This Before You Trust Any AI Pentest Tool](https://youtu.be/5UacavnwNIc) (December 2026) turns these points into seven questions to put to any of them, with OWASP's draft standard [APTS](../glossary/index.md#autonomous-pentest) as the yardstick.
+If you are weighing up a tool or a supplier, [choosing a tool](choosing-a-tool.md) turns these points into seven questions to put to any of them, with OWASP's draft standard APTS as the yardstick (C238), and our video [Looking for a Safer ARTEX? Check This Before You Trust Any AI Pentest Tool](https://youtu.be/5UacavnwNIc) (December 2026) walks through them.
 
 ## Questions to put to your security and network teams
 

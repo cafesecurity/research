@@ -7,7 +7,7 @@ hide:
 
 # AI pentest agent readiness planner
 
-AI pentest agents such as ARTEX get in through old credentials and forgotten systems, move within minutes, and change how they look from one version to the next. This planner turns the defences that matter most into a plan your teams can work through in parallel: four workstreams, each with an owner, a status and a date, and a two-sentence answer for your board that updates as the work gets done. If you test your own systems with an AI agent, or pay a supplier who does, tick the box at the top and a fifth workstream on running it safely joins the plan.
+AI pentest agents such as ARTEX get in through old credentials and forgotten systems, move within minutes, and change how they look from one version to the next. This planner turns the defences that matter most into a plan your teams can work through in parallel: four workstreams, each with an owner, a status and a date, and a two-sentence answer for your board that updates as the work gets done. If you test your own systems with an AI agent, or pay a supplier who does, tick the box at the top and a fifth workstream on running it safely joins the plan. If you're still choosing that tool or supplier, [choosing a tool](choosing-a-tool.md) has the questions to ask first.
 
 The workstreams don't depend on each other, so all four can start at once. If you can only take on one at a time, follow the numbers: they're our judgement of which controls would have stopped or caught the most of the incidents behind [the ARTEX study](index.md). ARTEX is the worked example, but nothing here depends on the tool's name.
 
