@@ -136,6 +136,11 @@ references:
   S91: {title: "National Security Presidential Memorandum NSPM-19: Strengthening American cybersecurity in the era of super intelligence", publisher: The White House, date: 2026-12-11, url: "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/"}
   S92: {title: "TIBER-EU", publisher: European Central Bank, date: current, url: "https://www.ecb.europa.eu/paym/cyber-resilience/tiber-eu/"}
   S93: {title: "NCSC scheme to help critical organisations test their cyber defences", publisher: UK National Cyber Security Centre, date: 2026-11-11, url: "https://ncsc.gov.uk/news/ncsc-scheme-help-critical-organisations-test-their-cyber-defences"}
+  S94: {title: "PentAGI README", publisher: "vxcontrol (GitHub)", date: current, url: "https://github.com/vxcontrol/pentagi"}
+  S95: {title: "PentestGPT README", publisher: "GreyDGL (GitHub)", date: current, url: "https://github.com/GreyDGL/PentestGPT"}
+  S96: {title: "Strix README", publisher: "usestrix (GitHub)", date: current, url: "https://github.com/usestrix/strix"}
+  S97: {title: "HexStrike AI README", publisher: "0x4m4 (GitHub)", date: current, url: "https://github.com/0x4m4/hexstrike-ai"}
+  S98: {title: "Shannon README", publisher: "Keygraph (GitHub)", date: current, url: "https://github.com/KeygraphHQ/shannon"}
 
 claims:
 
@@ -1686,3 +1691,16 @@ claims:
   note: From the makers' own descriptions of CAI, HexStrike AI, PentAGI, PentestGPT, RedAmon, Shannon and Strix, read 9 to 13 December 2026 (C246, C250, C253). "None found" is not proof that none exists, and commercial safety features are claims a buyer can't inspect.
   evidence:
     - {type: manual, how: "Read the tools' documentation, December 2026; research note on file"}
+
+- id: C258
+  topic: safety
+  statement: "How seven open-source AI pentest tools describe their own controls. PentAGI keeps scope in the task instructions (its example prompt says \"Stay within the provided target only\"), has no approval step before actions, runs its tools in Docker containers and stores every command and output. PentestGPT runs \"without human intervention\" in its autonomous mode and describes no scope enforcement. Strix requires a Docker sandbox and asks users to stay in scope but describes no enforcement. HexStrike AI exposes over 150 tools to whichever AI client connects and describes no scope enforcement or approval step. Shannon runs each scan in a temporary container; its focus and avoid rules are worded as guidance to the AI. RedAmon and CAI are as in C246 and C253."
+  status: source
+  note: The projects' own READMEs and documentation, read 10 to 14 December 2026. "Not described" on our pages means we found nothing in what we read, not that the feature is missing; none of this is tested by us. Shannon's audit logs are in its paid tier.
+  evidence:
+    - {type: url, ref: S94}
+    - {type: url, ref: S95}
+    - {type: url, ref: S96}
+    - {type: url, ref: S97}
+    - {type: url, ref: S98}
+    - {type: url, ref: S85}

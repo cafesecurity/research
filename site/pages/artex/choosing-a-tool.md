@@ -87,7 +87,22 @@ This is our assessment of BaaRai/ARTEX as of 13 December 2026, from its code and
 
 ## What's on offer today
 
-Among the open-source tools whose documentation we read, none is safe straight out of the box (C257). RedAmon comes closest by its makers' description, because by default it asks a person before moving from scanning to exploitation, but a single setting makes it fully autonomous (C246). The same pattern runs through the open-source tools: their safety features are settings, and an operator can switch settings off. With a commercial platform the vendor runs the harness and you have a contract, but its safety features are claims you can't inspect.
+The table sets the open-source tools side by side, as their own documentation describes them in December 2026 (C258). "Not described" means we found nothing in what we read, not that the feature is missing, and we have tested none of them. The order is alphabetical, and it isn't a ranking.
+
+| Tool | Scope enforced outside the model | Approval before risky steps | Sandbox | Record of actions |
+| --- | --- | --- | --- | --- |
+| ARTEX (BaaRai community copy) | Target gate, on by default only for some tasks (C243) | Only for commands that match an "ask" rule; the AI judge is off by default (C241) | A disposable container per task by default; one setting switches it off (C222) | Approvals and gate changes are recorded |
+| CAI | Not described | Not described | Its makers advise isolated environments | Not described |
+| HexStrike AI | Not described | Not described | Optional container; advises isolated machines | Server logs |
+| PentAGI | In the task instructions only (C258) | None before actions; you can stop a task or change its plan | Docker containers | Every command and output stored |
+| PentestGPT | Not described | None in autonomous mode (C258) | Optional Docker image | Not described |
+| RedAmon | Rules of engagement enforced; government, military and intergovernmental targets always blocked (C246) | By default before exploitation; one setting makes it fully autonomous (C246) | Tools run in a sandbox container | Append-only audit trails (C246) |
+| Shannon | Focus and avoid rules, worded as guidance to the AI (C258) | Not described | A temporary container per scan, code read-only (C250) | Scan and agent logs; audit logs in the paid tier |
+| Strix | Asks users to stay in scope; enforcement not described (C258) | Not described | Docker sandbox required | Results saved for each run |
+
+A few points the table can't hold. CAI is archived, and its makers say known prompt-injection weaknesses won't be fixed (C253). HexStrike AI exposes over 150 tools to whichever AI client connects, and PentestGPT drives Claude Code or Codex to run its tools (C258).
+
+Among these, none is safe straight out of the box (C257). RedAmon comes closest by its makers' description, because by default it asks a person before moving from scanning to exploitation, but a single setting makes it fully autonomous (C246). The same pattern runs through the open-source tools: their safety features are settings, and an operator can switch settings off. With a commercial platform the vendor runs the harness and you have a contract, but its safety features are claims you can't inspect.
 
 Our assessment is that a commercial service, or a pentest firm using these tools under contract, is the more practical choice for most organisations, and that open-source tools suit teams that already run their own red team (C257). Some sectors also have official schemes for attack simulations led by people, such as the European Central Bank's TIBER-EU and the NCSC's Cyber Adversary Simulation scheme (C255). Whichever route you take, even a safer tool can change what it tests: Shannon's makers say not to run it against production systems, and Horizon3.ai says production-safe doesn't mean no changes (C250, C251).
 
