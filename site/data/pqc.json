@@ -31,8 +31,8 @@
    "detail": "ECDH, ECDSA, X25519, Ed25519",
    "zone": 0,
    "unverified": 2,
-   "reviewed": "2026-12-07",
-   "summary": "No attack has been published. Since 2 December the NSA has told its most sensitive systems to move off curves smaller than 384 bits, Windows will remove trust in P-256 root certificates on 23 February 2027 and Chrome and Microsoft Edge will stop trusting P-256 certificate authorities on 15 March 2027, Australia's ASD says frontier AI is finding weaknesses in some traditional asymmetric cryptography, and Anthropic and OpenAI say their researchers found weaknesses in the underlying mathematics. None of them names an algorithm. We place the solid needle at the top of NO ATTACK: authorities are acting as if the 256-bit curves were weakened, but nothing is public. The dashed needle marks our unverified reading, explained in What did the AI labs find?",
+   "reviewed": "2026-12-17",
+   "summary": "No attack faster than Pollard's rho at any size in use has been published. On 16 December Kaiyi Zhang (Tsinghua University) posted two preprints, primarily written with OpenAI Codex, claiming the first classical algorithm for the general elliptic-curve discrete logarithm with a sub-exponential rate, L[1/2]; part of it is machine-checked in Lean 4, and it does not depend on the AI labs' October results. The author says neither bound predicts a practical crossover, and Tim Ruffing's instantiation of the proof's own bounds gives more than 2^2000 steps at 256 bits, with the crossover above 20,000 bits. No human has checked the proof, and no example runs above a 47-element field. Separately, since 2 December the NSA has told its most sensitive systems to move off curves smaller than 384 bits, Windows will remove trust in P-256 root certificates on 23 February 2027, Chrome and Microsoft Edge will stop trusting P-256 certificate authorities on 15 March 2027, and Anthropic and OpenAI say their researchers found weaknesses in the underlying mathematics. None of them names an algorithm, and Matt Corallo sees no sign the preprint relates to those disclosures. We keep the solid needle at the top of NO ATTACK: the published algorithm beats nothing in use, and the authorities are acting on something that is still not public. The dashed needle marks our unverified reading, explained in What did the AI labs find?",
    "sources": [
     "nsa-press",
     "chrome-p256",
@@ -42,7 +42,10 @@
     "labs-5dec",
     "valsorda-nsa",
     "schneier-3dec",
-    "cnsa-faq"
+    "cnsa-faq",
+    "zhang-ecdlp",
+    "ruffing-16dec",
+    "theblock-16dec"
    ],
    "needle": 0.85,
    "label": "NO ATTACK published, near the edge"
@@ -319,6 +322,10 @@
  },
  "changes": [
   {
+   "date": "2026-12-17",
+   "text": "Interim review of one meter after the preprints of 16 December. Elliptic curves (classical): summary rewritten for Kaiyi Zhang's claimed L[1/2] algorithm, part of it machine-checked in Lean 4 and none of it checked by a human, with Tim Ruffing's estimate that it beats Pollard's rho only above 20,000 bits; zone and needle unchanged, since nothing published is faster than Pollard's rho at any size in use. What did the AI labs find?: observation 16 added for the preprint, observation 10 updated for the Bochum paper's ePrint posting and Saroha's analysis of the Zhejiang algorithm, a 15 to 16 December entry added to the timeline, and the crossover challenge added to what we're watching; our estimate is unchanged. The other meters were not re-reviewed."
+  },
+  {
    "date": "2026-12-07",
    "text": "Monthly-style review after the week's notices. Elliptic curves (classical): solid needle moved to the top of NO ATTACK, since the NSA, Chrome, Edge, Australia's ASD and the AI labs are all acting on an undisclosed weakness but nothing is published; zone unchanged. Quantum attacks: 2026 resource estimates added (below 100,000 qubits; about 23,000 cat qubits; as few as 10,000 neutral atoms at long runtimes); zone unchanged. New meter: RSA and finite-field Diffie-Hellman on classical computers, in NO ATTACK, a little above the middle. Lattices: NIST, ASD and the labs' statements, the review group's expectation of improvements and Justin Drake's account of the falling cost estimate added; zone unchanged. Symmetric: the seven-round AES result noted. Deadlines: Chrome and Edge's P-256 date added; Australia's end-2026 plan added; the NSA's call to accelerate noted. Cloudflare's share could not be re-read and stays as of 4 December. FN-DSA and HQC: neither standard had been published even as a draft, per NIST's project page of 4 December; the site no longer calls FN-DSA a draft. Deadlines: Windows removes trust in P-256 root certificates on 23 February 2027, three weeks before Chrome and Edge (Microsoft Trusted Root Program, 4 December); added to the deadlines, the elliptic-curve meter and observation 5 of What did the AI labs find?"
   },
@@ -533,11 +540,12 @@
   {
    "n": 10,
    "title": "There is a public precursor.",
-   "text": "Since October there have been subexponential algorithms for elliptic-curve discrete logarithms, building on a result claimed by an AI lab. As reported, their authors say the gain appears only at sizes far beyond real keys.",
+   "text": "Since October there have been sub-exponential algorithms for elliptic-curve discrete logarithms, building on a result claimed by an AI lab. As reported, their authors say the gain appears only at sizes far beyond real keys, and a later paper finds the deterministic version slower than exhaustive search for every prime below 2^(2^(2^524279)). Observation 16 covers the December preprint that depends on nothing from the labs.",
    "quote": "Following the October 2026 refutations of the Exponential Time Hypothesis (ETH)",
    "who": "Liu, Zhang and Ren, IACR ePrint 2026/3020",
    "sources": [
-    "bochum-ecdl"
+    "bochum-ecdl",
+    "saroha-3145"
    ],
    "how": "primary",
    "kind": "background"
@@ -611,6 +619,21 @@
    ],
    "how": "secondary",
    "kind": "action"
+  },
+  {
+   "n": 16,
+   "title": "A sub-exponential algorithm that owes nothing to the labs is public, and beats nothing in use.",
+   "text": "On 16 December Kaiyi Zhang of Tsinghua University posted two preprints, written mostly by OpenAI Codex, claiming the first classical algorithm for the general elliptic-curve discrete logarithm with a sub-exponential rate, L[1/2], with an explicit constant by written proof and an unspecified one proved in Lean 4. Unlike the October papers it rests on no result from the AI labs. Its author says neither bound predicts a practical crossover, Tim Ruffing's instantiation of the proof's own bounds gives more than 2^2000 steps at 256 bits with the crossover above 20,000 bits, and no example in the papers runs above a 47-element field. Matt Corallo calls it 'a very substantial theoretical chink in the armor' and sees no sign it relates to what the labs found. It shows that the square-root barrier can be beaten in principle without the labs' machinery; it says nothing about what they found, and it is not an attack on any curve in use.",
+   "quote": "no part of the work has been both checked and understood by a human",
+   "who": "Kaiyi Zhang, 'Elliptic Curve Discrete Logarithms in L[1/2] Time', 16 December 2026, section on provenance",
+   "sources": [
+    "zhang-ecdlp",
+    "ruffing-16dec",
+    "theblock-16dec",
+    "eigen-ecdlp-challenge"
+   ],
+   "how": "primary",
+   "kind": "background"
   }
  ]
 }

@@ -8,7 +8,7 @@ description: "Why blockchain cryptography is vulnerable to a large quantum compu
 !!! abstract "Key takeaways"
     - Both threats aim to derive a private key from a public key.
     - Quantum: the method is known, and no machine large enough is publicly known.
-    - Classical: a faster method has been claimed since 2 December 2026, and two AI labs say they found weaknesses in the mathematics. None is published.
+    - Classical: a faster method has been claimed since 2 December 2026, and two AI labs say they found weaknesses in the mathematics. None is published. The one algorithm published since, on 16 December, beats nothing at any size in use.
     - Hash functions have held up against both, so keys hidden behind a hash are safer.
 
 Two different kinds of attack could break the signatures described in steps 1 and 2. This page explains each one, compares them, sets out what is and is not verified as of December 2026, and shows how to judge the next claim you read.
@@ -101,6 +101,16 @@ On 5 December Anthropic and OpenAI said that researchers at each lab, testing un
 Those closest to Bitcoin's code report nothing more. Nine Bitcoin developers said on 3 December that they know of no concrete attack and have no non-public information. They added that recent events, including the discoveries the US government referred to on 2 December, raise the priority of work already under way, and that they intend to draft proposals by the end of January 2027 ([source](sources.md#btc-devs-3dec)).
 
 Any one of three things would settle the question: a published attack, a statement from an AI lab or an agency saying what was found, or independent cryptographers confirming a result.
+
+### The algorithm published on 16 December { #zhang-preprint }
+
+One attack has since been published, and it is worth setting out because it is likely to be reported as more than it is. On 16 December Kaiyi Zhang of Tsinghua University posted two preprints, written mostly by OpenAI's Codex, claiming the first classical algorithm for the general elliptic-curve discrete logarithm whose cost grows more slowly than the square root: in the notation cryptographers use, L[1/2]. One paper gives a written proof with an explicit constant; the other proves in Lean 4, a proof assistant, that some such algorithm exists, with the constant left unspecified. The author states that no part of the work has yet been both checked and understood by a human, that neither bound predicts a practical crossover, and the only worked examples are on curves over fields of at most 47 elements ([source](sources.md#zhang-ecdlp)).
+
+What it means for a 256-bit curve is nothing, for now. Tim Ruffing, one of the nine developers who signed the statement of 3 December, worked the proof's own bounds through at 256 bits and found they need more than 2^2000 steps and 2^1400 bits of memory, against about 2^128 for Pollard's rho; on his reading the algorithm only overtakes Pollard's rho for curves above 20,000 bits, and probably well above 100,000 ([source](sources.md#ruffing-16dec)). Matt Corallo called the result a theoretical chink in the armour that needs more work than the best known attack, and saw no sign that it is what the AI labs found ([source](sources.md#theblock-16dec)). Nor do we: it does not depend on the labs' results, and a published algorithm that beats nothing in use tells us nothing about a private one that might.
+
+Two things do change, in our reading. The first is how the cost grows with the key. If the claimed rate stands, doubling the size of a curve no longer squares the attacker's work, so very large curves buy less margin than the old arithmetic says, and moving to a 521-bit curve, which some Bitcoin developers are exploring, is a stopgap rather than an answer. The second is what the hidden factors would have to do: evaluated with its small terms set to zero, the paper's headline rate would overtake Pollard's rho a little below 400 bits, and everything that keeps 256-bit curves safe sits in constants that are, by Ruffing's figures, more than a thousand bits too large. That is our arithmetic on the paper's stated form, not a cost estimate, and it is why the number to watch is the constant, which one group already claims to have improved by a factor of about 1.4 a day after publication ([source](sources.md#iotex-17dec)). Eigen Labs has opened a public challenge to fix the first key size at which any such algorithm beats Pollard's rho; no entry has a score ([source](sources.md#eigen-ecdlp-challenge)).
+
+Put through the four questions below: it is published; nobody has reproduced or reviewed it; it does not work at real sizes; and at those sizes it costs more than brute force. Reviewed 17 December 2026.
 
 ## How to read the next claim
 

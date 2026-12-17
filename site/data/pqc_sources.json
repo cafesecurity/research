@@ -675,12 +675,16 @@
         },
         {
           "id": "bochum-ecdl",
-          "cite": "Akshima, Bacho, Huang, Kiltz, Nishaburi, Nooripoor, Tittelbach and Wiedijk (Ruhr University Bochum, MPI-SP), 'A Subexponential Time Algorithm for Elliptic Curve Discrete Logarithm', version 0.2, 29 October 2026: expected time 2^O(b/(log b)^(1/4)) for b-bit prime fields, building on OpenAI's claimed Boolean tensor contraction algorithm; its authors say the gain appears only at astronomically large sizes. With Liu, Zhang and Ren, ePrint 2026/3020 (November 2026), a deterministic version, following 'the October 2026 refutations' of the Exponential Time Hypothesis.",
+          "cite": "Akshima, Bacho, Huang, Kiltz, Nishaburi, Nooripoor, Tittelbach and Wiedijk (Ruhr University Bochum, MPI-SP), 'A Subexponential Time Algorithm for Elliptic Curve Discrete Logarithm', version 0.2, 29 October 2026, since posted as IACR ePrint 2026/3187 (received 3 December, approved 9 December 2026): expected time 2^O(b/(log b)^(1/4)) for b-bit prime fields, building on OpenAI's claimed Boolean tensor contraction algorithm; its authors say the gain appears only at astronomically large sizes. With Liu, Zhang and Ren, ePrint 2026/3020 (November 2026), a deterministic version, following 'the October 2026 refutations' of the Exponential Time Hypothesis.",
           "how": "primary",
           "links": [
             {
               "text": "Bochum preprint",
               "url": "https://github.com/bochum-crypto/subexponential-ecdl"
+            },
+            {
+              "text": "ePrint 2026/3187",
+              "url": "https://eprint.iacr.org/2026/3187"
             },
             {
               "text": "ePrint 2026/3020",
@@ -697,6 +701,64 @@
           "cite": "Eric Lu and the Cognition research team, 'Factoring RSA-260', 9 September 2026: the 862-bit RSA-260 challenge number factored with the general number field sieve, using a GPU siever written largely by an AI coding agent, for about 4,900 GPU-days (about $400,000), with essentially no algorithmic advance; RSA-1024 estimated at about $30 million per number; RSA-2048 not meaningfully affected.",
           "how": "primary",
           "url": "https://cognition.com/blog/factoring-rsa-260"
+        },
+        {
+          "id": "zhang-ecdlp",
+          "cite": "Kaiyi Zhang (Tsinghua University), 'Elliptic Curve Discrete Logarithms in L[1/2] Time' and, posted the same day, 'A machine-checked subexponential algorithm for elliptic curve discrete logarithms', 16 December 2026, in the author's GitHub repository kzoacn/math (also mirrored on hexagonmath.org), not on ePrint or arXiv. The first claims a deterministic classical algorithm for the general elliptic-curve discrete logarithm in worst-case time L_q[1/2, √12] by a written proof with conditional Lean checks only; the second proves in Lean 4 that a fixed machine solves the same problem in L_q[1/2, c] for some unspecified constant c, with the proof terms accepted by two external checkers. It does not depend on the AI labs' Exponential Time Hypothesis results. The papers state that they are primarily AI-generated (OpenAI Codex), that 'no part of the work has been both checked and understood by a human', and that 'Neither time bound predicts a practical crossover'. The only worked examples are over fields of at most 47 elements, all taking the algorithm's brute-force fallback branch. Read in full from the repository at commit 2497f9b.",
+          "how": "primary",
+          "links": [
+            {
+              "text": "Repository",
+              "url": "https://github.com/kzoacn/math"
+            },
+            {
+              "text": "L[1/2] paper (PDF)",
+              "url": "https://github.com/kzoacn/math/blob/main/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026/paper.pdf"
+            },
+            {
+              "text": "Lean theorem",
+              "url": "https://github.com/kzoacn/math/blob/main/lean/ec-dlog-lean/certified/ECSolve/Verification.lean"
+            }
+          ]
+        },
+        {
+          "id": "ruffing-16dec",
+          "cite": "Tim Ruffing (Blockstream, one of the nine Bitcoin developers who signed the statement of 3 December), two posts on X, 16 December 2026, on the L[1/2] preprint: the headline figure of about 2^151 at 256 bits (about 2^107 with the GLV endomorphism) is only the leading term; instantiating the proof's own bounds at 256 bits gives time above 2^2000 and memory above 2^1400, so the best attack on 256-bit curves is still Pollard's rho at 2^128; and the crossover where the algorithm beats Pollard's rho is for curves above 20,000 bits, 'likely well above 100,000'. He says his first reading relied on an AI model, 'so take with a grain of salt'.",
+          "how": "primary",
+          "links": [
+            {
+              "text": "Running time",
+              "url": "https://x.com/real_or_random/status/2133116620079788205"
+            },
+            {
+              "text": "Crossover",
+              "url": "https://x.com/real_or_random/status/2133141270600319332"
+            }
+          ]
+        },
+        {
+          "id": "theblock-16dec",
+          "cite": "James Hunt, 'AI-generated research claims new theoretical advance in breaking cryptography used by Bitcoin, but method remains impractical', The Block, 16 December 2026: Matt Corallo (Bitcoin Core) calls the result 'a very substantial theoretical chink in the armor of elliptic curve cryptography' that 'takes more work than the existing best-known attack against 256-bit ECDLP' and sees no sign it relates to the AI labs' December disclosures; Wei Dai (1kx): 'This is not yet a practical break!'; Tim Ruffing's estimates as above; Bitcoin developers exploring the 521-bit curve P-521 and the hash-based SHRINCS (BIP 363) as alternatives.",
+          "how": "secondary",
+          "url": "https://www.theblock.co/news/ecosystems/2026-12-16-ai-generated-research-claims-new-theoretical-advance-in-breaking-cryptography-used-by-bitcoin-but-method-remains-impractical-455792"
+        },
+        {
+          "id": "saroha-3145",
+          "cite": "Ajitesh Saroha, 'The Deterministic Discrete-Logarithm Algorithm of Liu, Zhang and Ren Is Slower than Exhaustive Search below 2^(2^(2^524279)): A Parameter Fix, and an Extension to Every Elliptic Curve', IACR ePrint 2026/3145, received 1 December, approved 4 December 2026: as specified, the Zhejiang algorithm (ePrint 2026/3020) is slower than exhaustive search for every prime below that size, whatever the truth of the OpenAI construction it assumes; a parameter fix is proposed, and the method extended to all curves over prime fields. None of it affects any curve in use.",
+          "how": "primary",
+          "url": "https://eprint.iacr.org/2026/3145"
+        },
+        {
+          "id": "eigen-ecdlp-challenge",
+          "cite": "Eigen Labs, 'General Elliptic Curve Discrete Logarithm Challenge', GitHub repository, read 17 December 2026: scores a general ECDLP algorithm by the smallest prime-subgroup bit length at which its cost in Pollard-rho units falls below 2^(b/2). Zhang's 16 December paper is the baseline and its crossover 'has not been established'; a second entry, Eike Kiltz's 'Elliptic Curve Discrete Logarithms in L[1/2, 2] Time' (December 2026), is listed with its score pending. We have not been able to read the Kiltz paper.",
+          "how": "primary",
+          "url": "https://github.com/eigenlabs-yukon-staging/general-elliptic-curve-discrete-logarithm"
+        },
+        {
+          "id": "iotex-17dec",
+          "cite": "Raullen Chai (IoTeX co-founder), post on X, 17 December 2026, as relayed by Jinse (Gold Finance) and republished by KuCoin News: he and colleagues say the constant of the L[1/2] bound for Bitcoin's curve secp256k1 improves from √12 to √6, that at 256 bits the overhead ignored by the asymptotic notation, about 2^1383, dominates the leading term of about 2^107, that the architecture stays above 2^570 operations even with sixteen-fold lattice compression and above 2^234 with an idealised lattice oracle, and that 'Bitcoin remains 100% secure'. Self-published and not peer reviewed; we read the relay, not the post.",
+          "how": "secondary",
+          "url": "https://www.kucoin.com/news/flash/iotex-founder-sub-exponential-ecdlp-constant-can-be-improved-but-bitcoin-remains-100-secure"
         }
       ]
     },
