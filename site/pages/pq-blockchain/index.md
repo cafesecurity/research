@@ -10,7 +10,7 @@ hide:
 !!! abstract "Key takeaways"
     - Blockchains prove ownership with elliptic-curve signatures.
     - A large quantum computer would break them. None exists in public yet.
-    - A faster attack on classical computers, the kind in use today, has been claimed since 2 December. It is unverified.
+    - A faster attack on classical computers, the kind in use today, has been claimed since 2 December. It is unverified, and the one algorithm published since, on 16 December, beats nothing at any size in use.
     - Holders need not move anything. Beware fake "migrations".
 
 *Chain plans and the latest claims reviewed <!--pqb:reviewed-->. Every figure and statement below carries its own date.*
@@ -93,7 +93,7 @@ This guide is about the foundation. It deserves a guide of its own because it is
 ## The two threats to the cryptography
 
 - **A large quantum computer.** The method has been known since 1994. No machine of the size it needs is publicly known ([sources](sources.md#google-ecc-2026)).
-- **A faster attack on classical computers.** Since 2 December several cryptographers and researchers have said or relayed that one exists or may exist for 256-bit curves, and on 5 December two AI labs said they had found weaknesses in the mathematics of some cryptography in use, without naming an algorithm. None has shown one ([what we can and can't verify](threats.md#what-we-cant-verify-yet)).
+- **A faster attack on classical computers.** Since 2 December several cryptographers and researchers have said or relayed that one exists or may exist for 256-bit curves, and on 5 December two AI labs said they had found weaknesses in the mathematics of some cryptography in use, without naming an algorithm. None has shown one. A preprint of 16 December gives a classical algorithm with a better rate than Pollard's rho, and by its author's own account and others' arithmetic it beats nothing below 20,000-bit curves ([what we can and can't verify](threats.md#what-we-cant-verify-yet)).
 
 <!--pqb:meters-->
 

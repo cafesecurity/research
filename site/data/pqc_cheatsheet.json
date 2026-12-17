@@ -1,7 +1,7 @@
 {
   "_about": "The post-quantum cheat sheet: one A4 sheet, two sides, also shown as the page /pqc/cheatsheets/. scripts/pqc_cheatsheet.py renders it for the web (markers <!--pqc:sheet-front--> and <!--pqc:sheet-back-->) and for print; scripts/pqc_cheatsheet_pdf.py makes the PDF. Text marks: **bold**, `code`, and {ok} {part} {no} for the tick, half and cross icons. Every item lists its sources by id from pqc_sources.json. Dated parts (meters, deadlines, figures) come from pqc.json; 'short' versions here carry a fingerprint ('of') of the pqc.json text they summarise, and the build fails when that text changes, so the summary gets revisited. 'checked' is the date this file was last reviewed: the build fails if pqc.json has a later review date. Cheat-sheet writing rules are in STYLE.md.",
   "version": 1,
-  "checked": "2026-12-07",
+  "checked": "2026-12-17",
   "title": "Post-quantum cryptography cheat sheet",
   "url": "https://research.cafesecurity.com/pqc/cheatsheets/",
   "pdf": "pqc-cheat-sheet.pdf",

@@ -12,23 +12,28 @@
   "cloudflare-defaults",
   "cnsa-faq",
   "drake-3dec",
+  "eigen-ecdlp-challenge",
   "fips-203",
   "fips-204",
   "fips-205",
   "fips-206",
   "google-ecc-2026",
   "grover",
+  "iotex-17dec",
   "joyce-3dec",
   "labs-5dec",
   "miers-3dec",
   "nsa-advisory",
   "openssh-10",
+  "ruffing-16dec",
   "schneier-3dec",
   "shor",
   "sigstore-agility",
+  "theblock-16dec",
   "us-joint",
   "valsorda-nsa",
   "yubikey-pqc",
+  "zhang-ecdlp",
   "zk-419"
  ],
  "meters": [
@@ -52,8 +57,8 @@
    "zone": 0,
    "needle": 0.8,
    "unverified": 2,
-   "reviewed": "2026-12-07",
-   "summary": "Nothing better than the long-known attacks has been published. On 5 December Anthropic and OpenAI said their models had found weaknesses in the mathematics of some cryptography in use, without naming an algorithm. Since 2 December cryptographers and researchers including Filippo Valsorda, Justin Drake, Ian Miers, Bruce Schneier and Alfred Menezes have said or relayed that a faster attack on 256-bit curves exists or may exist: most infer it from the official wording or pass on what they have heard. None has shown one, and the NSA's own earlier guidance offers a plainer reading. The dashed needle shows that unverified claim.",
+   "reviewed": "2026-12-17",
+   "summary": "Nothing faster than the long-known attacks at any size in use has been published. On 16 December Kaiyi Zhang (Tsinghua University) posted preprints, written mostly by OpenAI Codex, claiming the first classical algorithm for the general elliptic-curve discrete logarithm with a sub-exponential rate; part is machine-checked in Lean 4 and no human has checked it. Its author says neither bound predicts a practical crossover, and Tim Ruffing of Blockstream puts the point where it beats Pollard's rho above 20,000 bits, with more than 2^2000 steps needed at 256 bits. Separately, on 5 December Anthropic and OpenAI said their models had found weaknesses in the mathematics of some cryptography in use, without naming an algorithm, and since 2 December cryptographers and researchers including Filippo Valsorda, Justin Drake, Ian Miers, Bruce Schneier and Alfred Menezes have said or relayed that a faster attack on 256-bit curves exists or may exist: most infer it from the official wording or pass on what they have heard. None has shown one, Matt Corallo sees no sign the preprint is what the labs found, and the NSA's own earlier guidance offers a plainer reading. The dashed needle shows that unverified claim.",
    "sources": [
     "valsorda-nsa",
     "drake-3dec",
@@ -61,7 +66,10 @@
     "menezes-4dec",
     "cnsa-faq",
     "labs-5dec",
-    "schneier-3dec"
+    "schneier-3dec",
+    "zhang-ecdlp",
+    "ruffing-16dec",
+    "theblock-16dec"
    ]
   }
  ],

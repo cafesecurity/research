@@ -1,6 +1,6 @@
 ---
 title: "What did the AI labs find? Reading the December 2026 announcements"
-description: "The NSA, the White House, nine technology companies, the NCSC, Anthropic and OpenAI, Chrome, Edge and Mozilla all spoke in the first week of December 2026. What each said, four common confusions, fifteen observations, and our reasoned estimate of what was found, with assumptions, caveats and likelihoods."
+description: "The NSA, the White House, nine technology companies, the NCSC, Anthropic and OpenAI, Chrome, Edge and Mozilla all spoke in the first week of December 2026. What each said, four common confusions, sixteen observations, and our reasoned estimate of what was found, with assumptions, caveats and likelihoods."
 ---
 
 # What did the AI labs find?
@@ -11,6 +11,13 @@ description: "The NSA, the White House, nine technology companies, the NCSC, Ant
     - The public evidence points most strongly to a classical attack on 256-bit elliptic curves that is costly but within a state's reach. Many well-placed people say they have heard as much, but no one has said it on the record. That is our inference, not a confirmed fact.
     - What to do doesn't depend on the answer: turn on hybrid post-quantum key exchange now, and move long-lived keys off 256-bit curves.
 
+!!! info "What changed on 16 and 17 December"
+    - A classical algorithm for the elliptic-curve discrete logarithm with a sub-exponential rate, L[1/2], is now public, posted on 16 December by Kaiyi Zhang of Tsinghua University and written mostly by OpenAI Codex. Part of it is machine-checked in Lean 4, and it rests on nothing from the AI labs' October results[16](#obs-16){.cs-obs aria-label="Observation 16"}.
+    - It is not an attack on any curve in use. Its author says neither bound predicts a practical crossover, Tim Ruffing's instantiation of the proof's own bounds needs more than 2^2000 steps at 256 bits, and the point where it beats Pollard's rho is above 20,000 bits{src:ruffing-16dec}. No human has yet checked the proof, by the author's own account.
+    - Matt Corallo, a Bitcoin Core developer, sees no sign that it relates to what the labs found{src:theblock-16dec}. Nor do we: it answers observation [11](#obs-11){.cs-obs aria-label="Observation 11"}, that the square-root barrier had never been beaten for well-chosen curves, and it leaves the question of this page open. Our estimate is unchanged.
+
+    This page considers evidence published up to 17 December 2026.
+
 !!! info "What changed on 6 and 7 December"
     - Microsoft says Windows will remove trust in P-256 root certificates on 23 February 2027, and Edge will stop trusting P-256 certificate authorities on 15 March 2027. Edge's announcement cites the NSA's advisory, so we count Microsoft with Chrome[5](#obs-5){.cs-obs aria-label="Observation 5"}.
     - A podcast recorded on 1 December adds Justin Drake's account of the rumours before Anthropic's lattice papers, and his view on which curves are most exposed ([explanations A](#explanation-a) and [D](#explanation-d)). Our estimate is unchanged.
@@ -19,9 +26,7 @@ description: "The NSA, the White House, nine technology companies, the NCSC, Ant
     - Several well-placed people say they have heard of a classical attack on elliptic curves. None of it is on the record[13](#obs-13){.cs-obs aria-label="Observation 13"}.
     - We now put 70% on a faster attack on 256-bit curves, up from 60% ([our estimate](#explanations)).
 
-    This page considers evidence published up to 7 December 2026.
-
-Between 30 November and 5 December 2026 more than a dozen organisations said something about cryptography. By the end of the week we knew who had found the weaknesses, but still not what they are. This page sets out who said what, clears up four common confusions, and then reasons from the public evidence: it lists fifteen observations and asks which explanations are consistent with them. That last part is our reasoning, labelled as such, and it will be wrong in places. We will update it when the facts come out.
+Between 30 November and 5 December 2026 more than a dozen organisations said something about cryptography. By the end of the week we knew who had found the weaknesses, but still not what they are. This page sets out who said what, clears up four common confusions, and then reasons from the public evidence: it lists sixteen observations and asks which explanations are consistent with them. That last part is our reasoning, labelled as such, and it will be wrong in places. We will update it when the facts come out.
 
 This page is the companion to [our ten-minute video on the same evidence](https://youtu.be/eWTUqyXaGKI), which walks through it in the order it appeared and gives our verdict in words; the percentages are here.
 
@@ -63,6 +68,7 @@ Cryptographers call an algorithm broken when someone finds an attack cheaper tha
 <li><span class="cs-tl-when">3–4 December</span><div class="cs-tl-body"><p>Reports of a classical attack on elliptic curves spread. <strong>Justin Drake</strong> of the Ethereum Foundation states that one has been found; <strong>Ian Miers</strong> says AI results have changed cryptographers' estimates; <strong>Bruce Schneier</strong> adds an undated note to his post of 3 December saying a reliable source told him P-256 was broken. None has seen the method. <strong>Rob Joyce</strong>, a former NSA cybersecurity director, says there is no break of RSA and elliptic curves are still solid.</p><p class="cs-tl-why">Sources: Drake{src:drake-3dec}, Miers (secondary){src:miers-3dec}, Schneier{src:schneier-3dec}, Joyce (secondary){src:joyce-3dec}</p></div></li>
 <li><span class="cs-tl-when">4 December</span><div class="cs-tl-body"><p><strong>Microsoft</strong> says Edge will also stop trusting P-256 certificate authorities by 15 March 2027, citing the NSA's advisory, and that Windows will remove trust in P-256 root certificates three weeks earlier, on 23 February. Cryptographers, Alfred Menezes among them, publish readings of the advisory. Menezes calls his own speculation.</p><p class="cs-tl-why">Sources: Microsoft Edge{src:edge-p256}, Microsoft Trusted Root Program{src:ms-trp-p256}, Menezes{src:menezes-4dec}</p></div></li>
 <li><span class="cs-tl-when">5 December</span><div class="cs-tl-body"><p><strong>Anthropic and OpenAI</strong> say in a joint statement that their researchers, testing unreleased models, separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics, do not affect NIST's post-quantum standards, and are unrelated to Anthropic's lattice papers. The labs are withholding their methods, and are moving their own systems to post-quantum cryptography in the first half of 2027.</p><p class="cs-tl-why">Source{src:labs-5dec}</p></div></li>
+<li><span class="cs-tl-when">15–16 December</span><div class="cs-tl-body"><p><strong>Kaiyi Zhang</strong> of Tsinghua University posts preprints, written mostly by OpenAI Codex, claiming the first classical algorithm for the general elliptic-curve discrete logarithm with a sub-exponential rate, L[1/2]. Part is proved in Lean 4; the explicit constant is not. The author says no human has yet checked the work and that neither bound predicts a practical crossover. <strong>Tim Ruffing</strong> puts the crossover with Pollard's rho above 20,000 bits, and <strong>Matt Corallo</strong> calls it a theoretical chink in the armour with no sign of a link to the labs' discoveries. <strong>Eigen Labs</strong> opens a challenge to fix the crossover size; no entry has a score.</p><p class="cs-tl-why">Sources: Zhang{src:zhang-ecdlp}, Ruffing{src:ruffing-16dec}, The Block (secondary){src:theblock-16dec}, Eigen Labs{src:eigen-ecdlp-challenge}</p></div></li>
 </ol>
 
 ## Four confusions
@@ -131,7 +137,7 @@ We reached them by informal Bayesian reasoning, without a calculation. We starte
 
 **What doesn't fit.** It does not explain the hints about RSA[6](#obs-6){.cs-obs aria-label="Observation 6"}–[8](#obs-8){.cs-obs aria-label="Observation 8"}. Those may reflect caution, or a second discovery.
 
-**Assumptions and caveats.** Any attack faster than the square root must exploit how a curve's points are written down, because an attacker who treats the group as a black box provably can't do better{src:shoup-1997}. After decades of searching, nobody had found such a way for well-chosen curves over prime fields[11](#obs-11){.cs-obs aria-label="Observation 11"}, and the October results help only at sizes far beyond real keys[10](#obs-10){.cs-obs aria-label="Observation 10"}. That is the strongest argument against this explanation, and the reason we stop at 70%. There is also a mundane reading of the NSA's list: the agency has kept 256-bit curves out of its own systems since 2016{src:cnsa-faq}. That reading would not explain Chrome's deadline or Mozilla's words.
+**Assumptions and caveats.** Any attack faster than the square root must exploit how a curve's points are written down, because an attacker who treats the group as a black box provably can't do better{src:shoup-1997}. After decades of searching, nobody had found such a way for well-chosen curves over prime fields[11](#obs-11){.cs-obs aria-label="Observation 11"}, and the October results help only at sizes far beyond real keys[10](#obs-10){.cs-obs aria-label="Observation 10"}. That is the strongest argument against this explanation, and the reason we stop at 70%. The preprint of 16 December weakens that argument a little without touching the question: it claims, with part of the proof machine-checked, that the barrier can be beaten in principle on any curve without the labs' machinery, and its own analysis puts the gain far beyond real keys[16](#obs-16){.cs-obs aria-label="Observation 16"}. A public algorithm that beats nothing in use is not evidence of a private one that does, and we leave the estimate where it was. There is also a mundane reading of the NSA's list: the agency has kept 256-bit curves out of its own systems since 2016{src:cnsa-faq}. That reading would not explain Chrome's deadline or Mozilla's words.
 
 ### B. A faster attack on factoring and finite-field logarithms (10%) { #explanation-b }
 
@@ -202,7 +208,8 @@ Each of these would move our estimate, and we will revise the page when one happ
 - **Action against RSA-2048** like Chrome's against P-256. That would raise B.
 - **Guidance that drops the 384-bit curve.** That would count against A, and for C or something wider.
 - **Chrome's 15 March 2027 date.** If it holds, the browser makers remain convinced, whatever the details; if it slips, D gains.
+- **A human review of the 16 December preprint, or a scored entry in the crossover challenge.** Eigen Labs is asking for the smallest key size at which a general algorithm beats Pollard's rho, and neither Zhang's paper nor a second entry attributed to Eike Kiltz has a score yet{src:eigen-ecdlp-challenge}. A confirmed crossover far above real keys would leave A where it is; one near them would change this page, and far more than it.
 
 **Check yourself:** you should now be able to explain why post-quantum cryptography is the remedy for a classical attack, why Anthropic's paper is a separate result, which observations point to the 256-bit curves, and why the relayed reports count as one observation rather than many.
 
-*Reasoning by Café Security Research, first published 5 December 2026 and last revised 7 December 2026. The likelihoods are our opinion; each observation reports what its source says.*
+*Reasoning by Café Security Research, first published 5 December 2026 and last revised 17 December 2026. The likelihoods are our opinion; each observation reports what its source says.*
