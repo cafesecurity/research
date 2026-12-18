@@ -40,6 +40,16 @@ The three theorems say, for every possible balance and amount:
 2. **No overdraft.** If a transfer succeeds, the payer's new balance is zero or more. Writing this proof showed that it needs no assumption about the starting balance: the refusal rule alone guarantees it.
 3. **Refusal.** A payment larger than the payer's balance is always refused.
 
+All three say what the rule must never do. None of them says what the rule must do, so a rule that refused every payment would satisfy all three. A fourth theorem closes that gap:
+
+<!--proofs:lean:ledger-accepts-->
+
+In words: "a payment is always accepted when the amount is positive and the payer can cover it". To see why this matters, take a common off-by-one mistake, `≥` where `>` was meant, which refuses a payer who spends their whole balance:
+
+<!--proofs:lean:ledger-broken-->
+
+Lean accepts proofs of the first three properties for the broken rule. The broken rule fails the fourth property for a payment of exactly the balance, so no proof of that property can exist for it. A specification has to say what the code must do as well as what it must never do.
+
 The fee rule gets the same treatment:
 
 <!--proofs:lean:ledger-fee-->
