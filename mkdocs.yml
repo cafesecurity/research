@@ -203,15 +203,16 @@ nav:
       - What it is:
           - 1. Testing and proof: lean/what-a-proof-is.md
           - 2. Five small examples: lean/examples.md
+          - 3. Inside the kernel: lean/kernel.md
       - Why it matters:
-          - 3. Proofs in use today: lean/in-use.md
-          - 4. AI writes the proofs: lean/ai-provers.md
-          - 5. What a proof doesn't promise: lean/limits.md
+          - 4. Proofs in use today: lean/in-use.md
+          - 5. AI writes the proofs: lean/ai-provers.md
+          - 6. What a proof doesn't promise: lean/limits.md
       - How to start:
-          - "6. Try it: Lean in an application": lean/application.md
-          - 7. Bringing Lean into a team: lean/adopt.md
-          - 8. Learn Lean: lean/learn.md
-          - "9. What to ask about \"formally verified\"": lean/questions.md
+          - "7. Try it: Lean in an application": lean/application.md
+          - 8. Bringing Lean into a team: lean/adopt.md
+          - 9. Learn Lean: lean/learn.md
+          - "10. What to ask about \"formally verified\"": lean/questions.md
       - Sources: lean/sources.md
   - Glossary: glossary/index.md
   - About:

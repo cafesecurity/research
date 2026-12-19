@@ -1,0 +1,12 @@
+@output and-swap-terms
+theorem and_swap : ∀ (p q : Prop), And p q → And q p :=
+fun p q h => @And.intro q p (@And.right p q h) (@And.left p q h)
+theorem and_swap_tactics : ∀ (p q : Prop), And p q → And q p :=
+fun p q h => @And.intro q p (@And.right p q h) (@And.left p q h)
+@output nat-rec
+@Nat.rec : {motive : Nat → Sort u_1} → motive Nat.zero → ((n : Nat) → motive n → motive n.succ) → (t : Nat) → motive t
+@output arithmetic-axioms
+'big_product' does not depend on any axioms
+'big_product_native' depends on axioms: [big_product_native._native.decide.ax_1_1]
+@output proof-size
+double_is_even: 33046 nodes

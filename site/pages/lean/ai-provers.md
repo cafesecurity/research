@@ -1,9 +1,9 @@
 ---
-title: "4. AI writes the proofs"
+title: "5. AI writes the proofs"
 description: "What AI systems that write Lean proofs have done since 2024, from Olympiad problems to Fermat's Last Theorem and the Riemann hypothesis claim, with how far each result has been checked."
 ---
 
-# 4. AI writes the proofs
+# 5. AI writes the proofs
 
 *Reviewed <!--proofs:reviewed-->. This page tracks a fast-moving story and will be checked again by <!--proofs:next-review-->.*
 
@@ -41,4 +41,4 @@ Try to answer each question before you open it.
 ??? cs-quiz "How can a result be accepted by the kernel without anyone understanding it?"
     The kernel checks each step, not whether a person can follow the argument. One audit described the Riemann hypothesis archive, about 175,000 files, as "accepted by the Lean 4.33.1 kernel, not understood"{src:rh-schiller}.
 
-**Next:** [5. What a proof doesn't promise](limits.md)
+**Next:** [6. What a proof doesn't promise](limits.md)

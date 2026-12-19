@@ -1,5 +1,5 @@
 {
- "_about": "Sources for the /lean/ pages. how: primary (read in the original), secondary (read in a report of it) or textbook (standard reference). Dates are when the source was published; all were read on or before 11 December 2026.",
+ "_about": "Sources for the /lean/ pages. how: primary (read in the original), secondary (read in a report of it) or textbook (standard reference). Dates are when the source was published; most were read on or before 11 December 2026, and later reading dates are given in the citation.",
  "groups": [
   {
    "title": "Lean and Mathlib",
@@ -33,6 +33,35 @@
      "cite": "Jonathan Brossard, \"Lean 4 kernel soundness bug\", oss-security mailing list, 2 August 2026. Affected versions, the proof of 0 = 1, and the fix.",
      "how": "primary",
      "url": "https://openwall.com/lists/oss-security/2026/08/02/1"
+    }
+   ]
+  },
+  {
+   "title": "Inside the kernel",
+   "items": [
+    {
+     "id": "type-checking-lean4",
+     "cite": "Chris Bailey, \"Type Checking in Lean 4\", online book on Lean's kernel by the author of the nanoda checker, read 19 December 2026. What the kernel contains; type inference, reduction and definitional equality; checks on inductive types; what a user trusts; the de Bruijn criterion.",
+     "how": "primary",
+     "url": "https://ammkrn.github.io/type_checking_in_lean4/"
+    },
+    {
+     "id": "lean-ref-validating",
+     "cite": "Lean FRO, Lean language reference, \"Validating a Lean Proof\", read 19 December 2026. Five levels of checking, from the editor's ticks to comparator with several kernels; Lean's three standard axioms; native evaluation and the axioms it adds.",
+     "how": "primary",
+     "url": "https://lean-lang.org/doc/reference/latest/ValidatingProofs/"
+    },
+    {
+     "id": "lean-ref-kernels",
+     "cite": "Lean FRO, Lean language reference, \"External Kernels\", read 19 December 2026. The kernel as \"a small, robust checker for this core theory\"; the export format; con-leche, con-ron, nanoda and lean4lean.",
+     "how": "primary",
+     "url": "https://lean-lang.org/doc/reference/latest/External-Kernels/"
+    },
+    {
+     "id": "lean4-kernel-src",
+     "cite": "Lean FRO, lean4 repository on GitHub, folder src/kernel at release v4.36.0 (commit 611c117), read 19 December 2026. Our count: 34 C++ files, 7,556 lines including comments and blank lines; src/Lean holds 288,788 lines of Lean. The twelve kinds of term (expr.h), the arithmetic on number literals (type_checker.cpp) and the positivity check (inductive.cpp).",
+     "how": "primary",
+     "url": "https://github.com/leanprover/lean4/tree/v4.36.0/src/kernel"
     }
    ]
   },

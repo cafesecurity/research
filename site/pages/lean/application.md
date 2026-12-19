@@ -1,9 +1,9 @@
 ---
-title: "6. Try it: Lean in an application"
+title: "7. Try it: Lean in an application"
 description: "A worked payments example: where Lean fits in an application, the rules of a money transfer proved in Lean, how to run the Lean code as a program, and how a differential test ties the proofs to production code written in another language."
 ---
 
-# 6. Try it: Lean in an application
+# 7. Try it: Lean in an application
 
 The [five small examples](examples.md) were small facts. This page shows how Lean fits into a real application, using a simplified payments service: which parts are worth proving, the rules written and proved in Lean, how to run the Lean code, and how the proofs connect to the code that ships. Every piece of code here is compiled and run by our build.
 
@@ -110,7 +110,7 @@ To check that the test can catch a real bug, the build also runs a deliberately 
 
 The Lean model is proved for every input. The Python code is tested against it, very thoroughly at the edges, but not proved. If you need the production code itself to be proved, write that component in Lean or use a tool that translates your language into Lean, as Microsoft does for Rust{src:symcrypt}.
 
-The model also only covers what it describes. A real service needs rules for currencies, for two transfers arriving at once, and for what happens when a database write fails half-way. And the choice of integer matters: Lean's and Python's integers have no maximum, but a Java `long` or a C `int64_t` does, so a model of code in those languages has to include overflow, or the proof will promise more than the code delivers. That is the "wrong statement" problem from [page 5](limits.md) in a form every payments team will recognise.
+The model also only covers what it describes. A real service needs rules for currencies, for two transfers arriving at once, and for what happens when a database write fails half-way. And the choice of integer matters: Lean's and Python's integers have no maximum, but a Java `long` or a C `int64_t` does, so a model of code in those languages has to include overflow, or the proof will promise more than the code delivers. That is the "wrong statement" problem from [page 6](limits.md) in a form every payments team will recognise.
 
 ## Check yourself
 
@@ -127,4 +127,4 @@ Try to answer each question before you open it.
 ??? cs-quiz "Why does the choice of integer type matter in the model?"
     Lean's and Python's integers have no maximum, but a Java `long` or a C `int64_t` does. A model of code in those languages has to include overflow, or the proof promises more than the code delivers.
 
-**Next:** [7. Bringing Lean into a team](adopt.md)
+**Next:** [8. Bringing Lean into a team](adopt.md)

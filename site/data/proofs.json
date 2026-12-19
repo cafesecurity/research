@@ -142,7 +142,7 @@
     "name": "Mathematical proof",
     "members": "Model checking, sound static analysis, machine-checked proofs (together, formal verification)",
     "good": "Shows that a stated property holds for every input or every state, which nothing else can{src:cedar-paper}{src:aws-tla}.",
-    "misses": "Only what the specification states, and it needs skills and upkeep, as page 7 sets out.",
+    "misses": "Only what the specification states, and it needs skills and upkeep, as page 8 sets out.",
     "use": "The few designs and rules where a mistake is most expensive.",
     "short": "Proof"
    }

@@ -1,9 +1,9 @@
 ---
-title: "7. Bringing Lean into a team"
+title: "8. Bringing Lean into a team"
 description: "What Lean gives an engineering or security team, what it really costs (skills, specifications, proof upkeep, the gap between model and code, toolchain security), and a small pilot plan with what to measure."
 ---
 
-# 7. Bringing Lean into a team
+# 8. Bringing Lean into a team
 
 This page is for security and engineering leads who want to know what Lean would give their team, what it would cost, and how to find out cheaply. It draws on what AWS and Microsoft have published about their own use and on a 2025 interview study of people who verify software for a living. Where the advice is ours rather than theirs, we say so.
 
@@ -20,7 +20,7 @@ This page is for security and engineering leads who want to know what Lean would
 
 **Proof work that AI can do.** At Microsoft, AI agents draft the Lean specifications for SymCrypt from the published standards, people review them, and the agents write and repair the proofs. The agents don't change the Rust code, and Lean's kernel checks everything they produce{src:symcrypt}.
 
-**A free and open toolchain.** Lean is open source under the Apache 2.0 licence{src:lean4-repo}, its shared library Mathlib holds about 300,000 checked theorems{src:mathlib-stats}, and the books and courses on [page 8](learn.md) are free.
+**A free and open toolchain.** Lean is open source under the Apache 2.0 licence{src:lean4-repo}, its shared library Mathlib holds about 300,000 checked theorems{src:mathlib-stats}, and the books and courses on [page 9](learn.md) are free.
 
 ## What it costs, and what to do about it
 
@@ -28,7 +28,7 @@ This page is for security and engineering leads who want to know what Lean would
 
 Explaining why Cedar's production code is in Rust, its team wrote that "Lean is a new programming language, so it has a limited developer pool"{src:cedar-paper}. In the 2025 interview study, 19 of the 29 practitioners said the expertise that verification demands holds back its adoption, and one described verification as "many orders of magnitude more difficult" than writing the software{src:brugger-survey}.
 
-**What to do:** start with one or two people who want to learn it, and give them time for the free material on [page 8](learn.md). The Lean community runs a Zulip forum and weekly office hours for newcomers{src:lean-get-started}. AI assistants lower the bar for writing proofs, but someone on the team still has to read the statements, and that skill is the one to build first. The study's authors also recommend investing in training and education{src:brugger-survey}.
+**What to do:** start with one or two people who want to learn it, and give them time for the free material on [page 9](learn.md). The Lean community runs a Zulip forum and weekly office hours for newcomers{src:lean-get-started}. AI assistants lower the bar for writing proofs, but someone on the team still has to read the statements, and that skill is the one to build first. The study's authors also recommend investing in training and education{src:brugger-survey}.
 
 ### The specification is the hard part
 
@@ -46,7 +46,7 @@ Lean releases a new version every month, and Mathlib renames and reorganises def
 
 Most teams will prove facts about a Lean model and test their production code against it, as AWS does for Cedar; that is strong testing, not proof{src:cedar-lean}. To prove the shipped code itself, you either write that component in Lean or translate your code into Lean with a tool such as Aeneas for Rust, which then becomes part of what you trust{src:symcrypt}.
 
-**What to do:** choose the route on purpose. [Page 6](application.md) compares the three routes and shows the middle one working, with a differential test between Lean and Python.
+**What to do:** choose the route on purpose. [Page 7](application.md) compares the three routes and shows the middle one working, with a differential test between Lean and Python.
 
 ### Proofs nobody reads
 
@@ -58,7 +58,7 @@ AI systems can write proofs far longer than any person will read, and Anthropic 
 
 In July 2026 Lean 4.32.2 fixed a kernel bug that let a malicious file prove anything{src:lean-4322}. The exploit worked through a metaprogram, code that Lean runs while it reads a file{src:lean-oss-security}. Our inference is that building a Lean project from someone you don't trust means running their code, as with any build system.
 
-**What to do:** keep Lean current, build third-party proofs in a sandbox, and for high-stakes claims re-check the proof with an independent checker, as [page 5](limits.md) describes.
+**What to do:** keep Lean current, build third-party proofs in a sandbox, and for high-stakes claims re-check the proof with an independent checker, as [page 6](limits.md) describes.
 
 ### The cost may not pay off everywhere
 
@@ -72,7 +72,7 @@ The plan below is our suggestion for finding out, at a bounded cost, whether Lea
 
 1. **Pick one component.** Good candidates have short rules, expensive mistakes and few changes: authorisation decisions, a parser for untrusted input, the rules for moving money, or a wrapper around cryptographic code. Cedar and SymCrypt are examples of the first and last{src:cedar-paper}{src:symcrypt}.
 2. **Name two people.** An engineer who owns the Lean model and proofs, and a domain owner, such as a security architect for access rules or a finance lead for payment rules, who signs off the statements.
-3. **Learn first.** Give the engineer time with one of the programming books on [page 8](learn.md) and our [payments example](application.md) before the pilot starts.
+3. **Learn first.** Give the engineer time with one of the programming books on [page 9](learn.md) and our [payments example](application.md) before the pilot starts.
 4. **Write the rules and the properties.** Write each property in plain English, get it signed off, then write the Lean model and the theorem.
 5. **Prove them, with AI help if you like.** Accept a proof only if Lean's kernel checks it, with no `sorry` and no axioms beyond Lean's standard ones; our [examples](examples.md) show what to look for. If you use an AI assistant on proprietary code, follow your organisation's rules for sharing code with AI services.
 6. **Connect the model to the real code.** Run a differential test between the Lean model and the production code on generated inputs, edge cases first, as AWS does for Cedar{src:cedar-lean} and our payments example does on 3,000 inputs.
@@ -91,7 +91,7 @@ A pilot that finds no bugs and costs little is still useful evidence: it tells y
 
 ## Making the case
 
-A pilot like this is small, bounded and reversible, which makes it an easier request than a new platform. The [start of the guide](index.md) has a paragraph you can send to a colleague or a manager. If you are assessing someone else's claim of verification rather than building your own, [page 9](questions.md) lists the questions to ask.
+A pilot like this is small, bounded and reversible, which makes it an easier request than a new platform. The [start of the guide](index.md) has a paragraph you can send to a colleague or a manager. If you are assessing someone else's claim of verification rather than building your own, [page 10](questions.md) lists the questions to ask.
 
 ## Check yourself
 
@@ -108,4 +108,4 @@ Try to answer each question before you open it.
 ??? cs-quiz "What should the pilot measure before you decide?"
     The bugs and rule ambiguities it found, the hours people spent, how long the proof check adds to the build, how long a Lean upgrade takes, and whether a second engineer can change a rule and repair the proofs.
 
-**Next:** [8. Learn Lean](learn.md)
+**Next:** [9. Learn Lean](learn.md)
