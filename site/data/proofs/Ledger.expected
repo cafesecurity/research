@@ -4,4 +4,5 @@ none
 'transfer_conserves' depends on axioms: [propext, Quot.sound]
 'transfer_no_overdraft' depends on axioms: [propext, Quot.sound]
 'transfer_refuses_overdraft' depends on axioms: [propext]
+'transfer_accepts' depends on axioms: [propext, Quot.sound]
 'fee_split' depends on axioms: [propext, Quot.sound]

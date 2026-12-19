@@ -46,6 +46,61 @@ theorem transfer_refuses_overdraft (payer payee amt : Int)
   simp [transfer, h]
 -- @end
 
+-- @example ledger-accepts
+/-- A payment the payer can cover is always accepted. The three theorems above only say what
+    the rule must never do, so a rule that refused every payment would satisfy all of them.
+    This one says what the rule must do. -/
+theorem transfer_accepts (payer payee amt : Int)
+    (h1 : 0 < amt) (h2 : amt ≤ payer) :
+    transfer payer payee amt = some (payer - amt, payee + amt) := by
+  unfold transfer
+  have a : ¬ amt ≤ 0 := by omega
+  have b : ¬ amt > payer := by omega
+  simp [a, b]
+-- @end
+
+-- @example ledger-broken
+/-- The classic off-by-one: `≥` where `>` was meant. It refuses a payer who spends their
+    whole balance. -/
+def transferBroken (payer payee amt : Int) : Option (Int × Int) :=
+  if amt ≤ 0 then none
+  else if amt ≥ payer then none
+  else some (payer - amt, payee + amt)
+
+/-- The broken rule still passes the first three properties... -/
+theorem broken_conserves (payer payee amt p' q' : Int)
+    (h : transferBroken payer payee amt = some (p', q')) :
+    p' + q' = payer + payee := by
+  unfold transferBroken at h
+  split at h
+  · contradiction
+  · split at h
+    · contradiction
+    · cases h; omega
+
+theorem broken_no_overdraft (payer payee amt p' q' : Int)
+    (h : transferBroken payer payee amt = some (p', q')) :
+    0 ≤ p' := by
+  unfold transferBroken at h
+  split at h
+  · contradiction
+  · split at h
+    · contradiction
+    · cases h; omega
+
+theorem broken_refuses_overdraft (payer payee amt : Int)
+    (h : amt > payer) :
+    transferBroken payer payee amt = none := by
+  unfold transferBroken
+  have a : amt ≥ payer := by omega
+  simp [a]
+
+/-- ...but it fails the fourth: a payment of exactly the balance is refused, so no proof that
+    it accepts every payment the payer can cover can exist. -/
+theorem broken_refuses_whole_balance : transferBroken 2500 0 2500 = none := by
+  decide
+-- @end
+
 -- @example ledger-fee
 /-- A 0.25% fee, rounded down to the penny. -/
 def fee (amt : Nat) : Nat := amt * 25 / 10000
@@ -90,4 +145,5 @@ def main : IO Unit := do
 #print axioms transfer_conserves
 #print axioms transfer_no_overdraft
 #print axioms transfer_refuses_overdraft
+#print axioms transfer_accepts
 #print axioms fee_split
