@@ -14,6 +14,8 @@ Markers:
                  that the differential test compares with Ledger.lean)
   output:NAME    one line of Lean's recorded output, from Examples.expected (checked against real
                  Lean output by scripts/check_lean_examples.py)
+  kout:NAME      a block of Lean's recorded output from Kernel.expected, between the line
+                 "@output NAME" and the next "@output" line (for the kernel page)
 
 Sources in the timeline are written as {src:ID} tokens, which hooks/source_refs.py turns into
 numbered circles. check() refuses unknown ids and sources that nothing cites.
@@ -29,8 +31,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "site", "data", "proofs.json")
 SOURCES = os.path.join(ROOT, "site", "data", "proofs_sources.json")
 LEAN_DIR = os.path.join(ROOT, "site", "data", "proofs")
-LEAN_FILES = ("Examples.lean", "Fails.lean", "Ledger.lean")
+LEAN_FILES = ("Examples.lean", "Fails.lean", "Ledger.lean", "Kernel.lean", "Bypass.lean")
 EXPECTED = os.path.join(LEAN_DIR, "Examples.expected")
+KERNEL_EXPECTED = os.path.join(LEAN_DIR, "Kernel.expected")
 PAGES = os.path.join(ROOT, "site", "pages", "lean")
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
           "October", "November", "December"]
@@ -224,6 +227,14 @@ def output_line(name):
     return None
 
 
+def kernel_output(name):
+    """The block of Kernel.expected between "@output NAME" and the next "@output" line."""
+    with open(KERNEL_EXPECTED, encoding="utf-8") as f:
+        text = f.read()
+    m = re.search(rf"^@output {re.escape(name)}\n(.*?)(?=^@output |\Z)", text, re.S | re.M)
+    return f"```text\n{m.group(1).strip()}\n```" if m else None
+
+
 def expand(text, rel):
     """Replace <!--proofs:NAME--> markers in a page under lean/."""
     if "<!--proofs:" not in text:
@@ -260,6 +271,12 @@ def expand(text, rel):
             if line:
                 return line
             problems.append(f"{rel}: no recorded Lean output for {name[7:]}")
+            return m.group(0)
+        if name.startswith("kout:"):
+            block = kernel_output(name[5:])
+            if block:
+                return block
+            problems.append(f"{rel}: no recorded kernel output called {name[5:]}")
             return m.group(0)
         if name in table:
             return table[name]()

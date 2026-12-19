@@ -1,9 +1,9 @@
 ---
-title: "3. Proofs in use today"
+title: "4. Proofs in use today"
 description: "Where machine-checked proofs already protect production systems: AWS Cedar authorisation, AWS SampCert differential privacy, Microsoft's SymCrypt post-quantum cryptography, and the UK's Safeguarded AI programme. What each proves and what it leaves out."
 ---
 
-# 3. Proofs in use today
+# 4. Proofs in use today
 
 Machine-checked proofs are not only for mathematicians. Amazon and Microsoft use Lean to prove properties of code that decides who may read data, that adds privacy noise to statistics, and that encrypts traffic. This page sets out what each proves and, as carefully, what it doesn't.
 
@@ -38,4 +38,4 @@ Try to answer each question before you open it.
 ??? cs-quiz "In Microsoft's SymCrypt work, what does AI do and what do people do?"
     AI agents draft the Lean specifications from the published standards and write and repair the proofs. People review the specifications. The agents don't change the Rust code, and Lean's kernel checks every proof they produce{src:symcrypt}.
 
-**Next:** [4. AI writes the proofs](ai-provers.md)
+**Next:** [5. AI writes the proofs](ai-provers.md)

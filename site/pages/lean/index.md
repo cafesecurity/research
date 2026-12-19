@@ -31,7 +31,7 @@ Lean is a programming language and a proof assistant in one. In the same file yo
 
 In words: "you can read if you are the owner or an admin; and for every combination of the two, if you can read, then you are the owner or an admin". A test would try a few users. The proof covers every case, and if someone later adds a back door to `canRead`, the proof stops compiling.
 
-Leonardo de Moura began Lean at Microsoft Research in 2013, and since 2023 it has been developed by the Lean FRO, a non-profit he co-founded{src:lean-wiki}{src:lean-fro}. It is free and open source under the Apache 2.0 licence{src:lean4-repo}. Its development environment for VS Code passed 300,000 installs in September 2026, up from 100,000 a year earlier{src:lean-fro}. Page 1, [Testing and proof](what-a-proof-is.md), explains the kernel and what you still have to trust, and compares proof with the other families of ways to check software: reading the code, testing it, attacking the running system and safe-by-design languages.
+Leonardo de Moura began Lean at Microsoft Research in 2013, and since 2023 it has been developed by the Lean FRO, a non-profit he co-founded{src:lean-wiki}{src:lean-fro}. It is free and open source under the Apache 2.0 licence{src:lean4-repo}. Its development environment for VS Code passed 300,000 installs in September 2026, up from 100,000 a year earlier{src:lean-fro}. Page 1, [Testing and proof](what-a-proof-is.md), explains the kernel and what you still have to trust, and [page 3](kernel.md) looks inside it. Page 1 also compares proof with the other families of ways to check software: reading the code, testing it, attacking the running system and safe-by-design languages.
 
 ## Why it matters
 
@@ -39,7 +39,7 @@ Leonardo de Moura began Lean at Microsoft Research in 2013, and since 2023 it ha
 
 **It is already in production.** Amazon will not release a new version of Cedar unless its Lean model, its proofs and its differential tests are up to date{src:cedar-lean}. Microsoft has proved that the Rust code for ML-KEM, the new post-quantum key exchange, and SHA-3 in its SymCrypt library matches a Lean specification taken from the standards{src:symcrypt}.
 
-**AI changes the cost.** The expensive part of verification was always the proof. At Microsoft, AI agents write and repair the SymCrypt proofs while people review the specifications{src:symcrypt}. AI is not yet good at everything here: in a 2025 benchmark, off-the-shelf models wrote verified code for 27% of the Lean tasks, against 82% in Dafny, an easier tool{src:vericoding}. Progress since 2024 has been fast, as [page 4](ai-provers.md) sets out, and we expect the gap to narrow; that is our forecast.
+**AI changes the cost.** The expensive part of verification was always the proof. At Microsoft, AI agents write and repair the SymCrypt proofs while people review the specifications{src:symcrypt}. AI is not yet good at everything here: in a 2025 benchmark, off-the-shelf models wrote verified code for 27% of the Lean tasks, against 82% in Dafny, an easier tool{src:vericoding}. Progress since 2024 has been fast, as [page 5](ai-provers.md) sets out, and we expect the gap to narrow; that is our forecast.
 
 **You don't have to trust whoever wrote the proof.** Lean's kernel checks every step. A reviewer reads the statement, which may be a few lines, not the proof, which may be millions{src:flt-anthropic}.
 
@@ -47,7 +47,7 @@ Leonardo de Moura began Lean at Microsoft Research in 2013, and since 2023 it ha
 
 ## What it costs, honestly
 
-A proof is strong evidence for exactly what it states, and getting there has real costs for a team. The short version is below; [page 7](adopt.md) goes through each with what to do about it.
+A proof is strong evidence for exactly what it states, and getting there has real costs for a team. The short version is below; [page 8](adopt.md) goes through each with what to do about it.
 
 | What you gain | What it costs |
 | --- | --- |
@@ -57,7 +57,7 @@ A proof is strong evidence for exactly what it states, and getting there has rea
 | AI can write much of the proof, and the checker keeps it honest{src:symcrypt} | Proofs written by AI can be far too long for anyone to read, which makes later changes harder{src:flt-anthropic} |
 | A free, open-source toolchain with a large shared library and an active community{src:lean4-repo}{src:mathlib-stats} | The checker is software too: a kernel bug fixed in July 2026 let a malicious file prove anything{src:lean-4322} |
 
-Page 5, [What a proof doesn't promise](limits.md), sets out the limits in full.
+Page 6, [What a proof doesn't promise](limits.md), sets out the limits in full.
 
 ## How to start
 

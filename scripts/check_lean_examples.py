@@ -3,6 +3,9 @@
 - site/data/proofs/Examples.lean must compile, and Lean's output must match Examples.expected
   exactly (the sorry warning and the axioms each proof depends on), because the pages quote it.
 - site/data/proofs/Fails.lean must be refused, with the error the page describes.
+- site/data/proofs/Kernel.lean (the kernel page) must compile with its output matching Kernel.expected,
+  and site/data/proofs/Bypass.lean, a false theorem handed straight to the kernel, must be refused
+  by the kernel itself.
 - site/data/proofs/Ledger.lean (the payments example) must compile with its output matching
   Ledger.expected, and its program must agree with the Python "production" code in payments.py
   on every one of a few thousand inputs (differential testing). A deliberately broken copy of
@@ -92,6 +95,7 @@ def main():
 
     compare_expected("Examples", problems)
     compare_expected("Ledger", problems)
+    compare_expected("Kernel", problems)
     agreed = differential(problems)
 
     code, out = run("Fails.lean")
@@ -100,10 +104,16 @@ def main():
     elif "Not a definitional equality" not in out:
         problems.append(f"Fails.lean was refused with a different error from the one the page describes:\n{out}")
 
+    code, out = run("Bypass.lean")
+    if code == 0:
+        problems.append("Bypass.lean compiled, but the kernel page says the kernel refuses it")
+    elif "(kernel) declaration type mismatch" not in out:
+        problems.append(f"Bypass.lean was refused with a different error from the one the page describes:\n{out}")
+
     for p in problems:
         print("error:", p, file=sys.stderr)
     if not problems:
-        print("Lean examples: all compile as the pages say, and Fails.lean is refused.")
+        print("Lean examples: all compile as the pages say; Fails.lean and Bypass.lean are refused.")
         print(f"Payments example: Lean and payments.py agree on all {agreed} inputs; the broken copy is caught.")
     return 1 if problems else 0
 

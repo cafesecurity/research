@@ -1,9 +1,9 @@
 ---
-title: "8. Learn Lean"
+title: "9. Learn Lean"
 description: "Free books, games and tools for learning Lean, sorted by background: try it in the browser in ten minutes, books for programmers and security engineers, books for mathematicians, reference and help, with the date each was checked."
 ---
 
-# 8. Learn Lean
+# 9. Learn Lean
 
 The best material for learning Lean is free. This page lists the books, games and tools we would point a newcomer to, sorted by what you want to do, and suggests a route for each kind of reader. The selection follows the Lean FRO's and the Lean community's own lists{src:lean-learn}{src:community-learn}; the comments on who each one suits are ours.
 
@@ -69,4 +69,4 @@ Try to answer each question before you open it.
 ??? cs-quiz "Where do you ask when you get stuck?"
     On the Lean Zulip forum, which the Lean FRO recommends to newcomers, or at its weekly office hours{src:lean-get-started}.
 
-**Next:** [9. What to ask about "formally verified"](questions.md)
+**Next:** [10. What to ask about "formally verified"](questions.md)

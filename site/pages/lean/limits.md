@@ -1,9 +1,9 @@
 ---
-title: "5. What a proof doesn't promise"
+title: "6. What a proof doesn't promise"
 description: "The limits of machine-checked proofs: wrong statements, escape hatches such as sorry and extra axioms, bugs in the checker, proofs nobody has read, and properties outside the specification."
 ---
 
-# 5. What a proof doesn't promise
+# 6. What a proof doesn't promise
 
 A machine-checked proof is strong evidence of exactly one thing: that the statement follows from the axioms. Each limit below is a way that falls short of what a reader might assume, and each comes with the check that catches it.
 
@@ -59,4 +59,4 @@ Try to answer each question before you open it.
 ??? cs-quiz "A bug in Lean's kernel was disclosed in 2026. What could it do, and what is the defence?"
     A malicious file could make the kernel accept a proof of `False`, and so of anything{src:lean-oss-security}. It was fixed in Lean 4.32.2{src:lean-4322}. The defence is to use a current version, re-check important proofs with an independent checker, and build untrusted Lean projects in a sandbox.
 
-**Next:** [6. Try it: Lean in an application](application.md)
+**Next:** [7. Try it: Lean in an application](application.md)

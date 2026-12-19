@@ -82,4 +82,4 @@ Try to answer each question before you open it.
 ??? cs-quiz "What does `sorry` do, and how does a reviewer catch it?"
     `sorry` stands in for an unfinished proof. Lean accepts the file with a warning, and the theorem can then be used as if it were proved{src:faults-benchmarks}. A reviewer asks Lean which axioms each theorem depends on, and refuses any proof that rests on `sorry` or an unexpected axiom.
 
-**Next:** [3. Proofs in use today](in-use.md)
+**Next:** [3. Inside the kernel](kernel.md)
